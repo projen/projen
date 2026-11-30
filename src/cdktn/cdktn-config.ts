@@ -100,8 +100,8 @@ export class CdktnConfig extends Component {
     super(scope);
 
     this.cdktnOut = options.cdktnOut ?? "cdktf.out";
-    this._terraformProviders = options.terraformProviders ?? [];
-    this._terraformModules = options.terraformModules ?? [];
+    this._terraformProviders = [...(options.terraformProviders ?? [])];
+    this._terraformModules = [...(options.terraformModules ?? [])];
 
     this.file = new JsonFile(this.project, "cdktf.json", {
       omitEmpty: true,

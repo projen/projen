@@ -193,8 +193,8 @@ export class CdkConfig extends Component {
     super(project);
 
     this.cdkout = options.cdkout ?? "cdk.out";
-    this._include = options.watchIncludes ?? [];
-    this._exclude = options.watchExcludes ?? [];
+    this._include = [...(options.watchIncludes ?? [])];
+    this._exclude = [...(options.watchExcludes ?? [])];
 
     const flags: Record<string, unknown> = options.featureFlags?.flags ?? {};
     this._context = {

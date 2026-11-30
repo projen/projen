@@ -167,7 +167,7 @@ export class Renovatebot extends Component {
     super(project);
 
     this._project = project;
-    this.explicitIgnores = options.ignore ?? [];
+    this.explicitIgnores = [...(options.ignore ?? [])];
     this.labels = options.labels;
     this.scheduleInterval = options.scheduleInterval ?? [
       RenovatebotScheduleInterval.ANY_TIME,

@@ -34,7 +34,7 @@ export class TextFile extends FileBase {
   ) {
     super(scope, filePath, options);
 
-    this.lines = options.lines ?? [];
+    this.lines = [...(options.lines ?? [])];
   }
 
   /**

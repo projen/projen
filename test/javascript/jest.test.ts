@@ -447,3 +447,34 @@ test("experimentalVmModules runs Jest with the VM modules flag", () => {
     NODE_OPTIONS: "--experimental-vm-modules",
   });
 });
+
+test("does not modify the arrays passed in jestConfig", () => {
+  // GIVEN
+  const jestConfig = {
+    testPathIgnorePatterns: ["/node_modules/"],
+    watchPathIgnorePatterns: ["/node_modules/"],
+    coverageReporters: ["json"],
+  };
+
+  // WHEN
+  const project = new NodeProject({
+    name: "test-node-project",
+    defaultReleaseBranch: "main",
+    jestOptions: { jestConfig },
+  });
+  project.jest!.addIgnorePattern("/fixtures/");
+  project.jest!.addWatchIgnorePattern("/tmp/");
+
+  // THEN
+  expect(jestConfig).toEqual({
+    testPathIgnorePatterns: ["/node_modules/"],
+    watchPathIgnorePatterns: ["/node_modules/"],
+    coverageReporters: ["json"],
+  });
+  const config = synthSnapshot(project)["package.json"].jest;
+  expect(config.testPathIgnorePatterns).toEqual([
+    "/node_modules/",
+    "/fixtures/",
+  ]);
+  expect(config.coverageReporters).toEqual(["json", "text"]);
+});

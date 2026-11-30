@@ -376,7 +376,7 @@ export class Prettier extends Component {
   constructor(project: NodeProject, options: PrettierOptions) {
     super(project);
 
-    this._overrides = options.overrides ?? [];
+    this._overrides = [...(options.overrides ?? [])];
 
     if (options.ignoreFile ?? true) {
       this.ignoreFile = new IgnoreFile(
