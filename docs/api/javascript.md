@@ -10604,8 +10604,10 @@ const nodeConfigSchemaNodeOptions: javascript.NodeConfigSchemaNodeOptions = { ..
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.addons">addons</a></code> | <code>boolean</code> | disable loading native addons. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.allowAddons">allowAddons</a></code> | <code>boolean</code> | allow use of addons when any permissions are set. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.allowChildProcess">allowChildProcess</a></code> | <code>boolean</code> | allow use of child process when any permissions are set. |
+| <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.allowEnv">allowEnv</a></code> | <code>string[]</code> | allow access to environment variables when any permissions are set. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.allowFfi">allowFfi</a></code> | <code>boolean</code> | allow use of FFI when any permissions are set. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.allowFsRead">allowFsRead</a></code> | <code>string[]</code> | allow permissions to read the filesystem. |
+| <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.allowFsVfs">allowFsVfs</a></code> | <code>boolean</code> | allow mounting a virtual file system when any permissions are set. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.allowFsWrite">allowFsWrite</a></code> | <code>string[]</code> | allow permissions to write in the filesystem. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.allowInspector">allowInspector</a></code> | <code>boolean</code> | allow use of inspector when any permissions are set. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.allowNet">allowNet</a></code> | <code>boolean</code> | allow use of network when any permissions are set. |
@@ -10633,6 +10635,7 @@ const nodeConfigSchemaNodeOptions: javascript.NodeConfigSchemaNodeOptions = { ..
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.disableWasmTrapHandler">disableWasmTrapHandler</a></code> | <code>boolean</code> | Disable trap-handler-based WebAssembly bound checks. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.dnsResultOrder">dnsResultOrder</a></code> | <code>string</code> | set default value of verbatim in dns.lookup. Options are 'ipv4first' (IPv4 addresses are placed before IPv6 addresses) 'ipv6first' (IPv6 addresses are placed before IPv4 addresses) 'verbatim' (addresses are in the order the DNS resolver returned). |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.enableFips">enableFips</a></code> | <code>boolean</code> | enable FIPS crypto at startup. |
+| <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.enableFipsIndicatorEvents">enableFipsIndicatorEvents</a></code> | <code>boolean</code> | publish FIPS indicator results to the crypto.fips.indicator diagnostics channel. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.enableSourceMaps">enableSourceMaps</a></code> | <code>boolean</code> | Source Map V3 support for stack traces. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.entryUrl">entryUrl</a></code> | <code>boolean</code> | Treat the entrypoint as a URL. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalAddonModules">experimentalAddonModules</a></code> | <code>boolean</code> | experimental import support for addons. |
@@ -10642,20 +10645,24 @@ const nodeConfigSchemaNodeOptions: javascript.NodeConfigSchemaNodeOptions = { ..
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalFfi">experimentalFfi</a></code> | <code>boolean</code> | experimental node:ffi module. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalGlobalNavigator">experimentalGlobalNavigator</a></code> | <code>boolean</code> | expose experimental Navigator API on the global scope. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalImportMetaResolve">experimentalImportMetaResolve</a></code> | <code>boolean</code> | experimental ES Module import.meta.resolve() parentURL support. |
+| <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalImportText">experimentalImportText</a></code> | <code>boolean</code> | experimental support for importing source as text with import attributes. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalLoader">experimentalLoader</a></code> | <code>string[]</code> | use the specified module as a custom loader. |
+| <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalPackageMap">experimentalPackageMap</a></code> | <code>string</code> | use the specified file for package map resolution. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalPrintRequiredTla">experimentalPrintRequiredTla</a></code> | <code>boolean</code> | Print pending top-level await. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalReplAwait">experimentalReplAwait</a></code> | <code>boolean</code> | experimental await keyword support in REPL. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalRequireModule">experimentalRequireModule</a></code> | <code>boolean</code> | Legacy alias for --require-module. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalShadowRealm">experimentalShadowRealm</a></code> | <code>boolean</code> | *No description.* |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalSqlite">experimentalSqlite</a></code> | <code>boolean</code> | experimental node:sqlite module. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalStreamIter">experimentalStreamIter</a></code> | <code>boolean</code> | experimental iterable streams API (node:stream/iter). |
+| <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalStripPrivateModules">experimentalStripPrivateModules</a></code> | <code>boolean</code> | Type-stripping for TypeScript files under node_modules belonging to packages marked "private": true. |
+| <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalVfs">experimentalVfs</a></code> | <code>boolean</code> | experimental node:vfs module. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalVmModules">experimentalVmModules</a></code> | <code>boolean</code> | experimental ES Module support in vm module. |
-| <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalWebsocket">experimentalWebsocket</a></code> | <code>boolean</code> | experimental WebSocket API. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalWebstorage">experimentalWebstorage</a></code> | <code>boolean</code> | experimental Web Storage API. |
+| <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalWebWorker">experimentalWebWorker</a></code> | <code>boolean</code> | experimental Web Worker API. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.extraInfoOnFatalException">extraInfoOnFatalException</a></code> | <code>boolean</code> | hide extra information on fatal exception that causes exit. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.forceAsyncHooksChecks">forceAsyncHooksChecks</a></code> | <code>boolean</code> | disable checks for async_hooks. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.forceContextAware">forceContextAware</a></code> | <code>boolean</code> | disable loading non-context-aware addons. |
-| <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.forceFips">forceFips</a></code> | <code>boolean</code> | force FIPS crypto (cannot be disabled). |
+| <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.forceFips">forceFips</a></code> | <code>boolean</code> | force FIPS crypto (optional mode: provider or strict). |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.forceNodeApiUncaughtExceptionsPolicy">forceNodeApiUncaughtExceptionsPolicy</a></code> | <code>boolean</code> | enforces 'uncaughtException' event on Node API asynchronous callbacks. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.frozenIntrinsics">frozenIntrinsics</a></code> | <code>boolean</code> | experimental frozen intrinsics support. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.globalSearchPaths">globalSearchPaths</a></code> | <code>boolean</code> | disable global module search paths. |
@@ -10709,7 +10716,9 @@ const nodeConfigSchemaNodeOptions: javascript.NodeConfigSchemaNodeOptions = { ..
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.testCoverageExclude">testCoverageExclude</a></code> | <code>string[]</code> | exclude files from coverage report that match this glob pattern. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.testCoverageFunctions">testCoverageFunctions</a></code> | <code>number</code> | the function coverage minimum threshold. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.testCoverageInclude">testCoverageInclude</a></code> | <code>string[]</code> | include files in coverage report that match this glob pattern. |
+| <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.testCoverageIncludeAll">testCoverageIncludeAll</a></code> | <code>boolean</code> | include source files that were never loaded in the coverage report. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.testCoverageLines">testCoverageLines</a></code> | <code>number</code> | the line coverage minimum threshold. |
+| <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.testForbidOnly">testForbidOnly</a></code> | <code>boolean</code> | fail tests that use the 'only' option. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.testGlobalSetup">testGlobalSetup</a></code> | <code>string</code> | specifies the path to the global setup file. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.testIsolation">testIsolation</a></code> | <code>string</code> | configures the type of test isolation used in the test runner. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.testNamePattern">testNamePattern</a></code> | <code>string[]</code> | run tests whose name matches this regular expression. |
@@ -10759,6 +10768,7 @@ const nodeConfigSchemaNodeOptions: javascript.NodeConfigSchemaNodeOptions = { ..
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.watchKillSignal">watchKillSignal</a></code> | <code>string</code> | kill signal to send to the process on watch mode restarts(default: SIGTERM). |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.watchPath">watchPath</a></code> | <code>string[]</code> | path to watch. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.watchPreserveOutput">watchPreserveOutput</a></code> | <code>boolean</code> | preserve outputs on watch mode restart. |
+| <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.workerSnapshot">workerSnapshot</a></code> | <code>boolean</code> | start worker threads from the bootstrapped context in the built-in startup snapshot. |
 | <code><a href="#projen.javascript.NodeConfigSchemaNodeOptions.property.zeroFillBuffers">zeroFillBuffers</a></code> | <code>boolean</code> | automatically zero-fill all newly allocated Buffer instances. |
 
 ---
@@ -10799,6 +10809,18 @@ allow use of child process when any permissions are set.
 
 ---
 
+##### `allowEnv`<sup>Optional</sup> <a name="allowEnv" id="projen.javascript.NodeConfigSchemaNodeOptions.property.allowEnv"></a>
+
+```typescript
+public readonly allowEnv: string[];
+```
+
+- *Type:* string[]
+
+allow access to environment variables when any permissions are set.
+
+---
+
 ##### `allowFfi`<sup>Optional</sup> <a name="allowFfi" id="projen.javascript.NodeConfigSchemaNodeOptions.property.allowFfi"></a>
 
 ```typescript
@@ -10820,6 +10842,18 @@ public readonly allowFsRead: string[];
 - *Type:* string[]
 
 allow permissions to read the filesystem.
+
+---
+
+##### `allowFsVfs`<sup>Optional</sup> <a name="allowFsVfs" id="projen.javascript.NodeConfigSchemaNodeOptions.property.allowFsVfs"></a>
+
+```typescript
+public readonly allowFsVfs: boolean;
+```
+
+- *Type:* boolean
+
+allow mounting a virtual file system when any permissions are set.
 
 ---
 
@@ -11153,6 +11187,18 @@ enable FIPS crypto at startup.
 
 ---
 
+##### `enableFipsIndicatorEvents`<sup>Optional</sup> <a name="enableFipsIndicatorEvents" id="projen.javascript.NodeConfigSchemaNodeOptions.property.enableFipsIndicatorEvents"></a>
+
+```typescript
+public readonly enableFipsIndicatorEvents: boolean;
+```
+
+- *Type:* boolean
+
+publish FIPS indicator results to the crypto.fips.indicator diagnostics channel.
+
+---
+
 ##### `enableSourceMaps`<sup>Optional</sup> <a name="enableSourceMaps" id="projen.javascript.NodeConfigSchemaNodeOptions.property.enableSourceMaps"></a>
 
 ```typescript
@@ -11261,6 +11307,18 @@ experimental ES Module import.meta.resolve() parentURL support.
 
 ---
 
+##### `experimentalImportText`<sup>Optional</sup> <a name="experimentalImportText" id="projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalImportText"></a>
+
+```typescript
+public readonly experimentalImportText: boolean;
+```
+
+- *Type:* boolean
+
+experimental support for importing source as text with import attributes.
+
+---
+
 ##### `experimentalLoader`<sup>Optional</sup> <a name="experimentalLoader" id="projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalLoader"></a>
 
 ```typescript
@@ -11270,6 +11328,18 @@ public readonly experimentalLoader: string[];
 - *Type:* string[]
 
 use the specified module as a custom loader.
+
+---
+
+##### `experimentalPackageMap`<sup>Optional</sup> <a name="experimentalPackageMap" id="projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalPackageMap"></a>
+
+```typescript
+public readonly experimentalPackageMap: string;
+```
+
+- *Type:* string
+
+use the specified file for package map resolution.
 
 ---
 
@@ -11345,6 +11415,30 @@ experimental iterable streams API (node:stream/iter).
 
 ---
 
+##### `experimentalStripPrivateModules`<sup>Optional</sup> <a name="experimentalStripPrivateModules" id="projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalStripPrivateModules"></a>
+
+```typescript
+public readonly experimentalStripPrivateModules: boolean;
+```
+
+- *Type:* boolean
+
+Type-stripping for TypeScript files under node_modules belonging to packages marked "private": true.
+
+---
+
+##### `experimentalVfs`<sup>Optional</sup> <a name="experimentalVfs" id="projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalVfs"></a>
+
+```typescript
+public readonly experimentalVfs: boolean;
+```
+
+- *Type:* boolean
+
+experimental node:vfs module.
+
+---
+
 ##### `experimentalVmModules`<sup>Optional</sup> <a name="experimentalVmModules" id="projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalVmModules"></a>
 
 ```typescript
@@ -11357,18 +11451,6 @@ experimental ES Module support in vm module.
 
 ---
 
-##### `experimentalWebsocket`<sup>Optional</sup> <a name="experimentalWebsocket" id="projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalWebsocket"></a>
-
-```typescript
-public readonly experimentalWebsocket: boolean;
-```
-
-- *Type:* boolean
-
-experimental WebSocket API.
-
----
-
 ##### `experimentalWebstorage`<sup>Optional</sup> <a name="experimentalWebstorage" id="projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalWebstorage"></a>
 
 ```typescript
@@ -11378,6 +11460,18 @@ public readonly experimentalWebstorage: boolean;
 - *Type:* boolean
 
 experimental Web Storage API.
+
+---
+
+##### `experimentalWebWorker`<sup>Optional</sup> <a name="experimentalWebWorker" id="projen.javascript.NodeConfigSchemaNodeOptions.property.experimentalWebWorker"></a>
+
+```typescript
+public readonly experimentalWebWorker: boolean;
+```
+
+- *Type:* boolean
+
+experimental Web Worker API.
 
 ---
 
@@ -11425,7 +11519,7 @@ public readonly forceFips: boolean;
 
 - *Type:* boolean
 
-force FIPS crypto (cannot be disabled).
+force FIPS crypto (optional mode: provider or strict).
 
 ---
 
@@ -12075,6 +12169,18 @@ include files in coverage report that match this glob pattern.
 
 ---
 
+##### `testCoverageIncludeAll`<sup>Optional</sup> <a name="testCoverageIncludeAll" id="projen.javascript.NodeConfigSchemaNodeOptions.property.testCoverageIncludeAll"></a>
+
+```typescript
+public readonly testCoverageIncludeAll: boolean;
+```
+
+- *Type:* boolean
+
+include source files that were never loaded in the coverage report.
+
+---
+
 ##### `testCoverageLines`<sup>Optional</sup> <a name="testCoverageLines" id="projen.javascript.NodeConfigSchemaNodeOptions.property.testCoverageLines"></a>
 
 ```typescript
@@ -12084,6 +12190,18 @@ public readonly testCoverageLines: number;
 - *Type:* number
 
 the line coverage minimum threshold.
+
+---
+
+##### `testForbidOnly`<sup>Optional</sup> <a name="testForbidOnly" id="projen.javascript.NodeConfigSchemaNodeOptions.property.testForbidOnly"></a>
+
+```typescript
+public readonly testForbidOnly: boolean;
+```
+
+- *Type:* boolean
+
+fail tests that use the 'only' option.
 
 ---
 
@@ -12569,7 +12687,7 @@ public readonly useLargepages: string;
 
 This option is no longer supported and a no-op.
 
-Options are 'off' (default), 'on' (report a warning to stderr), or 'silent' (same as 'off').
+It still accepts these values for compatibility: 'off' (default), 'on' (report a warning to stderr), or 'silent' (same as 'off').
 
 ---
 
@@ -12679,6 +12797,18 @@ preserve outputs on watch mode restart.
 
 ---
 
+##### `workerSnapshot`<sup>Optional</sup> <a name="workerSnapshot" id="projen.javascript.NodeConfigSchemaNodeOptions.property.workerSnapshot"></a>
+
+```typescript
+public readonly workerSnapshot: boolean;
+```
+
+- *Type:* boolean
+
+start worker threads from the bootstrapped context in the built-in startup snapshot.
+
+---
+
 ##### `zeroFillBuffers`<sup>Optional</sup> <a name="zeroFillBuffers" id="projen.javascript.NodeConfigSchemaNodeOptions.property.zeroFillBuffers"></a>
 
 ```typescript
@@ -12707,8 +12837,10 @@ const nodeConfigSchemaPermission: javascript.NodeConfigSchemaPermission = { ... 
 | --- | --- | --- |
 | <code><a href="#projen.javascript.NodeConfigSchemaPermission.property.allowAddons">allowAddons</a></code> | <code>boolean</code> | allow use of addons when any permissions are set. |
 | <code><a href="#projen.javascript.NodeConfigSchemaPermission.property.allowChildProcess">allowChildProcess</a></code> | <code>boolean</code> | allow use of child process when any permissions are set. |
+| <code><a href="#projen.javascript.NodeConfigSchemaPermission.property.allowEnv">allowEnv</a></code> | <code>string[]</code> | allow access to environment variables when any permissions are set. |
 | <code><a href="#projen.javascript.NodeConfigSchemaPermission.property.allowFfi">allowFfi</a></code> | <code>boolean</code> | allow use of FFI when any permissions are set. |
 | <code><a href="#projen.javascript.NodeConfigSchemaPermission.property.allowFsRead">allowFsRead</a></code> | <code>string[]</code> | allow permissions to read the filesystem. |
+| <code><a href="#projen.javascript.NodeConfigSchemaPermission.property.allowFsVfs">allowFsVfs</a></code> | <code>boolean</code> | allow mounting a virtual file system when any permissions are set. |
 | <code><a href="#projen.javascript.NodeConfigSchemaPermission.property.allowFsWrite">allowFsWrite</a></code> | <code>string[]</code> | allow permissions to write in the filesystem. |
 | <code><a href="#projen.javascript.NodeConfigSchemaPermission.property.allowInspector">allowInspector</a></code> | <code>boolean</code> | allow use of inspector when any permissions are set. |
 | <code><a href="#projen.javascript.NodeConfigSchemaPermission.property.allowNet">allowNet</a></code> | <code>boolean</code> | allow use of network when any permissions are set. |
@@ -12743,6 +12875,18 @@ allow use of child process when any permissions are set.
 
 ---
 
+##### `allowEnv`<sup>Optional</sup> <a name="allowEnv" id="projen.javascript.NodeConfigSchemaPermission.property.allowEnv"></a>
+
+```typescript
+public readonly allowEnv: string[];
+```
+
+- *Type:* string[]
+
+allow access to environment variables when any permissions are set.
+
+---
+
 ##### `allowFfi`<sup>Optional</sup> <a name="allowFfi" id="projen.javascript.NodeConfigSchemaPermission.property.allowFfi"></a>
 
 ```typescript
@@ -12764,6 +12908,18 @@ public readonly allowFsRead: string[];
 - *Type:* string[]
 
 allow permissions to read the filesystem.
+
+---
+
+##### `allowFsVfs`<sup>Optional</sup> <a name="allowFsVfs" id="projen.javascript.NodeConfigSchemaPermission.property.allowFsVfs"></a>
+
+```typescript
+public readonly allowFsVfs: boolean;
+```
+
+- *Type:* boolean
+
+allow mounting a virtual file system when any permissions are set.
 
 ---
 
@@ -12867,13 +13023,16 @@ const nodeConfigSchemaTest: javascript.NodeConfigSchemaTest = { ... }
 | --- | --- | --- |
 | <code><a href="#projen.javascript.NodeConfigSchemaTest.property.experimentalTestCoverage">experimentalTestCoverage</a></code> | <code>boolean</code> | enable code coverage in the test runner. |
 | <code><a href="#projen.javascript.NodeConfigSchemaTest.property.experimentalTestModuleMocks">experimentalTestModuleMocks</a></code> | <code>boolean</code> | enable module mocking in the test runner. |
+| <code><a href="#projen.javascript.NodeConfigSchemaTest.property.experimentalTestTagFilter">experimentalTestTagFilter</a></code> | <code>string[]</code> | run tests matching the given tag filter expression. |
 | <code><a href="#projen.javascript.NodeConfigSchemaTest.property.test">test</a></code> | <code>boolean</code> | launch test runner on startup. |
 | <code><a href="#projen.javascript.NodeConfigSchemaTest.property.testConcurrency">testConcurrency</a></code> | <code>number</code> | specify test runner concurrency. |
 | <code><a href="#projen.javascript.NodeConfigSchemaTest.property.testCoverageBranches">testCoverageBranches</a></code> | <code>number</code> | the branch coverage minimum threshold. |
 | <code><a href="#projen.javascript.NodeConfigSchemaTest.property.testCoverageExclude">testCoverageExclude</a></code> | <code>string[]</code> | exclude files from coverage report that match this glob pattern. |
 | <code><a href="#projen.javascript.NodeConfigSchemaTest.property.testCoverageFunctions">testCoverageFunctions</a></code> | <code>number</code> | the function coverage minimum threshold. |
 | <code><a href="#projen.javascript.NodeConfigSchemaTest.property.testCoverageInclude">testCoverageInclude</a></code> | <code>string[]</code> | include files in coverage report that match this glob pattern. |
+| <code><a href="#projen.javascript.NodeConfigSchemaTest.property.testCoverageIncludeAll">testCoverageIncludeAll</a></code> | <code>boolean</code> | include source files that were never loaded in the coverage report. |
 | <code><a href="#projen.javascript.NodeConfigSchemaTest.property.testCoverageLines">testCoverageLines</a></code> | <code>number</code> | the line coverage minimum threshold. |
+| <code><a href="#projen.javascript.NodeConfigSchemaTest.property.testForbidOnly">testForbidOnly</a></code> | <code>boolean</code> | fail tests that use the 'only' option. |
 | <code><a href="#projen.javascript.NodeConfigSchemaTest.property.testForceExit">testForceExit</a></code> | <code>boolean</code> | force test runner to exit upon completion. |
 | <code><a href="#projen.javascript.NodeConfigSchemaTest.property.testGlobalSetup">testGlobalSetup</a></code> | <code>string</code> | specifies the path to the global setup file. |
 | <code><a href="#projen.javascript.NodeConfigSchemaTest.property.testIsolation">testIsolation</a></code> | <code>string</code> | configures the type of test isolation used in the test runner. |
@@ -12912,6 +13071,18 @@ public readonly experimentalTestModuleMocks: boolean;
 - *Type:* boolean
 
 enable module mocking in the test runner.
+
+---
+
+##### `experimentalTestTagFilter`<sup>Optional</sup> <a name="experimentalTestTagFilter" id="projen.javascript.NodeConfigSchemaTest.property.experimentalTestTagFilter"></a>
+
+```typescript
+public readonly experimentalTestTagFilter: string[];
+```
+
+- *Type:* string[]
+
+run tests matching the given tag filter expression.
 
 ---
 
@@ -12987,6 +13158,18 @@ include files in coverage report that match this glob pattern.
 
 ---
 
+##### `testCoverageIncludeAll`<sup>Optional</sup> <a name="testCoverageIncludeAll" id="projen.javascript.NodeConfigSchemaTest.property.testCoverageIncludeAll"></a>
+
+```typescript
+public readonly testCoverageIncludeAll: boolean;
+```
+
+- *Type:* boolean
+
+include source files that were never loaded in the coverage report.
+
+---
+
 ##### `testCoverageLines`<sup>Optional</sup> <a name="testCoverageLines" id="projen.javascript.NodeConfigSchemaTest.property.testCoverageLines"></a>
 
 ```typescript
@@ -12996,6 +13179,18 @@ public readonly testCoverageLines: number;
 - *Type:* number
 
 the line coverage minimum threshold.
+
+---
+
+##### `testForbidOnly`<sup>Optional</sup> <a name="testForbidOnly" id="projen.javascript.NodeConfigSchemaTest.property.testForbidOnly"></a>
+
+```typescript
+public readonly testForbidOnly: boolean;
+```
+
+- *Type:* boolean
+
+fail tests that use the 'only' option.
 
 ---
 
