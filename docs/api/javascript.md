@@ -16968,7 +16968,7 @@ const pnpmWorkspaceYamlOptions: javascript.PnpmWorkspaceYamlOptions = { ... }
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.cacheDir">cacheDir</a></code> | <code>string</code> | The location of the cache (package metadata and dlx). |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.cafile">cafile</a></code> | <code>string</code> | A path to a file containing one or multiple Certificate Authority signing certificates. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.cargo">cargo</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaCargo">PnpmWorkspaceYamlSchemaCargo</a></code> | Cargo (Rust) dependencies support: when enabled, `pnpm install` resolves and installs the workspace's Cargo dependencies next to the npm packages. |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.catalog">catalog</a></code> | <code>{[ key: string ]: string}</code> | Define dependency version ranges as reusable constants, for later reference in package.json files. This (singular) field creates a catalog named default. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.catalog">catalog</a></code> | <code>any</code> | Define dependency version ranges as reusable constants, for later reference in package.json files. This (singular) field creates a catalog named default. The packages may also be nested under catalog.entries to configure cleanup and pnpm add behavior alongside them; without entries, a key named unused refers to a package. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.catalogMode">catalogMode</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaCatalogMode">PnpmWorkspaceYamlSchemaCatalogMode</a></code> | Controlling if and how dependencies are added to the default catalog. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.catalogPrune">catalogPrune</a></code> | <code>boolean</code> | When set to true, pnpm will remove unused catalog entries during installation. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.catalogs">catalogs</a></code> | <code>{[ key: string ]: {[ key: string ]: string}}</code> | Define arbitrarily named catalogs. |
@@ -17390,12 +17390,12 @@ Multi-ecosystem support is experimental. Added in: v12.4.0 (pnpm v12 only).
 ##### `catalog`<sup>Optional</sup> <a name="catalog" id="projen.javascript.PnpmWorkspaceYamlOptions.property.catalog"></a>
 
 ```typescript
-public readonly catalog: {[ key: string ]: string};
+public readonly catalog: any;
 ```
 
-- *Type:* {[ key: string ]: string}
+- *Type:* any
 
-Define dependency version ranges as reusable constants, for later reference in package.json files. This (singular) field creates a catalog named default.
+Define dependency version ranges as reusable constants, for later reference in package.json files. This (singular) field creates a catalog named default. The packages may also be nested under catalog.entries to configure cleanup and pnpm add behavior alongside them; without entries, a key named unused refers to a package.
 
 ---
 
@@ -17409,6 +17409,8 @@ public readonly catalogMode: PnpmWorkspaceYamlSchemaCatalogMode;
 
 Controlling if and how dependencies are added to the default catalog.
 
+When the catalog field uses the object form and sets catalog.mode, catalog.mode wins.
+
 ---
 
 ##### `catalogPrune`<sup>Optional</sup> <a name="catalogPrune" id="projen.javascript.PnpmWorkspaceYamlOptions.property.catalogPrune"></a>
@@ -17421,7 +17423,7 @@ public readonly catalogPrune: boolean;
 
 When set to true, pnpm will remove unused catalog entries during installation.
 
-`cleanupUnusedCatalogs` is the deprecated spelling of this setting and continues to work; when both are set, `catalogPrune` wins.
+`cleanupUnusedCatalogs` is the deprecated spelling of this setting and continues to work; when both are set, `catalogPrune` wins. When the catalog field uses the object form and sets catalog.unused, catalog.unused wins over this setting.
 
 ---
 
@@ -19772,7 +19774,7 @@ const pnpmWorkspaceYamlSchema: javascript.PnpmWorkspaceYamlSchema = { ... }
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.cacheDir">cacheDir</a></code> | <code>string</code> | The location of the cache (package metadata and dlx). |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.cafile">cafile</a></code> | <code>string</code> | A path to a file containing one or multiple Certificate Authority signing certificates. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.cargo">cargo</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaCargo">PnpmWorkspaceYamlSchemaCargo</a></code> | Cargo (Rust) dependencies support: when enabled, `pnpm install` resolves and installs the workspace's Cargo dependencies next to the npm packages. |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.catalog">catalog</a></code> | <code>{[ key: string ]: string}</code> | Define dependency version ranges as reusable constants, for later reference in package.json files. This (singular) field creates a catalog named default. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.catalog">catalog</a></code> | <code>any</code> | Define dependency version ranges as reusable constants, for later reference in package.json files. This (singular) field creates a catalog named default. The packages may also be nested under catalog.entries to configure cleanup and pnpm add behavior alongside them; without entries, a key named unused refers to a package. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.catalogMode">catalogMode</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaCatalogMode">PnpmWorkspaceYamlSchemaCatalogMode</a></code> | Controlling if and how dependencies are added to the default catalog. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.catalogPrune">catalogPrune</a></code> | <code>boolean</code> | When set to true, pnpm will remove unused catalog entries during installation. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.catalogs">catalogs</a></code> | <code>{[ key: string ]: {[ key: string ]: string}}</code> | Define arbitrarily named catalogs. |
@@ -20194,12 +20196,12 @@ Multi-ecosystem support is experimental. Added in: v12.4.0 (pnpm v12 only).
 ##### `catalog`<sup>Optional</sup> <a name="catalog" id="projen.javascript.PnpmWorkspaceYamlSchema.property.catalog"></a>
 
 ```typescript
-public readonly catalog: {[ key: string ]: string};
+public readonly catalog: any;
 ```
 
-- *Type:* {[ key: string ]: string}
+- *Type:* any
 
-Define dependency version ranges as reusable constants, for later reference in package.json files. This (singular) field creates a catalog named default.
+Define dependency version ranges as reusable constants, for later reference in package.json files. This (singular) field creates a catalog named default. The packages may also be nested under catalog.entries to configure cleanup and pnpm add behavior alongside them; without entries, a key named unused refers to a package.
 
 ---
 
@@ -20213,6 +20215,8 @@ public readonly catalogMode: PnpmWorkspaceYamlSchemaCatalogMode;
 
 Controlling if and how dependencies are added to the default catalog.
 
+When the catalog field uses the object form and sets catalog.mode, catalog.mode wins.
+
 ---
 
 ##### `catalogPrune`<sup>Optional</sup> <a name="catalogPrune" id="projen.javascript.PnpmWorkspaceYamlSchema.property.catalogPrune"></a>
@@ -20225,7 +20229,7 @@ public readonly catalogPrune: boolean;
 
 When set to true, pnpm will remove unused catalog entries during installation.
 
-`cleanupUnusedCatalogs` is the deprecated spelling of this setting and continues to work; when both are set, `catalogPrune` wins.
+`cleanupUnusedCatalogs` is the deprecated spelling of this setting and continues to work; when both are set, `catalogPrune` wins. When the catalog field uses the object form and sets catalog.unused, catalog.unused wins over this setting.
 
 ---
 
@@ -28869,6 +28873,8 @@ no-downgrade.
 ### PnpmWorkspaceYamlSchemaCatalogMode <a name="PnpmWorkspaceYamlSchemaCatalogMode" id="projen.javascript.PnpmWorkspaceYamlSchemaCatalogMode"></a>
 
 Controlling if and how dependencies are added to the default catalog.
+
+When the catalog field uses the object form and sets catalog.mode, catalog.mode wins.
 
 #### Members <a name="Members" id="Members"></a>
 

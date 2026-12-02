@@ -30,11 +30,11 @@ export interface PnpmWorkspaceYamlSchema {
    * Define dependency version ranges as reusable constants,
    * for later reference in package.json files.
    * This (singular) field creates a catalog named default.
-   *
+   * The packages may also be nested under catalog.entries to configure cleanup and pnpm add behavior alongside them; without entries, a key named unused refers to a package.
    *
    * @schema PnpmWorkspaceYamlSchema#catalog
    */
-  readonly catalog?: { [key: string]: string };
+  readonly catalog?: any;
 
   /**
    * Define arbitrarily named catalogs
@@ -44,7 +44,7 @@ export interface PnpmWorkspaceYamlSchema {
   readonly catalogs?: { [key: string]: { [key: string]: string } };
 
   /**
-   * Controlling if and how dependencies are added to the default catalog
+   * Controlling if and how dependencies are added to the default catalog. When the catalog field uses the object form and sets catalog.mode, catalog.mode wins.
    *
    * @schema PnpmWorkspaceYamlSchema#catalogMode
    */
@@ -58,7 +58,7 @@ export interface PnpmWorkspaceYamlSchema {
   readonly cleanupUnusedCatalogs?: boolean;
 
   /**
-   * When set to true, pnpm will remove unused catalog entries during installation. `cleanupUnusedCatalogs` is the deprecated spelling of this setting and continues to work; when both are set, `catalogPrune` wins.
+   * When set to true, pnpm will remove unused catalog entries during installation. `cleanupUnusedCatalogs` is the deprecated spelling of this setting and continues to work; when both are set, `catalogPrune` wins. When the catalog field uses the object form and sets catalog.unused, catalog.unused wins over this setting.
    *
    * @schema PnpmWorkspaceYamlSchema#catalogPrune
    */
@@ -1442,7 +1442,7 @@ export function toJson_PnpmWorkspaceYamlSchema(obj: PnpmWorkspaceYamlSchema | un
     'packages': obj.packages?.map(y => y),
     'include': ((obj.include) === undefined) ? undefined : (Object.entries(obj.include).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1]?.map(y => y) }), {})),
     'bootConfig': toJson_PnpmWorkspaceYamlSchemaBootConfig(obj.bootConfig),
-    'catalog': ((obj.catalog) === undefined) ? undefined : (Object.entries(obj.catalog).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {})),
+    'catalog': obj.catalog,
     'catalogs': ((obj.catalogs) === undefined) ? undefined : (Object.entries(obj.catalogs).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: ((i[1]) === undefined) ? undefined : (Object.entries(i[1]).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {})) }), {})),
     'catalogMode': obj.catalogMode,
     'cleanupUnusedCatalogs': obj.cleanupUnusedCatalogs,
@@ -1703,7 +1703,7 @@ export function toJson_PnpmWorkspaceYamlSchemaBootConfig(obj: PnpmWorkspaceYamlS
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * Controlling if and how dependencies are added to the default catalog
+ * Controlling if and how dependencies are added to the default catalog. When the catalog field uses the object form and sets catalog.mode, catalog.mode wins.
  *
  * @schema PnpmWorkspaceYamlSchemaCatalogMode
  */
