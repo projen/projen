@@ -87,7 +87,7 @@
     },
     "aws-actions/configure-aws-credentials": {
       "major": "v6",
-      "pin": "v6.3.0",
+      "pin": "v6.3.1",
       "isImmutable": true
     },
     "codecov/codecov-action": {
