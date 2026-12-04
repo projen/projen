@@ -368,7 +368,7 @@ test("upgrade task ignores pinned versions", () => {
      {
        "execArgs": [
          "npx",
-         "npm-check-updates@20",
+         "npm-check-updates@22",
          "--upgrade",
          "--target=minor",
          "--peer",

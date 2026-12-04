@@ -392,7 +392,7 @@ export class UpgradeDependencies extends Component {
   ): string[] {
     const command = [
       ...executeCommandPriorInstallation(this.project.package.packageManager),
-      "npm-check-updates@23",
+      "npm-check-updates@22",
     ];
 
     if (options.upgrade) {
