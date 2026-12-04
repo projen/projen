@@ -189,3 +189,17 @@ function splitAndIgnoreMarker(fileContents: string) {
   const lines = fileContents.split("\n");
   return lines.slice(1, lines.length - 1);
 }
+
+test("projects that share ignore options do not get each other's patterns", () => {
+  // GIVEN
+  const gitIgnoreOptions = { ignorePatterns: ["shared"] };
+
+  // WHEN
+  const first = new TestProject({ gitIgnoreOptions });
+  first.gitignore.exclude("only-first");
+  const second = new TestProject({ gitIgnoreOptions });
+
+  // THEN
+  expect(gitIgnoreOptions.ignorePatterns).toEqual(["shared"]);
+  expect(synthSnapshot(second)[".gitignore"]).not.toContain("only-first");
+});
