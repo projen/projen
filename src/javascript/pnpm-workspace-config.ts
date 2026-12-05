@@ -93,6 +93,13 @@ export interface PnpmWorkspaceYamlSchema {
   readonly packageExtensions?: any;
 
   /**
+   * Describes the releases of a repository that a gh-release: tool is installed from. Use it when pnpm picks the wrong asset or command, or cannot pick one. Each key is the <owner>/<repository> of the specifier. pnpm ignores this setting in the global configuration file; set it in pnpm-workspace.yaml. Added in pnpm v12.27.0.
+   *
+   * @schema PnpmWorkspaceYamlSchema#ghReleaseTools
+   */
+  readonly ghReleaseTools?: { [key: string]: PnpmWorkspaceYamlSchemaGhReleaseTools };
+
+  /**
    * Per-workspace-project pnpm settings that replace project-specific .npmrc files.
    *
    * @schema PnpmWorkspaceYamlSchema#packageConfigs
@@ -203,7 +210,7 @@ export interface PnpmWorkspaceYamlSchema {
   readonly requiredScripts?: string[];
 
   /**
-   * Specifies architectures for which you'd like to install optional dependencies, even if they don't match the architecture of the system running the install. Either a mapping of os, cpu, and libc lists, or a list of exact platform tags to prepare.
+   * Specifies architectures for which you'd like to install optional dependencies, even if they don't match the architecture of the system running the install. Either a mapping of os, cpu, and libc lists, or a list of exact platform tags to prepare. Since pnpm v12.26.0, the object form also accepts resolve, fetch, and required lists of platform tags, for a lockfile that covers more platforms than each machine downloads.
    *
    * @schema PnpmWorkspaceYamlSchema#supportedArchitectures
    */
@@ -1247,7 +1254,7 @@ export interface PnpmWorkspaceYamlSchema {
   readonly minimumReleaseAge?: number;
 
   /**
-   * If you set `minimumReleaseAge` but need certain dependencies to always install the newest version immediately, you can list them under `minimumReleaseAgeExclude`. The exclusion works by `package name` and applies to all versions of that package.
+   * If you set `minimumReleaseAge` but need certain dependencies to always install the newest version immediately, you can list them under `minimumReleaseAgeExclude`. A bare name or name pattern (@myorg/*) applies to all versions of the package. Versioned entries (name@1.2.3, or a disjunction name@4.47.0 || 5.102.1) exempt specific versions, and since pnpm v12.26.0 a scoped name pattern with an exact version (@myorg/tool-*@1.2.3) exempts matching packages only at that version.
    *
    * @schema PnpmWorkspaceYamlSchema#minimumReleaseAgeExclude
    */
@@ -1290,7 +1297,7 @@ export interface PnpmWorkspaceYamlSchema {
   readonly trustPolicy?: PnpmWorkspaceYamlSchemaTrustPolicy;
 
   /**
-   * You can now list one or more specific packages or versions that pnpm should allow to install, even if those packages don't satisfy the trust policy requirement.
+   * You can now list one or more specific packages or versions that pnpm should allow to install, even if those packages don't satisfy the trust policy requirement. Versioned name patterns follow the same rules as minimumReleaseAgeExclude; since pnpm v12.26.0 a scoped name pattern with an exact version (@myorg/tool-*@1.2.3) exempts matching packages only at that version.
    *
    * @schema PnpmWorkspaceYamlSchema#trustPolicyExclude
    */
@@ -1451,6 +1458,7 @@ export function toJson_PnpmWorkspaceYamlSchema(obj: PnpmWorkspaceYamlSchema | un
     'overrides': obj.overrides,
     'warnUnusedOverrides': obj.warnUnusedOverrides,
     'packageExtensions': obj.packageExtensions,
+    'ghReleaseTools': ((obj.ghReleaseTools) === undefined) ? undefined : (Object.entries(obj.ghReleaseTools).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: toJson_PnpmWorkspaceYamlSchemaGhReleaseTools(i[1]) }), {})),
     'packageConfigs': obj.packageConfigs,
     'peerDependencyRules': toJson_PnpmWorkspaceYamlSchemaPeerDependencyRules(obj.peerDependencyRules),
     'neverBuiltDependencies': obj.neverBuiltDependencies?.map(y => y),
@@ -1715,6 +1723,97 @@ export enum PnpmWorkspaceYamlSchemaCatalogMode {
   /** manual */
   MANUAL = "manual",
 }
+
+/**
+ * @schema PnpmWorkspaceYamlSchemaGhReleaseTools
+ */
+export interface PnpmWorkspaceYamlSchemaGhReleaseTools {
+  /**
+   * The template of the asset's file name. Without it, pnpm picks the asset by its name.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseTools#asset
+   */
+  readonly asset?: string;
+
+  /**
+   * The archive format. Without it, the asset's extension gives the format. When several assets fit a platform, pnpm takes the one in this format.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseTools#format
+   */
+  readonly format?: PnpmWorkspaceYamlSchemaGhReleaseToolsFormat;
+
+  /**
+   * false keeps asset as written. Otherwise, when format is set, pnpm appends it to an asset name that has no archive extension.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseTools#append_ext
+   */
+  readonly appendExt?: boolean;
+
+  /**
+   * false keeps the names of a Windows asset and its programs as written. Otherwise pnpm appends .exe to one that has no extension.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseTools#complete_windows_ext
+   */
+  readonly completeWindowsExt?: boolean;
+
+  /**
+   * The tool's commands. Each has a name, and a src template when its program is not at the top of the archive under that name. Without files, the command is the dependency's alias, and pnpm downloads each archive to find its program.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseTools#files
+   */
+  readonly files?: PnpmWorkspaceYamlSchemaGhReleaseToolsFiles[];
+
+  /**
+   * What {{.OS}} and {{.Arch}} render in place of linux, darwin, windows, amd64, and arm64.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseTools#replacements
+   */
+  readonly replacements?: { [key: string]: string };
+
+  /**
+   * The other fields for single platforms. An item applies to the platforms its goos and goarch name. The first item that applies is used.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseTools#overrides
+   */
+  readonly overrides?: PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides[];
+
+  /**
+   * The platforms the tool is installed on: operating systems, architectures, <system>/<architecture> pairs, or all.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseTools#supported_envs
+   */
+  readonly supportedEnvs?: string[];
+
+  /**
+   * What a release tag has before its version, such as widget- for widget-1.2.3. pnpm skips the tags without it.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseTools#version_prefix
+   */
+  readonly versionPrefix?: string;
+}
+
+/**
+ * Converts an object of type 'PnpmWorkspaceYamlSchemaGhReleaseTools' to JSON representation.
+ * @internal
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_PnpmWorkspaceYamlSchemaGhReleaseTools(obj: PnpmWorkspaceYamlSchemaGhReleaseTools | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'asset': obj.asset,
+    'format': obj.format,
+    'append_ext': obj.appendExt,
+    'complete_windows_ext': obj.completeWindowsExt,
+    'files': obj.files?.map(y => toJson_PnpmWorkspaceYamlSchemaGhReleaseToolsFiles(y)),
+    'replacements': ((obj.replacements) === undefined) ? undefined : (Object.entries(obj.replacements).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {})),
+    'overrides': obj.overrides?.map(y => toJson_PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides(y)),
+    'supported_envs': obj.supportedEnvs?.map(y => y),
+    'version_prefix': obj.versionPrefix,
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
  * @schema PnpmWorkspaceYamlSchemaPeerDependencyRules
@@ -2575,6 +2674,142 @@ export enum PnpmWorkspaceYamlSchemaBootConfigTrustPolicy {
 }
 
 /**
+ * The archive format. Without it, the asset's extension gives the format. When several assets fit a platform, pnpm takes the one in this format.
+ *
+ * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsFormat
+ */
+export enum PnpmWorkspaceYamlSchemaGhReleaseToolsFormat {
+  /** tar.gz */
+  TAR_PERIOD_GZ = "tar.gz",
+  /** tar.xz */
+  TAR_PERIOD_XZ = "tar.xz",
+  /** zip */
+  ZIP = "zip",
+  /** gz */
+  GZ = "gz",
+  /** raw */
+  RAW = "raw",
+}
+
+/**
+ * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsFiles
+ */
+export interface PnpmWorkspaceYamlSchemaGhReleaseToolsFiles {
+  /**
+   * The command's name.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsFiles#name
+   */
+  readonly name: string;
+
+  /**
+   * The template of the program's path inside the archive.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsFiles#src
+   */
+  readonly src?: string;
+}
+
+/**
+ * Converts an object of type 'PnpmWorkspaceYamlSchemaGhReleaseToolsFiles' to JSON representation.
+ * @internal
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_PnpmWorkspaceYamlSchemaGhReleaseToolsFiles(obj: PnpmWorkspaceYamlSchemaGhReleaseToolsFiles | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'name': obj.name,
+    'src': obj.src,
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides
+ */
+export interface PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides {
+  /**
+   * The operating system the override applies to.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides#goos
+   */
+  readonly goos?: PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos;
+
+  /**
+   * The architecture the override applies to.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides#goarch
+   */
+  readonly goarch?: PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch;
+
+  /**
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides#asset
+   */
+  readonly asset?: string;
+
+  /**
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides#format
+   */
+  readonly format?: PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat;
+
+  /**
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides#append_ext
+   */
+  readonly appendExt?: boolean;
+
+  /**
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides#complete_windows_ext
+   */
+  readonly completeWindowsExt?: boolean;
+
+  /**
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides#files
+   */
+  readonly files?: PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles[];
+
+  /**
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides#replacements
+   */
+  readonly replacements?: { [key: string]: string };
+
+  /**
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides#supported_envs
+   */
+  readonly supportedEnvs?: string[];
+
+  /**
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides#version_prefix
+   */
+  readonly versionPrefix?: string;
+}
+
+/**
+ * Converts an object of type 'PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides' to JSON representation.
+ * @internal
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides(obj: PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'goos': obj.goos,
+    'goarch': obj.goarch,
+    'asset': obj.asset,
+    'format': obj.format,
+    'append_ext': obj.appendExt,
+    'complete_windows_ext': obj.completeWindowsExt,
+    'files': obj.files?.map(y => toJson_PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles(y)),
+    'replacements': ((obj.replacements) === undefined) ? undefined : (Object.entries(obj.replacements).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {})),
+    'supported_envs': obj.supportedEnvs?.map(y => y),
+    'version_prefix': obj.versionPrefix,
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
  * off - pnpm writes no package map, and an install removes a map that an earlier install left. write-only - pnpm writes the package map for other tools to read; Node.js does not load it. load - pnpm also adds Node's --experimental-package-map option to NODE_OPTIONS in pnpm-managed Node.js script environments.
  *
  * @schema PnpmWorkspaceYamlSchemaNodePackageMapMode
@@ -2660,6 +2895,79 @@ export function toJson_PnpmWorkspaceYamlSchemaVersioningChangelog(obj: PnpmWorks
   if (obj === undefined) { return undefined; }
   const result = {
     'storage': obj.storage,
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * The operating system the override applies to.
+ *
+ * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos
+ */
+export enum PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos {
+  /** linux */
+  LINUX = "linux",
+  /** darwin */
+  DARWIN = "darwin",
+  /** windows */
+  WINDOWS = "windows",
+}
+
+/**
+ * The architecture the override applies to.
+ *
+ * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch
+ */
+export enum PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch {
+  /** amd64 */
+  AMD64 = "amd64",
+  /** arm64 */
+  ARM64 = "arm64",
+}
+
+/**
+ * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat
+ */
+export enum PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat {
+  /** tar.gz */
+  TAR_PERIOD_GZ = "tar.gz",
+  /** tar.xz */
+  TAR_PERIOD_XZ = "tar.xz",
+  /** zip */
+  ZIP = "zip",
+  /** gz */
+  GZ = "gz",
+  /** raw */
+  RAW = "raw",
+}
+
+/**
+ * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles
+ */
+export interface PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles {
+  /**
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles#name
+   */
+  readonly name: string;
+
+  /**
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles#src
+   */
+  readonly src?: string;
+}
+
+/**
+ * Converts an object of type 'PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles' to JSON representation.
+ * @internal
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles(obj: PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'name': obj.name,
+    'src': obj.src,
   };
   // filter undefined values
   return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
