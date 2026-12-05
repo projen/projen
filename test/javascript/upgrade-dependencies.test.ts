@@ -24,7 +24,7 @@ test("allows including deprecated versions", () => {
    {
      "execArgs": [
        "npx",
-       "npm-check-updates@20",
+       "npm-check-updates@22",
        "--upgrade",
        "--target=minor",
        "--peer",
@@ -64,7 +64,7 @@ test("allows configuring specific dependency types", () => {
      {
        "execArgs": [
          "npx",
-         "npm-check-updates@20",
+         "npm-check-updates@22",
          "--upgrade",
          "--target=minor",
          "--peer",
@@ -146,7 +146,7 @@ test("upgrades command includes all dependencies", () => {
      {
        "execArgs": [
          "npx",
-         "npm-check-updates@20",
+         "npm-check-updates@22",
          "--upgrade",
          "--target=minor",
          "--peer",
@@ -194,7 +194,7 @@ test("ncu upgrade command does not include dependencies with any version constra
      {
        "execArgs": [
          "npx",
-         "npm-check-updates@20",
+         "npm-check-updates@22",
          "--upgrade",
          "--target=minor",
          "--peer",
@@ -245,7 +245,7 @@ test("ncu upgrade command should include dependencies with * versions, along wit
      {
        "execArgs": [
          "npx",
-         "npm-check-updates@20",
+         "npm-check-updates@22",
          "--upgrade",
          "--target=minor",
          "--peer",
@@ -330,7 +330,7 @@ test("upgrades command includes dependencies added post instantiation", () => {
      {
        "execArgs": [
          "npx",
-         "npm-check-updates@20",
+         "npm-check-updates@22",
          "--upgrade",
          "--target=minor",
          "--peer",
@@ -378,7 +378,7 @@ test("upgrades command doesn't include ignored packages", () => {
      {
        "execArgs": [
          "npx",
-         "npm-check-updates@20",
+         "npm-check-updates@22",
          "--upgrade",
          "--target=minor",
          "--peer",
@@ -422,16 +422,16 @@ test("upgrades command includes only included packages", () => {
 
   const tasks = synthSnapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
   expect(tasks.upgrade.steps[0].execArgs).toMatchInlineSnapshot(`
-    [
-      "npx",
-      "npm-check-updates@20",
-      "--upgrade",
-      "--target=minor",
-      "--peer",
-      "--no-deprecated",
-      "--dep=dev,prod,peer,optional",
-      "--filter=dep1",
-    ]
+   [
+     "npx",
+     "npm-check-updates@22",
+     "--upgrade",
+     "--target=minor",
+     "--peer",
+     "--no-deprecated",
+     "--dep=dev,prod,peer,optional",
+     "--filter=dep1",
+   ]
   `);
   expect(tasks.upgrade.steps[2].execArgs).toStrictEqual([
     "yarn",
@@ -796,7 +796,7 @@ test("upgrade task created without projen defined versions at NodeProject", () =
      {
        "execArgs": [
          "npx",
-         "npm-check-updates@20",
+         "npm-check-updates@22",
          "--upgrade",
          "--target=minor",
          "--peer",
@@ -879,7 +879,7 @@ test("uses the proper yarn berry upgrade command", () => {
        "execArgs": [
          "yarn",
          "dlx",
-         "npm-check-updates@20",
+         "npm-check-updates@22",
          "--upgrade",
          "--target=minor",
          "--peer",
