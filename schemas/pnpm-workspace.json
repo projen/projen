@@ -331,6 +331,158 @@
       },
       "additionalProperties": false
     },
+    "ghReleaseTools": {
+      "$comment": "https://pnpm.io/settings/dependency-resolution#ghreleasetools",
+      "description": "Describes the releases of a repository that a gh-release: tool is installed from. Use it when pnpm picks the wrong asset or command, or cannot pick one. Each key is the <owner>/<repository> of the specifier. pnpm ignores this setting in the global configuration file; set it in pnpm-workspace.yaml. Added in pnpm v12.27.0.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "asset": {
+            "description": "The template of the asset's file name. Without it, pnpm picks the asset by its name.",
+            "type": "string"
+          },
+          "format": {
+            "description": "The archive format. Without it, the asset's extension gives the format. When several assets fit a platform, pnpm takes the one in this format.",
+            "type": "string",
+            "enum": [
+              "tar.gz",
+              "tar.xz",
+              "zip",
+              "gz",
+              "raw"
+            ]
+          },
+          "append_ext": {
+            "description": "false keeps asset as written. Otherwise, when format is set, pnpm appends it to an asset name that has no archive extension.",
+            "type": "boolean"
+          },
+          "complete_windows_ext": {
+            "description": "false keeps the names of a Windows asset and its programs as written. Otherwise pnpm appends .exe to one that has no extension.",
+            "type": "boolean"
+          },
+          "files": {
+            "description": "The tool's commands. Each has a name, and a src template when its program is not at the top of the archive under that name. Without files, the command is the dependency's alias, and pnpm downloads each archive to find its program.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "description": "The command's name.",
+                  "type": "string"
+                },
+                "src": {
+                  "description": "The template of the program's path inside the archive.",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "replacements": {
+            "description": "What {{.OS}} and {{.Arch}} render in place of linux, darwin, windows, amd64, and arm64.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "overrides": {
+            "description": "The other fields for single platforms. An item applies to the platforms its goos and goarch name. The first item that applies is used.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "goos": {
+                  "description": "The operating system the override applies to.",
+                  "type": "string",
+                  "enum": [
+                    "linux",
+                    "darwin",
+                    "windows"
+                  ]
+                },
+                "goarch": {
+                  "description": "The architecture the override applies to.",
+                  "type": "string",
+                  "enum": [
+                    "amd64",
+                    "arm64"
+                  ]
+                },
+                "asset": {
+                  "type": "string"
+                },
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "tar.gz",
+                    "tar.xz",
+                    "zip",
+                    "gz",
+                    "raw"
+                  ]
+                },
+                "append_ext": {
+                  "type": "boolean"
+                },
+                "complete_windows_ext": {
+                  "type": "boolean"
+                },
+                "files": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "name"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "src": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "replacements": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "supported_envs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "version_prefix": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "supported_envs": {
+            "description": "The platforms the tool is installed on: operating systems, architectures, <system>/<architecture> pairs, or all.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "version_prefix": {
+            "description": "What a release tag has before its version, such as widget- for widget-1.2.3. pnpm skips the tags without it.",
+            "type": "string"
+          }
+        }
+      }
+    },
     "packageConfigs": {
       "description": "Per-workspace-project pnpm settings that replace project-specific .npmrc files.",
       "oneOf": [
@@ -524,7 +676,7 @@
       }
     },
     "supportedArchitectures": {
-      "description": "Specifies architectures for which you'd like to install optional dependencies, even if they don't match the architecture of the system running the install. Either a mapping of os, cpu, and libc lists, or a list of exact platform tags to prepare.",
+      "description": "Specifies architectures for which you'd like to install optional dependencies, even if they don't match the architecture of the system running the install. Either a mapping of os, cpu, and libc lists, or a list of exact platform tags to prepare. Since pnpm v12.26.0, the object form also accepts resolve, fetch, and required lists of platform tags, for a lockfile that covers more platforms than each machine downloads.",
       "anyOf": [
         {
           "type": "object",
@@ -542,6 +694,27 @@
               }
             },
             "libc": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "resolve": {
+              "description": "Limits lockfile coverage to these platform tags, for optional dependencies, runtimes, aqua tools, and the optional dependencies of config dependencies. A resolve entry of current records the host in the lockfile. Added in pnpm v12.26.0.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "fetch": {
+              "description": "Selects which optional dependencies to install and which aqua tool binaries to cache locally, as platform tags. Defaults to [current]. Changing only fetch works with a frozen lockfile. Added in pnpm v12.26.0.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "required": {
+              "description": "Makes resolution fail when an aqua tool lacks a download for one of these platform tags. Each listed platform must also appear in resolve when resolve is set. Optional dependencies stay optional. Added in pnpm v12.26.0.",
               "type": "array",
               "items": {
                 "type": "string"
@@ -1137,7 +1310,7 @@
               "type": "boolean"
             },
             "exclude": {
-              "description": "Packages whose build depends on something pnpm cannot include in the cache key, such as the system libraries a native addon links against. pnpm builds the listed packages in every project and never restores or saves their builds through the side-effects cache, locally or on a remoteCache server. Entries use the same name, @scope/*, and name@version patterns as minimumReleaseAgeExclude. Added in pnpm v12.14.0.",
+              "description": "Packages whose build depends on something pnpm cannot include in the cache key, such as the system libraries a native addon links against. pnpm builds the listed packages in every project and never restores or saves their builds through the side-effects cache, locally or on a remoteCache server. Entries use the same name, @scope/*, and name@version patterns as minimumReleaseAgeExclude, including the scoped name pattern with exact version (@myorg/tool-*@1.2.3) added in pnpm v12.26.0. Added in pnpm v12.14.0.",
               "type": "array",
               "items": {
                 "type": "string"
@@ -1158,6 +1331,25 @@
                   "items": {
                     "type": "string"
                   }
+                }
+              }
+            },
+            "key": {
+              "description": "Tells pnpm what the dependency builds of the project depend on, so builds made for different targets get their own side-effects cache entries in one store. pnpm saves a build under a key that names the platform, the CPU architecture, and the Node.js major that run the install, for example linux;x64;node22. Added in pnpm v12.26.0.",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "env": {
+                  "description": "Environment variables whose values the builds depend on, such as the npm_config_runtime that Electron projects set. pnpm hashes their names and values into the key of every build; it stores only the hash, never the values.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "excludeNodeVersion": {
+                  "description": "true leaves the Node.js major out of the key, for a project whose builds target a runtime other than the Node.js that runs pnpm. The platform and the architecture stay in the key.",
+                  "type": "boolean",
+                  "default": false
                 }
               }
             }
@@ -1710,7 +1902,7 @@
       "type": "number"
     },
     "minimumReleaseAgeExclude": {
-      "description": "If you set `minimumReleaseAge` but need certain dependencies to always install the newest version immediately, you can list them under `minimumReleaseAgeExclude`. The exclusion works by `package name` and applies to all versions of that package.",
+      "description": "If you set `minimumReleaseAge` but need certain dependencies to always install the newest version immediately, you can list them under `minimumReleaseAgeExclude`. A bare name or name pattern (@myorg/*) applies to all versions of the package. Versioned entries (name@1.2.3, or a disjunction name@4.47.0 || 5.102.1) exempt specific versions, and since pnpm v12.26.0 a scoped name pattern with an exact version (@myorg/tool-*@1.2.3) exempts matching packages only at that version.",
       "type": "array",
       "uniqueItems": true,
       "items": {
@@ -1747,7 +1939,7 @@
       ]
     },
     "trustPolicyExclude": {
-      "description": "You can now list one or more specific packages or versions that pnpm should allow to install, even if those packages don't satisfy the trust policy requirement.",
+      "description": "You can now list one or more specific packages or versions that pnpm should allow to install, even if those packages don't satisfy the trust policy requirement. Versioned name patterns follow the same rules as minimumReleaseAgeExclude; since pnpm v12.26.0 a scoped name pattern with an exact version (@myorg/tool-*@1.2.3) exempts matching packages only at that version.",
       "type": "array",
       "uniqueItems": true,
       "items": {
