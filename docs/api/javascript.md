@@ -17008,6 +17008,7 @@ const pnpmWorkspaceYamlOptions: javascript.PnpmWorkspaceYamlOptions = { ... }
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.forceLegacyDeploy">forceLegacyDeploy</a></code> | <code>boolean</code> | By default, pnpm deploy will try creating a dedicated lockfile from a shared lockfile for deployment. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.frozenLockfile">frozenLockfile</a></code> | <code>boolean</code> | When true, installation fails if the lockfile is missing or needs to be updated. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.frozenStore">frozenStore</a></code> | <code>boolean</code> | Makes pnpm install work against a read-only package store (such as a Nix store or OCI image layer). |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.ghReleaseTools">ghReleaseTools</a></code> | <code>{[ key: string ]: <a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools">PnpmWorkspaceYamlSchemaGhReleaseTools</a>}</code> | Describes the releases of a repository that a gh-release: tool is installed from. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.gitBranchLockfile">gitBranchLockfile</a></code> | <code>boolean</code> | When set to true, the generated lockfile name after installation will be named based on the current branch name to completely avoid merge conflicts. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.gitChecks">gitChecks</a></code> | <code>boolean</code> | Check if current branch is your publish branch, clean, and up-to-date with remote. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.gitShallowHosts">gitShallowHosts</a></code> | <code>string[]</code> | When fetching dependencies that are Git repositories, if the host is listed in this setting, pnpm will use shallow cloning to fetch only the needed commit, not all the history. |
@@ -17887,6 +17888,20 @@ When enabled, pnpm opens the store's SQLite database in immutable mode and never
 
 ---
 
+##### `ghReleaseTools`<sup>Optional</sup> <a name="ghReleaseTools" id="projen.javascript.PnpmWorkspaceYamlOptions.property.ghReleaseTools"></a>
+
+```typescript
+public readonly ghReleaseTools: {[ key: string ]: PnpmWorkspaceYamlSchemaGhReleaseTools};
+```
+
+- *Type:* {[ key: string ]: <a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools">PnpmWorkspaceYamlSchemaGhReleaseTools</a>}
+
+Describes the releases of a repository that a gh-release: tool is installed from.
+
+Use it when pnpm picks the wrong asset or command, or cannot pick one. Each key is the <owner>/<repository> of the specifier. pnpm ignores this setting in the global configuration file; set it in pnpm-workspace.yaml. Added in pnpm v12.27.0.
+
+---
+
 ##### `gitBranchLockfile`<sup>Optional</sup> <a name="gitBranchLockfile" id="projen.javascript.PnpmWorkspaceYamlOptions.property.gitBranchLockfile"></a>
 
 ```typescript
@@ -18390,7 +18405,7 @@ public readonly minimumReleaseAgeExclude: string[];
 
 If you set `minimumReleaseAge` but need certain dependencies to always install the newest version immediately, you can list them under `minimumReleaseAgeExclude`.
 
-The exclusion works by `package name` and applies to all versions of that package.
+A bare name or name pattern (@myorg/*) applies to all versions of the package. Versioned entries (name@1.2.3, or a disjunction name@4.47.0 || 5.102.1) exempt specific versions, and since pnpm v12.26.0 a scoped name pattern with an exact version (@myorg/tool-*@1.2.3) exempts matching packages only at that version.
 
 ---
 
@@ -19390,7 +19405,7 @@ public readonly supportedArchitectures: any;
 
 Specifies architectures for which you'd like to install optional dependencies, even if they don't match the architecture of the system running the install.
 
-Either a mapping of os, cpu, and libc lists, or a list of exact platform tags to prepare.
+Either a mapping of os, cpu, and libc lists, or a list of exact platform tags to prepare. Since pnpm v12.26.0, the object form also accepts resolve, fetch, and required lists of platform tags, for a lockfile that covers more platforms than each machine downloads.
 
 ---
 
@@ -19499,6 +19514,8 @@ public readonly trustPolicyExclude: string[];
 - *Type:* string[]
 
 You can now list one or more specific packages or versions that pnpm should allow to install, even if those packages don't satisfy the trust policy requirement.
+
+Versioned name patterns follow the same rules as minimumReleaseAgeExclude; since pnpm v12.26.0 a scoped name pattern with an exact version (@myorg/tool-*@1.2.3) exempts matching packages only at that version.
 
 ---
 
@@ -19814,6 +19831,7 @@ const pnpmWorkspaceYamlSchema: javascript.PnpmWorkspaceYamlSchema = { ... }
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.forceLegacyDeploy">forceLegacyDeploy</a></code> | <code>boolean</code> | By default, pnpm deploy will try creating a dedicated lockfile from a shared lockfile for deployment. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.frozenLockfile">frozenLockfile</a></code> | <code>boolean</code> | When true, installation fails if the lockfile is missing or needs to be updated. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.frozenStore">frozenStore</a></code> | <code>boolean</code> | Makes pnpm install work against a read-only package store (such as a Nix store or OCI image layer). |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.ghReleaseTools">ghReleaseTools</a></code> | <code>{[ key: string ]: <a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools">PnpmWorkspaceYamlSchemaGhReleaseTools</a>}</code> | Describes the releases of a repository that a gh-release: tool is installed from. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.gitBranchLockfile">gitBranchLockfile</a></code> | <code>boolean</code> | When set to true, the generated lockfile name after installation will be named based on the current branch name to completely avoid merge conflicts. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.gitChecks">gitChecks</a></code> | <code>boolean</code> | Check if current branch is your publish branch, clean, and up-to-date with remote. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.gitShallowHosts">gitShallowHosts</a></code> | <code>string[]</code> | When fetching dependencies that are Git repositories, if the host is listed in this setting, pnpm will use shallow cloning to fetch only the needed commit, not all the history. |
@@ -20693,6 +20711,20 @@ When enabled, pnpm opens the store's SQLite database in immutable mode and never
 
 ---
 
+##### `ghReleaseTools`<sup>Optional</sup> <a name="ghReleaseTools" id="projen.javascript.PnpmWorkspaceYamlSchema.property.ghReleaseTools"></a>
+
+```typescript
+public readonly ghReleaseTools: {[ key: string ]: PnpmWorkspaceYamlSchemaGhReleaseTools};
+```
+
+- *Type:* {[ key: string ]: <a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools">PnpmWorkspaceYamlSchemaGhReleaseTools</a>}
+
+Describes the releases of a repository that a gh-release: tool is installed from.
+
+Use it when pnpm picks the wrong asset or command, or cannot pick one. Each key is the <owner>/<repository> of the specifier. pnpm ignores this setting in the global configuration file; set it in pnpm-workspace.yaml. Added in pnpm v12.27.0.
+
+---
+
 ##### `gitBranchLockfile`<sup>Optional</sup> <a name="gitBranchLockfile" id="projen.javascript.PnpmWorkspaceYamlSchema.property.gitBranchLockfile"></a>
 
 ```typescript
@@ -21196,7 +21228,7 @@ public readonly minimumReleaseAgeExclude: string[];
 
 If you set `minimumReleaseAge` but need certain dependencies to always install the newest version immediately, you can list them under `minimumReleaseAgeExclude`.
 
-The exclusion works by `package name` and applies to all versions of that package.
+A bare name or name pattern (@myorg/*) applies to all versions of the package. Versioned entries (name@1.2.3, or a disjunction name@4.47.0 || 5.102.1) exempt specific versions, and since pnpm v12.26.0 a scoped name pattern with an exact version (@myorg/tool-*@1.2.3) exempts matching packages only at that version.
 
 ---
 
@@ -22196,7 +22228,7 @@ public readonly supportedArchitectures: any;
 
 Specifies architectures for which you'd like to install optional dependencies, even if they don't match the architecture of the system running the install.
 
-Either a mapping of os, cpu, and libc lists, or a list of exact platform tags to prepare.
+Either a mapping of os, cpu, and libc lists, or a list of exact platform tags to prepare. Since pnpm v12.26.0, the object form also accepts resolve, fetch, and required lists of platform tags, for a lockfile that covers more platforms than each machine downloads.
 
 ---
 
@@ -22305,6 +22337,8 @@ public readonly trustPolicyExclude: string[];
 - *Type:* string[]
 
 You can now list one or more specific packages or versions that pnpm should allow to install, even if those packages don't satisfy the trust policy requirement.
+
+Versioned name patterns follow the same rules as minimumReleaseAgeExclude; since pnpm v12.26.0 a scoped name pattern with an exact version (@myorg/tool-*@1.2.3) exempts matching packages only at that version.
 
 ---
 
@@ -22779,6 +22813,365 @@ public readonly nodeVersion: string;
 - *Type:* string
 
 Specifies which exact Node.js version should be used for the project's runtime.
+
+---
+
+### PnpmWorkspaceYamlSchemaGhReleaseTools <a name="PnpmWorkspaceYamlSchemaGhReleaseTools" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools"></a>
+
+#### Initializer <a name="Initializer" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools.Initializer"></a>
+
+```typescript
+import { javascript } from 'projen'
+
+const pnpmWorkspaceYamlSchemaGhReleaseTools: javascript.PnpmWorkspaceYamlSchemaGhReleaseTools = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools.property.appendExt">appendExt</a></code> | <code>boolean</code> | false keeps asset as written. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools.property.asset">asset</a></code> | <code>string</code> | The template of the asset's file name. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools.property.completeWindowsExt">completeWindowsExt</a></code> | <code>boolean</code> | false keeps the names of a Windows asset and its programs as written. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools.property.files">files</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFiles">PnpmWorkspaceYamlSchemaGhReleaseToolsFiles</a>[]</code> | The tool's commands. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools.property.format">format</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFormat">PnpmWorkspaceYamlSchemaGhReleaseToolsFormat</a></code> | The archive format. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools.property.overrides">overrides</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides">PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides</a>[]</code> | The other fields for single platforms. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools.property.replacements">replacements</a></code> | <code>{[ key: string ]: string}</code> | What {{.OS}} and {{.Arch}} render in place of linux, darwin, windows, amd64, and arm64. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools.property.supportedEnvs">supportedEnvs</a></code> | <code>string[]</code> | The platforms the tool is installed on: operating systems, architectures, <system>/<architecture> pairs, or all. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools.property.versionPrefix">versionPrefix</a></code> | <code>string</code> | What a release tag has before its version, such as widget- for widget-1.2.3. pnpm skips the tags without it. |
+
+---
+
+##### `appendExt`<sup>Optional</sup> <a name="appendExt" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools.property.appendExt"></a>
+
+```typescript
+public readonly appendExt: boolean;
+```
+
+- *Type:* boolean
+
+false keeps asset as written.
+
+Otherwise, when format is set, pnpm appends it to an asset name that has no archive extension.
+
+---
+
+##### `asset`<sup>Optional</sup> <a name="asset" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools.property.asset"></a>
+
+```typescript
+public readonly asset: string;
+```
+
+- *Type:* string
+
+The template of the asset's file name.
+
+Without it, pnpm picks the asset by its name.
+
+---
+
+##### `completeWindowsExt`<sup>Optional</sup> <a name="completeWindowsExt" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools.property.completeWindowsExt"></a>
+
+```typescript
+public readonly completeWindowsExt: boolean;
+```
+
+- *Type:* boolean
+
+false keeps the names of a Windows asset and its programs as written.
+
+Otherwise pnpm appends .exe to one that has no extension.
+
+---
+
+##### `files`<sup>Optional</sup> <a name="files" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools.property.files"></a>
+
+```typescript
+public readonly files: PnpmWorkspaceYamlSchemaGhReleaseToolsFiles[];
+```
+
+- *Type:* <a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFiles">PnpmWorkspaceYamlSchemaGhReleaseToolsFiles</a>[]
+
+The tool's commands.
+
+Each has a name, and a src template when its program is not at the top of the archive under that name. Without files, the command is the dependency's alias, and pnpm downloads each archive to find its program.
+
+---
+
+##### `format`<sup>Optional</sup> <a name="format" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools.property.format"></a>
+
+```typescript
+public readonly format: PnpmWorkspaceYamlSchemaGhReleaseToolsFormat;
+```
+
+- *Type:* <a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFormat">PnpmWorkspaceYamlSchemaGhReleaseToolsFormat</a>
+
+The archive format.
+
+Without it, the asset's extension gives the format. When several assets fit a platform, pnpm takes the one in this format.
+
+---
+
+##### `overrides`<sup>Optional</sup> <a name="overrides" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools.property.overrides"></a>
+
+```typescript
+public readonly overrides: PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides[];
+```
+
+- *Type:* <a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides">PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides</a>[]
+
+The other fields for single platforms.
+
+An item applies to the platforms its goos and goarch name. The first item that applies is used.
+
+---
+
+##### `replacements`<sup>Optional</sup> <a name="replacements" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools.property.replacements"></a>
+
+```typescript
+public readonly replacements: {[ key: string ]: string};
+```
+
+- *Type:* {[ key: string ]: string}
+
+What {{.OS}} and {{.Arch}} render in place of linux, darwin, windows, amd64, and arm64.
+
+---
+
+##### `supportedEnvs`<sup>Optional</sup> <a name="supportedEnvs" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools.property.supportedEnvs"></a>
+
+```typescript
+public readonly supportedEnvs: string[];
+```
+
+- *Type:* string[]
+
+The platforms the tool is installed on: operating systems, architectures, <system>/<architecture> pairs, or all.
+
+---
+
+##### `versionPrefix`<sup>Optional</sup> <a name="versionPrefix" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseTools.property.versionPrefix"></a>
+
+```typescript
+public readonly versionPrefix: string;
+```
+
+- *Type:* string
+
+What a release tag has before its version, such as widget- for widget-1.2.3. pnpm skips the tags without it.
+
+---
+
+### PnpmWorkspaceYamlSchemaGhReleaseToolsFiles <a name="PnpmWorkspaceYamlSchemaGhReleaseToolsFiles" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFiles"></a>
+
+#### Initializer <a name="Initializer" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFiles.Initializer"></a>
+
+```typescript
+import { javascript } from 'projen'
+
+const pnpmWorkspaceYamlSchemaGhReleaseToolsFiles: javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFiles = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFiles.property.name">name</a></code> | <code>string</code> | The command's name. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFiles.property.src">src</a></code> | <code>string</code> | The template of the program's path inside the archive. |
+
+---
+
+##### `name`<sup>Required</sup> <a name="name" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFiles.property.name"></a>
+
+```typescript
+public readonly name: string;
+```
+
+- *Type:* string
+
+The command's name.
+
+---
+
+##### `src`<sup>Optional</sup> <a name="src" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFiles.property.src"></a>
+
+```typescript
+public readonly src: string;
+```
+
+- *Type:* string
+
+The template of the program's path inside the archive.
+
+---
+
+### PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides <a name="PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides"></a>
+
+#### Initializer <a name="Initializer" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.Initializer"></a>
+
+```typescript
+import { javascript } from 'projen'
+
+const pnpmWorkspaceYamlSchemaGhReleaseToolsOverrides: javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.property.appendExt">appendExt</a></code> | <code>boolean</code> | *No description.* |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.property.asset">asset</a></code> | <code>string</code> | *No description.* |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.property.completeWindowsExt">completeWindowsExt</a></code> | <code>boolean</code> | *No description.* |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.property.files">files</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles">PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles</a>[]</code> | *No description.* |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.property.format">format</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat">PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat</a></code> | *No description.* |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.property.goarch">goarch</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch">PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch</a></code> | The architecture the override applies to. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.property.goos">goos</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos">PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos</a></code> | The operating system the override applies to. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.property.replacements">replacements</a></code> | <code>{[ key: string ]: string}</code> | *No description.* |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.property.supportedEnvs">supportedEnvs</a></code> | <code>string[]</code> | *No description.* |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.property.versionPrefix">versionPrefix</a></code> | <code>string</code> | *No description.* |
+
+---
+
+##### `appendExt`<sup>Optional</sup> <a name="appendExt" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.property.appendExt"></a>
+
+```typescript
+public readonly appendExt: boolean;
+```
+
+- *Type:* boolean
+
+---
+
+##### `asset`<sup>Optional</sup> <a name="asset" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.property.asset"></a>
+
+```typescript
+public readonly asset: string;
+```
+
+- *Type:* string
+
+---
+
+##### `completeWindowsExt`<sup>Optional</sup> <a name="completeWindowsExt" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.property.completeWindowsExt"></a>
+
+```typescript
+public readonly completeWindowsExt: boolean;
+```
+
+- *Type:* boolean
+
+---
+
+##### `files`<sup>Optional</sup> <a name="files" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.property.files"></a>
+
+```typescript
+public readonly files: PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles[];
+```
+
+- *Type:* <a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles">PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles</a>[]
+
+---
+
+##### `format`<sup>Optional</sup> <a name="format" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.property.format"></a>
+
+```typescript
+public readonly format: PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat;
+```
+
+- *Type:* <a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat">PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat</a>
+
+---
+
+##### `goarch`<sup>Optional</sup> <a name="goarch" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.property.goarch"></a>
+
+```typescript
+public readonly goarch: PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch;
+```
+
+- *Type:* <a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch">PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch</a>
+
+The architecture the override applies to.
+
+---
+
+##### `goos`<sup>Optional</sup> <a name="goos" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.property.goos"></a>
+
+```typescript
+public readonly goos: PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos;
+```
+
+- *Type:* <a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos">PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos</a>
+
+The operating system the override applies to.
+
+---
+
+##### `replacements`<sup>Optional</sup> <a name="replacements" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.property.replacements"></a>
+
+```typescript
+public readonly replacements: {[ key: string ]: string};
+```
+
+- *Type:* {[ key: string ]: string}
+
+---
+
+##### `supportedEnvs`<sup>Optional</sup> <a name="supportedEnvs" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.property.supportedEnvs"></a>
+
+```typescript
+public readonly supportedEnvs: string[];
+```
+
+- *Type:* string[]
+
+---
+
+##### `versionPrefix`<sup>Optional</sup> <a name="versionPrefix" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides.property.versionPrefix"></a>
+
+```typescript
+public readonly versionPrefix: string;
+```
+
+- *Type:* string
+
+---
+
+### PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles <a name="PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles"></a>
+
+#### Initializer <a name="Initializer" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles.Initializer"></a>
+
+```typescript
+import { javascript } from 'projen'
+
+const pnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles: javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles.property.name">name</a></code> | <code>string</code> | *No description.* |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles.property.src">src</a></code> | <code>string</code> | *No description.* |
+
+---
+
+##### `name`<sup>Required</sup> <a name="name" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles.property.name"></a>
+
+```typescript
+public readonly name: string;
+```
+
+- *Type:* string
+
+---
+
+##### `src`<sup>Optional</sup> <a name="src" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles.property.src"></a>
+
+```typescript
+public readonly src: string;
+```
+
+- *Type:* string
 
 ---
 
@@ -28938,6 +29331,170 @@ auto.
 ##### `NEVER` <a name="NEVER" id="projen.javascript.PnpmWorkspaceYamlSchemaColor.NEVER"></a>
 
 never.
+
+---
+
+
+### PnpmWorkspaceYamlSchemaGhReleaseToolsFormat <a name="PnpmWorkspaceYamlSchemaGhReleaseToolsFormat" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFormat"></a>
+
+The archive format.
+
+Without it, the asset's extension gives the format. When several assets fit a platform, pnpm takes the one in this format.
+
+#### Members <a name="Members" id="Members"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFormat.TAR_PERIOD_GZ">TAR_PERIOD_GZ</a></code> | tar.gz. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFormat.TAR_PERIOD_XZ">TAR_PERIOD_XZ</a></code> | tar.xz. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFormat.ZIP">ZIP</a></code> | zip. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFormat.GZ">GZ</a></code> | gz. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFormat.RAW">RAW</a></code> | raw. |
+
+---
+
+##### `TAR_PERIOD_GZ` <a name="TAR_PERIOD_GZ" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFormat.TAR_PERIOD_GZ"></a>
+
+tar.gz.
+
+---
+
+
+##### `TAR_PERIOD_XZ` <a name="TAR_PERIOD_XZ" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFormat.TAR_PERIOD_XZ"></a>
+
+tar.xz.
+
+---
+
+
+##### `ZIP` <a name="ZIP" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFormat.ZIP"></a>
+
+zip.
+
+---
+
+
+##### `GZ` <a name="GZ" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFormat.GZ"></a>
+
+gz.
+
+---
+
+
+##### `RAW` <a name="RAW" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsFormat.RAW"></a>
+
+raw.
+
+---
+
+
+### PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat <a name="PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat"></a>
+
+#### Members <a name="Members" id="Members"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat.TAR_PERIOD_GZ">TAR_PERIOD_GZ</a></code> | tar.gz. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat.TAR_PERIOD_XZ">TAR_PERIOD_XZ</a></code> | tar.xz. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat.ZIP">ZIP</a></code> | zip. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat.GZ">GZ</a></code> | gz. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat.RAW">RAW</a></code> | raw. |
+
+---
+
+##### `TAR_PERIOD_GZ` <a name="TAR_PERIOD_GZ" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat.TAR_PERIOD_GZ"></a>
+
+tar.gz.
+
+---
+
+
+##### `TAR_PERIOD_XZ` <a name="TAR_PERIOD_XZ" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat.TAR_PERIOD_XZ"></a>
+
+tar.xz.
+
+---
+
+
+##### `ZIP` <a name="ZIP" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat.ZIP"></a>
+
+zip.
+
+---
+
+
+##### `GZ` <a name="GZ" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat.GZ"></a>
+
+gz.
+
+---
+
+
+##### `RAW` <a name="RAW" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat.RAW"></a>
+
+raw.
+
+---
+
+
+### PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch <a name="PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch"></a>
+
+The architecture the override applies to.
+
+#### Members <a name="Members" id="Members"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch.AMD64">AMD64</a></code> | amd64. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch.ARM64">ARM64</a></code> | arm64. |
+
+---
+
+##### `AMD64` <a name="AMD64" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch.AMD64"></a>
+
+amd64.
+
+---
+
+
+##### `ARM64` <a name="ARM64" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch.ARM64"></a>
+
+arm64.
+
+---
+
+
+### PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos <a name="PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos"></a>
+
+The operating system the override applies to.
+
+#### Members <a name="Members" id="Members"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos.LINUX">LINUX</a></code> | linux. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos.DARWIN">DARWIN</a></code> | darwin. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos.WINDOWS">WINDOWS</a></code> | windows. |
+
+---
+
+##### `LINUX` <a name="LINUX" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos.LINUX"></a>
+
+linux.
+
+---
+
+
+##### `DARWIN` <a name="DARWIN" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos.DARWIN"></a>
+
+darwin.
+
+---
+
+
+##### `WINDOWS` <a name="WINDOWS" id="projen.javascript.PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos.WINDOWS"></a>
+
+windows.
 
 ---
 
