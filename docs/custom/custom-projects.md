@@ -187,6 +187,34 @@ controlled by a parameter.
 
 [Be sure to include any files you want to copy to your project's `lib` folder.](#copying-files-to-a-project)
 
+## Replacing built-in sample code
+
+Project types that generate sample code expose a `sampleCode` option. To replace
+those samples with your own, disable the built-in samples before adding your
+`SampleFile` or `SampleDir` components:
+
+```ts
+import {
+  SampleFile,
+  TypeScriptProject,
+  TypeScriptProjectOptions,
+} from "projen";
+
+export class MyProject extends TypeScriptProject {
+  constructor(options: TypeScriptProjectOptions) {
+    super({ ...options, sampleCode: false });
+
+    new SampleFile(this, "src/my-project.ts", {
+      contents: "export const hello = 'world';\n",
+    });
+  }
+}
+```
+
+This prevents the base project from creating its usual `src/` and `test/`
+samples. `SampleFile` and `SampleDir` still only create files that do not already
+exist, so existing projects keep their current files when they synthesize again.
+
 ## Setting default values
 
 Sometimes you may want to enforce default values for parameters. For example,
