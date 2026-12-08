@@ -1210,7 +1210,7 @@ jobs:
         continue-on-error: true
       - name: Configure AWS Credentials via GitHub OIDC Provider
         id: configure_aws_credentials_via_github_oidc_provider
-        uses: aws-actions/configure-aws-credentials@v6.3.1
+        uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
           role-to-assume: role-arn
           aws-region: us-west-2
@@ -1249,7 +1249,7 @@ jobs:
         continue-on-error: true
       - name: Configure AWS Credentials via GitHub OIDC Provider
         id: configure_aws_credentials_via_github_oidc_provider
-        uses: aws-actions/configure-aws-credentials@v6.3.1
+        uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
           role-to-assume: role-arn
           aws-region: us-west-2
