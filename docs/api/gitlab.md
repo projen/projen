@@ -2803,7 +2803,7 @@ public readonly variables: string[];
 
 Filter job by checking comparing values of environment variables.
 
-Read more about variable expressions: https://docs.gitlab.com/ee/ci/variables/README.html#variables-expressions
+Read more about variable expressions: https://docs.gitlab.com/ci/variables/
 
 ---
 
@@ -3539,7 +3539,7 @@ public readonly trigger: string | Trigger;
 
 Trigger allows you to define downstream pipeline trigger.
 
-When a job created from trigger definition is started by GitLab, a downstream pipeline gets created. Read more: https://docs.gitlab.com/ee/ci/yaml/README.html#trigger
+When a job created from trigger definition is started by GitLab, a downstream pipeline gets created. Read more: https://docs.gitlab.com/ci/yaml/#trigger
 
 ---
 
@@ -4331,7 +4331,7 @@ Trigger a multi-project or a child pipeline.
 
 Read more:
 
-> [https://docs.gitlab.com/ee/ci/yaml/README.html#trigger-syntax-for-child-pipeline](https://docs.gitlab.com/ee/ci/yaml/README.html#trigger-syntax-for-child-pipeline)
+> [https://docs.gitlab.com/ci/yaml/](https://docs.gitlab.com/ci/yaml/)
 
 #### Initializer <a name="Initializer" id="projen.gitlab.Trigger.Initializer"></a>
 
