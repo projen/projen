@@ -33,7 +33,7 @@ jobs:
         with:
           distribution: corretto
           java-version: "11"
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 18.x
           package-manager-cache: false
@@ -106,7 +106,7 @@ jobs:
           distribution: corretto
           java-version: "11"
           cache: maven
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 18.x
           package-manager-cache: true

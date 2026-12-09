@@ -23,8 +23,8 @@ export class ActionRefs {
   public static readonly ACTIONS_SETUP_GO = "actions/setup-go@v7.1.0";
   /** actions/setup-java at v6.3.0 (immutable) */
   public static readonly ACTIONS_SETUP_JAVA = "actions/setup-java@v6.3.0";
-  /** actions/setup-node at v7.1.0 (immutable) */
-  public static readonly ACTIONS_SETUP_NODE = "actions/setup-node@v7.1.0";
+  /** actions/setup-node at v7.2.0 (immutable) */
+  public static readonly ACTIONS_SETUP_NODE = "actions/setup-node@v7.2.0";
   /** actions/setup-python at v7.1.0 (immutable) */
   public static readonly ACTIONS_SETUP_PYTHON = "actions/setup-python@v7.1.0";
   /** actions/stale at v11.0.0 (immutable) */

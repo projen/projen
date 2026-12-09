@@ -13195,7 +13195,7 @@ reviewed action version.
 | <code><a href="#projen.github.ActionRefs.property.ACTIONS_SETUP_DOTNET">ACTIONS_SETUP_DOTNET</a></code> | <code>string</code> | actions/setup-dotnet at v6.1.0 (immutable). |
 | <code><a href="#projen.github.ActionRefs.property.ACTIONS_SETUP_GO">ACTIONS_SETUP_GO</a></code> | <code>string</code> | actions/setup-go at v7.1.0 (immutable). |
 | <code><a href="#projen.github.ActionRefs.property.ACTIONS_SETUP_JAVA">ACTIONS_SETUP_JAVA</a></code> | <code>string</code> | actions/setup-java at v6.3.0 (immutable). |
-| <code><a href="#projen.github.ActionRefs.property.ACTIONS_SETUP_NODE">ACTIONS_SETUP_NODE</a></code> | <code>string</code> | actions/setup-node at v7.1.0 (immutable). |
+| <code><a href="#projen.github.ActionRefs.property.ACTIONS_SETUP_NODE">ACTIONS_SETUP_NODE</a></code> | <code>string</code> | actions/setup-node at v7.2.0 (immutable). |
 | <code><a href="#projen.github.ActionRefs.property.ACTIONS_SETUP_PYTHON">ACTIONS_SETUP_PYTHON</a></code> | <code>string</code> | actions/setup-python at v7.1.0 (immutable). |
 | <code><a href="#projen.github.ActionRefs.property.ACTIONS_STALE">ACTIONS_STALE</a></code> | <code>string</code> | actions/stale at v11.0.0 (immutable). |
 | <code><a href="#projen.github.ActionRefs.property.ACTIONS_UPLOAD_ARTIFACT">ACTIONS_UPLOAD_ARTIFACT</a></code> | <code>string</code> | actions/upload-artifact at v7.0.2. |
@@ -13313,7 +13313,7 @@ public readonly ACTIONS_SETUP_NODE: string;
 
 - *Type:* string
 
-actions/setup-node at v7.1.0 (immutable).
+actions/setup-node at v7.2.0 (immutable).
 
 ---
 
