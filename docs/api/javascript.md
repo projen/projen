@@ -16957,7 +16957,7 @@ const pnpmWorkspaceYamlOptions: javascript.PnpmWorkspaceYamlOptions = { ... }
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.allowNonAppliedPatches">allowNonAppliedPatches</a></code> | <code>boolean</code> | When true, installation won't fail if some of the patches from the "patchedDependencies" field were not applied. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.allowUnusedPatches">allowUnusedPatches</a></code> | <code>boolean</code> | When true, installation won't fail if some of the patches from the "patchedDependencies" field were not applied. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.audit">audit</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaAudit">PnpmWorkspaceYamlSchemaAudit</a></code> | *No description.* |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.auditConfig">auditConfig</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaAuditConfig">PnpmWorkspaceYamlSchemaAuditConfig</a></code> | *No description.* |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.auditConfig">auditConfig</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaAuditConfig">PnpmWorkspaceYamlSchemaAuditConfig</a></code> | Configures pnpm audit. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.auditLevel">auditLevel</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaAuditLevel">PnpmWorkspaceYamlSchemaAuditLevel</a></code> | Controls the level of issues reported by `pnpm audit`. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.autoDedupe">autoDedupe</a></code> | <code>boolean</code> | When set to true, pnpm install and pnpm add deduplicate compatible dependency versions during installation. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.autoInstallPeers">autoInstallPeers</a></code> | <code>boolean</code> | When true, any missing non-optional peer dependencies are automatically installed. |
@@ -16985,12 +16985,12 @@ const pnpmWorkspaceYamlOptions: javascript.PnpmWorkspaceYamlOptions = { ... }
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.dedupeDirectDeps">dedupeDirectDeps</a></code> | <code>boolean</code> | When set to true, dependencies that are already symlinked to the root node_modules directory of the workspace will not be symlinked to subproject node_modules directories. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.dedupeInjectedDeps">dedupeInjectedDeps</a></code> | <code>boolean</code> | When this setting is enabled, dependencies that are injected will be symlinked from the workspace whenever possible. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.dedupePeerDependents">dedupePeerDependents</a></code> | <code>boolean</code> | When this setting is set to true, packages with peer dependencies will be deduplicated after peers resolution. |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.dedupePeers">dedupePeers</a></code> | <code>boolean</code> | When enabled, peer dependency suffixes use version-only identifiers (`name@version`) instead of full dep paths, eliminating nested suffixes like `(foo@1.0.0(bar@2.0.0))`. This dramatically reduces the number of package instances in projects with many recursive peer dependencies. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.dedupePeers">dedupePeers</a></code> | <code>boolean</code> | When enabled, peer dependency suffixes use version-only identifiers (`name@version`) instead of full dep paths, eliminating nested suffixes like `(foo@1.0.0(bar@2.0.0))`. This dramatically reduces the number of package instances in projects with many recursive peer dependencies. Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.deployAllFiles">deployAllFiles</a></code> | <code>boolean</code> | When deploying a package or installing a local package, all files of the package are copied. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.disallowWorkspaceCycles">disallowWorkspaceCycles</a></code> | <code>boolean</code> | When set to true, installation will fail if the workspace has cycles. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.dlxCacheMaxAge">dlxCacheMaxAge</a></code> | <code>number</code> | The time in minutes after which dlx cache expires. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.embedReadme">embedReadme</a></code> | <code>boolean</code> | UNDOCUMENTED. |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.enableGlobalVirtualStore">enableGlobalVirtualStore</a></code> | <code>boolean</code> | When enabled, node_modules contains only symlinks to a central virtual store, rather than to node_modules/.pnpm. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.enableGlobalVirtualStore">enableGlobalVirtualStore</a></code> | <code>boolean</code> | When enabled, node_modules contains only symlinks to a central virtual store, rather than to node_modules/.pnpm. Deprecated: pnpm 13 will not read this setting; use virtualStoreType: global instead. pnpm v12.28.0 warns when it is set. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.enableModulesDir">enableModulesDir</a></code> | <code>boolean</code> | When false, pnpm will not write any files to the modules directory (node_modules). |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.enablePrePostScripts">enablePrePostScripts</a></code> | <code>boolean</code> | When true, pnpm will run any pre/post scripts automatically. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.engineStrict">engineStrict</a></code> | <code>boolean</code> | If this is enabled, pnpm will not install any package that claims to not be compatible with the current Node version. |
@@ -17054,15 +17054,15 @@ const pnpmWorkspaceYamlOptions: javascript.PnpmWorkspaceYamlOptions = { ... }
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.minimumReleaseAgeStrict">minimumReleaseAgeStrict</a></code> | <code>boolean</code> | Controls how pnpm behaves when no version of a dependency satisfies the minimumReleaseAge constraint within the requested range. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.modulesCacheMaxAge">modulesCacheMaxAge</a></code> | <code>number</code> | The time in minutes after which orphan packages from the modules directory should be removed. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.modulesDir">modulesDir</a></code> | <code>string</code> | The directory in which dependencies will be installed (instead of node_modules). |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.namedRegistries">namedRegistries</a></code> | <code>{[ key: string ]: string}</code> | Defines named registry aliases that can be used as a prefix when installing packages, e.g. `pnpm add work:@corp/lib@^2.0.0` resolves `@corp/lib@^2.0.0` against the configured URL. Built-in aliases `gh:` (https://npm.pkg.github.com/) and `npmjs:` (https://registry.npmjs.org/) work without any configuration and can be overridden. An alias must start with a letter and contain only letters, digits, `.`, `_`, and `-`. Added in pnpm 11.1.0. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.namedRegistries">namedRegistries</a></code> | <code>{[ key: string ]: string}</code> | Defines named registry aliases that can be used as a prefix when installing packages, e.g. `pnpm add work:@corp/lib@^2.0.0` resolves `@corp/lib@^2.0.0` against the configured URL. Built-in aliases `gh:` (https://npm.pkg.github.com/) and `npmjs:` (https://registry.npmjs.org/) work without any configuration and can be overridden. An alias must start with a letter and contain only letters, digits, `.`, `_`, and `-`. Added in pnpm 11.1.0. Deprecated: pnpm 13 will not read this setting; declare the registry in registries with a prefix instead. pnpm v12.28.0 warns when it is set. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.networkConcurrency">networkConcurrency</a></code> | <code>number</code> | Controls the maximum number of HTTP(S) requests to process simultaneously. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.neverBuiltDependencies">neverBuiltDependencies</a></code> | <code>string[]</code> | A list of dependencies to run builds for. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.nodeDownloadMirrors">nodeDownloadMirrors</a></code> | <code>{[ key: string ]: string}</code> | Configure custom Node.js download mirrors in `pnpm-workspace.yaml`. The keys are release channels (`release`, `rc`, `nightly`, `v8-canary`, etc.) and the values are base URLs. |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.nodeExperimentalPackageMap">nodeExperimentalPackageMap</a></code> | <code>boolean</code> | When true, pnpm injects the generated node_modules/.package-map.json into pnpm-managed Node.js script environments by adding Node's --experimental-package-map option to NODE_OPTIONS. see https://pnpm.io/settings/node-modules#nodeexperimentalpackagemap. Deprecated since pnpm v12.13.0: use nodePackageMap.mode instead. true is the same as mode: load and false the same as mode: off; nodePackageMap wins when both are set in the same place. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.nodeExperimentalPackageMap">nodeExperimentalPackageMap</a></code> | <code>boolean</code> | When true, pnpm injects the generated node_modules/.package-map.json into pnpm-managed Node.js script environments by adding Node's --experimental-package-map option to NODE_OPTIONS. see https://pnpm.io/settings/node-modules#nodeexperimentalpackagemap. Deprecated since pnpm v12.13.0: use nodePackageMap.mode instead. true is the same as mode: load and false the same as mode: off; nodePackageMap wins when both are set in the same place. pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.nodeLinker">nodeLinker</a></code> | <code>any</code> | Defines what linker should be used for installing Node packages. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.nodeOptions">nodeOptions</a></code> | <code>string</code> | Options to pass through to Node.js via the NODE_OPTIONS environment variable. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.nodePackageMap">nodePackageMap</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaNodePackageMap">PnpmWorkspaceYamlSchemaNodePackageMap</a></code> | Groups the package-map settings, which control node_modules/.package-map.json during isolated and hoisted installs. Replaces nodeExperimentalPackageMap and nodePackageMapType, which still work; nodePackageMap takes precedence when both are set in the same place. Added in pnpm v12.13.0. |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.nodePackageMapType">nodePackageMapType</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaNodePackageMapType">PnpmWorkspaceYamlSchemaNodePackageMapType</a></code> | Controls how node_modules/.package-map.json is generated. standard - only declared dependencies are available through the package map. loose - also maps packages that are reachable through the installed node_modules layout, which can allow undeclared hoisted dependencies to resolve. Deprecated since pnpm v12.13.0: use nodePackageMap.type instead; nodePackageMap wins when both are set in the same place. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.nodePackageMapType">nodePackageMapType</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaNodePackageMapType">PnpmWorkspaceYamlSchemaNodePackageMapType</a></code> | Controls how node_modules/.package-map.json is generated. standard - only declared dependencies are available through the package map. loose - also maps packages that are reachable through the installed node_modules layout, which can allow undeclared hoisted dependencies to resolve. Deprecated since pnpm v12.13.0: use nodePackageMap.type instead; nodePackageMap wins when both are set in the same place. pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.nodeVersion">nodeVersion</a></code> | <code>string</code> | The Node.js version to use when checking a package's engines setting. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.noProxy">noProxy</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaNoProxy">PnpmWorkspaceYamlSchemaNoProxy</a></code> | A comma-separated string of domain extensions that a proxy should not be used for, or a boolean. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.npmPath">npmPath</a></code> | <code>string</code> | The location of the npm binary that pnpm uses for some actions, like publishing. |
@@ -17079,7 +17079,7 @@ const pnpmWorkspaceYamlOptions: javascript.PnpmWorkspaceYamlOptions = { ... }
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.packages">packages</a></code> | <code>string[]</code> | Workspace package paths. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.patchedDependencies">patchedDependencies</a></code> | <code>{[ key: string ]: string}</code> | A list of dependencies that are patched. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.patchesDir">patchesDir</a></code> | <code>string</code> | The generated patch file will be saved to this directory. |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.peerDependencyRules">peerDependencyRules</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaPeerDependencyRules">PnpmWorkspaceYamlSchemaPeerDependencyRules</a></code> | *No description.* |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.peerDependencyRules">peerDependencyRules</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaPeerDependencyRules">PnpmWorkspaceYamlSchemaPeerDependencyRules</a></code> | Rules for handling peer dependencies. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.peersSuffixMaxLength">peersSuffixMaxLength</a></code> | <code>number</code> | Max length of the peer IDs suffix added to dependency keys in the lockfile. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.pipelineBase">pipelineBase</a></code> | <code>string</code> | The git ref the affected selection of `pnpm pipeline` resolves its merge base against. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.pipelines">pipelines</a></code> | <code>{[ key: string ]: string[]}</code> | Named sets of task names, keyed by pipeline name, run by `pnpm pipeline [name]`. |
@@ -17140,7 +17140,7 @@ const pnpmWorkspaceYamlOptions: javascript.PnpmWorkspaceYamlOptions = { ... }
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.trustPolicyIgnoreAfter">trustPolicyIgnoreAfter</a></code> | <code>number</code> | Allows ignoring the trust policy check for packages published more than the specified number of minutes ago. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.unsafePerm">unsafePerm</a></code> | <code>boolean</code> | Set to true to enable UID/GID switching when running package scripts. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.update">update</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaUpdate">PnpmWorkspaceYamlSchemaUpdate</a></code> | *No description.* |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.updateConfig">updateConfig</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaUpdateConfig">PnpmWorkspaceYamlSchemaUpdateConfig</a></code> | *No description.* |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.updateConfig">updateConfig</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaUpdateConfig">PnpmWorkspaceYamlSchemaUpdateConfig</a></code> | Deprecated: pnpm 13 will not read this setting; |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.updateNotifier">updateNotifier</a></code> | <code>boolean</code> | When true, pnpm will check for updates to the installed packages and notify the user. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.useBetaCli">useBetaCli</a></code> | <code>boolean</code> | Experimental option that enables beta features of the CLI. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.useNodeVersion">useNodeVersion</a></code> | <code>string</code> | Specifies which exact Node.js version should be used for the project's runtime. |
@@ -17254,6 +17254,10 @@ public readonly auditConfig: PnpmWorkspaceYamlSchemaAuditConfig;
 
 - *Type:* <a href="#projen.javascript.PnpmWorkspaceYamlSchemaAuditConfig">PnpmWorkspaceYamlSchemaAuditConfig</a>
 
+Configures pnpm audit.
+
+Deprecated: pnpm 13 will not read this setting; use audit instead. pnpm v12.28.0 warns when it is set.
+
 ---
 
 ##### `auditLevel`<sup>Optional</sup> <a name="auditLevel" id="projen.javascript.PnpmWorkspaceYamlOptions.property.auditLevel"></a>
@@ -17266,7 +17270,7 @@ public readonly auditLevel: PnpmWorkspaceYamlSchemaAuditLevel;
 
 Controls the level of issues reported by `pnpm audit`.
 
-When set to 'low', all vulnerabilities are reported. When set to 'moderate', 'high', or 'critical', only vulnerabilities with that severity or higher are reported.
+When set to 'low', all vulnerabilities are reported. When set to 'moderate', 'high', or 'critical', only vulnerabilities with that severity or higher are reported. Deprecated: pnpm 13 will not read this setting; use audit.level instead. pnpm v12.28.0 warns when it is set.
 
 ---
 
@@ -17424,7 +17428,7 @@ public readonly catalogPrune: boolean;
 
 When set to true, pnpm will remove unused catalog entries during installation.
 
-`cleanupUnusedCatalogs` is the deprecated spelling of this setting and continues to work; when both are set, `catalogPrune` wins. When the catalog field uses the object form and sets catalog.unused, catalog.unused wins over this setting.
+`cleanupUnusedCatalogs` is the deprecated spelling of this setting and continues to work; when both are set, `catalogPrune` wins. When the catalog field uses the object form and sets catalog.unused, catalog.unused wins over this setting. Deprecated: pnpm 13 will not read this setting; use catalog.unused instead. pnpm v12.28.0 warns when it is set.
 
 ---
 
@@ -17499,6 +17503,8 @@ public readonly cleanupUnusedCatalogs: boolean;
 - *Type:* boolean
 
 When set to `true`, pnpm will remove unused catalog entries during installation.
+
+Deprecated: pnpm 13 will not read this setting; use catalog.unused instead. pnpm v12.28.0 warns when it is set.
 
 ---
 
@@ -17600,6 +17606,8 @@ public readonly dedupePeerDependents: boolean;
 
 When this setting is set to true, packages with peer dependencies will be deduplicated after peers resolution.
 
+Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
+
 ---
 
 ##### `dedupePeers`<sup>Optional</sup> <a name="dedupePeers" id="projen.javascript.PnpmWorkspaceYamlOptions.property.dedupePeers"></a>
@@ -17610,7 +17618,7 @@ public readonly dedupePeers: boolean;
 
 - *Type:* boolean
 
-When enabled, peer dependency suffixes use version-only identifiers (`name@version`) instead of full dep paths, eliminating nested suffixes like `(foo@1.0.0(bar@2.0.0))`. This dramatically reduces the number of package instances in projects with many recursive peer dependencies.
+When enabled, peer dependency suffixes use version-only identifiers (`name@version`) instead of full dep paths, eliminating nested suffixes like `(foo@1.0.0(bar@2.0.0))`. This dramatically reduces the number of package instances in projects with many recursive peer dependencies. Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
 
 ---
 
@@ -17672,7 +17680,7 @@ public readonly enableGlobalVirtualStore: boolean;
 
 - *Type:* boolean
 
-When enabled, node_modules contains only symlinks to a central virtual store, rather than to node_modules/.pnpm.
+When enabled, node_modules contains only symlinks to a central virtual store, rather than to node_modules/.pnpm. Deprecated: pnpm 13 will not read this setting; use virtualStoreType: global instead. pnpm v12.28.0 warns when it is set.
 
 ---
 
@@ -18118,6 +18126,8 @@ public readonly ignoredOptionalDependencies: string[];
 
 A list of optional dependencies that the install should be skipped.
 
+Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
+
 ---
 
 ##### `ignorePatchFailures`<sup>Optional</sup> <a name="ignorePatchFailures" id="projen.javascript.PnpmWorkspaceYamlOptions.property.ignorePatchFailures"></a>
@@ -18481,7 +18491,7 @@ public readonly namedRegistries: {[ key: string ]: string};
 
 - *Type:* {[ key: string ]: string}
 
-Defines named registry aliases that can be used as a prefix when installing packages, e.g. `pnpm add work:@corp/lib@^2.0.0` resolves `@corp/lib@^2.0.0` against the configured URL. Built-in aliases `gh:` (https://npm.pkg.github.com/) and `npmjs:` (https://registry.npmjs.org/) work without any configuration and can be overridden. An alias must start with a letter and contain only letters, digits, `.`, `_`, and `-`. Added in pnpm 11.1.0.
+Defines named registry aliases that can be used as a prefix when installing packages, e.g. `pnpm add work:@corp/lib@^2.0.0` resolves `@corp/lib@^2.0.0` against the configured URL. Built-in aliases `gh:` (https://npm.pkg.github.com/) and `npmjs:` (https://registry.npmjs.org/) work without any configuration and can be overridden. An alias must start with a letter and contain only letters, digits, `.`, `_`, and `-`. Added in pnpm 11.1.0. Deprecated: pnpm 13 will not read this setting; declare the registry in registries with a prefix instead. pnpm v12.28.0 warns when it is set.
 
 ---
 
@@ -18529,7 +18539,7 @@ public readonly nodeExperimentalPackageMap: boolean;
 
 - *Type:* boolean
 
-When true, pnpm injects the generated node_modules/.package-map.json into pnpm-managed Node.js script environments by adding Node's --experimental-package-map option to NODE_OPTIONS. see https://pnpm.io/settings/node-modules#nodeexperimentalpackagemap. Deprecated since pnpm v12.13.0: use nodePackageMap.mode instead. true is the same as mode: load and false the same as mode: off; nodePackageMap wins when both are set in the same place.
+When true, pnpm injects the generated node_modules/.package-map.json into pnpm-managed Node.js script environments by adding Node's --experimental-package-map option to NODE_OPTIONS. see https://pnpm.io/settings/node-modules#nodeexperimentalpackagemap. Deprecated since pnpm v12.13.0: use nodePackageMap.mode instead. true is the same as mode: load and false the same as mode: off; nodePackageMap wins when both are set in the same place. pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set.
 
 ---
 
@@ -18579,7 +18589,7 @@ public readonly nodePackageMapType: PnpmWorkspaceYamlSchemaNodePackageMapType;
 
 - *Type:* <a href="#projen.javascript.PnpmWorkspaceYamlSchemaNodePackageMapType">PnpmWorkspaceYamlSchemaNodePackageMapType</a>
 
-Controls how node_modules/.package-map.json is generated. standard - only declared dependencies are available through the package map. loose - also maps packages that are reachable through the installed node_modules layout, which can allow undeclared hoisted dependencies to resolve. Deprecated since pnpm v12.13.0: use nodePackageMap.type instead; nodePackageMap wins when both are set in the same place.
+Controls how node_modules/.package-map.json is generated. standard - only declared dependencies are available through the package map. loose - also maps packages that are reachable through the installed node_modules layout, which can allow undeclared hoisted dependencies to resolve. Deprecated since pnpm v12.13.0: use nodePackageMap.type instead; nodePackageMap wins when both are set in the same place. pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set.
 
 ---
 
@@ -18790,6 +18800,10 @@ public readonly peerDependencyRules: PnpmWorkspaceYamlSchemaPeerDependencyRules;
 ```
 
 - *Type:* <a href="#projen.javascript.PnpmWorkspaceYamlSchemaPeerDependencyRules">PnpmWorkspaceYamlSchemaPeerDependencyRules</a>
+
+Rules for handling peer dependencies.
+
+Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
 
 ---
 
@@ -19080,6 +19094,8 @@ public readonly registrySupportsTimeField: boolean;
 
 Set this to true if the registry that you are using returns the "time" field in the abbreviated metadata.
 
+Deprecated: pnpm 13 will not read this setting; declare the registry in registries with supportsTimeField instead. pnpm v12.28.0 warns when it is set.
+
 ---
 
 ##### `remoteCache`<sup>Optional</sup> <a name="remoteCache" id="projen.javascript.PnpmWorkspaceYamlOptions.property.remoteCache"></a>
@@ -19291,7 +19307,7 @@ public readonly sideEffectsCacheReadonly: boolean;
 
 Only use the side effects cache if present, do not create it for new packages.
 
-The older spelling of sideEffectsCache: { read: true, write: false }.
+The older spelling of sideEffectsCache: { read: true, write: false }. Deprecated: pnpm 13 will not read this setting; use sideEffectsCache.read and sideEffectsCache.write instead. pnpm v12.28.0 warns when it is set.
 
 ---
 
@@ -19577,6 +19593,10 @@ public readonly updateConfig: PnpmWorkspaceYamlSchemaUpdateConfig;
 
 - *Type:* <a href="#projen.javascript.PnpmWorkspaceYamlSchemaUpdateConfig">PnpmWorkspaceYamlSchemaUpdateConfig</a>
 
+Deprecated: pnpm 13 will not read this setting;
+
+use update.ignoreDeps instead. pnpm v12.28.0 warns when it is set.
+
 ---
 
 ##### `updateNotifier`<sup>Optional</sup> <a name="updateNotifier" id="projen.javascript.PnpmWorkspaceYamlOptions.property.updateNotifier"></a>
@@ -19739,7 +19759,7 @@ public readonly warnUnusedOverrides: boolean;
 
 When true, an install that resolves the whole dependency graph warns about every entry in overrides that matched no dependency.
 
-Only overrides declared in pnpm-workspace.yaml are checked; entries added by a config dependency or an updateConfig hook are not. Added in pnpm v12.23.0.
+Only overrides declared in pnpm-workspace.yaml are checked; entries added by a config dependency or an updateConfig hook are not. Added in pnpm v12.23.0. Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
 
 ---
 
@@ -19780,7 +19800,7 @@ const pnpmWorkspaceYamlSchema: javascript.PnpmWorkspaceYamlSchema = { ... }
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.allowNonAppliedPatches">allowNonAppliedPatches</a></code> | <code>boolean</code> | When true, installation won't fail if some of the patches from the "patchedDependencies" field were not applied. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.allowUnusedPatches">allowUnusedPatches</a></code> | <code>boolean</code> | When true, installation won't fail if some of the patches from the "patchedDependencies" field were not applied. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.audit">audit</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaAudit">PnpmWorkspaceYamlSchemaAudit</a></code> | *No description.* |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.auditConfig">auditConfig</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaAuditConfig">PnpmWorkspaceYamlSchemaAuditConfig</a></code> | *No description.* |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.auditConfig">auditConfig</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaAuditConfig">PnpmWorkspaceYamlSchemaAuditConfig</a></code> | Configures pnpm audit. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.auditLevel">auditLevel</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaAuditLevel">PnpmWorkspaceYamlSchemaAuditLevel</a></code> | Controls the level of issues reported by `pnpm audit`. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.autoDedupe">autoDedupe</a></code> | <code>boolean</code> | When set to true, pnpm install and pnpm add deduplicate compatible dependency versions during installation. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.autoInstallPeers">autoInstallPeers</a></code> | <code>boolean</code> | When true, any missing non-optional peer dependencies are automatically installed. |
@@ -19808,12 +19828,12 @@ const pnpmWorkspaceYamlSchema: javascript.PnpmWorkspaceYamlSchema = { ... }
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.dedupeDirectDeps">dedupeDirectDeps</a></code> | <code>boolean</code> | When set to true, dependencies that are already symlinked to the root node_modules directory of the workspace will not be symlinked to subproject node_modules directories. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.dedupeInjectedDeps">dedupeInjectedDeps</a></code> | <code>boolean</code> | When this setting is enabled, dependencies that are injected will be symlinked from the workspace whenever possible. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.dedupePeerDependents">dedupePeerDependents</a></code> | <code>boolean</code> | When this setting is set to true, packages with peer dependencies will be deduplicated after peers resolution. |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.dedupePeers">dedupePeers</a></code> | <code>boolean</code> | When enabled, peer dependency suffixes use version-only identifiers (`name@version`) instead of full dep paths, eliminating nested suffixes like `(foo@1.0.0(bar@2.0.0))`. This dramatically reduces the number of package instances in projects with many recursive peer dependencies. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.dedupePeers">dedupePeers</a></code> | <code>boolean</code> | When enabled, peer dependency suffixes use version-only identifiers (`name@version`) instead of full dep paths, eliminating nested suffixes like `(foo@1.0.0(bar@2.0.0))`. This dramatically reduces the number of package instances in projects with many recursive peer dependencies. Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.deployAllFiles">deployAllFiles</a></code> | <code>boolean</code> | When deploying a package or installing a local package, all files of the package are copied. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.disallowWorkspaceCycles">disallowWorkspaceCycles</a></code> | <code>boolean</code> | When set to true, installation will fail if the workspace has cycles. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.dlxCacheMaxAge">dlxCacheMaxAge</a></code> | <code>number</code> | The time in minutes after which dlx cache expires. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.embedReadme">embedReadme</a></code> | <code>boolean</code> | UNDOCUMENTED. |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.enableGlobalVirtualStore">enableGlobalVirtualStore</a></code> | <code>boolean</code> | When enabled, node_modules contains only symlinks to a central virtual store, rather than to node_modules/.pnpm. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.enableGlobalVirtualStore">enableGlobalVirtualStore</a></code> | <code>boolean</code> | When enabled, node_modules contains only symlinks to a central virtual store, rather than to node_modules/.pnpm. Deprecated: pnpm 13 will not read this setting; use virtualStoreType: global instead. pnpm v12.28.0 warns when it is set. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.enableModulesDir">enableModulesDir</a></code> | <code>boolean</code> | When false, pnpm will not write any files to the modules directory (node_modules). |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.enablePrePostScripts">enablePrePostScripts</a></code> | <code>boolean</code> | When true, pnpm will run any pre/post scripts automatically. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.engineStrict">engineStrict</a></code> | <code>boolean</code> | If this is enabled, pnpm will not install any package that claims to not be compatible with the current Node version. |
@@ -19877,15 +19897,15 @@ const pnpmWorkspaceYamlSchema: javascript.PnpmWorkspaceYamlSchema = { ... }
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.minimumReleaseAgeStrict">minimumReleaseAgeStrict</a></code> | <code>boolean</code> | Controls how pnpm behaves when no version of a dependency satisfies the minimumReleaseAge constraint within the requested range. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.modulesCacheMaxAge">modulesCacheMaxAge</a></code> | <code>number</code> | The time in minutes after which orphan packages from the modules directory should be removed. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.modulesDir">modulesDir</a></code> | <code>string</code> | The directory in which dependencies will be installed (instead of node_modules). |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.namedRegistries">namedRegistries</a></code> | <code>{[ key: string ]: string}</code> | Defines named registry aliases that can be used as a prefix when installing packages, e.g. `pnpm add work:@corp/lib@^2.0.0` resolves `@corp/lib@^2.0.0` against the configured URL. Built-in aliases `gh:` (https://npm.pkg.github.com/) and `npmjs:` (https://registry.npmjs.org/) work without any configuration and can be overridden. An alias must start with a letter and contain only letters, digits, `.`, `_`, and `-`. Added in pnpm 11.1.0. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.namedRegistries">namedRegistries</a></code> | <code>{[ key: string ]: string}</code> | Defines named registry aliases that can be used as a prefix when installing packages, e.g. `pnpm add work:@corp/lib@^2.0.0` resolves `@corp/lib@^2.0.0` against the configured URL. Built-in aliases `gh:` (https://npm.pkg.github.com/) and `npmjs:` (https://registry.npmjs.org/) work without any configuration and can be overridden. An alias must start with a letter and contain only letters, digits, `.`, `_`, and `-`. Added in pnpm 11.1.0. Deprecated: pnpm 13 will not read this setting; declare the registry in registries with a prefix instead. pnpm v12.28.0 warns when it is set. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.networkConcurrency">networkConcurrency</a></code> | <code>number</code> | Controls the maximum number of HTTP(S) requests to process simultaneously. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.neverBuiltDependencies">neverBuiltDependencies</a></code> | <code>string[]</code> | A list of dependencies to run builds for. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.nodeDownloadMirrors">nodeDownloadMirrors</a></code> | <code>{[ key: string ]: string}</code> | Configure custom Node.js download mirrors in `pnpm-workspace.yaml`. The keys are release channels (`release`, `rc`, `nightly`, `v8-canary`, etc.) and the values are base URLs. |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.nodeExperimentalPackageMap">nodeExperimentalPackageMap</a></code> | <code>boolean</code> | When true, pnpm injects the generated node_modules/.package-map.json into pnpm-managed Node.js script environments by adding Node's --experimental-package-map option to NODE_OPTIONS. see https://pnpm.io/settings/node-modules#nodeexperimentalpackagemap. Deprecated since pnpm v12.13.0: use nodePackageMap.mode instead. true is the same as mode: load and false the same as mode: off; nodePackageMap wins when both are set in the same place. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.nodeExperimentalPackageMap">nodeExperimentalPackageMap</a></code> | <code>boolean</code> | When true, pnpm injects the generated node_modules/.package-map.json into pnpm-managed Node.js script environments by adding Node's --experimental-package-map option to NODE_OPTIONS. see https://pnpm.io/settings/node-modules#nodeexperimentalpackagemap. Deprecated since pnpm v12.13.0: use nodePackageMap.mode instead. true is the same as mode: load and false the same as mode: off; nodePackageMap wins when both are set in the same place. pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.nodeLinker">nodeLinker</a></code> | <code>any</code> | Defines what linker should be used for installing Node packages. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.nodeOptions">nodeOptions</a></code> | <code>string</code> | Options to pass through to Node.js via the NODE_OPTIONS environment variable. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.nodePackageMap">nodePackageMap</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaNodePackageMap">PnpmWorkspaceYamlSchemaNodePackageMap</a></code> | Groups the package-map settings, which control node_modules/.package-map.json during isolated and hoisted installs. Replaces nodeExperimentalPackageMap and nodePackageMapType, which still work; nodePackageMap takes precedence when both are set in the same place. Added in pnpm v12.13.0. |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.nodePackageMapType">nodePackageMapType</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaNodePackageMapType">PnpmWorkspaceYamlSchemaNodePackageMapType</a></code> | Controls how node_modules/.package-map.json is generated. standard - only declared dependencies are available through the package map. loose - also maps packages that are reachable through the installed node_modules layout, which can allow undeclared hoisted dependencies to resolve. Deprecated since pnpm v12.13.0: use nodePackageMap.type instead; nodePackageMap wins when both are set in the same place. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.nodePackageMapType">nodePackageMapType</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaNodePackageMapType">PnpmWorkspaceYamlSchemaNodePackageMapType</a></code> | Controls how node_modules/.package-map.json is generated. standard - only declared dependencies are available through the package map. loose - also maps packages that are reachable through the installed node_modules layout, which can allow undeclared hoisted dependencies to resolve. Deprecated since pnpm v12.13.0: use nodePackageMap.type instead; nodePackageMap wins when both are set in the same place. pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.nodeVersion">nodeVersion</a></code> | <code>string</code> | The Node.js version to use when checking a package's engines setting. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.noProxy">noProxy</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaNoProxy">PnpmWorkspaceYamlSchemaNoProxy</a></code> | A comma-separated string of domain extensions that a proxy should not be used for, or a boolean. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.npmPath">npmPath</a></code> | <code>string</code> | The location of the npm binary that pnpm uses for some actions, like publishing. |
@@ -19902,7 +19922,7 @@ const pnpmWorkspaceYamlSchema: javascript.PnpmWorkspaceYamlSchema = { ... }
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.packages">packages</a></code> | <code>string[]</code> | Workspace package paths. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.patchedDependencies">patchedDependencies</a></code> | <code>{[ key: string ]: string}</code> | A list of dependencies that are patched. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.patchesDir">patchesDir</a></code> | <code>string</code> | The generated patch file will be saved to this directory. |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.peerDependencyRules">peerDependencyRules</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaPeerDependencyRules">PnpmWorkspaceYamlSchemaPeerDependencyRules</a></code> | *No description.* |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.peerDependencyRules">peerDependencyRules</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaPeerDependencyRules">PnpmWorkspaceYamlSchemaPeerDependencyRules</a></code> | Rules for handling peer dependencies. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.peersSuffixMaxLength">peersSuffixMaxLength</a></code> | <code>number</code> | Max length of the peer IDs suffix added to dependency keys in the lockfile. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.pipelineBase">pipelineBase</a></code> | <code>string</code> | The git ref the affected selection of `pnpm pipeline` resolves its merge base against. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.pipelines">pipelines</a></code> | <code>{[ key: string ]: string[]}</code> | Named sets of task names, keyed by pipeline name, run by `pnpm pipeline [name]`. |
@@ -19963,7 +19983,7 @@ const pnpmWorkspaceYamlSchema: javascript.PnpmWorkspaceYamlSchema = { ... }
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.trustPolicyIgnoreAfter">trustPolicyIgnoreAfter</a></code> | <code>number</code> | Allows ignoring the trust policy check for packages published more than the specified number of minutes ago. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.unsafePerm">unsafePerm</a></code> | <code>boolean</code> | Set to true to enable UID/GID switching when running package scripts. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.update">update</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaUpdate">PnpmWorkspaceYamlSchemaUpdate</a></code> | *No description.* |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.updateConfig">updateConfig</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaUpdateConfig">PnpmWorkspaceYamlSchemaUpdateConfig</a></code> | *No description.* |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.updateConfig">updateConfig</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaUpdateConfig">PnpmWorkspaceYamlSchemaUpdateConfig</a></code> | Deprecated: pnpm 13 will not read this setting; |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.updateNotifier">updateNotifier</a></code> | <code>boolean</code> | When true, pnpm will check for updates to the installed packages and notify the user. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.useBetaCli">useBetaCli</a></code> | <code>boolean</code> | Experimental option that enables beta features of the CLI. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.useNodeVersion">useNodeVersion</a></code> | <code>string</code> | Specifies which exact Node.js version should be used for the project's runtime. |
@@ -20077,6 +20097,10 @@ public readonly auditConfig: PnpmWorkspaceYamlSchemaAuditConfig;
 
 - *Type:* <a href="#projen.javascript.PnpmWorkspaceYamlSchemaAuditConfig">PnpmWorkspaceYamlSchemaAuditConfig</a>
 
+Configures pnpm audit.
+
+Deprecated: pnpm 13 will not read this setting; use audit instead. pnpm v12.28.0 warns when it is set.
+
 ---
 
 ##### `auditLevel`<sup>Optional</sup> <a name="auditLevel" id="projen.javascript.PnpmWorkspaceYamlSchema.property.auditLevel"></a>
@@ -20089,7 +20113,7 @@ public readonly auditLevel: PnpmWorkspaceYamlSchemaAuditLevel;
 
 Controls the level of issues reported by `pnpm audit`.
 
-When set to 'low', all vulnerabilities are reported. When set to 'moderate', 'high', or 'critical', only vulnerabilities with that severity or higher are reported.
+When set to 'low', all vulnerabilities are reported. When set to 'moderate', 'high', or 'critical', only vulnerabilities with that severity or higher are reported. Deprecated: pnpm 13 will not read this setting; use audit.level instead. pnpm v12.28.0 warns when it is set.
 
 ---
 
@@ -20247,7 +20271,7 @@ public readonly catalogPrune: boolean;
 
 When set to true, pnpm will remove unused catalog entries during installation.
 
-`cleanupUnusedCatalogs` is the deprecated spelling of this setting and continues to work; when both are set, `catalogPrune` wins. When the catalog field uses the object form and sets catalog.unused, catalog.unused wins over this setting.
+`cleanupUnusedCatalogs` is the deprecated spelling of this setting and continues to work; when both are set, `catalogPrune` wins. When the catalog field uses the object form and sets catalog.unused, catalog.unused wins over this setting. Deprecated: pnpm 13 will not read this setting; use catalog.unused instead. pnpm v12.28.0 warns when it is set.
 
 ---
 
@@ -20322,6 +20346,8 @@ public readonly cleanupUnusedCatalogs: boolean;
 - *Type:* boolean
 
 When set to `true`, pnpm will remove unused catalog entries during installation.
+
+Deprecated: pnpm 13 will not read this setting; use catalog.unused instead. pnpm v12.28.0 warns when it is set.
 
 ---
 
@@ -20423,6 +20449,8 @@ public readonly dedupePeerDependents: boolean;
 
 When this setting is set to true, packages with peer dependencies will be deduplicated after peers resolution.
 
+Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
+
 ---
 
 ##### `dedupePeers`<sup>Optional</sup> <a name="dedupePeers" id="projen.javascript.PnpmWorkspaceYamlSchema.property.dedupePeers"></a>
@@ -20433,7 +20461,7 @@ public readonly dedupePeers: boolean;
 
 - *Type:* boolean
 
-When enabled, peer dependency suffixes use version-only identifiers (`name@version`) instead of full dep paths, eliminating nested suffixes like `(foo@1.0.0(bar@2.0.0))`. This dramatically reduces the number of package instances in projects with many recursive peer dependencies.
+When enabled, peer dependency suffixes use version-only identifiers (`name@version`) instead of full dep paths, eliminating nested suffixes like `(foo@1.0.0(bar@2.0.0))`. This dramatically reduces the number of package instances in projects with many recursive peer dependencies. Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
 
 ---
 
@@ -20495,7 +20523,7 @@ public readonly enableGlobalVirtualStore: boolean;
 
 - *Type:* boolean
 
-When enabled, node_modules contains only symlinks to a central virtual store, rather than to node_modules/.pnpm.
+When enabled, node_modules contains only symlinks to a central virtual store, rather than to node_modules/.pnpm. Deprecated: pnpm 13 will not read this setting; use virtualStoreType: global instead. pnpm v12.28.0 warns when it is set.
 
 ---
 
@@ -20941,6 +20969,8 @@ public readonly ignoredOptionalDependencies: string[];
 
 A list of optional dependencies that the install should be skipped.
 
+Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
+
 ---
 
 ##### `ignorePatchFailures`<sup>Optional</sup> <a name="ignorePatchFailures" id="projen.javascript.PnpmWorkspaceYamlSchema.property.ignorePatchFailures"></a>
@@ -21304,7 +21334,7 @@ public readonly namedRegistries: {[ key: string ]: string};
 
 - *Type:* {[ key: string ]: string}
 
-Defines named registry aliases that can be used as a prefix when installing packages, e.g. `pnpm add work:@corp/lib@^2.0.0` resolves `@corp/lib@^2.0.0` against the configured URL. Built-in aliases `gh:` (https://npm.pkg.github.com/) and `npmjs:` (https://registry.npmjs.org/) work without any configuration and can be overridden. An alias must start with a letter and contain only letters, digits, `.`, `_`, and `-`. Added in pnpm 11.1.0.
+Defines named registry aliases that can be used as a prefix when installing packages, e.g. `pnpm add work:@corp/lib@^2.0.0` resolves `@corp/lib@^2.0.0` against the configured URL. Built-in aliases `gh:` (https://npm.pkg.github.com/) and `npmjs:` (https://registry.npmjs.org/) work without any configuration and can be overridden. An alias must start with a letter and contain only letters, digits, `.`, `_`, and `-`. Added in pnpm 11.1.0. Deprecated: pnpm 13 will not read this setting; declare the registry in registries with a prefix instead. pnpm v12.28.0 warns when it is set.
 
 ---
 
@@ -21352,7 +21382,7 @@ public readonly nodeExperimentalPackageMap: boolean;
 
 - *Type:* boolean
 
-When true, pnpm injects the generated node_modules/.package-map.json into pnpm-managed Node.js script environments by adding Node's --experimental-package-map option to NODE_OPTIONS. see https://pnpm.io/settings/node-modules#nodeexperimentalpackagemap. Deprecated since pnpm v12.13.0: use nodePackageMap.mode instead. true is the same as mode: load and false the same as mode: off; nodePackageMap wins when both are set in the same place.
+When true, pnpm injects the generated node_modules/.package-map.json into pnpm-managed Node.js script environments by adding Node's --experimental-package-map option to NODE_OPTIONS. see https://pnpm.io/settings/node-modules#nodeexperimentalpackagemap. Deprecated since pnpm v12.13.0: use nodePackageMap.mode instead. true is the same as mode: load and false the same as mode: off; nodePackageMap wins when both are set in the same place. pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set.
 
 ---
 
@@ -21402,7 +21432,7 @@ public readonly nodePackageMapType: PnpmWorkspaceYamlSchemaNodePackageMapType;
 
 - *Type:* <a href="#projen.javascript.PnpmWorkspaceYamlSchemaNodePackageMapType">PnpmWorkspaceYamlSchemaNodePackageMapType</a>
 
-Controls how node_modules/.package-map.json is generated. standard - only declared dependencies are available through the package map. loose - also maps packages that are reachable through the installed node_modules layout, which can allow undeclared hoisted dependencies to resolve. Deprecated since pnpm v12.13.0: use nodePackageMap.type instead; nodePackageMap wins when both are set in the same place.
+Controls how node_modules/.package-map.json is generated. standard - only declared dependencies are available through the package map. loose - also maps packages that are reachable through the installed node_modules layout, which can allow undeclared hoisted dependencies to resolve. Deprecated since pnpm v12.13.0: use nodePackageMap.type instead; nodePackageMap wins when both are set in the same place. pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set.
 
 ---
 
@@ -21613,6 +21643,10 @@ public readonly peerDependencyRules: PnpmWorkspaceYamlSchemaPeerDependencyRules;
 ```
 
 - *Type:* <a href="#projen.javascript.PnpmWorkspaceYamlSchemaPeerDependencyRules">PnpmWorkspaceYamlSchemaPeerDependencyRules</a>
+
+Rules for handling peer dependencies.
+
+Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
 
 ---
 
@@ -21903,6 +21937,8 @@ public readonly registrySupportsTimeField: boolean;
 
 Set this to true if the registry that you are using returns the "time" field in the abbreviated metadata.
 
+Deprecated: pnpm 13 will not read this setting; declare the registry in registries with supportsTimeField instead. pnpm v12.28.0 warns when it is set.
+
 ---
 
 ##### `remoteCache`<sup>Optional</sup> <a name="remoteCache" id="projen.javascript.PnpmWorkspaceYamlSchema.property.remoteCache"></a>
@@ -22114,7 +22150,7 @@ public readonly sideEffectsCacheReadonly: boolean;
 
 Only use the side effects cache if present, do not create it for new packages.
 
-The older spelling of sideEffectsCache: { read: true, write: false }.
+The older spelling of sideEffectsCache: { read: true, write: false }. Deprecated: pnpm 13 will not read this setting; use sideEffectsCache.read and sideEffectsCache.write instead. pnpm v12.28.0 warns when it is set.
 
 ---
 
@@ -22400,6 +22436,10 @@ public readonly updateConfig: PnpmWorkspaceYamlSchemaUpdateConfig;
 
 - *Type:* <a href="#projen.javascript.PnpmWorkspaceYamlSchemaUpdateConfig">PnpmWorkspaceYamlSchemaUpdateConfig</a>
 
+Deprecated: pnpm 13 will not read this setting;
+
+use update.ignoreDeps instead. pnpm v12.28.0 warns when it is set.
+
 ---
 
 ##### `updateNotifier`<sup>Optional</sup> <a name="updateNotifier" id="projen.javascript.PnpmWorkspaceYamlSchema.property.updateNotifier"></a>
@@ -22562,7 +22602,7 @@ public readonly warnUnusedOverrides: boolean;
 
 When true, an install that resolves the whole dependency graph warns about every entry in overrides that matched no dependency.
 
-Only overrides declared in pnpm-workspace.yaml are checked; entries added by a config dependency or an updateConfig hook are not. Added in pnpm v12.23.0.
+Only overrides declared in pnpm-workspace.yaml are checked; entries added by a config dependency or an updateConfig hook are not. Added in pnpm v12.23.0. Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
 
 ---
 
@@ -22637,6 +22677,10 @@ Only print advisories with severity greater than or equal to this level.
 ---
 
 ### PnpmWorkspaceYamlSchemaAuditConfig <a name="PnpmWorkspaceYamlSchemaAuditConfig" id="projen.javascript.PnpmWorkspaceYamlSchemaAuditConfig"></a>
+
+Configures pnpm audit.
+
+Deprecated: pnpm 13 will not read this setting; use audit instead. pnpm v12.28.0 warns when it is set.
 
 #### Initializer <a name="Initializer" id="projen.javascript.PnpmWorkspaceYamlSchemaAuditConfig.Initializer"></a>
 
@@ -23269,6 +23313,10 @@ Controls how node_modules/.package-map.json is generated. standard - only declar
 
 ### PnpmWorkspaceYamlSchemaPeerDependencyRules <a name="PnpmWorkspaceYamlSchemaPeerDependencyRules" id="projen.javascript.PnpmWorkspaceYamlSchemaPeerDependencyRules"></a>
 
+Rules for handling peer dependencies.
+
+Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
+
 #### Initializer <a name="Initializer" id="projen.javascript.PnpmWorkspaceYamlSchemaPeerDependencyRules.Initializer"></a>
 
 ```typescript
@@ -23618,6 +23666,10 @@ A list of dependency name patterns that pnpm update and pnpm outdated should ski
 
 ### PnpmWorkspaceYamlSchemaUpdateConfig <a name="PnpmWorkspaceYamlSchemaUpdateConfig" id="projen.javascript.PnpmWorkspaceYamlSchemaUpdateConfig"></a>
 
+Deprecated: pnpm 13 will not read this setting;
+
+use update.ignoreDeps instead. pnpm v12.28.0 warns when it is set.
+
 #### Initializer <a name="Initializer" id="projen.javascript.PnpmWorkspaceYamlSchemaUpdateConfig.Initializer"></a>
 
 ```typescript
@@ -23669,6 +23721,7 @@ const pnpmWorkspaceYamlSchemaVersioning: javascript.PnpmWorkspaceYamlSchemaVersi
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaVersioning.property.includePrivatePackages">includePrivatePackages</a></code> | <code>boolean</code> | When false, pnpm change leaves private packages out of the packages it offers, and naming one on the command line fails. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaVersioning.property.lanes">lanes</a></code> | <code>{[ key: string ]: string}</code> | Maps a workspace project to a release lane. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaVersioning.property.maxBump">maxBump</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaVersioningMaxBump">PnpmWorkspaceYamlSchemaVersioningMaxBump</a></code> | Caps the bump that a release from the current checkout may apply, after dependent propagation and fixed-group resolution. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaVersioning.property.publishedPrivatePackages">publishedPrivatePackages</a></code> | <code>string[]</code> | pnpm version -r treats the private packages in this list as published: it checks the registry for their first release and stores their changelog sections according to versioning.changelog.storage. Added in pnpm v12.28.0. |
 
 ---
 
@@ -23759,6 +23812,18 @@ public readonly maxBump: PnpmWorkspaceYamlSchemaVersioningMaxBump;
 - *Type:* <a href="#projen.javascript.PnpmWorkspaceYamlSchemaVersioningMaxBump">PnpmWorkspaceYamlSchemaVersioningMaxBump</a>
 
 Caps the bump that a release from the current checkout may apply, after dependent propagation and fixed-group resolution.
+
+---
+
+##### `publishedPrivatePackages`<sup>Optional</sup> <a name="publishedPrivatePackages" id="projen.javascript.PnpmWorkspaceYamlSchemaVersioning.property.publishedPrivatePackages"></a>
+
+```typescript
+public readonly publishedPrivatePackages: string[];
+```
+
+- *Type:* string[]
+
+pnpm version -r treats the private packages in this list as published: it checks the registry for their first release and stores their changelog sections according to versioning.changelog.storage. Added in pnpm v12.28.0.
 
 ---
 
@@ -29618,7 +29683,7 @@ load.
 
 ### PnpmWorkspaceYamlSchemaNodePackageMapType <a name="PnpmWorkspaceYamlSchemaNodePackageMapType" id="projen.javascript.PnpmWorkspaceYamlSchemaNodePackageMapType"></a>
 
-Controls how node_modules/.package-map.json is generated. standard - only declared dependencies are available through the package map. loose - also maps packages that are reachable through the installed node_modules layout, which can allow undeclared hoisted dependencies to resolve. Deprecated since pnpm v12.13.0: use nodePackageMap.type instead; nodePackageMap wins when both are set in the same place.
+Controls how node_modules/.package-map.json is generated. standard - only declared dependencies are available through the package map. loose - also maps packages that are reachable through the installed node_modules layout, which can allow undeclared hoisted dependencies to resolve. Deprecated since pnpm v12.13.0: use nodePackageMap.type instead; nodePackageMap wins when both are set in the same place. pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set.
 
 #### Members <a name="Members" id="Members"></a>
 
