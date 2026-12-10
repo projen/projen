@@ -419,7 +419,7 @@ exports[`package manager build job steps pnpm build job steps 1`] = `
   },
   {
     "name": "Setup Node.js",
-    "uses": "actions/setup-node@v7.1.0",
+    "uses": "actions/setup-node@v7.2.0",
     "with": {
       "cache": "pnpm",
       "package-manager-cache": true,
@@ -477,7 +477,7 @@ exports[`package manager build job steps yarn berry build job steps 1`] = `
   },
   {
     "name": "Setup Node.js",
-    "uses": "actions/setup-node@v7.1.0",
+    "uses": "actions/setup-node@v7.2.0",
     "with": {
       "cache": "yarn",
       "package-manager-cache": true,

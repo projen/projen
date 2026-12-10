@@ -30,11 +30,11 @@ export interface PnpmWorkspaceYamlSchema {
    * Define dependency version ranges as reusable constants,
    * for later reference in package.json files.
    * This (singular) field creates a catalog named default.
-   *
+   * The packages may also be nested under catalog.entries to configure cleanup and pnpm add behavior alongside them; without entries, a key named unused refers to a package.
    *
    * @schema PnpmWorkspaceYamlSchema#catalog
    */
-  readonly catalog?: { [key: string]: string };
+  readonly catalog?: any;
 
   /**
    * Define arbitrarily named catalogs
@@ -44,21 +44,21 @@ export interface PnpmWorkspaceYamlSchema {
   readonly catalogs?: { [key: string]: { [key: string]: string } };
 
   /**
-   * Controlling if and how dependencies are added to the default catalog
+   * Controlling if and how dependencies are added to the default catalog. When the catalog field uses the object form and sets catalog.mode, catalog.mode wins.
    *
    * @schema PnpmWorkspaceYamlSchema#catalogMode
    */
   readonly catalogMode?: PnpmWorkspaceYamlSchemaCatalogMode;
 
   /**
-   * When set to `true`, pnpm will remove unused catalog entries during installation.
+   * When set to `true`, pnpm will remove unused catalog entries during installation. Deprecated: pnpm 13 will not read this setting; use catalog.unused instead. pnpm v12.28.0 warns when it is set.
    *
    * @schema PnpmWorkspaceYamlSchema#cleanupUnusedCatalogs
    */
   readonly cleanupUnusedCatalogs?: boolean;
 
   /**
-   * When set to true, pnpm will remove unused catalog entries during installation. `cleanupUnusedCatalogs` is the deprecated spelling of this setting and continues to work; when both are set, `catalogPrune` wins.
+   * When set to true, pnpm will remove unused catalog entries during installation. `cleanupUnusedCatalogs` is the deprecated spelling of this setting and continues to work; when both are set, `catalogPrune` wins. When the catalog field uses the object form and sets catalog.unused, catalog.unused wins over this setting. Deprecated: pnpm 13 will not read this setting; use catalog.unused instead. pnpm v12.28.0 warns when it is set.
    *
    * @schema PnpmWorkspaceYamlSchema#catalogPrune
    */
@@ -79,7 +79,7 @@ export interface PnpmWorkspaceYamlSchema {
   readonly overrides?: any;
 
   /**
-   * When true, an install that resolves the whole dependency graph warns about every entry in overrides that matched no dependency. Only overrides declared in pnpm-workspace.yaml are checked; entries added by a config dependency or an updateConfig hook are not. Added in pnpm v12.23.0.
+   * When true, an install that resolves the whole dependency graph warns about every entry in overrides that matched no dependency. Only overrides declared in pnpm-workspace.yaml are checked; entries added by a config dependency or an updateConfig hook are not. Added in pnpm v12.23.0. Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
    *
    * @schema PnpmWorkspaceYamlSchema#warnUnusedOverrides
    */
@@ -93,6 +93,13 @@ export interface PnpmWorkspaceYamlSchema {
   readonly packageExtensions?: any;
 
   /**
+   * Describes the releases of a repository that a gh-release: tool is installed from. Use it when pnpm picks the wrong asset or command, or cannot pick one. Each key is the <owner>/<repository> of the specifier. pnpm ignores this setting in the global configuration file; set it in pnpm-workspace.yaml. Added in pnpm v12.27.0.
+   *
+   * @schema PnpmWorkspaceYamlSchema#ghReleaseTools
+   */
+  readonly ghReleaseTools?: { [key: string]: PnpmWorkspaceYamlSchemaGhReleaseTools };
+
+  /**
    * Per-workspace-project pnpm settings that replace project-specific .npmrc files.
    *
    * @schema PnpmWorkspaceYamlSchema#packageConfigs
@@ -100,6 +107,8 @@ export interface PnpmWorkspaceYamlSchema {
   readonly packageConfigs?: any;
 
   /**
+   * Rules for handling peer dependencies. Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
+   *
    * @schema PnpmWorkspaceYamlSchema#peerDependencyRules
    */
   readonly peerDependencyRules?: PnpmWorkspaceYamlSchemaPeerDependencyRules;
@@ -174,6 +183,8 @@ export interface PnpmWorkspaceYamlSchema {
   readonly update?: PnpmWorkspaceYamlSchemaUpdate;
 
   /**
+   * Deprecated: pnpm 13 will not read this setting; use update.ignoreDeps instead. pnpm v12.28.0 warns when it is set.
+   *
    * @schema PnpmWorkspaceYamlSchema#updateConfig
    */
   readonly updateConfig?: PnpmWorkspaceYamlSchemaUpdateConfig;
@@ -191,6 +202,8 @@ export interface PnpmWorkspaceYamlSchema {
   readonly audit?: PnpmWorkspaceYamlSchemaAudit;
 
   /**
+   * Configures pnpm audit. Deprecated: pnpm 13 will not read this setting; use audit instead. pnpm v12.28.0 warns when it is set.
+   *
    * @schema PnpmWorkspaceYamlSchema#auditConfig
    */
   readonly auditConfig?: PnpmWorkspaceYamlSchemaAuditConfig;
@@ -203,14 +216,14 @@ export interface PnpmWorkspaceYamlSchema {
   readonly requiredScripts?: string[];
 
   /**
-   * Specifies architectures for which you'd like to install optional dependencies, even if they don't match the architecture of the system running the install. Either a mapping of os, cpu, and libc lists, or a list of exact platform tags to prepare.
+   * Specifies architectures for which you'd like to install optional dependencies, even if they don't match the architecture of the system running the install. Either a mapping of os, cpu, and libc lists, or a list of exact platform tags to prepare. Since pnpm v12.26.0, the object form also accepts resolve, fetch, and required lists of platform tags, for a lockfile that covers more platforms than each machine downloads.
    *
    * @schema PnpmWorkspaceYamlSchema#supportedArchitectures
    */
   readonly supportedArchitectures?: any;
 
   /**
-   * A list of optional dependencies that the install should be skipped.
+   * A list of optional dependencies that the install should be skipped. Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
    *
    * @schema PnpmWorkspaceYamlSchema#ignoredOptionalDependencies
    */
@@ -278,14 +291,14 @@ export interface PnpmWorkspaceYamlSchema {
   readonly nodeLinker?: any;
 
   /**
-   * When true, pnpm injects the generated node_modules/.package-map.json into pnpm-managed Node.js script environments by adding Node's --experimental-package-map option to NODE_OPTIONS. see https://pnpm.io/settings/node-modules#nodeexperimentalpackagemap. Deprecated since pnpm v12.13.0: use nodePackageMap.mode instead. true is the same as mode: load and false the same as mode: off; nodePackageMap wins when both are set in the same place.
+   * When true, pnpm injects the generated node_modules/.package-map.json into pnpm-managed Node.js script environments by adding Node's --experimental-package-map option to NODE_OPTIONS. see https://pnpm.io/settings/node-modules#nodeexperimentalpackagemap. Deprecated since pnpm v12.13.0: use nodePackageMap.mode instead. true is the same as mode: load and false the same as mode: off; nodePackageMap wins when both are set in the same place. pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set.
    *
    * @schema PnpmWorkspaceYamlSchema#nodeExperimentalPackageMap
    */
   readonly nodeExperimentalPackageMap?: boolean;
 
   /**
-   * Controls how node_modules/.package-map.json is generated. standard - only declared dependencies are available through the package map. loose - also maps packages that are reachable through the installed node_modules layout, which can allow undeclared hoisted dependencies to resolve. Deprecated since pnpm v12.13.0: use nodePackageMap.type instead; nodePackageMap wins when both are set in the same place.
+   * Controls how node_modules/.package-map.json is generated. standard - only declared dependencies are available through the package map. loose - also maps packages that are reachable through the installed node_modules layout, which can allow undeclared hoisted dependencies to resolve. Deprecated since pnpm v12.13.0: use nodePackageMap.type instead; nodePackageMap wins when both are set in the same place. pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set.
    *
    * @schema PnpmWorkspaceYamlSchema#nodePackageMapType
    */
@@ -404,7 +417,7 @@ export interface PnpmWorkspaceYamlSchema {
   readonly strictStorePkgContentCheck?: boolean;
 
   /**
-   * When enabled, node_modules contains only symlinks to a central virtual store, rather than to node_modules/.pnpm.
+   * When enabled, node_modules contains only symlinks to a central virtual store, rather than to node_modules/.pnpm. Deprecated: pnpm 13 will not read this setting; use virtualStoreType: global instead. pnpm v12.28.0 warns when it is set.
    *
    * @schema PnpmWorkspaceYamlSchema#enableGlobalVirtualStore
    */
@@ -635,7 +648,7 @@ export interface PnpmWorkspaceYamlSchema {
   readonly autoInstallPeersFromHighestMatch?: boolean;
 
   /**
-   * When this setting is set to true, packages with peer dependencies will be deduplicated after peers resolution.
+   * When this setting is set to true, packages with peer dependencies will be deduplicated after peers resolution. Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
    *
    * @schema PnpmWorkspaceYamlSchema#dedupePeerDependents
    */
@@ -778,7 +791,7 @@ export interface PnpmWorkspaceYamlSchema {
   readonly sideEffectsCache?: any;
 
   /**
-   * Only use the side effects cache if present, do not create it for new packages. The older spelling of sideEffectsCache: { read: true, write: false }.
+   * Only use the side effects cache if present, do not create it for new packages. The older spelling of sideEffectsCache: { read: true, write: false }. Deprecated: pnpm 13 will not read this setting; use sideEffectsCache.read and sideEffectsCache.write instead. pnpm v12.28.0 warns when it is set.
    *
    * @schema PnpmWorkspaceYamlSchema#sideEffectsCacheReadonly
    */
@@ -1086,7 +1099,7 @@ export interface PnpmWorkspaceYamlSchema {
   readonly resolutionMode?: PnpmWorkspaceYamlSchemaResolutionMode;
 
   /**
-   * Set this to true if the registry that you are using returns the "time" field in the abbreviated metadata.
+   * Set this to true if the registry that you are using returns the "time" field in the abbreviated metadata. Deprecated: pnpm 13 will not read this setting; declare the registry in registries with supportsTimeField instead. pnpm v12.28.0 warns when it is set.
    *
    * @schema PnpmWorkspaceYamlSchema#registrySupportsTimeField
    */
@@ -1247,7 +1260,7 @@ export interface PnpmWorkspaceYamlSchema {
   readonly minimumReleaseAge?: number;
 
   /**
-   * If you set `minimumReleaseAge` but need certain dependencies to always install the newest version immediately, you can list them under `minimumReleaseAgeExclude`. The exclusion works by `package name` and applies to all versions of that package.
+   * If you set `minimumReleaseAge` but need certain dependencies to always install the newest version immediately, you can list them under `minimumReleaseAgeExclude`. A bare name or name pattern (@myorg/*) applies to all versions of the package. Versioned entries (name@1.2.3, or a disjunction name@4.47.0 || 5.102.1) exempt specific versions, and since pnpm v12.26.0 a scoped name pattern with an exact version (@myorg/tool-*@1.2.3) exempts matching packages only at that version.
    *
    * @schema PnpmWorkspaceYamlSchema#minimumReleaseAgeExclude
    */
@@ -1290,7 +1303,7 @@ export interface PnpmWorkspaceYamlSchema {
   readonly trustPolicy?: PnpmWorkspaceYamlSchemaTrustPolicy;
 
   /**
-   * You can now list one or more specific packages or versions that pnpm should allow to install, even if those packages don't satisfy the trust policy requirement.
+   * You can now list one or more specific packages or versions that pnpm should allow to install, even if those packages don't satisfy the trust policy requirement. Versioned name patterns follow the same rules as minimumReleaseAgeExclude; since pnpm v12.26.0 a scoped name pattern with an exact version (@myorg/tool-*@1.2.3) exempts matching packages only at that version.
    *
    * @schema PnpmWorkspaceYamlSchema#trustPolicyExclude
    */
@@ -1325,14 +1338,14 @@ export interface PnpmWorkspaceYamlSchema {
   readonly trustPolicyIgnoreAfter?: number;
 
   /**
-   * Controls the level of issues reported by `pnpm audit`. When set to 'low', all vulnerabilities are reported. When set to 'moderate', 'high', or 'critical', only vulnerabilities with that severity or higher are reported.
+   * Controls the level of issues reported by `pnpm audit`. When set to 'low', all vulnerabilities are reported. When set to 'moderate', 'high', or 'critical', only vulnerabilities with that severity or higher are reported. Deprecated: pnpm 13 will not read this setting; use audit.level instead. pnpm v12.28.0 warns when it is set.
    *
    * @schema PnpmWorkspaceYamlSchema#auditLevel
    */
   readonly auditLevel?: PnpmWorkspaceYamlSchemaAuditLevel;
 
   /**
-   * When enabled, peer dependency suffixes use version-only identifiers (`name@version`) instead of full dep paths, eliminating nested suffixes like `(foo@1.0.0(bar@2.0.0))`. This dramatically reduces the number of package instances in projects with many recursive peer dependencies.
+   * When enabled, peer dependency suffixes use version-only identifiers (`name@version`) instead of full dep paths, eliminating nested suffixes like `(foo@1.0.0(bar@2.0.0))`. This dramatically reduces the number of package instances in projects with many recursive peer dependencies. Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
    *
    * @schema PnpmWorkspaceYamlSchema#dedupePeers
    */
@@ -1361,7 +1374,7 @@ export interface PnpmWorkspaceYamlSchema {
   readonly registries?: any;
 
   /**
-   * Defines named registry aliases that can be used as a prefix when installing packages, e.g. `pnpm add work:@corp/lib@^2.0.0` resolves `@corp/lib@^2.0.0` against the configured URL. Built-in aliases `gh:` (https://npm.pkg.github.com/) and `npmjs:` (https://registry.npmjs.org/) work without any configuration and can be overridden. An alias must start with a letter and contain only letters, digits, `.`, `_`, and `-`. Added in pnpm 11.1.0.
+   * Defines named registry aliases that can be used as a prefix when installing packages, e.g. `pnpm add work:@corp/lib@^2.0.0` resolves `@corp/lib@^2.0.0` against the configured URL. Built-in aliases `gh:` (https://npm.pkg.github.com/) and `npmjs:` (https://registry.npmjs.org/) work without any configuration and can be overridden. An alias must start with a letter and contain only letters, digits, `.`, `_`, and `-`. Added in pnpm 11.1.0. Deprecated: pnpm 13 will not read this setting; declare the registry in registries with a prefix instead. pnpm v12.28.0 warns when it is set.
    *
    * @schema PnpmWorkspaceYamlSchema#namedRegistries
    */
@@ -1442,7 +1455,7 @@ export function toJson_PnpmWorkspaceYamlSchema(obj: PnpmWorkspaceYamlSchema | un
     'packages': obj.packages?.map(y => y),
     'include': ((obj.include) === undefined) ? undefined : (Object.entries(obj.include).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1]?.map(y => y) }), {})),
     'bootConfig': toJson_PnpmWorkspaceYamlSchemaBootConfig(obj.bootConfig),
-    'catalog': ((obj.catalog) === undefined) ? undefined : (Object.entries(obj.catalog).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {})),
+    'catalog': obj.catalog,
     'catalogs': ((obj.catalogs) === undefined) ? undefined : (Object.entries(obj.catalogs).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: ((i[1]) === undefined) ? undefined : (Object.entries(i[1]).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {})) }), {})),
     'catalogMode': obj.catalogMode,
     'cleanupUnusedCatalogs': obj.cleanupUnusedCatalogs,
@@ -1451,6 +1464,7 @@ export function toJson_PnpmWorkspaceYamlSchema(obj: PnpmWorkspaceYamlSchema | un
     'overrides': obj.overrides,
     'warnUnusedOverrides': obj.warnUnusedOverrides,
     'packageExtensions': obj.packageExtensions,
+    'ghReleaseTools': ((obj.ghReleaseTools) === undefined) ? undefined : (Object.entries(obj.ghReleaseTools).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: toJson_PnpmWorkspaceYamlSchemaGhReleaseTools(i[1]) }), {})),
     'packageConfigs': obj.packageConfigs,
     'peerDependencyRules': toJson_PnpmWorkspaceYamlSchemaPeerDependencyRules(obj.peerDependencyRules),
     'neverBuiltDependencies': obj.neverBuiltDependencies?.map(y => y),
@@ -1703,7 +1717,7 @@ export function toJson_PnpmWorkspaceYamlSchemaBootConfig(obj: PnpmWorkspaceYamlS
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * Controlling if and how dependencies are added to the default catalog
+ * Controlling if and how dependencies are added to the default catalog. When the catalog field uses the object form and sets catalog.mode, catalog.mode wins.
  *
  * @schema PnpmWorkspaceYamlSchemaCatalogMode
  */
@@ -1717,6 +1731,99 @@ export enum PnpmWorkspaceYamlSchemaCatalogMode {
 }
 
 /**
+ * @schema PnpmWorkspaceYamlSchemaGhReleaseTools
+ */
+export interface PnpmWorkspaceYamlSchemaGhReleaseTools {
+  /**
+   * The template of the asset's file name. Without it, pnpm picks the asset by its name.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseTools#asset
+   */
+  readonly asset?: string;
+
+  /**
+   * The archive format. Without it, the asset's extension gives the format. When several assets fit a platform, pnpm takes the one in this format.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseTools#format
+   */
+  readonly format?: PnpmWorkspaceYamlSchemaGhReleaseToolsFormat;
+
+  /**
+   * false keeps asset as written. Otherwise, when format is set, pnpm appends it to an asset name that has no archive extension.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseTools#append_ext
+   */
+  readonly appendExt?: boolean;
+
+  /**
+   * false keeps the names of a Windows asset and its programs as written. Otherwise pnpm appends .exe to one that has no extension.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseTools#complete_windows_ext
+   */
+  readonly completeWindowsExt?: boolean;
+
+  /**
+   * The tool's commands. Each has a name, and a src template when its program is not at the top of the archive under that name. Without files, the command is the dependency's alias, and pnpm downloads each archive to find its program.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseTools#files
+   */
+  readonly files?: PnpmWorkspaceYamlSchemaGhReleaseToolsFiles[];
+
+  /**
+   * What {{.OS}} and {{.Arch}} render in place of linux, darwin, windows, amd64, and arm64.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseTools#replacements
+   */
+  readonly replacements?: { [key: string]: string };
+
+  /**
+   * The other fields for single platforms. An item applies to the platforms its goos and goarch name. The first item that applies is used.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseTools#overrides
+   */
+  readonly overrides?: PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides[];
+
+  /**
+   * The platforms the tool is installed on: operating systems, architectures, <system>/<architecture> pairs, or all.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseTools#supported_envs
+   */
+  readonly supportedEnvs?: string[];
+
+  /**
+   * What a release tag has before its version, such as widget- for widget-1.2.3. pnpm skips the tags without it.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseTools#version_prefix
+   */
+  readonly versionPrefix?: string;
+}
+
+/**
+ * Converts an object of type 'PnpmWorkspaceYamlSchemaGhReleaseTools' to JSON representation.
+ * @internal
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_PnpmWorkspaceYamlSchemaGhReleaseTools(obj: PnpmWorkspaceYamlSchemaGhReleaseTools | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'asset': obj.asset,
+    'format': obj.format,
+    'append_ext': obj.appendExt,
+    'complete_windows_ext': obj.completeWindowsExt,
+    'files': obj.files?.map(y => toJson_PnpmWorkspaceYamlSchemaGhReleaseToolsFiles(y)),
+    'replacements': ((obj.replacements) === undefined) ? undefined : (Object.entries(obj.replacements).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {})),
+    'overrides': obj.overrides?.map(y => toJson_PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides(y)),
+    'supported_envs': obj.supportedEnvs?.map(y => y),
+    'version_prefix': obj.versionPrefix,
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * Rules for handling peer dependencies. Deprecated: pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set and names what to use instead.
+ *
  * @schema PnpmWorkspaceYamlSchemaPeerDependencyRules
  */
 export interface PnpmWorkspaceYamlSchemaPeerDependencyRules {
@@ -1811,6 +1918,8 @@ export function toJson_PnpmWorkspaceYamlSchemaUpdate(obj: PnpmWorkspaceYamlSchem
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
+ * Deprecated: pnpm 13 will not read this setting; use update.ignoreDeps instead. pnpm v12.28.0 warns when it is set.
+ *
  * @schema PnpmWorkspaceYamlSchemaUpdateConfig
  */
 export interface PnpmWorkspaceYamlSchemaUpdateConfig {
@@ -1881,6 +1990,8 @@ export function toJson_PnpmWorkspaceYamlSchemaAudit(obj: PnpmWorkspaceYamlSchema
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
+ * Configures pnpm audit. Deprecated: pnpm 13 will not read this setting; use audit instead. pnpm v12.28.0 warns when it is set.
+ *
  * @schema PnpmWorkspaceYamlSchemaAuditConfig
  */
 export interface PnpmWorkspaceYamlSchemaAuditConfig {
@@ -1943,7 +2054,7 @@ export function toJson_PnpmWorkspaceYamlSchemaExecutionEnv(obj: PnpmWorkspaceYam
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * Controls how node_modules/.package-map.json is generated. standard - only declared dependencies are available through the package map. loose - also maps packages that are reachable through the installed node_modules layout, which can allow undeclared hoisted dependencies to resolve. Deprecated since pnpm v12.13.0: use nodePackageMap.type instead; nodePackageMap wins when both are set in the same place.
+ * Controls how node_modules/.package-map.json is generated. standard - only declared dependencies are available through the package map. loose - also maps packages that are reachable through the installed node_modules layout, which can allow undeclared hoisted dependencies to resolve. Deprecated since pnpm v12.13.0: use nodePackageMap.type instead; nodePackageMap wins when both are set in the same place. pnpm 13 will not read this setting; pnpm v12.28.0 warns when it is set.
  *
  * @schema PnpmWorkspaceYamlSchemaNodePackageMapType
  */
@@ -2410,6 +2521,13 @@ export interface PnpmWorkspaceYamlSchemaVersioning {
   readonly includePrivatePackages?: boolean;
 
   /**
+   * pnpm version -r treats the private packages in this list as published: it checks the registry for their first release and stores their changelog sections according to versioning.changelog.storage. Added in pnpm v12.28.0.
+   *
+   * @schema PnpmWorkspaceYamlSchemaVersioning#publishedPrivatePackages
+   */
+  readonly publishedPrivatePackages?: string[];
+
+  /**
    * Caps the bump that a release from the current checkout may apply, after dependent propagation and fixed-group resolution.
    *
    * @schema PnpmWorkspaceYamlSchemaVersioning#maxBump
@@ -2449,6 +2567,7 @@ export function toJson_PnpmWorkspaceYamlSchemaVersioning(obj: PnpmWorkspaceYamlS
     'fixed': obj.fixed?.map(y => y?.map(y => y)),
     'ignore': obj.ignore?.map(y => y),
     'includePrivatePackages': obj.includePrivatePackages,
+    'publishedPrivatePackages': obj.publishedPrivatePackages?.map(y => y),
     'maxBump': obj.maxBump,
     'lanes': ((obj.lanes) === undefined) ? undefined : (Object.entries(obj.lanes).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {})),
     'epics': obj.epics?.map(y => toJson_PnpmWorkspaceYamlSchemaVersioningEpics(y)),
@@ -2575,6 +2694,142 @@ export enum PnpmWorkspaceYamlSchemaBootConfigTrustPolicy {
 }
 
 /**
+ * The archive format. Without it, the asset's extension gives the format. When several assets fit a platform, pnpm takes the one in this format.
+ *
+ * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsFormat
+ */
+export enum PnpmWorkspaceYamlSchemaGhReleaseToolsFormat {
+  /** tar.gz */
+  TAR_PERIOD_GZ = "tar.gz",
+  /** tar.xz */
+  TAR_PERIOD_XZ = "tar.xz",
+  /** zip */
+  ZIP = "zip",
+  /** gz */
+  GZ = "gz",
+  /** raw */
+  RAW = "raw",
+}
+
+/**
+ * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsFiles
+ */
+export interface PnpmWorkspaceYamlSchemaGhReleaseToolsFiles {
+  /**
+   * The command's name.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsFiles#name
+   */
+  readonly name: string;
+
+  /**
+   * The template of the program's path inside the archive.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsFiles#src
+   */
+  readonly src?: string;
+}
+
+/**
+ * Converts an object of type 'PnpmWorkspaceYamlSchemaGhReleaseToolsFiles' to JSON representation.
+ * @internal
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_PnpmWorkspaceYamlSchemaGhReleaseToolsFiles(obj: PnpmWorkspaceYamlSchemaGhReleaseToolsFiles | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'name': obj.name,
+    'src': obj.src,
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides
+ */
+export interface PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides {
+  /**
+   * The operating system the override applies to.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides#goos
+   */
+  readonly goos?: PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos;
+
+  /**
+   * The architecture the override applies to.
+   *
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides#goarch
+   */
+  readonly goarch?: PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch;
+
+  /**
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides#asset
+   */
+  readonly asset?: string;
+
+  /**
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides#format
+   */
+  readonly format?: PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat;
+
+  /**
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides#append_ext
+   */
+  readonly appendExt?: boolean;
+
+  /**
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides#complete_windows_ext
+   */
+  readonly completeWindowsExt?: boolean;
+
+  /**
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides#files
+   */
+  readonly files?: PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles[];
+
+  /**
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides#replacements
+   */
+  readonly replacements?: { [key: string]: string };
+
+  /**
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides#supported_envs
+   */
+  readonly supportedEnvs?: string[];
+
+  /**
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides#version_prefix
+   */
+  readonly versionPrefix?: string;
+}
+
+/**
+ * Converts an object of type 'PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides' to JSON representation.
+ * @internal
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides(obj: PnpmWorkspaceYamlSchemaGhReleaseToolsOverrides | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'goos': obj.goos,
+    'goarch': obj.goarch,
+    'asset': obj.asset,
+    'format': obj.format,
+    'append_ext': obj.appendExt,
+    'complete_windows_ext': obj.completeWindowsExt,
+    'files': obj.files?.map(y => toJson_PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles(y)),
+    'replacements': ((obj.replacements) === undefined) ? undefined : (Object.entries(obj.replacements).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {})),
+    'supported_envs': obj.supportedEnvs?.map(y => y),
+    'version_prefix': obj.versionPrefix,
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
  * off - pnpm writes no package map, and an install removes a map that an earlier install left. write-only - pnpm writes the package map for other tools to read; Node.js does not load it. load - pnpm also adds Node's --experimental-package-map option to NODE_OPTIONS in pnpm-managed Node.js script environments.
  *
  * @schema PnpmWorkspaceYamlSchemaNodePackageMapMode
@@ -2660,6 +2915,79 @@ export function toJson_PnpmWorkspaceYamlSchemaVersioningChangelog(obj: PnpmWorks
   if (obj === undefined) { return undefined; }
   const result = {
     'storage': obj.storage,
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * The operating system the override applies to.
+ *
+ * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos
+ */
+export enum PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoos {
+  /** linux */
+  LINUX = "linux",
+  /** darwin */
+  DARWIN = "darwin",
+  /** windows */
+  WINDOWS = "windows",
+}
+
+/**
+ * The architecture the override applies to.
+ *
+ * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch
+ */
+export enum PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesGoarch {
+  /** amd64 */
+  AMD64 = "amd64",
+  /** arm64 */
+  ARM64 = "arm64",
+}
+
+/**
+ * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat
+ */
+export enum PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFormat {
+  /** tar.gz */
+  TAR_PERIOD_GZ = "tar.gz",
+  /** tar.xz */
+  TAR_PERIOD_XZ = "tar.xz",
+  /** zip */
+  ZIP = "zip",
+  /** gz */
+  GZ = "gz",
+  /** raw */
+  RAW = "raw",
+}
+
+/**
+ * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles
+ */
+export interface PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles {
+  /**
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles#name
+   */
+  readonly name: string;
+
+  /**
+   * @schema PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles#src
+   */
+  readonly src?: string;
+}
+
+/**
+ * Converts an object of type 'PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles' to JSON representation.
+ * @internal
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles(obj: PnpmWorkspaceYamlSchemaGhReleaseToolsOverridesFiles | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'name': obj.name,
+    'src': obj.src,
   };
   // filter undefined values
   return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});

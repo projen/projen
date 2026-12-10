@@ -207,3 +207,20 @@ describe("annotateGenerated", () => {
     expect(lines).toContain("/some/windows/like/path linguist-generated");
   });
 });
+
+test("the * line comes first, so a pattern that sorts before it can override it", () => {
+  // GIVEN
+  const project = new TestProject();
+
+  // WHEN
+  project.gitattributes.addLfsPattern("_assets/**");
+  project.gitattributes.addAttributes(".devcontainer/*.cmd", "eol=crlf");
+
+  // THEN
+  const lines = synthSnapshot(project)
+    [".gitattributes"].split("\n")
+    .filter((line: string) => line && !line.startsWith("#"));
+  expect(lines[0]).toEqual("* text=auto eol=lf");
+  expect(lines).toContain("_assets/** filter=lfs diff=lfs merge=lfs -text");
+  expect(lines).toContain(".devcontainer/*.cmd eol=crlf");
+});

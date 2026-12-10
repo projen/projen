@@ -1,4 +1,5 @@
-import { NodePackageManager } from "../../src/javascript";
+import { PROJEN_MARKER } from "../../src/common";
+import { NodePackageManager, Projenrc } from "../../src/javascript";
 import type { ReactProjectOptions } from "../../src/web";
 import { ReactProject } from "../../src/web";
 import { execProjenCLI, synthSnapshot } from "../util";
@@ -19,7 +20,40 @@ test("rewire creates config-overrides.js", () => {
     },
   });
   const snapshot = synthSnapshot(p)[".projen/react-config-overrides.js"];
+  expect(snapshot.startsWith(`// ${PROJEN_MARKER}`)).toBe(true);
   expect(snapshot).toMatchSnapshot();
+});
+
+test("rewire marker uses the projenrc registered after project construction", () => {
+  const p = new TestReactProject({
+    projenrcJs: false,
+    projenCommand: "node ./projen.js",
+    rewire: { "module.prop1": false },
+  });
+  new Projenrc(p, { filename: "project.js" });
+
+  const overrides = synthSnapshot(p)[".projen/react-config-overrides.js"];
+  expect(overrides.split("\n")[0]).toBe(
+    `// ${PROJEN_MARKER}. To modify, edit project.js and run "node ./projen.js".`,
+  );
+});
+
+test("rewire omits the config-overrides.js marker when ejecting", () => {
+  const previous = process.env.PROJEN_EJECTING;
+  try {
+    process.env.PROJEN_EJECTING = "true";
+    const p = new TestReactProject({ rewire: { "module.prop1": false } });
+    const overrides = synthSnapshot(p)[".projen/react-config-overrides.js"];
+    expect(overrides.startsWith("/**")).toBe(true);
+    expect(overrides).not.toContain(PROJEN_MARKER);
+    expect(overrides).not.toContain("// undefined");
+  } finally {
+    if (previous === undefined) {
+      delete process.env.PROJEN_EJECTING;
+    } else {
+      process.env.PROJEN_EJECTING = previous;
+    }
+  }
 });
 
 test("rewire replaces react-scripts", () => {

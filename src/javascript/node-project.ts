@@ -844,7 +844,7 @@ export class NodeProject extends GitHubProject {
       this.autoMerge = new AutoMerge(this.github, options.autoMergeOptions);
       this.autoMerge.addConditionsLater({
         render: () =>
-          this.buildWorkflow?.buildJobIds.map((id) => `status-success=${id}`) ??
+          this.buildWorkflow?.buildJobIds.map((id) => `check-success=${id}`) ??
           [],
       });
     }

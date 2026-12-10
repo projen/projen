@@ -9,7 +9,7 @@ queue_rules:
     queue_conditions:
       - "#approved-reviews-by>=1"
       - -label~=(do-not-merge)
-      - status-success=build
+      - check-success=build
     merge_method: squash
     commit_message_format:
       title: pr-title
@@ -22,7 +22,7 @@ pull_request_rules:
     conditions:
       - "#approved-reviews-by>=1"
       - -label~=(do-not-merge)
-      - status-success=build
+      - check-success=build
 merge_queue:
   max_parallel_checks: 1
 "
@@ -37,7 +37,7 @@ queue_rules:
     queue_conditions:
       - "#approved-reviews-by>=3"
       - -label~=(do-not-merge|missing-tests)
-      - status-success=build
+      - check-success=build
     merge_method: squash
     commit_message_format:
       title: pr-title
@@ -50,7 +50,7 @@ pull_request_rules:
     conditions:
       - "#approved-reviews-by>=3"
       - -label~=(do-not-merge|missing-tests)
-      - status-success=build
+      - check-success=build
 merge_queue:
   max_parallel_checks: 1
 "

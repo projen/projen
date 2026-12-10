@@ -17,10 +17,10 @@ import {
   Transform,
   TypescriptConfig,
 } from "../javascript";
+import { JavaScriptFile } from "../javascript/private/javascript-file";
 import { hasDependencyVersion } from "../javascript/util";
 import { SampleDir } from "../sample-file";
 import type { Task } from "../task";
-import { TextFile } from "../textfile";
 import type { ProjenrcOptions as ProjenrcTsOptions } from "../typescript";
 import {
   Projenrc as ProjenrcTs,
@@ -820,14 +820,11 @@ export class TypeScriptProject extends NodeProject {
       return path.join(dir, filename);
     };
 
-    const resolver = new TextFile(
+    const resolver = new JavaScriptFile(
       this,
       path.posix.join(PROJEN_DIR, "jest-snapshot-resolver.js"),
       { marker: true },
     );
-    if (!resolver.marker) {
-      resolver.addLine(`// ${resolver.marker}`);
-    }
     resolver.addLine('const path = require("path");');
     resolver.addLine(`const libtest = "${libtest}";`);
     resolver.addLine(`const srctest= "${srctest}";`);

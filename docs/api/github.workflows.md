@@ -1611,7 +1611,7 @@ const jobCallingReusableWorkflow: github.workflows.JobCallingReusableWorkflow = 
 | <code><a href="#projen.github.workflows.JobCallingReusableWorkflow.property.strategy">strategy</a></code> | <code>projen.github.workflows.JobStrategy</code> | A strategy creates a build matrix for your jobs. |
 | <code><a href="#projen.github.workflows.JobCallingReusableWorkflow.property.uses">uses</a></code> | <code>string</code> | The location and version of a reusable workflow file to run as a job. |
 | <code><a href="#projen.github.workflows.JobCallingReusableWorkflow.property.secrets">secrets</a></code> | <code>string \| {[ key: string ]: string}</code> | When a job is used to call a reusable workflow, you can use secrets to provide a map of secrets that are passed to the called workflow. |
-| <code><a href="#projen.github.workflows.JobCallingReusableWorkflow.property.with">with</a></code> | <code>{[ key: string ]: string \| number \| boolean}</code> | When a job is used to call a reusable workflow, you can use with to provide a map of inputs that are passed to the called workflow. |
+| <code><a href="#projen.github.workflows.JobCallingReusableWorkflow.property.with">with</a></code> | <code>{[ key: string ]: boolean \| number \| string}</code> | When a job is used to call a reusable workflow, you can use with to provide a map of inputs that are passed to the called workflow. |
 
 ---
 
@@ -1738,10 +1738,10 @@ Use the 'inherit' keyword to pass all the calling workflow's secrets to the call
 ##### `with`<sup>Optional</sup> <a name="with" id="projen.github.workflows.JobCallingReusableWorkflow.property.with"></a>
 
 ```typescript
-public readonly with: {[ key: string ]: string | number | boolean};
+public readonly with: {[ key: string ]: boolean | number | string};
 ```
 
-- *Type:* {[ key: string ]: string | number | boolean}
+- *Type:* {[ key: string ]: boolean | number | string}
 
 When a job is used to call a reusable workflow, you can use with to provide a map of inputs that are passed to the called workflow.
 
@@ -1797,19 +1797,19 @@ const jobMatrix: github.workflows.JobMatrix = { ... }
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| <code><a href="#projen.github.workflows.JobMatrix.property.domain">domain</a></code> | <code>{[ key: string ]: string \| string \| number \| boolean[]}</code> | Each option you define in the matrix has a key and value. |
-| <code><a href="#projen.github.workflows.JobMatrix.property.exclude">exclude</a></code> | <code>{[ key: string ]: string \| number \| boolean}[]</code> | You can remove a specific configurations defined in the build matrix using the exclude option. |
-| <code><a href="#projen.github.workflows.JobMatrix.property.include">include</a></code> | <code>{[ key: string ]: string \| number \| boolean}[]</code> | You can add additional configuration options to a build matrix job that already exists. |
+| <code><a href="#projen.github.workflows.JobMatrix.property.domain">domain</a></code> | <code>{[ key: string ]: string \| boolean \| number \| string[]}</code> | Each option you define in the matrix has a key and value. |
+| <code><a href="#projen.github.workflows.JobMatrix.property.exclude">exclude</a></code> | <code>{[ key: string ]: boolean \| number \| string}[]</code> | You can remove a specific configurations defined in the build matrix using the exclude option. |
+| <code><a href="#projen.github.workflows.JobMatrix.property.include">include</a></code> | <code>{[ key: string ]: boolean \| number \| string}[]</code> | You can add additional configuration options to a build matrix job that already exists. |
 
 ---
 
 ##### `domain`<sup>Optional</sup> <a name="domain" id="projen.github.workflows.JobMatrix.property.domain"></a>
 
 ```typescript
-public readonly domain: {[ key: string ]: string | (string | number | boolean)[]};
+public readonly domain: {[ key: string ]: string | (boolean | number | string)[]};
 ```
 
-- *Type:* {[ key: string ]: string | string | number | boolean[]}
+- *Type:* {[ key: string ]: string | boolean | number | string[]}
 
 Each option you define in the matrix has a key and value.
 
@@ -1825,10 +1825,10 @@ for each operating system.
 ##### `exclude`<sup>Optional</sup> <a name="exclude" id="projen.github.workflows.JobMatrix.property.exclude"></a>
 
 ```typescript
-public readonly exclude: ({[ key: string ]: string | number | boolean})[];
+public readonly exclude: ({[ key: string ]: boolean | number | string})[];
 ```
 
-- *Type:* {[ key: string ]: string | number | boolean}[]
+- *Type:* {[ key: string ]: boolean | number | string}[]
 
 You can remove a specific configurations defined in the build matrix using the exclude option.
 
@@ -1840,10 +1840,10 @@ build matrix.
 ##### `include`<sup>Optional</sup> <a name="include" id="projen.github.workflows.JobMatrix.property.include"></a>
 
 ```typescript
-public readonly include: ({[ key: string ]: string | number | boolean})[];
+public readonly include: ({[ key: string ]: boolean | number | string})[];
 ```
 
-- *Type:* {[ key: string ]: string | number | boolean}[]
+- *Type:* {[ key: string ]: boolean | number | string}[]
 
 You can add additional configuration options to a build matrix job that already exists.
 
@@ -4455,7 +4455,7 @@ const workflowCallInput: github.workflows.WorkflowCallInput = { ... }
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | <code><a href="#projen.github.workflows.WorkflowCallInput.property.type">type</a></code> | <code>string</code> | The data type of the input. |
-| <code><a href="#projen.github.workflows.WorkflowCallInput.property.default">default</a></code> | <code>string \| number \| boolean</code> | The default value for the input when it is not provided by the caller. |
+| <code><a href="#projen.github.workflows.WorkflowCallInput.property.default">default</a></code> | <code>boolean \| number \| string</code> | The default value for the input when it is not provided by the caller. |
 | <code><a href="#projen.github.workflows.WorkflowCallInput.property.description">description</a></code> | <code>string</code> | A description of the input parameter. |
 | <code><a href="#projen.github.workflows.WorkflowCallInput.property.required">required</a></code> | <code>boolean</code> | Whether the input is required. |
 
@@ -4476,10 +4476,10 @@ The data type of the input.
 ##### `default`<sup>Optional</sup> <a name="default" id="projen.github.workflows.WorkflowCallInput.property.default"></a>
 
 ```typescript
-public readonly default: string | number | boolean;
+public readonly default: boolean | number | string;
 ```
 
-- *Type:* string | number | boolean
+- *Type:* boolean | number | string
 - *Default:* no default
 
 The default value for the input when it is not provided by the caller.

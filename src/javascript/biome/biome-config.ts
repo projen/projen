@@ -1160,8 +1160,7 @@ export interface TailwindConfiguration {
    * this file and in the files it imports with `@import`, so that the
    * Tailwind rules know your theme values, utilities, and variants.
    *
-   * To read the file, Biome scans your project when a Tailwind rule is
-   * enabled. Setting this option also turns on `css.parser.tailwindDirectives`,
+   * Setting this option also turns on `css.parser.tailwindDirectives`,
    * unless you set that option yourself.
    *
    * @schema TailwindConfiguration#stylesheet
@@ -2752,6 +2751,16 @@ export interface RuleDomains {
   readonly astro?: RuleDomainValue;
 
   /**
+   * @schema RuleDomains#biomePlugin
+   */
+  readonly biomePlugin?: RuleDomainValue;
+
+  /**
+   * @schema RuleDomains#convex
+   */
+  readonly convex?: RuleDomainValue;
+
+  /**
    * @schema RuleDomains#drizzle
    */
   readonly drizzle?: RuleDomainValue;
@@ -2836,6 +2845,8 @@ export function toJson_RuleDomains(obj: RuleDomains | undefined): Record<string,
   if (obj === undefined) { return undefined; }
   const result = {
     'astro': obj.astro,
+    'biomePlugin': obj.biomePlugin,
+    'convex': obj.convex,
     'drizzle': obj.drizzle,
     'next': obj.next,
     'playwright': obj.playwright,

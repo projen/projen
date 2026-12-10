@@ -2918,7 +2918,7 @@ Synthesizes files to the project output directory.
 ##### `addJob` <a name="addJob" id="projen.github.GithubWorkflow.addJob"></a>
 
 ```typescript
-public addJob(id: string, job: JobCallingReusableWorkflow | Job): void
+public addJob(id: string, job: Job | JobCallingReusableWorkflow): void
 ```
 
 Adds a single job to the workflow.
@@ -2933,7 +2933,7 @@ The job name (unique within the workflow).
 
 ###### `job`<sup>Required</sup> <a name="job" id="projen.github.GithubWorkflow.addJob.parameter.job"></a>
 
-- *Type:* <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a> | <a href="#projen.github.workflows.Job">Job</a>
+- *Type:* <a href="#projen.github.workflows.Job">Job</a> | <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a>
 
 The job specification.
 
@@ -2942,14 +2942,14 @@ The job specification.
 ##### `addJobs` <a name="addJobs" id="projen.github.GithubWorkflow.addJobs"></a>
 
 ```typescript
-public addJobs(jobs: {[ key: string ]: JobCallingReusableWorkflow | Job}): void
+public addJobs(jobs: {[ key: string ]: Job | JobCallingReusableWorkflow}): void
 ```
 
 Add jobs to the workflow.
 
 ###### `jobs`<sup>Required</sup> <a name="jobs" id="projen.github.GithubWorkflow.addJobs.parameter.jobs"></a>
 
-- *Type:* {[ key: string ]: <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a> | <a href="#projen.github.workflows.Job">Job</a>}
+- *Type:* {[ key: string ]: <a href="#projen.github.workflows.Job">Job</a> | <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a>}
 
 Jobs to add.
 
@@ -2984,7 +2984,7 @@ Must have an `id` set.
 ##### `getJob` <a name="getJob" id="projen.github.GithubWorkflow.getJob"></a>
 
 ```typescript
-public getJob(id: string): JobCallingReusableWorkflow | Job
+public getJob(id: string): Job | JobCallingReusableWorkflow
 ```
 
 Get a single job from the workflow.
@@ -3232,7 +3232,7 @@ Inherits the original step's ID.
 ##### `updateJob` <a name="updateJob" id="projen.github.GithubWorkflow.updateJob"></a>
 
 ```typescript
-public updateJob(id: string, job: JobCallingReusableWorkflow | Job): void
+public updateJob(id: string, job: Job | JobCallingReusableWorkflow): void
 ```
 
 Updates a single job to the workflow.
@@ -3247,21 +3247,21 @@ The job name (unique within the workflow).
 
 ###### `job`<sup>Required</sup> <a name="job" id="projen.github.GithubWorkflow.updateJob.parameter.job"></a>
 
-- *Type:* <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a> | <a href="#projen.github.workflows.Job">Job</a>
+- *Type:* <a href="#projen.github.workflows.Job">Job</a> | <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a>
 
 ---
 
 ##### `updateJobs` <a name="updateJobs" id="projen.github.GithubWorkflow.updateJobs"></a>
 
 ```typescript
-public updateJobs(jobs: {[ key: string ]: JobCallingReusableWorkflow | Job}): void
+public updateJobs(jobs: {[ key: string ]: Job | JobCallingReusableWorkflow}): void
 ```
 
 Updates jobs for this workflow Does a complete replace, it does not try to merge the jobs.
 
 ###### `jobs`<sup>Required</sup> <a name="jobs" id="projen.github.GithubWorkflow.updateJobs.parameter.jobs"></a>
 
-- *Type:* {[ key: string ]: <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a> | <a href="#projen.github.workflows.Job">Job</a>}
+- *Type:* {[ key: string ]: <a href="#projen.github.workflows.Job">Job</a> | <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a>}
 
 Jobs to update.
 
@@ -3330,7 +3330,7 @@ Test whether the given construct is a component.
 | --- | --- | --- |
 | <code><a href="#projen.github.GithubWorkflow.property.node">node</a></code> | <code>constructs.Node</code> | The tree node. |
 | <code><a href="#projen.github.GithubWorkflow.property.project">project</a></code> | <code>projen.Project</code> | *No description.* |
-| <code><a href="#projen.github.GithubWorkflow.property.jobs">jobs</a></code> | <code>{[ key: string ]: <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a> \| <a href="#projen.github.workflows.Job">Job</a>}</code> | All current jobs of the workflow. |
+| <code><a href="#projen.github.GithubWorkflow.property.jobs">jobs</a></code> | <code>{[ key: string ]: <a href="#projen.github.workflows.Job">Job</a> \| <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a>}</code> | All current jobs of the workflow. |
 | <code><a href="#projen.github.GithubWorkflow.property.name">name</a></code> | <code>string</code> | The name of the workflow. |
 | <code><a href="#projen.github.GithubWorkflow.property.projenCredentials">projenCredentials</a></code> | <code><a href="#projen.github.GithubCredentials">GithubCredentials</a></code> | GitHub API authentication method used by projen workflows. |
 | <code><a href="#projen.github.GithubWorkflow.property.concurrency">concurrency</a></code> | <code><a href="#projen.github.ConcurrencyOptions">ConcurrencyOptions</a></code> | The concurrency configuration of the workflow. |
@@ -3365,10 +3365,10 @@ public readonly project: Project;
 ##### `jobs`<sup>Required</sup> <a name="jobs" id="projen.github.GithubWorkflow.property.jobs"></a>
 
 ```typescript
-public readonly jobs: {[ key: string ]: JobCallingReusableWorkflow | Job};
+public readonly jobs: {[ key: string ]: Job | JobCallingReusableWorkflow};
 ```
 
-- *Type:* {[ key: string ]: <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a> | <a href="#projen.github.workflows.Job">Job</a>}
+- *Type:* {[ key: string ]: <a href="#projen.github.workflows.Job">Job</a> | <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a>}
 
 All current jobs of the workflow.
 
@@ -5490,7 +5490,7 @@ Synthesizes files to the project output directory.
 ##### `addJob` <a name="addJob" id="projen.github.TaskWorkflow.addJob"></a>
 
 ```typescript
-public addJob(id: string, job: JobCallingReusableWorkflow | Job): void
+public addJob(id: string, job: Job | JobCallingReusableWorkflow): void
 ```
 
 Adds a single job to the workflow.
@@ -5505,7 +5505,7 @@ The job name (unique within the workflow).
 
 ###### `job`<sup>Required</sup> <a name="job" id="projen.github.TaskWorkflow.addJob.parameter.job"></a>
 
-- *Type:* <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a> | <a href="#projen.github.workflows.Job">Job</a>
+- *Type:* <a href="#projen.github.workflows.Job">Job</a> | <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a>
 
 The job specification.
 
@@ -5514,14 +5514,14 @@ The job specification.
 ##### `addJobs` <a name="addJobs" id="projen.github.TaskWorkflow.addJobs"></a>
 
 ```typescript
-public addJobs(jobs: {[ key: string ]: JobCallingReusableWorkflow | Job}): void
+public addJobs(jobs: {[ key: string ]: Job | JobCallingReusableWorkflow}): void
 ```
 
 Add jobs to the workflow.
 
 ###### `jobs`<sup>Required</sup> <a name="jobs" id="projen.github.TaskWorkflow.addJobs.parameter.jobs"></a>
 
-- *Type:* {[ key: string ]: <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a> | <a href="#projen.github.workflows.Job">Job</a>}
+- *Type:* {[ key: string ]: <a href="#projen.github.workflows.Job">Job</a> | <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a>}
 
 Jobs to add.
 
@@ -5556,7 +5556,7 @@ Must have an `id` set.
 ##### `getJob` <a name="getJob" id="projen.github.TaskWorkflow.getJob"></a>
 
 ```typescript
-public getJob(id: string): JobCallingReusableWorkflow | Job
+public getJob(id: string): Job | JobCallingReusableWorkflow
 ```
 
 Get a single job from the workflow.
@@ -5804,7 +5804,7 @@ Inherits the original step's ID.
 ##### `updateJob` <a name="updateJob" id="projen.github.TaskWorkflow.updateJob"></a>
 
 ```typescript
-public updateJob(id: string, job: JobCallingReusableWorkflow | Job): void
+public updateJob(id: string, job: Job | JobCallingReusableWorkflow): void
 ```
 
 Updates a single job to the workflow.
@@ -5819,21 +5819,21 @@ The job name (unique within the workflow).
 
 ###### `job`<sup>Required</sup> <a name="job" id="projen.github.TaskWorkflow.updateJob.parameter.job"></a>
 
-- *Type:* <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a> | <a href="#projen.github.workflows.Job">Job</a>
+- *Type:* <a href="#projen.github.workflows.Job">Job</a> | <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a>
 
 ---
 
 ##### `updateJobs` <a name="updateJobs" id="projen.github.TaskWorkflow.updateJobs"></a>
 
 ```typescript
-public updateJobs(jobs: {[ key: string ]: JobCallingReusableWorkflow | Job}): void
+public updateJobs(jobs: {[ key: string ]: Job | JobCallingReusableWorkflow}): void
 ```
 
 Updates jobs for this workflow Does a complete replace, it does not try to merge the jobs.
 
 ###### `jobs`<sup>Required</sup> <a name="jobs" id="projen.github.TaskWorkflow.updateJobs.parameter.jobs"></a>
 
-- *Type:* {[ key: string ]: <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a> | <a href="#projen.github.workflows.Job">Job</a>}
+- *Type:* {[ key: string ]: <a href="#projen.github.workflows.Job">Job</a> | <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a>}
 
 Jobs to update.
 
@@ -5902,7 +5902,7 @@ Test whether the given construct is a component.
 | --- | --- | --- |
 | <code><a href="#projen.github.TaskWorkflow.property.node">node</a></code> | <code>constructs.Node</code> | The tree node. |
 | <code><a href="#projen.github.TaskWorkflow.property.project">project</a></code> | <code>projen.Project</code> | *No description.* |
-| <code><a href="#projen.github.TaskWorkflow.property.jobs">jobs</a></code> | <code>{[ key: string ]: <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a> \| <a href="#projen.github.workflows.Job">Job</a>}</code> | All current jobs of the workflow. |
+| <code><a href="#projen.github.TaskWorkflow.property.jobs">jobs</a></code> | <code>{[ key: string ]: <a href="#projen.github.workflows.Job">Job</a> \| <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a>}</code> | All current jobs of the workflow. |
 | <code><a href="#projen.github.TaskWorkflow.property.name">name</a></code> | <code>string</code> | The name of the workflow. |
 | <code><a href="#projen.github.TaskWorkflow.property.projenCredentials">projenCredentials</a></code> | <code><a href="#projen.github.GithubCredentials">GithubCredentials</a></code> | GitHub API authentication method used by projen workflows. |
 | <code><a href="#projen.github.TaskWorkflow.property.concurrency">concurrency</a></code> | <code><a href="#projen.github.ConcurrencyOptions">ConcurrencyOptions</a></code> | The concurrency configuration of the workflow. |
@@ -5939,10 +5939,10 @@ public readonly project: Project;
 ##### `jobs`<sup>Required</sup> <a name="jobs" id="projen.github.TaskWorkflow.property.jobs"></a>
 
 ```typescript
-public readonly jobs: {[ key: string ]: JobCallingReusableWorkflow | Job};
+public readonly jobs: {[ key: string ]: Job | JobCallingReusableWorkflow};
 ```
 
-- *Type:* {[ key: string ]: <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a> | <a href="#projen.github.workflows.Job">Job</a>}
+- *Type:* {[ key: string ]: <a href="#projen.github.workflows.Job">Job</a> | <a href="#projen.github.workflows.JobCallingReusableWorkflow">JobCallingReusableWorkflow</a>}
 
 All current jobs of the workflow.
 
@@ -13188,19 +13188,19 @@ reviewed action version.
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | <code><a href="#projen.github.ActionRefs.property.ACTIONS_CHECKOUT">ACTIONS_CHECKOUT</a></code> | <code>string</code> | actions/checkout at v7.0.1. |
-| <code><a href="#projen.github.ActionRefs.property.ACTIONS_CREATE_GITHUB_APP_TOKEN">ACTIONS_CREATE_GITHUB_APP_TOKEN</a></code> | <code>string</code> | actions/create-github-app-token at v3.3.0 (immutable). |
+| <code><a href="#projen.github.ActionRefs.property.ACTIONS_CREATE_GITHUB_APP_TOKEN">ACTIONS_CREATE_GITHUB_APP_TOKEN</a></code> | <code>string</code> | actions/create-github-app-token at v3.4.0 (immutable). |
 | <code><a href="#projen.github.ActionRefs.property.ACTIONS_DEPENDENCY_REVIEW_ACTION">ACTIONS_DEPENDENCY_REVIEW_ACTION</a></code> | <code>string</code> | actions/dependency-review-action at v5.0.1 (immutable). |
 | <code><a href="#projen.github.ActionRefs.property.ACTIONS_DOWNLOAD_ARTIFACT">ACTIONS_DOWNLOAD_ARTIFACT</a></code> | <code>string</code> | actions/download-artifact at v8.0.2. |
 | <code><a href="#projen.github.ActionRefs.property.ACTIONS_GITHUB_SCRIPT">ACTIONS_GITHUB_SCRIPT</a></code> | <code>string</code> | actions/github-script at v9.0.0. |
 | <code><a href="#projen.github.ActionRefs.property.ACTIONS_SETUP_DOTNET">ACTIONS_SETUP_DOTNET</a></code> | <code>string</code> | actions/setup-dotnet at v6.1.0 (immutable). |
 | <code><a href="#projen.github.ActionRefs.property.ACTIONS_SETUP_GO">ACTIONS_SETUP_GO</a></code> | <code>string</code> | actions/setup-go at v7.1.0 (immutable). |
 | <code><a href="#projen.github.ActionRefs.property.ACTIONS_SETUP_JAVA">ACTIONS_SETUP_JAVA</a></code> | <code>string</code> | actions/setup-java at v6.3.0 (immutable). |
-| <code><a href="#projen.github.ActionRefs.property.ACTIONS_SETUP_NODE">ACTIONS_SETUP_NODE</a></code> | <code>string</code> | actions/setup-node at v7.1.0 (immutable). |
+| <code><a href="#projen.github.ActionRefs.property.ACTIONS_SETUP_NODE">ACTIONS_SETUP_NODE</a></code> | <code>string</code> | actions/setup-node at v7.2.0 (immutable). |
 | <code><a href="#projen.github.ActionRefs.property.ACTIONS_SETUP_PYTHON">ACTIONS_SETUP_PYTHON</a></code> | <code>string</code> | actions/setup-python at v7.1.0 (immutable). |
 | <code><a href="#projen.github.ActionRefs.property.ACTIONS_STALE">ACTIONS_STALE</a></code> | <code>string</code> | actions/stale at v11.0.0 (immutable). |
 | <code><a href="#projen.github.ActionRefs.property.ACTIONS_UPLOAD_ARTIFACT">ACTIONS_UPLOAD_ARTIFACT</a></code> | <code>string</code> | actions/upload-artifact at v7.0.2. |
-| <code><a href="#projen.github.ActionRefs.property.AMANNN_ACTION_SEMANTIC_PULL_REQUEST">AMANNN_ACTION_SEMANTIC_PULL_REQUEST</a></code> | <code>string</code> | amannn/action-semantic-pull-request at v6.1.2 (immutable). |
-| <code><a href="#projen.github.ActionRefs.property.AWS_ACTIONS_CONFIGURE_AWS_CREDENTIALS">AWS_ACTIONS_CONFIGURE_AWS_CREDENTIALS</a></code> | <code>string</code> | aws-actions/configure-aws-credentials at v6.3.0 (immutable). |
+| <code><a href="#projen.github.ActionRefs.property.AMANNN_ACTION_SEMANTIC_PULL_REQUEST">AMANNN_ACTION_SEMANTIC_PULL_REQUEST</a></code> | <code>string</code> | amannn/action-semantic-pull-request at v6.1.4 (immutable). |
+| <code><a href="#projen.github.ActionRefs.property.AWS_ACTIONS_CONFIGURE_AWS_CREDENTIALS">AWS_ACTIONS_CONFIGURE_AWS_CREDENTIALS</a></code> | <code>string</code> | aws-actions/configure-aws-credentials at v6.3.2 (immutable). |
 | <code><a href="#projen.github.ActionRefs.property.CODECOV_CODECOV_ACTION">CODECOV_CODECOV_ACTION</a></code> | <code>string</code> | codecov/codecov-action at v7.1.1 (immutable). |
 | <code><a href="#projen.github.ActionRefs.property.OVEN_SH_SETUP_BUN">OVEN_SH_SETUP_BUN</a></code> | <code>string</code> | oven-sh/setup-bun at v2.2.0. |
 | <code><a href="#projen.github.ActionRefs.property.PETER_EVANS_CREATE_PULL_REQUEST">PETER_EVANS_CREATE_PULL_REQUEST</a></code> | <code>string</code> | peter-evans/create-pull-request at v8.1.3 (immutable). |
@@ -13229,7 +13229,7 @@ public readonly ACTIONS_CREATE_GITHUB_APP_TOKEN: string;
 
 - *Type:* string
 
-actions/create-github-app-token at v3.3.0 (immutable).
+actions/create-github-app-token at v3.4.0 (immutable).
 
 ---
 
@@ -13313,7 +13313,7 @@ public readonly ACTIONS_SETUP_NODE: string;
 
 - *Type:* string
 
-actions/setup-node at v7.1.0 (immutable).
+actions/setup-node at v7.2.0 (immutable).
 
 ---
 
@@ -13361,7 +13361,7 @@ public readonly AMANNN_ACTION_SEMANTIC_PULL_REQUEST: string;
 
 - *Type:* string
 
-amannn/action-semantic-pull-request at v6.1.2 (immutable).
+amannn/action-semantic-pull-request at v6.1.4 (immutable).
 
 ---
 
@@ -13373,7 +13373,7 @@ public readonly AWS_ACTIONS_CONFIGURE_AWS_CREDENTIALS: string;
 
 - *Type:* string
 
-aws-actions/configure-aws-credentials at v6.3.0 (immutable).
+aws-actions/configure-aws-credentials at v6.3.2 (immutable).
 
 ---
 

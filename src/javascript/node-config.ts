@@ -161,6 +161,13 @@ export interface NodeConfigSchemaNodeOptions {
   readonly allowChildProcess?: boolean;
 
   /**
+   * allow access to environment variables when any permissions are set
+   *
+   * @schema NodeConfigSchemaNodeOptions#allow-env
+   */
+  readonly allowEnv?: string[];
+
+  /**
    * allow use of FFI when any permissions are set
    *
    * @schema NodeConfigSchemaNodeOptions#allow-ffi
@@ -173,6 +180,13 @@ export interface NodeConfigSchemaNodeOptions {
    * @schema NodeConfigSchemaNodeOptions#allow-fs-read
    */
   readonly allowFsRead?: string[];
+
+  /**
+   * allow mounting a virtual file system when any permissions are set
+   *
+   * @schema NodeConfigSchemaNodeOptions#allow-fs-vfs
+   */
+  readonly allowFsVfs?: boolean;
 
   /**
    * allow permissions to write in the filesystem
@@ -362,6 +376,13 @@ export interface NodeConfigSchemaNodeOptions {
   readonly enableFips?: boolean;
 
   /**
+   * publish FIPS indicator results to the crypto.fips.indicator diagnostics channel
+   *
+   * @schema NodeConfigSchemaNodeOptions#enable-fips-indicator-events
+   */
+  readonly enableFipsIndicatorEvents?: boolean;
+
+  /**
    * Source Map V3 support for stack traces
    *
    * @schema NodeConfigSchemaNodeOptions#enable-source-maps
@@ -425,11 +446,25 @@ export interface NodeConfigSchemaNodeOptions {
   readonly experimentalImportMetaResolve?: boolean;
 
   /**
+   * experimental support for importing source as text with import attributes
+   *
+   * @schema NodeConfigSchemaNodeOptions#experimental-import-text
+   */
+  readonly experimentalImportText?: boolean;
+
+  /**
    * use the specified module as a custom loader
    *
    * @schema NodeConfigSchemaNodeOptions#experimental-loader
    */
   readonly experimentalLoader?: string[];
+
+  /**
+   * use the specified file for package map resolution
+   *
+   * @schema NodeConfigSchemaNodeOptions#experimental-package-map
+   */
+  readonly experimentalPackageMap?: string;
 
   /**
    * Print pending top-level await. If --require-module is true, evaluate asynchronous graphs loaded by `require()` but do not run the microtasks, in order to find and print top-level await in the graph
@@ -472,6 +507,20 @@ export interface NodeConfigSchemaNodeOptions {
   readonly experimentalStreamIter?: boolean;
 
   /**
+   * Type-stripping for TypeScript files under node_modules belonging to packages marked "private": true
+   *
+   * @schema NodeConfigSchemaNodeOptions#experimental-strip-private-modules
+   */
+  readonly experimentalStripPrivateModules?: boolean;
+
+  /**
+   * experimental node:vfs module
+   *
+   * @schema NodeConfigSchemaNodeOptions#experimental-vfs
+   */
+  readonly experimentalVfs?: boolean;
+
+  /**
    * experimental ES Module support in vm module
    *
    * @schema NodeConfigSchemaNodeOptions#experimental-vm-modules
@@ -479,11 +528,11 @@ export interface NodeConfigSchemaNodeOptions {
   readonly experimentalVmModules?: boolean;
 
   /**
-   * experimental WebSocket API
+   * experimental Web Worker API
    *
-   * @schema NodeConfigSchemaNodeOptions#experimental-websocket
+   * @schema NodeConfigSchemaNodeOptions#experimental-web-worker
    */
-  readonly experimentalWebsocket?: boolean;
+  readonly experimentalWebWorker?: boolean;
 
   /**
    * experimental Web Storage API
@@ -514,7 +563,7 @@ export interface NodeConfigSchemaNodeOptions {
   readonly forceContextAware?: boolean;
 
   /**
-   * force FIPS crypto (cannot be disabled)
+   * force FIPS crypto (optional mode: provider or strict)
    *
    * @schema NodeConfigSchemaNodeOptions#force-fips
    */
@@ -888,11 +937,25 @@ export interface NodeConfigSchemaNodeOptions {
   readonly testCoverageInclude?: string[];
 
   /**
+   * include source files that were never loaded in the coverage report
+   *
+   * @schema NodeConfigSchemaNodeOptions#test-coverage-include-all
+   */
+  readonly testCoverageIncludeAll?: boolean;
+
+  /**
    * the line coverage minimum threshold
    *
    * @schema NodeConfigSchemaNodeOptions#test-coverage-lines
    */
   readonly testCoverageLines?: number;
+
+  /**
+   * fail tests that use the 'only' option
+   *
+   * @schema NodeConfigSchemaNodeOptions#test-forbid-only
+   */
+  readonly testForbidOnly?: boolean;
 
   /**
    * specifies the path to the global setup file
@@ -1168,7 +1231,7 @@ export interface NodeConfigSchemaNodeOptions {
   readonly useEnvProxy?: boolean;
 
   /**
-   * This option is no longer supported and a no-op. Options are 'off' (default), 'on' (report a warning to stderr), or 'silent' (same as 'off').
+   * This option is no longer supported and a no-op. It still accepts these values for compatibility: 'off' (default), 'on' (report a warning to stderr), or 'silent' (same as 'off').
    *
    * @schema NodeConfigSchemaNodeOptions#use-largepages
    */
@@ -1236,6 +1299,13 @@ export interface NodeConfigSchemaNodeOptions {
   readonly watchPreserveOutput?: boolean;
 
   /**
+   * start worker threads from the bootstrapped context in the built-in startup snapshot
+   *
+   * @schema NodeConfigSchemaNodeOptions#worker-snapshot
+   */
+  readonly workerSnapshot?: boolean;
+
+  /**
    * automatically zero-fill all newly allocated Buffer instances
    *
    * @schema NodeConfigSchemaNodeOptions#zero-fill-buffers
@@ -1254,8 +1324,10 @@ export function toJson_NodeConfigSchemaNodeOptions(obj: NodeConfigSchemaNodeOpti
     'addons': obj.addons,
     'allow-addons': obj.allowAddons,
     'allow-child-process': obj.allowChildProcess,
+    'allow-env': obj.allowEnv?.map(y => y),
     'allow-ffi': obj.allowFfi,
     'allow-fs-read': obj.allowFsRead?.map(y => y),
+    'allow-fs-vfs': obj.allowFsVfs,
     'allow-fs-write': obj.allowFsWrite?.map(y => y),
     'allow-inspector': obj.allowInspector,
     'allow-net': obj.allowNet,
@@ -1283,6 +1355,7 @@ export function toJson_NodeConfigSchemaNodeOptions(obj: NodeConfigSchemaNodeOpti
     'disable-wasm-trap-handler': obj.disableWasmTrapHandler,
     'dns-result-order': obj.dnsResultOrder,
     'enable-fips': obj.enableFips,
+    'enable-fips-indicator-events': obj.enableFipsIndicatorEvents,
     'enable-source-maps': obj.enableSourceMaps,
     'entry-url': obj.entryUrl,
     'experimental-addon-modules': obj.experimentalAddonModules,
@@ -1292,15 +1365,19 @@ export function toJson_NodeConfigSchemaNodeOptions(obj: NodeConfigSchemaNodeOpti
     'experimental-ffi': obj.experimentalFfi,
     'experimental-global-navigator': obj.experimentalGlobalNavigator,
     'experimental-import-meta-resolve': obj.experimentalImportMetaResolve,
+    'experimental-import-text': obj.experimentalImportText,
     'experimental-loader': obj.experimentalLoader?.map(y => y),
+    'experimental-package-map': obj.experimentalPackageMap,
     'experimental-print-required-tla': obj.experimentalPrintRequiredTla,
     'experimental-repl-await': obj.experimentalReplAwait,
     'experimental-require-module': obj.experimentalRequireModule,
     'experimental-shadow-realm': obj.experimentalShadowRealm,
     'experimental-sqlite': obj.experimentalSqlite,
     'experimental-stream-iter': obj.experimentalStreamIter,
+    'experimental-strip-private-modules': obj.experimentalStripPrivateModules,
+    'experimental-vfs': obj.experimentalVfs,
     'experimental-vm-modules': obj.experimentalVmModules,
-    'experimental-websocket': obj.experimentalWebsocket,
+    'experimental-web-worker': obj.experimentalWebWorker,
     'experimental-webstorage': obj.experimentalWebstorage,
     'extra-info-on-fatal-exception': obj.extraInfoOnFatalException,
     'force-async-hooks-checks': obj.forceAsyncHooksChecks,
@@ -1359,7 +1436,9 @@ export function toJson_NodeConfigSchemaNodeOptions(obj: NodeConfigSchemaNodeOpti
     'test-coverage-exclude': obj.testCoverageExclude?.map(y => y),
     'test-coverage-functions': obj.testCoverageFunctions,
     'test-coverage-include': obj.testCoverageInclude?.map(y => y),
+    'test-coverage-include-all': obj.testCoverageIncludeAll,
     'test-coverage-lines': obj.testCoverageLines,
+    'test-forbid-only': obj.testForbidOnly,
     'test-global-setup': obj.testGlobalSetup,
     'test-isolation': obj.testIsolation,
     'test-name-pattern': obj.testNamePattern?.map(y => y),
@@ -1409,6 +1488,7 @@ export function toJson_NodeConfigSchemaNodeOptions(obj: NodeConfigSchemaNodeOpti
     'watch-kill-signal': obj.watchKillSignal,
     'watch-path': obj.watchPath?.map(y => y),
     'watch-preserve-output': obj.watchPreserveOutput,
+    'worker-snapshot': obj.workerSnapshot,
     'zero-fill-buffers': obj.zeroFillBuffers,
   };
   // filter undefined values
@@ -1435,6 +1515,13 @@ export interface NodeConfigSchemaPermission {
   readonly allowChildProcess?: boolean;
 
   /**
+   * allow access to environment variables when any permissions are set
+   *
+   * @schema NodeConfigSchemaPermission#allow-env
+   */
+  readonly allowEnv?: string[];
+
+  /**
    * allow use of FFI when any permissions are set
    *
    * @schema NodeConfigSchemaPermission#allow-ffi
@@ -1447,6 +1534,13 @@ export interface NodeConfigSchemaPermission {
    * @schema NodeConfigSchemaPermission#allow-fs-read
    */
   readonly allowFsRead?: string[];
+
+  /**
+   * allow mounting a virtual file system when any permissions are set
+   *
+   * @schema NodeConfigSchemaPermission#allow-fs-vfs
+   */
+  readonly allowFsVfs?: boolean;
 
   /**
    * allow permissions to write in the filesystem
@@ -1508,8 +1602,10 @@ export function toJson_NodeConfigSchemaPermission(obj: NodeConfigSchemaPermissio
   const result = {
     'allow-addons': obj.allowAddons,
     'allow-child-process': obj.allowChildProcess,
+    'allow-env': obj.allowEnv?.map(y => y),
     'allow-ffi': obj.allowFfi,
     'allow-fs-read': obj.allowFsRead?.map(y => y),
+    'allow-fs-vfs': obj.allowFsVfs,
     'allow-fs-write': obj.allowFsWrite?.map(y => y),
     'allow-inspector': obj.allowInspector,
     'allow-net': obj.allowNet,
@@ -1540,6 +1636,13 @@ export interface NodeConfigSchemaTest {
    * @schema NodeConfigSchemaTest#experimental-test-module-mocks
    */
   readonly experimentalTestModuleMocks?: boolean;
+
+  /**
+   * run tests matching the given tag filter expression
+   *
+   * @schema NodeConfigSchemaTest#experimental-test-tag-filter
+   */
+  readonly experimentalTestTagFilter?: string[];
 
   /**
    * launch test runner on startup
@@ -1584,11 +1687,25 @@ export interface NodeConfigSchemaTest {
   readonly testCoverageInclude?: string[];
 
   /**
+   * include source files that were never loaded in the coverage report
+   *
+   * @schema NodeConfigSchemaTest#test-coverage-include-all
+   */
+  readonly testCoverageIncludeAll?: boolean;
+
+  /**
    * the line coverage minimum threshold
    *
    * @schema NodeConfigSchemaTest#test-coverage-lines
    */
   readonly testCoverageLines?: number;
+
+  /**
+   * fail tests that use the 'only' option
+   *
+   * @schema NodeConfigSchemaTest#test-forbid-only
+   */
+  readonly testForbidOnly?: boolean;
 
   /**
    * force test runner to exit upon completion
@@ -1699,13 +1816,16 @@ export function toJson_NodeConfigSchemaTest(obj: NodeConfigSchemaTest | undefine
   const result = {
     'experimental-test-coverage': obj.experimentalTestCoverage,
     'experimental-test-module-mocks': obj.experimentalTestModuleMocks,
+    'experimental-test-tag-filter': obj.experimentalTestTagFilter?.map(y => y),
     'test': obj.test,
     'test-concurrency': obj.testConcurrency,
     'test-coverage-branches': obj.testCoverageBranches,
     'test-coverage-exclude': obj.testCoverageExclude?.map(y => y),
     'test-coverage-functions': obj.testCoverageFunctions,
     'test-coverage-include': obj.testCoverageInclude?.map(y => y),
+    'test-coverage-include-all': obj.testCoverageIncludeAll,
     'test-coverage-lines': obj.testCoverageLines,
+    'test-forbid-only': obj.testForbidOnly,
     'test-force-exit': obj.testForceExit,
     'test-global-setup': obj.testGlobalSetup,
     'test-isolation': obj.testIsolation,

@@ -1,6 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import { javascript, Logger } from "../../src";
+import { PROJEN_MARKER } from "../../src/common";
 import { Transform } from "../../src/javascript";
 import { ProjenTaskRunner } from "../../src/task-runner";
 import {
@@ -368,7 +369,7 @@ test("upgrade task ignores pinned versions", () => {
      {
        "execArgs": [
          "npx",
-         "npm-check-updates@20",
+         "npm-check-updates@22",
          "--upgrade",
          "--target=minor",
          "--peer",
@@ -927,6 +928,7 @@ test("compiled tests (testdir under srcdir) generate a jest snapshot resolver", 
   const project = new TypeScriptProject({
     name: "test",
     defaultReleaseBranch: "main",
+    projenrcTs: true,
     srcdir: "src",
     testdir: "src/__tests__",
     jest: true,
@@ -934,9 +936,36 @@ test("compiled tests (testdir under srcdir) generate a jest snapshot resolver", 
 
   const snapshot = synthSnapshot(project);
   const resolver = snapshot[".projen/jest-snapshot-resolver.js"];
-  expect(resolver).not.toContain("// undefined");
+  expect(resolver.split("\n")[0]).toBe(
+    `// ${PROJEN_MARKER}. To modify, edit .projenrc.ts and run "npx projen".`,
+  );
   expect(resolver).toContain("resolveSnapshotPath");
   expect(resolver).toContain("resolveTestPath");
+});
+
+test("jest snapshot resolver omits the marker when ejecting", () => {
+  const previous = process.env.PROJEN_EJECTING;
+  try {
+    process.env.PROJEN_EJECTING = "true";
+    const project = new TypeScriptProject({
+      name: "test",
+      defaultReleaseBranch: "main",
+      srcdir: "src",
+      testdir: "src/__tests__",
+      jest: true,
+    });
+    const resolver =
+      synthSnapshot(project)[".projen/jest-snapshot-resolver.js"];
+    expect(resolver.startsWith('const path = require("path");')).toBe(true);
+    expect(resolver).not.toContain(PROJEN_MARKER);
+    expect(resolver).not.toContain("// undefined");
+  } finally {
+    if (previous === undefined) {
+      delete process.env.PROJEN_EJECTING;
+    } else {
+      process.env.PROJEN_EJECTING = previous;
+    }
+  }
 });
 
 describe("docgen", () => {

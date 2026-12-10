@@ -143,8 +143,10 @@ export class GitAttributesFile extends FileBase {
 
   protected synthesizeContent(_: IResolver): string | undefined {
     // We can assume the file map is never empty.
+    // Git applies the last matching line, so the catch-all `*` line comes first and
+    // every other line can override it. The rest is sorted to keep the file stable.
     const entries = Array.from(this.attributes.entries()).sort(([l], [r]) =>
-      l.localeCompare(r),
+      l === "*" ? -1 : r === "*" ? 1 : l.localeCompare(r),
     );
 
     if (entries.length === 0) {
