@@ -201,7 +201,8 @@ export function isObject(x: any): x is Obj<any> {
     x !== null &&
     typeof x === "object" &&
     !Array.isArray(x) &&
-    x.constructor.name === "Object"
+    // `Object.create(null)` has no constructor, but is still a plain object.
+    (x.constructor === undefined || x.constructor.name === "Object")
   );
 }
 
