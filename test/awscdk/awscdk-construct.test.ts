@@ -236,6 +236,39 @@ describe("workflow container image", () => {
   });
 });
 
+describe("integration tests", () => {
+  test("cdk.json configures watch for integ:*:watch", () => {
+    // GIVEN
+    const outdir = mkdtemp();
+    writeFile(join(outdir, "test", "foo.integ.ts"), "// dummy");
+    const project = new TestProject({ cdkVersion: "2.1.0", outdir });
+
+    // WHEN
+    const snapshot = synthSnapshot(project);
+
+    // THEN
+    expect(project.tasks.tryFind("integ:foo:watch")).toBeDefined();
+    expect(snapshot["cdk.json"]).toStrictEqual({
+      "//": expect.any(String),
+      watch: {
+        include: ["src/**/*.ts", "test/**/*.integ.ts"],
+      },
+    });
+    expect(snapshot[".npmignore"]).toContain("/cdk.json");
+  });
+
+  test("no cdk.json without integration tests", () => {
+    // GIVEN
+    const project = new TestProject({ cdkVersion: "2.1.0" });
+
+    // WHEN
+    const snapshot = synthSnapshot(project);
+
+    // THEN
+    expect(snapshot["cdk.json"]).toBeUndefined();
+  });
+});
+
 describe("integ-runner", () => {
   test('adds "integ-runner" to devDependencies', () => {
     const project = new TestProject({

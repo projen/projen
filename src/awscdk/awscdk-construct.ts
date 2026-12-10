@@ -4,11 +4,13 @@ import { AutoDiscover } from "./auto-discover";
 import type { AwsCdkDeps, AwsCdkDepsCommonOptions } from "./awscdk-deps";
 import { AwsCdkDepsJs } from "./awscdk-deps-js";
 import { IntegRunner } from "./integ-runner";
+import { IntegrationTest } from "./integration-test";
 import type { LambdaFunctionCommonOptions } from "./lambda-function";
 import type { ConstructLibraryOptions } from "../cdk";
 import { ConstructLibrary } from "../cdk";
 import { Component } from "../component";
 import { DependencyType } from "../dependencies";
+import { JsonFile } from "../json";
 import { dirContainsFile } from "../util/fs";
 
 /**
@@ -114,6 +116,21 @@ export class AwsCdkConstructLibrary extends ConstructLibrary {
       lambdaExtensionAutoDiscover: options.lambdaExtensionAutoDiscover ?? true,
       integrationTestAutoDiscover: options.integrationTestAutoDiscover ?? true,
     });
+
+    // `cdk watch` only reads the files to watch from cdk.json
+    if (this.components.some((c) => c instanceof IntegrationTest)) {
+      new JsonFile(this, "cdk.json", {
+        obj: {
+          watch: {
+            include: [
+              `${this.srcdir}/**/*.ts`,
+              `${this.testdir}/**/*.integ.ts`,
+            ],
+          },
+        },
+      });
+      this.addPackageIgnore("/cdk.json");
+    }
 
     if (options.experimentalIntegRunner) {
       new IntegRunner(this);

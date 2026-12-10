@@ -264,6 +264,10 @@ For each integration test, the following set of tasks are created:
 | `integ:NAME:assert`   | Synthesizes the test app and compares it with the snapshot (this is the task that runs during build)       |
 | `integ:NAME:snapshot` | Synthesizes the test app and updates the snapshot (not recommended to use because it bypasses deployment). |
 | `integ:NAME:destroy`  | Destroys a previously deployed test app.                                                                   |
+| `integ:NAME:watch`    | Watches the source and integration test files and redeploys the test app on changes (snapshot unchanged).  |
+
+In an AWS CDK construct library, projen also generates a `cdk.json` with the `watch`
+settings that `integ:NAME:watch` needs.
 
 ### Writing test assertions
 
