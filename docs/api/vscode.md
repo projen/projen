@@ -1778,7 +1778,7 @@ const vsCodeLaunchConfigurationEntry: vscode.VsCodeLaunchConfigurationEntry = { 
 | <code><a href="#projen.vscode.VsCodeLaunchConfigurationEntry.property.cwd">cwd</a></code> | <code>string</code> | *No description.* |
 | <code><a href="#projen.vscode.VsCodeLaunchConfigurationEntry.property.debugServer">debugServer</a></code> | <code>number</code> | *No description.* |
 | <code><a href="#projen.vscode.VsCodeLaunchConfigurationEntry.property.disableOptimisticBPs">disableOptimisticBPs</a></code> | <code>boolean</code> | *No description.* |
-| <code><a href="#projen.vscode.VsCodeLaunchConfigurationEntry.property.env">env</a></code> | <code>{[ key: string ]: string \| boolean}</code> | Set value to `false` to unset an existing environment variable. |
+| <code><a href="#projen.vscode.VsCodeLaunchConfigurationEntry.property.env">env</a></code> | <code>{[ key: string ]: boolean \| string}</code> | Set value to `false` to unset an existing environment variable. |
 | <code><a href="#projen.vscode.VsCodeLaunchConfigurationEntry.property.envFile">envFile</a></code> | <code>string</code> | *No description.* |
 | <code><a href="#projen.vscode.VsCodeLaunchConfigurationEntry.property.internalConsoleOptions">internalConsoleOptions</a></code> | <code><a href="#projen.vscode.InternalConsoleOptions">InternalConsoleOptions</a></code> | *No description.* |
 | <code><a href="#projen.vscode.VsCodeLaunchConfigurationEntry.property.outFiles">outFiles</a></code> | <code>string[]</code> | *No description.* |
@@ -1879,10 +1879,10 @@ public readonly disableOptimisticBPs: boolean;
 ##### `env`<sup>Optional</sup> <a name="env" id="projen.vscode.VsCodeLaunchConfigurationEntry.property.env"></a>
 
 ```typescript
-public readonly env: {[ key: string ]: string | boolean};
+public readonly env: {[ key: string ]: boolean | string};
 ```
 
-- *Type:* {[ key: string ]: string | boolean}
+- *Type:* {[ key: string ]: boolean | string}
 
 Set value to `false` to unset an existing environment variable.
 

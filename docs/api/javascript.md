@@ -6763,7 +6763,7 @@ const addBundleOptions: javascript.AddBundleOptions = { ... }
 | <code><a href="#projen.javascript.AddBundleOptions.property.banner">banner</a></code> | <code>string</code> | Use this to insert an arbitrary string at the beginning of generated JavaScript files. |
 | <code><a href="#projen.javascript.AddBundleOptions.property.charset">charset</a></code> | <code><a href="#projen.javascript.Charset">Charset</a></code> | The charset to use for esbuild's output. |
 | <code><a href="#projen.javascript.AddBundleOptions.property.define">define</a></code> | <code>{[ key: string ]: string}</code> | Replace global identifiers with constant expressions. |
-| <code><a href="#projen.javascript.AddBundleOptions.property.esbuildArgs">esbuildArgs</a></code> | <code>{[ key: string ]: string \| boolean}</code> | Build arguments to pass into esbuild. |
+| <code><a href="#projen.javascript.AddBundleOptions.property.esbuildArgs">esbuildArgs</a></code> | <code>{[ key: string ]: boolean \| string}</code> | Build arguments to pass into esbuild. |
 | <code><a href="#projen.javascript.AddBundleOptions.property.executable">executable</a></code> | <code>boolean</code> | Mark the output file as executable. |
 | <code><a href="#projen.javascript.AddBundleOptions.property.footer">footer</a></code> | <code>string</code> | Use this to insert an arbitrary string at the end of generated JavaScript files. |
 | <code><a href="#projen.javascript.AddBundleOptions.property.format">format</a></code> | <code>string</code> | Output format for the generated JavaScript files. |
@@ -6934,10 +6934,10 @@ string replacement keeps the quotes it needs (`JSON.stringify('xxx')`).
 ##### `esbuildArgs`<sup>Optional</sup> <a name="esbuildArgs" id="projen.javascript.AddBundleOptions.property.esbuildArgs"></a>
 
 ```typescript
-public readonly esbuildArgs: {[ key: string ]: string | boolean};
+public readonly esbuildArgs: {[ key: string ]: boolean | string};
 ```
 
-- *Type:* {[ key: string ]: string | boolean}
+- *Type:* {[ key: string ]: boolean | string}
 - *Default:* no additional esbuild arguments are passed
 
 Build arguments to pass into esbuild.
@@ -8466,7 +8466,7 @@ const fakeTimers: javascript.FakeTimers = { ... }
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| <code><a href="#projen.javascript.FakeTimers.property.advanceTimers">advanceTimers</a></code> | <code>number \| boolean</code> | If set to `true` all timers will be advanced automatically by 20 milliseconds every 20 milliseconds. |
+| <code><a href="#projen.javascript.FakeTimers.property.advanceTimers">advanceTimers</a></code> | <code>boolean \| number</code> | If set to `true` all timers will be advanced automatically by 20 milliseconds every 20 milliseconds. |
 | <code><a href="#projen.javascript.FakeTimers.property.doNotFake">doNotFake</a></code> | <code>string[]</code> | List of names of APIs (e.g. `Date`, `nextTick`, `setTimeout`) that should not be faked. |
 | <code><a href="#projen.javascript.FakeTimers.property.enableGlobally">enableGlobally</a></code> | <code>boolean</code> | Whether fake timers should be enabled for all test files. |
 | <code><a href="#projen.javascript.FakeTimers.property.legacyFakeTimers">legacyFakeTimers</a></code> | <code>boolean</code> | Use the old fake timers implementation instead of one backed by `@sinonjs/fake-timers`. |
@@ -8478,10 +8478,10 @@ const fakeTimers: javascript.FakeTimers = { ... }
 ##### `advanceTimers`<sup>Optional</sup> <a name="advanceTimers" id="projen.javascript.FakeTimers.property.advanceTimers"></a>
 
 ```typescript
-public readonly advanceTimers: number | boolean;
+public readonly advanceTimers: boolean | number;
 ```
 
-- *Type:* number | boolean
+- *Type:* boolean | number
 - *Default:* false
 
 If set to `true` all timers will be advanced automatically by 20 milliseconds every 20 milliseconds.
@@ -8703,7 +8703,7 @@ const jestConfigOptions: javascript.JestConfigOptions = { ... }
 | --- | --- | --- |
 | <code><a href="#projen.javascript.JestConfigOptions.property.additionalOptions">additionalOptions</a></code> | <code>{[ key: string ]: any}</code> | Escape hatch to allow any value. |
 | <code><a href="#projen.javascript.JestConfigOptions.property.automock">automock</a></code> | <code>boolean</code> | This option tells Jest that all imported modules in your tests should be mocked automatically. |
-| <code><a href="#projen.javascript.JestConfigOptions.property.bail">bail</a></code> | <code>number \| boolean</code> | By default, Jest runs all tests and produces all errors into the console upon completion. |
+| <code><a href="#projen.javascript.JestConfigOptions.property.bail">bail</a></code> | <code>boolean \| number</code> | By default, Jest runs all tests and produces all errors into the console upon completion. |
 | <code><a href="#projen.javascript.JestConfigOptions.property.cacheDirectory">cacheDirectory</a></code> | <code>string</code> | The directory where Jest should store its cached dependency information. |
 | <code><a href="#projen.javascript.JestConfigOptions.property.clearMocks">clearMocks</a></code> | <code>boolean</code> | Automatically clear mock calls and instances before every test. |
 | <code><a href="#projen.javascript.JestConfigOptions.property.collectCoverage">collectCoverage</a></code> | <code>boolean</code> | Indicates whether the coverage information should be collected while executing the test. |
@@ -8726,7 +8726,7 @@ const jestConfigOptions: javascript.JestConfigOptions = { ... }
 | <code><a href="#projen.javascript.JestConfigOptions.property.haste">haste</a></code> | <code><a href="#projen.javascript.HasteConfig">HasteConfig</a></code> | This will be used to configure the behavior of jest-haste-map, Jest's internal file crawler/cache system. |
 | <code><a href="#projen.javascript.JestConfigOptions.property.injectGlobals">injectGlobals</a></code> | <code>boolean</code> | Insert Jest's globals (expect, test, describe, beforeEach etc.) into the global environment. If you set this to false, you should import from. |
 | <code><a href="#projen.javascript.JestConfigOptions.property.maxConcurrency">maxConcurrency</a></code> | <code>number</code> | A number limiting the number of tests that are allowed to run at the same time when using test.concurrent. Any test above this limit will be queued and executed once a slot is released. |
-| <code><a href="#projen.javascript.JestConfigOptions.property.maxWorkers">maxWorkers</a></code> | <code>string \| number</code> | Specifies the maximum number of workers the worker-pool will spawn for running tests. |
+| <code><a href="#projen.javascript.JestConfigOptions.property.maxWorkers">maxWorkers</a></code> | <code>number \| string</code> | Specifies the maximum number of workers the worker-pool will spawn for running tests. |
 | <code><a href="#projen.javascript.JestConfigOptions.property.moduleDirectories">moduleDirectories</a></code> | <code>string[]</code> | An array of directory names to be searched recursively up from the requiring module's location. |
 | <code><a href="#projen.javascript.JestConfigOptions.property.moduleFileExtensions">moduleFileExtensions</a></code> | <code>string[]</code> | An array of file extensions your modules use. |
 | <code><a href="#projen.javascript.JestConfigOptions.property.moduleNameMapper">moduleNameMapper</a></code> | <code>{[ key: string ]: string \| string[]}</code> | A map from regular expressions to module names or to arrays of module names that allow to stub out resources, like images or styles with a single module. |
@@ -8777,7 +8777,7 @@ const jestConfigOptions: javascript.JestConfigOptions = { ... }
 | <code><a href="#projen.javascript.JestConfigOptions.property.watchPathIgnorePatterns">watchPathIgnorePatterns</a></code> | <code>string[]</code> | An array of RegExp patterns that are matched against all source file paths before re-running tests in watch mode. |
 | <code><a href="#projen.javascript.JestConfigOptions.property.watchPlugins">watchPlugins</a></code> | <code><a href="#projen.javascript.WatchPlugin">WatchPlugin</a>[]</code> | *No description.* |
 | <code><a href="#projen.javascript.JestConfigOptions.property.workerGracefulExitTimeout">workerGracefulExitTimeout</a></code> | <code>number</code> | Timeout in milliseconds for a worker process to exit gracefully after all tests have completed. |
-| <code><a href="#projen.javascript.JestConfigOptions.property.workerIdleMemoryLimit">workerIdleMemoryLimit</a></code> | <code>string \| number</code> | Specifies the memory limit for workers before they are recycled and is primarily a work-around for memory leaks. |
+| <code><a href="#projen.javascript.JestConfigOptions.property.workerIdleMemoryLimit">workerIdleMemoryLimit</a></code> | <code>number \| string</code> | Specifies the memory limit for workers before they are recycled and is primarily a work-around for memory leaks. |
 | <code><a href="#projen.javascript.JestConfigOptions.property.workerThreads">workerThreads</a></code> | <code>boolean</code> | Whether to use worker threads for parallelization. |
 
 ---
@@ -8812,10 +8812,10 @@ All modules used in your tests will have a replacement implementation, keeping t
 ##### `bail`<sup>Optional</sup> <a name="bail" id="projen.javascript.JestConfigOptions.property.bail"></a>
 
 ```typescript
-public readonly bail: number | boolean;
+public readonly bail: boolean | number;
 ```
 
-- *Type:* number | boolean
+- *Type:* boolean | number
 - *Default:* 0
 
 By default, Jest runs all tests and produces all errors into the console upon completion.
@@ -9144,10 +9144,10 @@ A number limiting the number of tests that are allowed to run at the same time w
 ##### `maxWorkers`<sup>Optional</sup> <a name="maxWorkers" id="projen.javascript.JestConfigOptions.property.maxWorkers"></a>
 
 ```typescript
-public readonly maxWorkers: string | number;
+public readonly maxWorkers: number | string;
 ```
 
-- *Type:* string | number
+- *Type:* number | string
 - *Default:* the number of the cores available on your machine minus one for the main thread
 
 Specifies the maximum number of workers the worker-pool will spawn for running tests.
@@ -9916,10 +9916,10 @@ If a worker does not exit within this timeout, it is force-killed.
 ##### `workerIdleMemoryLimit`<sup>Optional</sup> <a name="workerIdleMemoryLimit" id="projen.javascript.JestConfigOptions.property.workerIdleMemoryLimit"></a>
 
 ```typescript
-public readonly workerIdleMemoryLimit: string | number;
+public readonly workerIdleMemoryLimit: number | string;
 ```
 
-- *Type:* string | number
+- *Type:* number | string
 - *Default:* undefined
 
 Specifies the memory limit for workers before they are recycled and is primarily a work-around for memory leaks.
@@ -26834,7 +26834,7 @@ const yarnrcOptions: javascript.YarnrcOptions = { ... }
 | <code><a href="#projen.javascript.YarnrcOptions.property.changesetIgnorePatterns">changesetIgnorePatterns</a></code> | <code>string[]</code> | https://yarnpkg.com/configuration/yarnrc#changesetIgnorePatterns. |
 | <code><a href="#projen.javascript.YarnrcOptions.property.checksumBehavior">checksumBehavior</a></code> | <code><a href="#projen.javascript.YarnChecksumBehavior">YarnChecksumBehavior</a></code> | https://yarnpkg.com/configuration/yarnrc#checksumBehavior. |
 | <code><a href="#projen.javascript.YarnrcOptions.property.cloneConcurrency">cloneConcurrency</a></code> | <code>number</code> | https://yarnpkg.com/configuration/yarnrc#cloneConcurrency. |
-| <code><a href="#projen.javascript.YarnrcOptions.property.compressionLevel">compressionLevel</a></code> | <code>string \| number</code> | https://yarnpkg.com/configuration/yarnrc#compressionLevel. |
+| <code><a href="#projen.javascript.YarnrcOptions.property.compressionLevel">compressionLevel</a></code> | <code>number \| string</code> | https://yarnpkg.com/configuration/yarnrc#compressionLevel. |
 | <code><a href="#projen.javascript.YarnrcOptions.property.constraintsPath">constraintsPath</a></code> | <code>string</code> | https://yarnpkg.com/configuration/yarnrc#constraintsPath. |
 | <code><a href="#projen.javascript.YarnrcOptions.property.defaultLanguageName">defaultLanguageName</a></code> | <code>string</code> | https://yarnpkg.com/configuration/yarnrc#defaultLanguageName. |
 | <code><a href="#projen.javascript.YarnrcOptions.property.defaultProtocol">defaultProtocol</a></code> | <code>string</code> | https://yarnpkg.com/configuration/yarnrc#defaultProtocol. |
@@ -27038,10 +27038,10 @@ https://yarnpkg.com/configuration/yarnrc#cloneConcurrency.
 ##### `compressionLevel`<sup>Optional</sup> <a name="compressionLevel" id="projen.javascript.YarnrcOptions.property.compressionLevel"></a>
 
 ```typescript
-public readonly compressionLevel: string | number;
+public readonly compressionLevel: number | string;
 ```
 
-- *Type:* string | number
+- *Type:* number | string
 
 https://yarnpkg.com/configuration/yarnrc#compressionLevel.
 
@@ -28340,17 +28340,17 @@ javascript.PnpmWorkspaceYamlSchemaLinkWorkspacePackages.fromString(value: string
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaLinkWorkspacePackages.property.value">value</a></code> | <code>string \| boolean</code> | *No description.* |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaLinkWorkspacePackages.property.value">value</a></code> | <code>boolean \| string</code> | *No description.* |
 
 ---
 
 ##### `value`<sup>Required</sup> <a name="value" id="projen.javascript.PnpmWorkspaceYamlSchemaLinkWorkspacePackages.property.value"></a>
 
 ```typescript
-public readonly value: string | boolean;
+public readonly value: boolean | string;
 ```
 
-- *Type:* string | boolean
+- *Type:* boolean | string
 
 ---
 
@@ -28403,17 +28403,17 @@ javascript.PnpmWorkspaceYamlSchemaNoProxy.fromString(value: string)
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaNoProxy.property.value">value</a></code> | <code>string \| boolean</code> | *No description.* |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaNoProxy.property.value">value</a></code> | <code>boolean \| string</code> | *No description.* |
 
 ---
 
 ##### `value`<sup>Required</sup> <a name="value" id="projen.javascript.PnpmWorkspaceYamlSchemaNoProxy.property.value"></a>
 
 ```typescript
-public readonly value: string | boolean;
+public readonly value: boolean | string;
 ```
 
-- *Type:* string | boolean
+- *Type:* boolean | string
 
 ---
 
@@ -28464,17 +28464,17 @@ javascript.PnpmWorkspaceYamlSchemaSaveWorkspaceProtocol.fromString(value: string
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaSaveWorkspaceProtocol.property.value">value</a></code> | <code>string \| boolean</code> | *No description.* |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaSaveWorkspaceProtocol.property.value">value</a></code> | <code>boolean \| string</code> | *No description.* |
 
 ---
 
 ##### `value`<sup>Required</sup> <a name="value" id="projen.javascript.PnpmWorkspaceYamlSchemaSaveWorkspaceProtocol.property.value"></a>
 
 ```typescript
-public readonly value: string | boolean;
+public readonly value: boolean | string;
 ```
 
-- *Type:* string | boolean
+- *Type:* boolean | string
 
 ---
 
@@ -28525,17 +28525,17 @@ javascript.PnpmWorkspaceYamlSchemaVerifyDepsBeforeRun.fromString(value: string)
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaVerifyDepsBeforeRun.property.value">value</a></code> | <code>string \| boolean</code> | *No description.* |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaVerifyDepsBeforeRun.property.value">value</a></code> | <code>boolean \| string</code> | *No description.* |
 
 ---
 
 ##### `value`<sup>Required</sup> <a name="value" id="projen.javascript.PnpmWorkspaceYamlSchemaVerifyDepsBeforeRun.property.value"></a>
 
 ```typescript
-public readonly value: string | boolean;
+public readonly value: boolean | string;
 ```
 
-- *Type:* string | boolean
+- *Type:* boolean | string
 
 ---
 
