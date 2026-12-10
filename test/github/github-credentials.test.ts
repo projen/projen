@@ -36,6 +36,32 @@ test("with a GitHub app for authentication with limited permissions", () => {
   });
 });
 
+test("with a GitHub app's client ID, the token step passes client-id instead of app-id", () => {
+  const project = new NodeProject({
+    defaultReleaseBranch: "main",
+    name: "node-project",
+    githubOptions: {
+      projenCredentials: GithubCredentials.fromApp({
+        clientIdSecret: "PROJEN_APP_CLIENT_ID",
+      }),
+    },
+  });
+
+  const output = synthSnapshot(project);
+  const selfMutation = yaml.parse(
+    output[".github/workflows/self-mutation.yml"],
+  );
+  const step = selfMutation.jobs["self-mutation"].steps[1];
+  expect(step).toMatchObject({
+    name: "Generate token",
+    with: {
+      "client-id": `\${{ secrets.PROJEN_APP_CLIENT_ID }}`,
+      "private-key": `\${{ secrets.PROJEN_APP_PRIVATE_KEY }}`,
+    },
+  });
+  expect(step.with["app-id"]).toBeUndefined();
+});
+
 test("with environment for PAT credentials", () => {
   const project = new NodeProject({
     defaultReleaseBranch: "main",

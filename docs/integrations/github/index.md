@@ -46,6 +46,14 @@ Follow the [GitHub docs instructions](https://docs.github.com/en/developers/apps
 
 Add the App ID as a secret to your repo under the name `PROJEN_APP_ID` and generate a private key for the app to store as a secret to your repo under the name `PROJEN_APP_PRIVATE_KEY`.
 
+`actions/create-github-app-token` has deprecated its `app-id` input in favor of `client-id`. To use it, add the App's Client ID (shown on the App's settings page, e.g. `Iv23li...`) as a secret instead of the App ID, and name that secret with `clientIdSecret`:
+
+```ts
+projenCredentials: github.GithubCredentials.fromApp({
+  clientIdSecret: 'PROJEN_APP_CLIENT_ID',
+}),
+```
+
 [Install the application](https://docs.github.com/en/apps/using-github-apps/installing-your-own-github-app) ensuring that the repo(s) that you wish to grant access to are selected.
 
 Then, configure your projenrc file to use the GitHub app for API access:

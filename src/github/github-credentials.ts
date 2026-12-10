@@ -30,9 +30,23 @@ export interface GithubCredentialsAppOptions {
   /**
    * The secret containing the GitHub App ID
    *
+   * Not used when `clientIdSecret` is set.
+   *
    * @default "PROJEN_APP_ID"
    */
   readonly appIdSecret?: string;
+
+  /**
+   * The secret containing the GitHub App's Client ID
+   *
+   * When set, the token step passes it as `client-id` instead of passing the
+   * App ID as `app-id`, which `actions/create-github-app-token` has deprecated.
+   * The Client ID is shown on the App's settings page (e.g. `Iv23li...`) and
+   * is a different value from the App ID.
+   *
+   * @default - the App ID from `appIdSecret` is passed as `app-id`
+   */
+  readonly clientIdSecret?: string;
 
   /**
    * The secret containing the GitHub App private key
@@ -115,7 +129,9 @@ export class GithubCredentials {
       options.privateKeySecret ?? "PROJEN_APP_PRIVATE_KEY";
 
     const actionConfig: Record<string, string> = {
-      "app-id": `\${{ secrets.${appIdSecret} }}`,
+      ...(options.clientIdSecret
+        ? { "client-id": `\${{ secrets.${options.clientIdSecret} }}` }
+        : { "app-id": `\${{ secrets.${appIdSecret} }}` }),
       "private-key": `\${{ secrets.${privateKeySecret} }}`,
     };
 

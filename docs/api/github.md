@@ -9002,6 +9002,7 @@ const githubCredentialsAppOptions: github.GithubCredentialsAppOptions = { ... }
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | <code><a href="#projen.github.GithubCredentialsAppOptions.property.appIdSecret">appIdSecret</a></code> | <code>string</code> | The secret containing the GitHub App ID. |
+| <code><a href="#projen.github.GithubCredentialsAppOptions.property.clientIdSecret">clientIdSecret</a></code> | <code>string</code> | The secret containing the GitHub App's Client ID. |
 | <code><a href="#projen.github.GithubCredentialsAppOptions.property.environment">environment</a></code> | <code>string</code> | The GitHub Actions environment the secrets are added to. |
 | <code><a href="#projen.github.GithubCredentialsAppOptions.property.owner">owner</a></code> | <code>string</code> | The owner of the GitHub App installation. |
 | <code><a href="#projen.github.GithubCredentialsAppOptions.property.permissions">permissions</a></code> | <code><a href="#projen.github.workflows.AppPermissions">AppPermissions</a></code> | The permissions granted to the token. |
@@ -9020,6 +9021,26 @@ public readonly appIdSecret: string;
 - *Default:* "PROJEN_APP_ID"
 
 The secret containing the GitHub App ID.
+
+Not used when `clientIdSecret` is set.
+
+---
+
+##### `clientIdSecret`<sup>Optional</sup> <a name="clientIdSecret" id="projen.github.GithubCredentialsAppOptions.property.clientIdSecret"></a>
+
+```typescript
+public readonly clientIdSecret: string;
+```
+
+- *Type:* string
+- *Default:* the App ID from `appIdSecret` is passed as `app-id`
+
+The secret containing the GitHub App's Client ID.
+
+When set, the token step passes it as `client-id` instead of passing the
+App ID as `app-id`, which `actions/create-github-app-token` has deprecated.
+The Client ID is shown on the App's settings page (e.g. `Iv23li...`) and
+is a different value from the App ID.
 
 ---
 
