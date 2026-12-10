@@ -3541,17 +3541,17 @@ python.uvConfig.ExcludeNewerOverride.fromString(value: string)
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| <code><a href="#projen.python.uvConfig.ExcludeNewerOverride.property.value">value</a></code> | <code>string \| boolean</code> | *No description.* |
+| <code><a href="#projen.python.uvConfig.ExcludeNewerOverride.property.value">value</a></code> | <code>boolean \| string</code> | *No description.* |
 
 ---
 
 ##### `value`<sup>Required</sup> <a name="value" id="projen.python.uvConfig.ExcludeNewerOverride.property.value"></a>
 
 ```typescript
-public readonly value: string | boolean;
+public readonly value: boolean | string;
 ```
 
-- *Type:* string | boolean
+- *Type:* boolean | string
 
 ---
 

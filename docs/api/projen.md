@@ -10841,7 +10841,7 @@ public resolveTasksManifest(resolver: IResolver): TasksManifest
 ##### `runTask` <a name="runTask" id="projen.Tasks.runTask"></a>
 
 ```typescript
-public runTask(name: string, args?: (string | number)[]): void
+public runTask(name: string, args?: (number | string)[]): void
 ```
 
 Runs the specified task.
@@ -10856,7 +10856,7 @@ The name of the task to run.
 
 ###### `args`<sup>Optional</sup> <a name="args" id="projen.Tasks.runTask.parameter.args"></a>
 
-- *Type:* string | number[]
+- *Type:* number | string[]
 
 Arguments to pass to the task.
 

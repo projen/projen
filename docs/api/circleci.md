@@ -406,7 +406,7 @@ const docker: circleci.Docker = { ... }
 | <code><a href="#projen.circleci.Docker.property.awsAuth">awsAuth</a></code> | <code>{[ key: string ]: string}</code> | Authentication for AWS Elastic Container Registry (ECR). |
 | <code><a href="#projen.circleci.Docker.property.command">command</a></code> | <code>string[]</code> | The command used as pid 1 (or args for entrypoint) when launching the container. |
 | <code><a href="#projen.circleci.Docker.property.entrypoint">entrypoint</a></code> | <code>string[]</code> | The command used as executable when launching the container. |
-| <code><a href="#projen.circleci.Docker.property.environment">environment</a></code> | <code>{[ key: string ]: string \| number \| boolean}</code> | A map of environment variable names and values. |
+| <code><a href="#projen.circleci.Docker.property.environment">environment</a></code> | <code>{[ key: string ]: boolean \| number \| string}</code> | A map of environment variable names and values. |
 | <code><a href="#projen.circleci.Docker.property.name">name</a></code> | <code>string</code> | The name the container is reachable by. |
 | <code><a href="#projen.circleci.Docker.property.user">user</a></code> | <code>string</code> | Which user to run commands as within the Docker container. |
 
@@ -475,10 +475,10 @@ The command used as executable when launching the container.
 ##### `environment`<sup>Optional</sup> <a name="environment" id="projen.circleci.Docker.property.environment"></a>
 
 ```typescript
-public readonly environment: {[ key: string ]: string | number | boolean};
+public readonly environment: {[ key: string ]: boolean | number | string};
 ```
 
-- *Type:* {[ key: string ]: string | number | boolean}
+- *Type:* {[ key: string ]: boolean | number | string}
 
 A map of environment variable names and values.
 
@@ -635,7 +635,7 @@ const job: circleci.Job = { ... }
 | <code><a href="#projen.circleci.Job.property.identifier">identifier</a></code> | <code>string</code> | name of dynamic key *. |
 | <code><a href="#projen.circleci.Job.property.circleciIpRanges">circleciIpRanges</a></code> | <code>boolean</code> | Enables jobs to go through a set of well-defined IP address ranges. |
 | <code><a href="#projen.circleci.Job.property.docker">docker</a></code> | <code><a href="#projen.circleci.Docker">Docker</a>[]</code> | *No description.* |
-| <code><a href="#projen.circleci.Job.property.environment">environment</a></code> | <code>{[ key: string ]: string \| number \| boolean}</code> | A map of environment variable names and values. |
+| <code><a href="#projen.circleci.Job.property.environment">environment</a></code> | <code>{[ key: string ]: boolean \| number \| string}</code> | A map of environment variable names and values. |
 | <code><a href="#projen.circleci.Job.property.machine">machine</a></code> | <code><a href="#projen.circleci.Machine">Machine</a></code> | *No description.* |
 | <code><a href="#projen.circleci.Job.property.macos">macos</a></code> | <code><a href="#projen.circleci.Macos">Macos</a></code> | *No description.* |
 | <code><a href="#projen.circleci.Job.property.parallelism">parallelism</a></code> | <code>number</code> | Number of parallel instances of this job to run (default: 1). |
@@ -684,10 +684,10 @@ public readonly docker: Docker[];
 ##### `environment`<sup>Optional</sup> <a name="environment" id="projen.circleci.Job.property.environment"></a>
 
 ```typescript
-public readonly environment: {[ key: string ]: string | number | boolean};
+public readonly environment: {[ key: string ]: boolean | number | string};
 ```
 
-- *Type:* {[ key: string ]: string | number | boolean}
+- *Type:* {[ key: string ]: boolean | number | string}
 
 A map of environment variable names and values.
 
@@ -893,7 +893,7 @@ const matrix: circleci.Matrix = { ... }
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | <code><a href="#projen.circleci.Matrix.property.alias">alias</a></code> | <code>string</code> | An alias for the matrix, usable from another job’s requires stanza. |
-| <code><a href="#projen.circleci.Matrix.property.parameters">parameters</a></code> | <code>{[ key: string ]: string[] \| number[]}</code> | A map of parameter names to every value the job should be called with. |
+| <code><a href="#projen.circleci.Matrix.property.parameters">parameters</a></code> | <code>{[ key: string ]: number[] \| string[]}</code> | A map of parameter names to every value the job should be called with. |
 
 ---
 
@@ -914,10 +914,10 @@ Defaults to the name of the job being executed
 ##### `parameters`<sup>Optional</sup> <a name="parameters" id="projen.circleci.Matrix.property.parameters"></a>
 
 ```typescript
-public readonly parameters: {[ key: string ]: string[] | number[]};
+public readonly parameters: {[ key: string ]: number[] | string[]};
 ```
 
-- *Type:* {[ key: string ]: string[] | number[]}
+- *Type:* {[ key: string ]: number[] | string[]}
 
 A map of parameter names to every value the job should be called with.
 
@@ -942,7 +942,7 @@ const pipelineParameter: circleci.PipelineParameter = { ... }
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | <code><a href="#projen.circleci.PipelineParameter.property.type">type</a></code> | <code><a href="#projen.circleci.PipelineParameterType">PipelineParameterType</a></code> | The parameter type, required. |
-| <code><a href="#projen.circleci.PipelineParameter.property.default">default</a></code> | <code>string \| number \| boolean</code> | The default value for the parameter. |
+| <code><a href="#projen.circleci.PipelineParameter.property.default">default</a></code> | <code>boolean \| number \| string</code> | The default value for the parameter. |
 | <code><a href="#projen.circleci.PipelineParameter.property.description">description</a></code> | <code>string</code> | Used to generate documentation for your orb. |
 
 ---
@@ -962,10 +962,10 @@ The parameter type, required.
 ##### `default`<sup>Optional</sup> <a name="default" id="projen.circleci.PipelineParameter.property.default"></a>
 
 ```typescript
-public readonly default: string | number | boolean;
+public readonly default: boolean | number | string;
 ```
 
-- *Type:* string | number | boolean
+- *Type:* boolean | number | string
 
 The default value for the parameter.
 
@@ -1330,7 +1330,7 @@ const workflowJob: circleci.WorkflowJob = { ... }
 | <code><a href="#projen.circleci.WorkflowJob.property.filters">filters</a></code> | <code>string \| <a href="#projen.circleci.Filter">Filter</a></code> | Branch/tag filters or an expression string that determines whether this job runs. |
 | <code><a href="#projen.circleci.WorkflowJob.property.matrix">matrix</a></code> | <code><a href="#projen.circleci.Matrix">Matrix</a></code> | *No description.* |
 | <code><a href="#projen.circleci.WorkflowJob.property.name">name</a></code> | <code>string</code> | A replacement for the job name. |
-| <code><a href="#projen.circleci.WorkflowJob.property.orbParameters">orbParameters</a></code> | <code>{[ key: string ]: string \| number \| boolean}</code> | Parameters passed to job when referencing a job from orb. |
+| <code><a href="#projen.circleci.WorkflowJob.property.orbParameters">orbParameters</a></code> | <code>{[ key: string ]: boolean \| number \| string}</code> | Parameters passed to job when referencing a job from orb. |
 | <code><a href="#projen.circleci.WorkflowJob.property.requires">requires</a></code> | <code>string[]</code> | A list of jobs that must succeed for the job to start. |
 | <code><a href="#projen.circleci.WorkflowJob.property.type">type</a></code> | <code><a href="#projen.circleci.JobType">JobType</a></code> | A job may have a type of approval indicating it must be manually approved before downstream jobs may proceed. |
 
@@ -1403,10 +1403,10 @@ Useful when calling a job multiple times
 ##### `orbParameters`<sup>Optional</sup> <a name="orbParameters" id="projen.circleci.WorkflowJob.property.orbParameters"></a>
 
 ```typescript
-public readonly orbParameters: {[ key: string ]: string | number | boolean};
+public readonly orbParameters: {[ key: string ]: boolean | number | string};
 ```
 
-- *Type:* {[ key: string ]: string | number | boolean}
+- *Type:* {[ key: string ]: boolean | number | string}
 
 Parameters passed to job when referencing a job from orb.
 
