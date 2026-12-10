@@ -115,9 +115,9 @@ export class GithubCredentials {
   /**
    * Provide API access through a GitHub App.
    *
-   * The GitHub App must be installed on the GitHub repo, its App ID and a
-   * private key must be added as secrets to the repo. The name of the secrets
-   * can be specified here.
+   * The GitHub App must be installed on the GitHub repo, and its App ID (or,
+   * with `clientIdSecret`, its Client ID) and a private key must be added as
+   * secrets to the repo. The name of the secrets can be specified here.
    *
    * @see https://docs.github.com/en/developers/apps/building-github-apps/creating-a-github-app
    * @see https://projen.io/docs/integrations/github/#github-app

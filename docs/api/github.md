@@ -13562,9 +13562,9 @@ github.GithubCredentials.fromApp(options?: GithubCredentialsAppOptions)
 
 Provide API access through a GitHub App.
 
-The GitHub App must be installed on the GitHub repo, its App ID and a
-private key must be added as secrets to the repo. The name of the secrets
-can be specified here.
+The GitHub App must be installed on the GitHub repo, and its App ID (or,
+with `clientIdSecret`, its Client ID) and a private key must be added as
+secrets to the repo. The name of the secrets can be specified here.
 
 > [https://projen.io/docs/integrations/github/#github-app](https://projen.io/docs/integrations/github/#github-app)
 
