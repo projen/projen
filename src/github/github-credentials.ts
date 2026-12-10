@@ -30,7 +30,7 @@ export interface GithubCredentialsAppOptions {
   /**
    * The secret containing the GitHub App ID
    *
-   * Not used when `clientIdSecret` is set.
+   * Cannot be used together with `clientIdSecret`.
    *
    * @default "PROJEN_APP_ID"
    */
@@ -124,6 +124,12 @@ export class GithubCredentials {
    * @default - app id stored in "PROJEN_APP_ID" and private key stored in "PROJEN_APP_PRIVATE_KEY" with all permissions attached to the app
    */
   public static fromApp(options: GithubCredentialsAppOptions = {}) {
+    if (options.appIdSecret && options.clientIdSecret) {
+      throw new Error(
+        "Only one of 'appIdSecret' or 'clientIdSecret' may be specified, not both.",
+      );
+    }
+
     const appIdSecret = options.appIdSecret ?? "PROJEN_APP_ID";
     const privateKeySecret =
       options.privateKeySecret ?? "PROJEN_APP_PRIVATE_KEY";

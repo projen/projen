@@ -111,3 +111,14 @@ test("no environment by default", () => {
   );
   expect(selfMutation.jobs["self-mutation"].environment).toBeUndefined();
 });
+
+test("fromApp throws when both appIdSecret and clientIdSecret are set", () => {
+  expect(() =>
+    GithubCredentials.fromApp({
+      appIdSecret: "MY_APP_ID",
+      clientIdSecret: "MY_CLIENT_ID",
+    }),
+  ).toThrow(
+    "Only one of 'appIdSecret' or 'clientIdSecret' may be specified, not both.",
+  );
+});

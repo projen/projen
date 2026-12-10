@@ -9022,7 +9022,7 @@ public readonly appIdSecret: string;
 
 The secret containing the GitHub App ID.
 
-Not used when `clientIdSecret` is set.
+Cannot be used together with `clientIdSecret`.
 
 ---
 
