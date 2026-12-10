@@ -7,22 +7,27 @@ import { FileBase } from "./file";
  */
 export interface TextFileOptions extends FileBaseOptions {
   /**
-   * Makes the projen marker available via `TextFile.marker`.
-   *
-   * `TextFile` does not write the marker automatically. To include it, add it
-   * using the comment syntax of the file format. The marker is unavailable
-   * when the project is ejected.
-   *
-   * @default false
-   */
-  readonly marker?: boolean;
-
-  /**
    * The contents of the text file. You can use `addLine()` to append lines.
    *
    * @default [] empty file
    */
   readonly lines?: string[];
+
+  /**
+   * Prepend the projen marker using `markerCommentPrefix`.
+   * The marker is omitted when this is false or the project is ejected.
+   * @default false
+   */
+  readonly marker?: boolean;
+
+  /**
+   * Single-line comment prefix for the projen marker. Choose a prefix that
+   * matches the file format, such as `#` or `//`. Only used when `marker` is
+   * true and the project is not ejected.
+   * @default "#"
+   * @example "//"
+   */
+  readonly markerCommentPrefix?: string;
 }
 
 /**
@@ -30,6 +35,7 @@ export interface TextFileOptions extends FileBaseOptions {
  */
 export class TextFile extends FileBase {
   private readonly lines: string[];
+  private readonly markerCommentPrefix: string;
 
   /**
    * Defines a text file.
@@ -46,6 +52,7 @@ export class TextFile extends FileBase {
     super(scope, filePath, { ...options, marker: options.marker ?? false });
 
     this.lines = options.lines ?? [];
+    this.markerCommentPrefix = options.markerCommentPrefix ?? "#";
   }
 
   /**
@@ -57,6 +64,13 @@ export class TextFile extends FileBase {
   }
 
   protected synthesizeContent(_: IResolver): string | undefined {
+    const marker = this.marker;
+    if (marker) {
+      const markerLine = this.markerCommentPrefix
+        ? `${this.markerCommentPrefix} ${marker}`
+        : marker;
+      return [markerLine, ...this.lines].join("\n");
+    }
     return this.lines.join("\n");
   }
 }

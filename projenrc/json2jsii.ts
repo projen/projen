@@ -52,6 +52,7 @@ export class JsiiFromJsonSchema extends TextFile {
     super(project, props.filePath, {
       committed: true,
       marker: true,
+      markerCommentPrefix: "//",
       readonly: true,
     });
 

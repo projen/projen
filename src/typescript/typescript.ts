@@ -823,7 +823,6 @@ export class TypeScriptProject extends NodeProject {
     const resolver = new JavaScriptFile(
       this,
       path.posix.join(PROJEN_DIR, "jest-snapshot-resolver.js"),
-      { marker: true },
     );
     resolver.addLine('const path = require("path");');
     resolver.addLine(`const libtest = "${libtest}";`);

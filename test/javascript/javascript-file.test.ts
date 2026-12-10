@@ -1,43 +1,76 @@
+import { readFileSync } from "fs";
 import { PROJEN_MARKER } from "../../src/common";
 import { JavaScriptFile } from "../../src/javascript/private/javascript-file";
-import { synthSnapshot, TestProject } from "../util";
+import { ProjenrcTs } from "../../src/typescript";
+import { mkdtemp, synthSnapshot, TestProject } from "../util";
 
-test("adds a marker before the content lines by default", () => {
+afterEach(() => jest.restoreAllMocks());
+
+test("adds a single // marker before the content lines by default", () => {
   const project = new TestProject();
   const lines = ["const answer = 42;", "module.exports = answer;"];
-  new JavaScriptFile(project, "example.js", { lines });
+  const file = new JavaScriptFile(project, "example.js", { lines });
 
-  expect(synthSnapshot(project)["example.js"].split("\n")).toEqual([
+  expect(file.marker).toContain(PROJEN_MARKER);
+  const content = synthSnapshot(project)["example.js"];
+  expect(content.split("\n")).toEqual([
     `// ${PROJEN_MARKER}. To modify, edit .projenrc.js and run "npx projen".`,
     ...lines,
   ]);
+  expect(content.match(new RegExp(PROJEN_MARKER, "g"))).toHaveLength(1);
 });
 
 test("omits the marker when explicitly disabled", () => {
   const project = new TestProject();
-  new JavaScriptFile(project, "example.js", {
+  const file = new JavaScriptFile(project, "example.js", {
     marker: false,
     lines: ["module.exports = 42;"],
   });
 
+  expect(file.marker).toBeUndefined();
   expect(synthSnapshot(project)["example.js"]).toBe("module.exports = 42;");
 });
 
 test("omits the marker when ejecting", () => {
-  const previous = process.env.PROJEN_EJECTING;
-  try {
-    process.env.PROJEN_EJECTING = "true";
-    const project = new TestProject();
-    new JavaScriptFile(project, "example.js", {
-      lines: ["module.exports = 42;"],
-    });
+  jest.replaceProperty(process, "env", {
+    ...process.env,
+    PROJEN_EJECTING: "true",
+  });
+  const project = new TestProject();
+  const file = new JavaScriptFile(project, "example.js", {
+    lines: ["module.exports = 42;"],
+  });
 
-    expect(synthSnapshot(project)["example.js"]).toBe("module.exports = 42;");
-  } finally {
-    if (previous === undefined) {
-      delete process.env.PROJEN_EJECTING;
-    } else {
-      process.env.PROJEN_EJECTING = previous;
-    }
-  }
+  expect(file.marker).toBeUndefined();
+  expect(synthSnapshot(project)["example.js"]).toBe("module.exports = 42;");
+});
+
+test("resolves late-registered ProjenrcTs and custom projenCommand at synthesis", () => {
+  const project = new TestProject({ projenCommand: "node gen.js" });
+  new JavaScriptFile(project, "example.js", {
+    lines: ["module.exports = 42;"],
+  });
+  new ProjenrcTs(project);
+
+  expect(synthSnapshot(project)["example.js"]).toBe(
+    `// ${PROJEN_MARKER}. To modify, edit .projenrc.ts and run "node gen.js".\nmodule.exports = 42;`,
+  );
+});
+
+test("repeated synthesis emits the marker once", () => {
+  jest.replaceProperty(process, "env", {
+    ...process.env,
+    PROJEN_DISABLE_POST: "true",
+  });
+  const project = new TestProject({ outdir: mkdtemp() });
+  const file = new JavaScriptFile(project, "example.js", {
+    lines: ["module.exports = 42;"],
+  });
+
+  project.synth();
+  project.synth();
+
+  expect(readFileSync(file.absolutePath, "utf8")).toBe(
+    `// ${file.marker}\nmodule.exports = 42;`,
+  );
 });

@@ -86,6 +86,7 @@ export class ActionsConst extends TextFile {
     super(project, options.filePath, {
       committed: true,
       marker: true,
+      markerCommentPrefix: "//",
       readonly: true,
     });
 
@@ -116,7 +117,7 @@ export class ActionsConst extends TextFile {
     }
 
     if (this.marker) {
-      this.addLine(`// ${this.marker}\n`);
+      this.addLine("");
     }
 
     const comment =

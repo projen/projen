@@ -1,7 +1,10 @@
-import { readFileSync } from "node:fs";
+import { readFileSync } from "fs";
 import { mkdtemp, synthSnapshot, TestProject } from "./util";
 import { JsonFile, TextFile } from "../src";
 import { PROJEN_MARKER } from "../src/common";
+import { ProjenrcTs } from "../src/typescript";
+
+afterEach(() => jest.restoreAllMocks());
 
 test("empty file", () => {
   // GIVEN
@@ -15,61 +18,18 @@ test("empty file", () => {
   expect(output).toEqual("");
 });
 
-test.each([{}, { marker: false }, { marker: true }])(
-  "honors marker options %j without changing the file contents",
-  (options) => {
-    const project = new TestProject();
-    const lines = ["#!/bin/sh", "echo hello"];
-    const file = new TextFile(project, "hello.sh", {
-      ...options,
-      executable: true,
-      lines,
-    });
-    new JsonFile(project, "file.json", { obj: {} });
-
-    const output = synthSnapshot(project);
-    expect(file.marker).toEqual(
-      options.marker ? expect.stringContaining(PROJEN_MARKER) : undefined,
-    );
-    expect(output["hello.sh"]).toEqual(lines.join("\n"));
-    expect(output["file.json"]["//"]).toContain(PROJEN_MARKER);
-  },
-);
-
-test("an ejected TextFile has no marker even if enabled", () => {
-  const original = process.env.PROJEN_EJECTING;
-  process.env.PROJEN_EJECTING = "true";
-  try {
-    const project = new TestProject({ outdir: mkdtemp() });
-    const file = new TextFile(project, "hello.txt", {
-      marker: true,
-      lines: ["hello"],
-    });
-
-    file.synthesize();
-
-    expect(file.marker).toBeUndefined();
-    expect(readFileSync(file.absolutePath, "utf8")).toBe("hello");
-  } finally {
-    if (original === undefined) {
-      delete process.env.PROJEN_EJECTING;
-    } else {
-      process.env.PROJEN_EJECTING = original;
-    }
-  }
-});
-
 test("initialized with some lines", () => {
   // GIVEN
   const project = new TestProject();
 
   // WHEN
-  new TextFile(project, "boom/boom/bam.txt", {
+  const file = new TextFile(project, "boom/boom/bam.txt", {
     lines: ["line1", "line2", "line3"],
   });
 
   // THEN
   const output = synthSnapshot(project)["boom/boom/bam.txt"];
+  expect(file.marker).toBeUndefined();
   expect(output).toEqual(["line1", "line2", "line3"].join("\n"));
 });
 
@@ -87,4 +47,100 @@ test("addLine() can add lines later", () => {
   // THEN
   const output = synthSnapshot(project)["hello-world.txt"];
   expect(output).toEqual(["line1", "line2", "hey there", "you too"].join("\n"));
+});
+
+test.each([
+  { marker: false },
+  { marker: false, markerCommentPrefix: "//" },
+  { markerCommentPrefix: "//" },
+])("omits the marker with %j", (options) => {
+  const project = new TestProject();
+  const file = new TextFile(project, "file.txt", {
+    ...options,
+    lines: ["body"],
+  });
+
+  expect(file.marker).toBeUndefined();
+  expect(synthSnapshot(project)[file.path]).toBe("body");
+});
+
+test.each([
+  [undefined, "# "],
+  ["//", "// "],
+  ["--", "-- "],
+  ["", ""],
+])(
+  "prepends the marker with comment prefix %p",
+  (markerCommentPrefix, prefix) => {
+    const project = new TestProject();
+    const file = new TextFile(project, "file.txt", {
+      marker: true,
+      markerCommentPrefix,
+      lines: ["first", "second"],
+    });
+
+    expect(file.marker).toContain(PROJEN_MARKER);
+    expect(synthSnapshot(project)[file.path]).toBe(
+      `${prefix}${file.marker}\nfirst\nsecond`,
+    );
+  },
+);
+
+test("an empty marked file contains only the marker line", () => {
+  const project = new TestProject();
+  const file = new TextFile(project, "file.txt", { marker: true });
+
+  expect(synthSnapshot(project)[file.path]).toBe(`# ${file.marker}`);
+});
+
+test("ejecting omits the marker", () => {
+  jest.replaceProperty(process, "env", {
+    ...process.env,
+    PROJEN_EJECTING: "true",
+  });
+  const project = new TestProject();
+  const file = new TextFile(project, "file.txt", {
+    marker: true,
+    markerCommentPrefix: "//",
+    lines: ["body"],
+  });
+
+  expect(file.marker).toBeUndefined();
+  expect(synthSnapshot(project)[file.path]).toBe("body");
+});
+
+test("resolves the projenrc and command at synthesis", () => {
+  const project = new TestProject({ projenCommand: "node gen.js" });
+  const file = new TextFile(project, "file.txt", { marker: true });
+  new ProjenrcTs(project);
+
+  expect(synthSnapshot(project)[file.path]).toBe(
+    `# ${PROJEN_MARKER}. To modify, edit .projenrc.ts and run "node gen.js".`,
+  );
+});
+
+test("repeated synthesis emits the marker once", () => {
+  jest.replaceProperty(process, "env", {
+    ...process.env,
+    PROJEN_DISABLE_POST: "true",
+  });
+  const project = new TestProject({ outdir: mkdtemp() });
+  const file = new TextFile(project, "file.txt", {
+    marker: true,
+    lines: ["body"],
+  });
+
+  project.synth();
+  project.synth();
+
+  expect(readFileSync(file.absolutePath, "utf8")).toBe(
+    `# ${file.marker}\nbody`,
+  );
+});
+
+test("JsonFile still includes its marker by default", () => {
+  const project = new TestProject();
+  new JsonFile(project, "file.json", { obj: { key: "value" } });
+
+  expect(synthSnapshot(project)["file.json"]["//"]).toContain(PROJEN_MARKER);
 });
