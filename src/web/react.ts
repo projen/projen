@@ -6,8 +6,8 @@ import {
   TypeScriptJsxMode,
   TypeScriptModuleResolution,
 } from "../javascript";
+import { JavaScriptFile } from "../javascript/private/javascript-file";
 import { SampleDir } from "../sample-file";
-import { SourceCode } from "../source-code";
 import type { TypeScriptProjectOptions } from "../typescript";
 import { TypeScriptAppProject } from "../typescript";
 import { deepMerge } from "../util";
@@ -214,25 +214,21 @@ export class ReactComponent extends Component {
       project.addDevDeps("react-app-rewired");
       project.addFields({ "config-overrides-path": overridesPath });
 
-      const configOverrides = new SourceCode(this.project, overridesPath);
-      if (!configOverrides.marker) {
-        configOverrides.line(`// ${configOverrides.marker}`);
-      }
-      configOverrides.line("/**");
-      configOverrides.line(
-        " * Override CRA configuration without needing to eject.",
-      );
-      configOverrides.line(" *");
-      configOverrides.line(
-        " * @see https://www.npmjs.com/package/react-app-rewired",
-      );
-      configOverrides.line(" */");
-      configOverrides.open("module.exports = function override(config, env) {");
-      for (const [key, value] of Object.entries(rewire)) {
-        configOverrides.line(`config.${key} = ${JSON.stringify(value)};`);
-      }
-      configOverrides.line("return config;");
-      configOverrides.close("};");
+      new JavaScriptFile(project, overridesPath, {
+        lines: [
+          "/**",
+          " * Override CRA configuration without needing to eject.",
+          " *",
+          " * @see https://www.npmjs.com/package/react-app-rewired",
+          " */",
+          "module.exports = function override(config, env) {",
+          ...Object.entries(rewire).map(
+            ([key, value]) => `  config.${key} = ${JSON.stringify(value)};`,
+          ),
+          "  return config;",
+          "};",
+        ],
+      });
     }
 
     const reactScripts = rewire ? "react-app-rewired" : "react-scripts";

@@ -1,3 +1,4 @@
+import { PROJEN_MARKER } from "../../src/common";
 import { NodePackageManager } from "../../src/javascript";
 import type { ReactTypeScriptProjectOptions } from "../../src/web";
 import { ReactTypeScriptProject } from "../../src/web";
@@ -6,6 +7,17 @@ import { execProjenCLI, synthSnapshot } from "../util";
 test("defaults", () => {
   const p = new TestReactTypeScriptProject();
   expect(synthSnapshot(p)).toMatchSnapshot();
+});
+
+test("rewire marker names the TypeScript projenrc", () => {
+  const p = new TestReactTypeScriptProject({
+    projenrcTs: true,
+    rewire: { "module.prop1": false },
+  });
+  const overrides = synthSnapshot(p)[".projen/react-config-overrides.js"];
+  expect(overrides.split("\n")[0]).toBe(
+    `// ${PROJEN_MARKER}. To modify, edit .projenrc.ts and run "npx projen".`,
+  );
 });
 
 // see https://github.com/projen/projen/issues/1342
