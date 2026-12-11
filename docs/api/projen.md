@@ -18544,9 +18544,9 @@ public readonly markerCommentPrefix: string;
 
 Single-line comment prefix for the projen marker.
 
-Choose a prefix that
-matches the file format, such as `#` or `//`. Only used when `marker` is
-true and the project is not ejected.
+Choose a prefix that matches the file format, such as `#` or `//`. A space
+is added between the prefix and the marker; an empty string writes the bare
+marker. Only used when `marker` is true and the project is not ejected.
 
 ---
 
