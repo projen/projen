@@ -23,10 +23,10 @@ test("with a GitHub app for authentication with limited permissions", () => {
   const selfMutation = yaml.parse(
     output[".github/workflows/self-mutation.yml"],
   );
-  expect(selfMutation.jobs["self-mutation"].steps[1]).toMatchObject({
+  expect(selfMutation.jobs["self-mutation"].steps[2]).toMatchObject({
     name: "Generate token",
     with: {
-      "app-id": `\${{ secrets.PROJEN_APP_ID }}`,
+      "client-id": `\${{ secrets.PROJEN_APP_CLIENT_ID || secrets.PROJEN_APP_ID }}`,
       "private-key": `\${{ secrets.PROJEN_APP_PRIVATE_KEY }}`,
       owner: "projen",
       repositories: "projen/one,projen/two",
@@ -36,14 +36,12 @@ test("with a GitHub app for authentication with limited permissions", () => {
   });
 });
 
-test("with a GitHub app's client ID, the token step passes client-id instead of app-id", () => {
+test("by default, the token step prefers the Client ID and falls back to the App ID", () => {
   const project = new NodeProject({
     defaultReleaseBranch: "main",
     name: "node-project",
     githubOptions: {
-      projenCredentials: GithubCredentials.fromApp({
-        clientIdSecret: "PROJEN_APP_CLIENT_ID",
-      }),
+      projenCredentials: GithubCredentials.fromApp(),
     },
   });
 
@@ -51,15 +49,47 @@ test("with a GitHub app's client ID, the token step passes client-id instead of 
   const selfMutation = yaml.parse(
     output[".github/workflows/self-mutation.yml"],
   );
-  const step = selfMutation.jobs["self-mutation"].steps[1];
-  expect(step).toMatchObject({
+  const steps = selfMutation.jobs["self-mutation"].steps;
+  expect(steps[1]).toMatchObject({
+    name: "Check GitHub App credentials",
+    env: {
+      HAS_CLIENT_ID: "${{ secrets.PROJEN_APP_CLIENT_ID != '' }}",
+    },
+    shell: "bash",
+    run: '[ "$HAS_CLIENT_ID" = "true" ] || echo "::warning title=GitHub App ID is deprecated::Add the App Client ID as the PROJEN_APP_CLIENT_ID secret."',
+  });
+  expect(steps[2]).toMatchObject({
     name: "Generate token",
     with: {
-      "client-id": `\${{ secrets.PROJEN_APP_CLIENT_ID }}`,
-      "private-key": `\${{ secrets.PROJEN_APP_PRIVATE_KEY }}`,
+      "client-id":
+        "${{ secrets.PROJEN_APP_CLIENT_ID || secrets.PROJEN_APP_ID }}",
+      "private-key": "${{ secrets.PROJEN_APP_PRIVATE_KEY }}",
     },
   });
-  expect(step.with["app-id"]).toBeUndefined();
+  expect(steps[2].with["app-id"]).toBeUndefined();
+});
+
+test("custom secret names go into the check and the fallback", () => {
+  const credentials = GithubCredentials.fromApp({
+    clientIdSecret: "MY_CLIENT_ID",
+    appIdSecret: "MY_APP_ID",
+    privateKeySecret: "MY_KEY",
+  });
+
+  const [check, token] = credentials.setupSteps;
+  expect(check.env).toEqual({
+    HAS_CLIENT_ID: "${{ secrets.MY_CLIENT_ID != '' }}",
+  });
+  expect(check.run).toContain(
+    "Add the App Client ID as the MY_CLIENT_ID secret.",
+  );
+  expect(token.with).toEqual({
+    "client-id": "${{ secrets.MY_CLIENT_ID || secrets.MY_APP_ID }}",
+    "private-key": "${{ secrets.MY_KEY }}",
+  });
+  expect(credentials.tokenRef).toBe(
+    "${{ steps.generate_token.outputs.token }}",
+  );
 });
 
 test("with environment for PAT credentials", () => {
@@ -110,15 +140,4 @@ test("no environment by default", () => {
     output[".github/workflows/self-mutation.yml"],
   );
   expect(selfMutation.jobs["self-mutation"].environment).toBeUndefined();
-});
-
-test("fromApp throws when both appIdSecret and clientIdSecret are set", () => {
-  expect(() =>
-    GithubCredentials.fromApp({
-      appIdSecret: "MY_APP_ID",
-      clientIdSecret: "MY_CLIENT_ID",
-    }),
-  ).toThrow(
-    "Only one of 'appIdSecret' or 'clientIdSecret' may be specified, not both.",
-  );
 });

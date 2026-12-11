@@ -30,21 +30,25 @@ export interface GithubCredentialsAppOptions {
   /**
    * The secret containing the GitHub App ID
    *
-   * Cannot be used together with `clientIdSecret`.
+   * Used only as a fallback while the `clientIdSecret` secret is not set.
    *
    * @default "PROJEN_APP_ID"
+   * @deprecated `actions/create-github-app-token` has deprecated the App ID in
+   * favor of the Client ID. Add the App's Client ID as a secret and use
+   * `clientIdSecret` instead.
    */
   readonly appIdSecret?: string;
 
   /**
    * The secret containing the GitHub App's Client ID
    *
-   * When set, the token step passes it as `client-id` instead of passing the
-   * App ID as `app-id`, which `actions/create-github-app-token` has deprecated.
-   * The Client ID is shown on the App's settings page (e.g. `Iv23li...`) and
-   * is a different value from the App ID.
+   * The token step passes it as `client-id`. While this secret is not set, the
+   * App ID from `appIdSecret` is passed as `client-id` instead and the workflow
+   * logs a warning, so a repo switches to the Client ID as soon as the secret
+   * is added. The Client ID is shown on the App's settings page (e.g.
+   * `Iv23li...`) and is a different value from the App ID.
    *
-   * @default - the App ID from `appIdSecret` is passed as `app-id`
+   * @default "PROJEN_APP_CLIENT_ID"
    */
   readonly clientIdSecret?: string;
 
@@ -115,29 +119,25 @@ export class GithubCredentials {
   /**
    * Provide API access through a GitHub App.
    *
-   * The GitHub App must be installed on the GitHub repo, and its App ID (or,
-   * with `clientIdSecret`, its Client ID) and a private key must be added as
-   * secrets to the repo. The name of the secrets can be specified here.
+   * The GitHub App must be installed on the GitHub repo, and its Client ID and
+   * a private key must be added as secrets to the repo. Until the Client ID
+   * secret is added, the App ID secret is used in its place. The name of the
+   * secrets can be specified here.
    *
    * @see https://docs.github.com/en/developers/apps/building-github-apps/creating-a-github-app
    * @see https://projen.io/docs/integrations/github/#github-app
-   * @default - app id stored in "PROJEN_APP_ID" and private key stored in "PROJEN_APP_PRIVATE_KEY" with all permissions attached to the app
+   * @default - client id stored in "PROJEN_APP_CLIENT_ID" (falling back to the app id stored in "PROJEN_APP_ID") and private key stored in "PROJEN_APP_PRIVATE_KEY" with all permissions attached to the app
    */
   public static fromApp(options: GithubCredentialsAppOptions = {}) {
-    if (options.appIdSecret && options.clientIdSecret) {
-      throw new Error(
-        "Only one of 'appIdSecret' or 'clientIdSecret' may be specified, not both.",
-      );
-    }
-
+    const clientIdSecret = options.clientIdSecret ?? "PROJEN_APP_CLIENT_ID";
     const appIdSecret = options.appIdSecret ?? "PROJEN_APP_ID";
     const privateKeySecret =
       options.privateKeySecret ?? "PROJEN_APP_PRIVATE_KEY";
 
     const actionConfig: Record<string, string> = {
-      ...(options.clientIdSecret
-        ? { "client-id": `\${{ secrets.${options.clientIdSecret} }}` }
-        : { "app-id": `\${{ secrets.${appIdSecret} }}` }),
+      // a secret that is not set evaluates to an empty string, so this uses
+      // the App ID until the Client ID secret is added
+      "client-id": `\${{ secrets.${clientIdSecret} || secrets.${appIdSecret} }}`,
       "private-key": `\${{ secrets.${privateKeySecret} }}`,
     };
 
@@ -157,6 +157,16 @@ export class GithubCredentials {
 
     return new GithubCredentials({
       setupSteps: [
+        {
+          name: "Check GitHub App credentials",
+          env: {
+            // secrets cannot be used in a step's `if`, so the check reads them
+            // through the environment
+            HAS_CLIENT_ID: `\${{ secrets.${clientIdSecret} != '' }}`,
+          },
+          shell: "bash",
+          run: `[ "$HAS_CLIENT_ID" = "true" ] || echo "::warning title=GitHub App ID is deprecated::Add the App Client ID as the ${clientIdSecret} secret."`,
+        },
         {
           name: "Generate token",
           id: "generate_token",

@@ -44,7 +44,7 @@ Add the token as a secret to your repo under the name `PROJEN_GITHUB_TOKEN`.
 
 Follow the [GitHub docs instructions](https://docs.github.com/en/developers/apps/building-github-apps/creating-a-github-app) for creating a GitHub App. Enable read & write permission for "Contents" and "Pull Request" scopes.
 
-Add the App ID as a secret to your repo under the name `PROJEN_APP_ID` and generate a private key for the app to store as a secret to your repo under the name `PROJEN_APP_PRIVATE_KEY`.
+Add the App's Client ID (shown on the App's settings page, e.g. `Iv23li...`) as a secret to your repo under the name `PROJEN_APP_CLIENT_ID` and generate a private key for the app to store as a secret to your repo under the name `PROJEN_APP_PRIVATE_KEY`.
 
 [Install the application](https://docs.github.com/en/apps/using-github-apps/installing-your-own-github-app) ensuring that the repo(s) that you wish to grant access to are selected.
 
@@ -61,20 +61,7 @@ const project = new javascript.NodeProject({
 });
 ```
 
-`actions/create-github-app-token` has deprecated its `app-id` input in favor of `client-id`. To use `client-id`, store the App's Client ID (shown on the App's settings page, e.g. `Iv23li...`) as a secret instead of the App ID, and name that secret with `clientIdSecret`:
-
-```ts
-const { github, javascript } = require('projen');
-
-const project = new javascript.NodeProject({
-  // ...other options
-  githubOptions: {
-    projenCredentials: github.GithubCredentials.fromApp({
-      clientIdSecret: 'PROJEN_APP_CLIENT_ID',
-    }),
-  },
-});
-```
+The Client ID is a different value from the App ID. `actions/create-github-app-token` has deprecated the App ID in favor of the Client ID, so the token step passes `client-id: ${{ secrets.PROJEN_APP_CLIENT_ID || secrets.PROJEN_APP_ID }}`. A repo that only has the older `PROJEN_APP_ID` secret keeps working, and each workflow run logs a warning until `PROJEN_APP_CLIENT_ID` is added. Adding the secret switches the repo to the Client ID without a code change.
 
 If the GitHub app you are using has additional permissions assigned, you can limit the permissions used on the token within the jobs in the workflow to only allow access to write repository contents and create the pull request:
 

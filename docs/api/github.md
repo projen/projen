@@ -9011,7 +9011,11 @@ const githubCredentialsAppOptions: github.GithubCredentialsAppOptions = { ... }
 
 ---
 
-##### `appIdSecret`<sup>Optional</sup> <a name="appIdSecret" id="projen.github.GithubCredentialsAppOptions.property.appIdSecret"></a>
+##### ~~`appIdSecret`~~<sup>Optional</sup> <a name="appIdSecret" id="projen.github.GithubCredentialsAppOptions.property.appIdSecret"></a>
+
+- *Deprecated:* `actions/create-github-app-token` has deprecated the App ID in
+favor of the Client ID. Add the App's Client ID as a secret and use
+`clientIdSecret` instead.
 
 ```typescript
 public readonly appIdSecret: string;
@@ -9022,7 +9026,7 @@ public readonly appIdSecret: string;
 
 The secret containing the GitHub App ID.
 
-Cannot be used together with `clientIdSecret`.
+Used only as a fallback while the `clientIdSecret` secret is not set.
 
 ---
 
@@ -9033,14 +9037,15 @@ public readonly clientIdSecret: string;
 ```
 
 - *Type:* string
-- *Default:* the App ID from `appIdSecret` is passed as `app-id`
+- *Default:* "PROJEN_APP_CLIENT_ID"
 
 The secret containing the GitHub App's Client ID.
 
-When set, the token step passes it as `client-id` instead of passing the
-App ID as `app-id`, which `actions/create-github-app-token` has deprecated.
-The Client ID is shown on the App's settings page (e.g. `Iv23li...`) and
-is a different value from the App ID.
+The token step passes it as `client-id`. While this secret is not set, the
+App ID from `appIdSecret` is passed as `client-id` instead and the workflow
+logs a warning, so a repo switches to the Client ID as soon as the secret
+is added. The Client ID is shown on the App's settings page (e.g.
+`Iv23li...`) and is a different value from the App ID.
 
 ---
 
@@ -13562,9 +13567,10 @@ github.GithubCredentials.fromApp(options?: GithubCredentialsAppOptions)
 
 Provide API access through a GitHub App.
 
-The GitHub App must be installed on the GitHub repo, and its App ID (or,
-with `clientIdSecret`, its Client ID) and a private key must be added as
-secrets to the repo. The name of the secrets can be specified here.
+The GitHub App must be installed on the GitHub repo, and its Client ID and
+a private key must be added as secrets to the repo. Until the Client ID
+secret is added, the App ID secret is used in its place. The name of the
+secrets can be specified here.
 
 > [https://projen.io/docs/integrations/github/#github-app](https://projen.io/docs/integrations/github/#github-app)
 

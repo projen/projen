@@ -33,7 +33,10 @@ describe("publishToGo with githubCredentials", () => {
 
     expect(tokenStep).toBeDefined();
     expect(tokenStep.uses).toContain("actions/create-github-app-token");
-    expect(tokenStep.with["app-id"]).toBe("${{ secrets.PROJEN_APP_ID }}");
+    expect(tokenStep.with["client-id"]).toBe(
+      "${{ secrets.PROJEN_APP_CLIENT_ID || secrets.PROJEN_APP_ID }}",
+    );
+    expect(tokenStep.with["app-id"]).toBeUndefined();
     expect(tokenStep.with["private-key"]).toBe(
       "${{ secrets.PROJEN_APP_PRIVATE_KEY }}",
     );
