@@ -264,6 +264,13 @@ For each integration test, the following set of tasks are created:
 | `integ:NAME:assert`   | Synthesizes the test app and compares it with the snapshot (this is the task that runs during build)       |
 | `integ:NAME:snapshot` | Synthesizes the test app and updates the snapshot (not recommended to use because it bypasses deployment). |
 | `integ:NAME:destroy`  | Destroys a previously deployed test app.                                                                   |
+| `integ:NAME:watch`    | Watches the source and integration test files and redeploys the test app on changes (snapshot unchanged).  |
+
+When an AWS CDK construct library has integration tests and does not define its own `cdk.json`,
+projen generates one with the `watch` settings that `integ:NAME:watch` needs. If the library
+bundles Lambda functions, the file also runs the `bundle` task as its `build` step. To change
+the file, use `project.tryFindObjectFile("cdk.json")` in `.projenrc`, or define your own with
+`new awscdk.CdkConfig(...)`.
 
 ### Writing test assertions
 

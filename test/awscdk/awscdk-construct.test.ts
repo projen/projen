@@ -236,6 +236,99 @@ describe("workflow container image", () => {
   });
 });
 
+describe("integration tests", () => {
+  test("cdk.json configures watch for integ:*:watch", () => {
+    // GIVEN
+    const outdir = mkdtemp();
+    writeFile(join(outdir, "test", "foo.integ.ts"), "// dummy");
+    const project = new TestProject({ cdkVersion: "2.1.0", outdir });
+
+    // WHEN
+    const snapshot = synthSnapshot(project);
+
+    // THEN
+    expect(project.tasks.tryFind("integ:foo:watch")).toBeDefined();
+    expect(snapshot["cdk.json"]).toStrictEqual({
+      "//": expect.any(String),
+      watch: {
+        include: ["src/**/*.ts", "test/**/*.integ.ts"],
+      },
+    });
+    expect(snapshot[".npmignore"]).toContain("/cdk.json");
+  });
+
+  test("cdk.json for integration tests added in .projenrc", () => {
+    // GIVEN
+    const project = new TestProject({
+      cdkVersion: "2.1.0",
+      integrationTestAutoDiscover: false,
+    });
+
+    // WHEN
+    new awscdk.IntegrationTest(project, {
+      name: "manual",
+      entrypoint: "test/manual.integ.ts",
+      tsconfigPath: project.tsconfigDev.fileName,
+      cdkDeps: project.cdkDeps,
+    });
+    const snapshot = synthSnapshot(project);
+
+    // THEN
+    expect(project.tasks.tryFind("integ:manual:watch")).toBeDefined();
+    expect(snapshot["cdk.json"]?.watch).toStrictEqual({
+      include: ["src/**/*.ts", "test/**/*.integ.ts"],
+    });
+  });
+
+  test("cdk.json runs the bundle task when the library bundles lambdas", () => {
+    // GIVEN
+    const outdir = mkdtemp();
+    writeFile(join(outdir, "src", "my.lambda.ts"), "// dummy");
+    writeFile(join(outdir, "test", "foo.integ.ts"), "// dummy");
+    const project = new TestProject({ cdkVersion: "2.1.0", outdir });
+
+    // WHEN
+    const snapshot = synthSnapshot(project);
+
+    // THEN
+    expect(snapshot["cdk.json"]?.build).toBe("npx projen bundle");
+  });
+
+  test("keeps a cdk.json defined in .projenrc", () => {
+    // GIVEN
+    const outdir = mkdtemp();
+    writeFile(join(outdir, "test", "foo.integ.ts"), "// dummy");
+    const project = new TestProject({ cdkVersion: "2.1.0", outdir });
+
+    // WHEN
+    new awscdk.CdkConfig(project, {
+      app: "",
+      buildCommand: "npm run bundle",
+      watchIncludes: ["src/**/*.ts", "test/**/*.integ.ts", "assets/**"],
+    });
+    const snapshot = synthSnapshot(project);
+
+    // THEN
+    expect(snapshot["cdk.json"]?.build).toBe("npm run bundle");
+    expect(snapshot["cdk.json"]?.watch?.include).toStrictEqual([
+      "src/**/*.ts",
+      "test/**/*.integ.ts",
+      "assets/**",
+    ]);
+  });
+
+  test("no cdk.json without integration tests", () => {
+    // GIVEN
+    const project = new TestProject({ cdkVersion: "2.1.0" });
+
+    // WHEN
+    const snapshot = synthSnapshot(project);
+
+    // THEN
+    expect(snapshot["cdk.json"]).toBeUndefined();
+  });
+});
+
 describe("integ-runner", () => {
   test('adds "integ-runner" to devDependencies', () => {
     const project = new TestProject({
