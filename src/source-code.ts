@@ -1,6 +1,7 @@
 import { Component } from "./component";
+import type { IResolver } from "./file";
+import { FileBase } from "./file";
 import type { Project } from "./project";
-import { TextFile } from "./textfile";
 
 /**
  * Options for `SourceCodeFile`.
@@ -31,7 +32,7 @@ export interface SourceCodeOptions {
  * Represents a source file.
  */
 export class SourceCode extends Component {
-  private readonly file: TextFile;
+  private readonly file: SourceCodeFile;
   private indentLevel = 0;
   private readonly indent: number;
 
@@ -42,7 +43,7 @@ export class SourceCode extends Component {
   ) {
     super(project);
     this.indent = options.indent ?? 2;
-    this.file = new TextFile(project, filePath, {
+    this.file = new SourceCodeFile(project, filePath, {
       readonly: options.readonly ?? true,
       executable: options.executable,
     });
@@ -89,5 +90,17 @@ export class SourceCode extends Component {
     if (code) {
       this.line(code);
     }
+  }
+}
+
+class SourceCodeFile extends FileBase {
+  private readonly lines: string[] = [];
+
+  public addLine(line: string) {
+    this.lines.push(line);
+  }
+
+  protected synthesizeContent(_: IResolver): string | undefined {
+    return this.lines.join("\n");
   }
 }

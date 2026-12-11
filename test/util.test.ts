@@ -7,6 +7,7 @@ import {
   dedupArray,
   deepMerge,
   flattenToDotNotation,
+  isObject,
   isTruthy,
   getFilePermissions,
   formatAsPythonModule,
@@ -102,6 +103,26 @@ test("isTruthy", () => {
   expect(isTruthy("enabled")).toEqual(true);
 });
 
+describe("isObject", () => {
+  test("returns true for plain objects", () => {
+    expect(isObject({})).toBe(true);
+    expect(isObject({ a: 1 })).toBe(true);
+  });
+
+  test("returns true for null-prototype objects", () => {
+    const np: any = Object.create(null);
+    np.a = 1;
+    expect(isObject(np)).toBe(true);
+  });
+
+  test("returns false for arrays, null and class instances", () => {
+    expect(isObject([])).toBe(false);
+    expect(isObject(null)).toBe(false);
+    expect(isObject(new Date())).toBe(false);
+    expect(isObject(new TestProject())).toBe(false);
+  });
+});
+
 describe("deepMerge (defaults)", () => {
   test("merges objects", () => {
     // GIVEN
@@ -145,6 +166,19 @@ describe("deepMerge (defaults)", () => {
 
     // THEN
     expect(original).toEqual({ a: 1 });
+  });
+
+  test("recurses into null-prototype object values", () => {
+    // GIVEN
+    const original = { a: { b: 1 } };
+    const source: any = Object.create(null);
+    source.c = 2;
+
+    // WHEN
+    deepMerge([original, { a: source }]);
+
+    // THEN
+    expect(original).toEqual({ a: { b: 1, c: 2 } });
   });
 
   test("does not recurse on projects", () => {

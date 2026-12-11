@@ -41,7 +41,7 @@ export class IgnoreFile extends FileBase {
     super(project, filePath, { editGitignore: filePath !== ".gitignore" });
     this.filterCommentLines = options?.filterCommentLines ?? true;
     this.filterEmptyLines = options?.filterEmptyLines ?? true;
-    this._patterns = options?.ignorePatterns ?? [];
+    this._patterns = [...(options?.ignorePatterns ?? [])];
   }
 
   /**

@@ -64,7 +64,7 @@ export function setupProjenBootstrap(
   // it will compile the project if needed and then run the cli.
   const bootstrapScript = new TextFile(project, bootstrapScriptFile, {
     executable: true,
-    marker: true,
+    marker: false, // projen.js embeds its marker below the shebang.
     lines: `#!/usr/bin/env node
 // ${PROJEN_MARKER}
 

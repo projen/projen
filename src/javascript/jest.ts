@@ -938,17 +938,19 @@ export class Jest extends Component {
     this.experimentalVmModules = options.experimentalVmModules ?? false;
     this.passWithNoTests = options.passWithNoTests ?? true;
 
-    this.ignorePatterns = this.jestConfig?.testPathIgnorePatterns ?? [
-      "/node_modules/",
+    this.ignorePatterns = [
+      ...(this.jestConfig?.testPathIgnorePatterns ?? ["/node_modules/"]),
     ];
-    this.watchIgnorePatterns = this.jestConfig?.watchPathIgnorePatterns ?? [
-      "/node_modules/",
+    this.watchIgnorePatterns = [
+      ...(this.jestConfig?.watchPathIgnorePatterns ?? ["/node_modules/"]),
     ];
-    this.coverageReporters = this.jestConfig?.coverageReporters ?? [
-      "json",
-      "lcov",
-      "clover",
-      "cobertura",
+    this.coverageReporters = [
+      ...(this.jestConfig?.coverageReporters ?? [
+        "json",
+        "lcov",
+        "clover",
+        "cobertura",
+      ]),
     ];
 
     if (this.jestConfig?.testMatch && this.jestConfig.testMatch.length > 0) {

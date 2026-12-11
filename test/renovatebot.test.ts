@@ -431,4 +431,20 @@ describe("renovatebot", () => {
       "customManagers:biomeVersions",
     );
   });
+
+  test("renovatebot: projects that share options do not modify the ignore list", () => {
+    // GIVEN
+    const renovatebotOptions = { ignore: ["left-pad"] };
+
+    // WHEN
+    new TestProject({ renovatebot: true, renovatebotOptions });
+    const second = new TestProject({ renovatebot: true, renovatebotOptions });
+
+    // THEN
+    expect(renovatebotOptions.ignore).toEqual(["left-pad"]);
+    const ignoreDeps = synthSnapshot(second)["renovate.json5"].ignoreDeps;
+    expect(ignoreDeps.filter((dep: string) => dep === "projen")).toHaveLength(
+      1,
+    );
+  });
 });

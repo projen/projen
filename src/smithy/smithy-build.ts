@@ -144,12 +144,12 @@ export class SmithyBuild extends Component {
 
     this.version = options.version ?? "1.0";
     this.outputDirectory = options.outputDirectory;
-    this._imports = options.imports;
+    this._imports = options.imports && [...options.imports];
     this._projections = options.projections;
     this._plugins = options.plugins;
     this.ignoreMissingPlugins = options.ignoreMissingPlugins;
     this._maven = options.maven;
-    this._sources = options.sources;
+    this._sources = options.sources && [...options.sources];
 
     this.manifest = {
       version: this.version,

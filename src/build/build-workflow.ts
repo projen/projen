@@ -215,7 +215,7 @@ export class BuildWorkflow extends Component {
 
     this.github = github;
     this.preBuildSteps = options.preBuildSteps ?? [];
-    this.postBuildSteps = options.postBuildSteps ?? [];
+    this.postBuildSteps = [...(options.postBuildSteps ?? [])];
     this.gitIdentity = options.gitIdentity ?? DEFAULT_GITHUB_ACTIONS_USER;
     this.buildTask = options.buildTask;
     this.artifactsDirectory =
