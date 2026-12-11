@@ -28,6 +28,7 @@ export class JsonConst extends TextFile {
     super(project, options.filePath, {
       committed: true,
       marker: true,
+      markerCommentPrefix: "//",
       readonly: true,
     });
 
@@ -41,7 +42,7 @@ export class JsonConst extends TextFile {
 
     const comment = options.comment ?? basename(options.jsonPath);
     if (this.marker) {
-      this.addLine(`// ${this.marker}\n`);
+      this.addLine("");
     }
     this.addLine(`/**\n${comment.split("\n").map((l) => ` * ${l}`)}\n */`);
     this.addLine("export default " + JSON.stringify(data, null, 2) + ";");

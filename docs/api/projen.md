@@ -18440,9 +18440,10 @@ const textFileOptions: TextFileOptions = { ... }
 | <code><a href="#projen.TextFileOptions.property.committed">committed</a></code> | <code>boolean</code> | Indicates whether this file should be committed to git or ignored. |
 | <code><a href="#projen.TextFileOptions.property.editGitignore">editGitignore</a></code> | <code>boolean</code> | Update the project's .gitignore file. |
 | <code><a href="#projen.TextFileOptions.property.executable">executable</a></code> | <code>boolean</code> | Whether the generated file should be marked as executable. |
-| <code><a href="#projen.TextFileOptions.property.marker">marker</a></code> | <code>boolean</code> | Adds the projen marker to the file. |
+| <code><a href="#projen.TextFileOptions.property.marker">marker</a></code> | <code>boolean</code> | Prepend the projen marker using `markerCommentPrefix`. |
 | <code><a href="#projen.TextFileOptions.property.readonly">readonly</a></code> | <code>boolean</code> | Whether the generated file should be readonly. |
 | <code><a href="#projen.TextFileOptions.property.lines">lines</a></code> | <code>string[]</code> | The contents of the text file. |
+| <code><a href="#projen.TextFileOptions.property.markerCommentPrefix">markerCommentPrefix</a></code> | <code>string</code> | Single-line comment prefix for the projen marker. |
 
 ---
 
@@ -18496,9 +18497,11 @@ public readonly marker: boolean;
 ```
 
 - *Type:* boolean
-- *Default:* marker will be included as long as the project is not ejected
+- *Default:* false
 
-Adds the projen marker to the file.
+Prepend the projen marker using `markerCommentPrefix`.
+
+The marker is omitted when this is false or the project is ejected.
 
 ---
 
@@ -18529,6 +18532,30 @@ The contents of the text file.
 You can use `addLine()` to append lines.
 
 ---
+
+##### `markerCommentPrefix`<sup>Optional</sup> <a name="markerCommentPrefix" id="projen.TextFileOptions.property.markerCommentPrefix"></a>
+
+```typescript
+public readonly markerCommentPrefix: string;
+```
+
+- *Type:* string
+- *Default:* "#"
+
+Single-line comment prefix for the projen marker.
+
+Choose a prefix that matches the file format, such as `#` or `//`. A space
+is added between the prefix and the marker; an empty string writes the bare
+marker. Only used when `marker` is true and the project is not ejected.
+
+---
+
+*Example*
+
+```typescript
+"//"
+```
+
 
 ### TomlFileOptions <a name="TomlFileOptions" id="projen.TomlFileOptions"></a>
 

@@ -1,5 +1,27 @@
 import { synthSnapshot, TestProject } from "./util";
 import { SourceCode } from "../src";
+import { PROJEN_MARKER } from "../src/common";
+
+afterEach(() => jest.restoreAllMocks());
+
+test("emits a marker only when the caller adds it", () => {
+  const project = new TestProject();
+  const source = new SourceCode(project, "file.js");
+  source.line(`// ${source.marker}`);
+
+  expect(source.marker).toContain(PROJEN_MARKER);
+  expect(synthSnapshot(project)[source.filePath]).toBe(`// ${source.marker}`);
+});
+
+test("the marker is undefined when ejecting", () => {
+  jest.replaceProperty(process, "env", {
+    ...process.env,
+    PROJEN_EJECTING: "true",
+  });
+  const source = new SourceCode(new TestProject(), "file.js");
+
+  expect(source.marker).toBeUndefined();
+});
 
 test("lines", () => {
   const project = new TestProject();
