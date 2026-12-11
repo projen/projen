@@ -575,3 +575,21 @@ describe("postProjectCreation", () => {
     expect(runTask).not.toHaveBeenCalledWith(eslint.eslintTask.name);
   });
 });
+
+test("does not modify the ignorePatterns passed in the options", () => {
+  // GIVEN
+  const ignorePatterns = ["*.js"];
+  const project = new NodeProject({
+    name: "test",
+    defaultReleaseBranch: "main",
+    packageManager: javascript.NodePackageManager.NPM,
+  });
+
+  // WHEN
+  const eslint = new Eslint(project, { dirs: ["src"], ignorePatterns });
+  eslint.addIgnorePattern("generated/");
+
+  // THEN
+  expect(ignorePatterns).toEqual(["*.js"]);
+  expect(eslint.ignorePatterns).toEqual(["*.js", "generated/"]);
+});

@@ -388,12 +388,14 @@ export class Eslint extends Component {
       ],
     };
 
-    this.ignorePatterns = options.ignorePatterns ?? [
-      "*.js",
-      "*.d.ts",
-      "node_modules/",
-      "*.generated.ts",
-      "coverage",
+    this.ignorePatterns = [
+      ...(options.ignorePatterns ?? [
+        "*.js",
+        "*.d.ts",
+        "node_modules/",
+        "*.generated.ts",
+        "coverage",
+      ]),
     ];
 
     const tsconfig = options.tsconfigPath ?? "./tsconfig.json";

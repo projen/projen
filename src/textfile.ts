@@ -51,7 +51,7 @@ export class TextFile extends FileBase {
   ) {
     super(scope, filePath, { ...options, marker: options.marker ?? false });
 
-    this.lines = options.lines ?? [];
+    this.lines = [...(options.lines ?? [])];
     this.markerCommentPrefix = options.markerCommentPrefix ?? "#";
   }
 
