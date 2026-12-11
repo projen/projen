@@ -1127,7 +1127,7 @@ test("buildWorkflow can use GitHub App for API access", () => {
   expect(selfMutation.jobs["self-mutation"].steps[2]).toMatchObject({
     name: "Generate token",
     with: {
-      "client-id": `\${{ secrets.PROJEN_APP_CLIENT_ID || secrets.${appId} }}`,
+      "client-id": `\${{ secrets.${appId} }}`,
       "private-key": `\${{ secrets.${privateKey} }}`,
     },
   });

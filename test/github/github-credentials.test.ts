@@ -69,7 +69,7 @@ test("by default, the token step prefers the Client ID and falls back to the App
   expect(steps[2].with["app-id"]).toBeUndefined();
 });
 
-test("custom secret names go into the check and the fallback", () => {
+test("with both secret names set, the check and the fallback use them", () => {
   const credentials = GithubCredentials.fromApp({
     clientIdSecret: "MY_CLIENT_ID",
     appIdSecret: "MY_APP_ID",
@@ -90,6 +90,40 @@ test("custom secret names go into the check and the fallback", () => {
   expect(credentials.tokenRef).toBe(
     "${{ steps.generate_token.outputs.token }}",
   );
+});
+
+test("with only appIdSecret set, the App ID is used without the default Client ID and always warns", () => {
+  const credentials = GithubCredentials.fromApp({
+    appIdSecret: "APPROVER_APP_ID",
+    privateKeySecret: "APPROVER_APP_PRIVATE_KEY",
+  });
+
+  const [check, token] = credentials.setupSteps;
+  expect(check.name).toBe("Check GitHub App credentials");
+  expect(check.env).toBeUndefined();
+  expect(check.run).toMatch(/^echo "::warning /);
+  expect(check.run).toContain("Set clientIdSecret");
+  expect(check.run).toContain("in place of APPROVER_APP_ID");
+  expect(check.run).not.toContain("PROJEN_APP_CLIENT_ID");
+  expect(token.with).toEqual({
+    "client-id": "${{ secrets.APPROVER_APP_ID }}",
+    "private-key": "${{ secrets.APPROVER_APP_PRIVATE_KEY }}",
+  });
+});
+
+test("with only clientIdSecret set, there is no fallback and no check step", () => {
+  const credentials = GithubCredentials.fromApp({
+    clientIdSecret: "APPROVER_APP_CLIENT_ID",
+    privateKeySecret: "APPROVER_APP_PRIVATE_KEY",
+  });
+
+  const steps = credentials.setupSteps;
+  expect(steps).toHaveLength(1);
+  expect(steps[0].name).toBe("Generate token");
+  expect(steps[0].with).toEqual({
+    "client-id": "${{ secrets.APPROVER_APP_CLIENT_ID }}",
+    "private-key": "${{ secrets.APPROVER_APP_PRIVATE_KEY }}",
+  });
 });
 
 test("with environment for PAT credentials", () => {
