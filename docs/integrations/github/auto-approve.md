@@ -46,7 +46,7 @@ const project = new javascript.NodeProject({
   // ...other options
   autoApproveOptions: {
     credentials: github.GithubCredentials.fromApp({
-      appIdSecret: "APPROVER_APP_ID",
+      clientIdSecret: "APPROVER_APP_CLIENT_ID",
       privateKeySecret: "APPROVER_APP_PRIVATE_KEY",
       // Only jobs running in this environment can read the secrets
       environment: "approver",
@@ -177,7 +177,7 @@ environment limited to your default branch, and disable *Allow GitHub Actions to
 ```ts
 autoApproveOptions: {
   credentials: github.GithubCredentials.fromApp({
-    appIdSecret: "APPROVER_APP_ID",
+    clientIdSecret: "APPROVER_APP_CLIENT_ID",
     privateKeySecret: "APPROVER_APP_PRIVATE_KEY",
     environment: "approver",
   }),

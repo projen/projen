@@ -44,7 +44,7 @@ Add the token as a secret to your repo under the name `PROJEN_GITHUB_TOKEN`.
 
 Follow the [GitHub docs instructions](https://docs.github.com/en/developers/apps/building-github-apps/creating-a-github-app) for creating a GitHub App. Enable read & write permission for "Contents" and "Pull Request" scopes.
 
-Add the App ID as a secret to your repo under the name `PROJEN_APP_ID` and generate a private key for the app to store as a secret to your repo under the name `PROJEN_APP_PRIVATE_KEY`.
+Add the App's Client ID (shown on the App's settings page, e.g. `Iv23li...`) as a secret to your repo under the name `PROJEN_APP_CLIENT_ID` and generate a private key for the app to store as a secret to your repo under the name `PROJEN_APP_PRIVATE_KEY`.
 
 [Install the application](https://docs.github.com/en/apps/using-github-apps/installing-your-own-github-app) ensuring that the repo(s) that you wish to grant access to are selected.
 
@@ -60,6 +60,12 @@ const project = new javascript.NodeProject({
   },
 });
 ```
+
+The Client ID is a different value from the App ID. `actions/create-github-app-token` has deprecated the App ID in favor of the Client ID, so the token step passes `client-id: ${{ secrets.PROJEN_APP_CLIENT_ID || secrets.PROJEN_APP_ID }}`. A repo that only has the older `PROJEN_APP_ID` secret keeps working, and each workflow run logs a warning until `PROJEN_APP_CLIENT_ID` is added. Adding the secret switches the repo to the Client ID without a code change.
+
+The `client-id` input requires `actions/create-github-app-token` v3.1.0 or later. If you override this action with `project.github.actions.set()`, point the override at v3.1.0 or later.
+
+If you set `appIdSecret` yourself, even to `PROJEN_APP_ID` (for example for a separate auto-approve approver App), the token step passes only the secrets you named, never the default `PROJEN_APP_CLIENT_ID`. With only `appIdSecret` set, each run logs a warning. To switch that App to its Client ID, add the Client ID as a secret and set `clientIdSecret` to its name. Set it in place of `appIdSecret`, or alongside it to keep using the App ID until the Client ID secret is added.
 
 If the GitHub app you are using has additional permissions assigned, you can limit the permissions used on the token within the jobs in the workflow to only allow access to write repository contents and create the pull request:
 

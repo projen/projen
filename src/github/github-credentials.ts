@@ -30,9 +30,33 @@ export interface GithubCredentialsAppOptions {
   /**
    * The secret containing the GitHub App ID
    *
-   * @default "PROJEN_APP_ID"
+   * When `clientIdSecret` is also set, this is used only as a fallback while
+   * that secret is empty. When only this is set, it is passed as `client-id`
+   * and the workflow logs a warning to set `clientIdSecret`.
+   *
+   * @default - "PROJEN_APP_ID", unless `clientIdSecret` is set
+   * @deprecated `actions/create-github-app-token` has deprecated the App ID in
+   * favor of the Client ID. Add the App's Client ID as a secret and use
+   * `clientIdSecret` instead.
    */
   readonly appIdSecret?: string;
+
+  /**
+   * The secret containing the GitHub App's Client ID
+   *
+   * The token step passes it as `client-id`. The Client ID is shown on the
+   * App's settings page (e.g. `Iv23li...`) and is a different value from the
+   * App ID.
+   *
+   * When neither this nor `appIdSecret` is set, the default secret names are
+   * used, and the App ID is passed in its place while the Client ID secret is
+   * empty, with a warning, so a repo switches to the Client ID as soon as the
+   * secret is added. When both are set, the same fallback applies to the
+   * names given. When only this is set, there is no fallback.
+   *
+   * @default - "PROJEN_APP_CLIENT_ID", unless `appIdSecret` is set
+   */
+  readonly clientIdSecret?: string;
 
   /**
    * The secret containing the GitHub App private key
@@ -101,21 +125,56 @@ export class GithubCredentials {
   /**
    * Provide API access through a GitHub App.
    *
-   * The GitHub App must be installed on the GitHub repo, its App ID and a
-   * private key must be added as secrets to the repo. The name of the secrets
-   * can be specified here.
+   * The GitHub App must be installed on the GitHub repo, and its Client ID and
+   * a private key must be added as secrets to the repo. Until the Client ID
+   * secret is added, the App ID secret is used in its place. The name of the
+   * secrets can be specified here.
    *
    * @see https://docs.github.com/en/developers/apps/building-github-apps/creating-a-github-app
    * @see https://projen.io/docs/integrations/github/#github-app
-   * @default - app id stored in "PROJEN_APP_ID" and private key stored in "PROJEN_APP_PRIVATE_KEY" with all permissions attached to the app
+   * @default - client id stored in "PROJEN_APP_CLIENT_ID" (falling back to the app id stored in "PROJEN_APP_ID") and private key stored in "PROJEN_APP_PRIVATE_KEY" with all permissions attached to the app
    */
   public static fromApp(options: GithubCredentialsAppOptions = {}) {
-    const appIdSecret = options.appIdSecret ?? "PROJEN_APP_ID";
+    // The default names are a pair for one App. A name the user set is never
+    // paired with the other default, which may belong to a different App.
+    const customised =
+      options.clientIdSecret !== undefined || options.appIdSecret !== undefined;
+    const clientIdSecret = customised
+      ? options.clientIdSecret
+      : "PROJEN_APP_CLIENT_ID";
+    const appIdSecret = customised ? options.appIdSecret : "PROJEN_APP_ID";
     const privateKeySecret =
       options.privateKeySecret ?? "PROJEN_APP_PRIVATE_KEY";
 
+    // a secret that is not set evaluates to an empty string, so with both
+    // names this uses the App ID until the Client ID secret is added
+    const clientIdRef = [clientIdSecret, appIdSecret]
+      .filter((name): name is string => name !== undefined)
+      .map((name) => `secrets.${name}`)
+      .join(" || ");
+
+    const setupSteps: JobStep[] = [];
+    if (clientIdSecret && appIdSecret) {
+      setupSteps.push({
+        name: "Check GitHub App credentials",
+        env: {
+          // secrets cannot be used in a step's `if`, so the check reads them
+          // through the environment
+          HAS_CLIENT_ID: `\${{ secrets.${clientIdSecret} != '' }}`,
+        },
+        shell: "bash",
+        run: `[ "$HAS_CLIENT_ID" = "true" ] || echo "::warning title=GitHub App ID is deprecated::Add the App Client ID as the ${clientIdSecret} secret."`,
+      });
+    } else if (appIdSecret) {
+      setupSteps.push({
+        name: "Check GitHub App credentials",
+        shell: "bash",
+        run: `echo "::warning title=GitHub App ID is deprecated::Set clientIdSecret in GithubCredentials.fromApp() and add the App Client ID as that secret, in place of ${appIdSecret}."`,
+      });
+    }
+
     const actionConfig: Record<string, string> = {
-      "app-id": `\${{ secrets.${appIdSecret} }}`,
+      "client-id": `\${{ ${clientIdRef} }}`,
       "private-key": `\${{ secrets.${privateKeySecret} }}`,
     };
 
@@ -135,6 +194,7 @@ export class GithubCredentials {
 
     return new GithubCredentials({
       setupSteps: [
+        ...setupSteps,
         {
           name: "Generate token",
           id: "generate_token",
