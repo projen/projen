@@ -1870,6 +1870,411 @@ The Docker Compose file.
 ---
 
 
+### Dockerfile <a name="Dockerfile" id="projen.Dockerfile"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
+A Dockerfile with one or more build stages.
+
+#### Initializers <a name="Initializers" id="projen.Dockerfile.Initializer"></a>
+
+```typescript
+import { Dockerfile } from 'projen'
+
+new Dockerfile(scope: IConstruct, filePath: string, options?: DockerfileOptions)
+```
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.Dockerfile.Initializer.parameter.scope">scope</a></code> | <code>constructs.IConstruct</code> | The parent construct. |
+| <code><a href="#projen.Dockerfile.Initializer.parameter.filePath">filePath</a></code> | <code>string</code> | Path of the Dockerfile, relative to the project. |
+| <code><a href="#projen.Dockerfile.Initializer.parameter.options">options</a></code> | <code><a href="#projen.DockerfileOptions">DockerfileOptions</a></code> | Options. |
+
+---
+
+##### `scope`<sup>Required</sup> <a name="scope" id="projen.Dockerfile.Initializer.parameter.scope"></a>
+
+- *Type:* constructs.IConstruct
+
+The parent construct.
+
+---
+
+##### `filePath`<sup>Required</sup> <a name="filePath" id="projen.Dockerfile.Initializer.parameter.filePath"></a>
+
+- *Type:* string
+
+Path of the Dockerfile, relative to the project.
+
+---
+
+##### `options`<sup>Optional</sup> <a name="options" id="projen.Dockerfile.Initializer.parameter.options"></a>
+
+- *Type:* <a href="#projen.DockerfileOptions">DockerfileOptions</a>
+
+Options.
+
+---
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.Dockerfile.toString">toString</a></code> | Returns a string representation of this construct. |
+| <code><a href="#projen.Dockerfile.with">with</a></code> | Applies one or more mixins to this construct. |
+| <code><a href="#projen.Dockerfile.postProjectCreation">postProjectCreation</a></code> | Called once, right after `postSynthesize()`, only when the project is created for the first time. |
+| <code><a href="#projen.Dockerfile.postSynthesize">postSynthesize</a></code> | Called after synthesis. |
+| <code><a href="#projen.Dockerfile.preSynthesize">preSynthesize</a></code> | Called before synthesis. |
+| <code><a href="#projen.Dockerfile.projectCreation">projectCreation</a></code> | Called once, right after `synthesize()`, only when the project is created for the first time. |
+| <code><a href="#projen.Dockerfile.synthesize">synthesize</a></code> | Writes the file to the project's output directory. |
+| <code><a href="#projen.Dockerfile.diff">diff</a></code> | Returns a unified diff of the old and new file contents with context lines and hunk headers. |
+| <code><a href="#projen.Dockerfile.addStage">addStage</a></code> | Adds a build stage. |
+| <code><a href="#projen.Dockerfile.tryFindStage">tryFindStage</a></code> | Finds a stage by its `id`, or by its position when given a number. |
+
+---
+
+##### `toString` <a name="toString" id="projen.Dockerfile.toString"></a>
+
+```typescript
+public toString(): string
+```
+
+Returns a string representation of this construct.
+
+##### `with` <a name="with" id="projen.Dockerfile.with"></a>
+
+```typescript
+public with(mixins: ...IMixin[]): IConstruct
+```
+
+Applies one or more mixins to this construct.
+
+Mixins are applied in order. The list of constructs is captured at the
+start of the call, so constructs added by a mixin will not be visited.
+Use multiple `with()` calls if subsequent mixins should apply to added
+constructs.
+
+###### `mixins`<sup>Required</sup> <a name="mixins" id="projen.Dockerfile.with.parameter.mixins"></a>
+
+- *Type:* ...constructs.IMixin[]
+
+The mixins to apply.
+
+---
+
+##### `postProjectCreation` <a name="postProjectCreation" id="projen.Dockerfile.postProjectCreation"></a>
+
+```typescript
+public postProjectCreation(initProject: InitProject): void
+```
+
+Called once, right after `postSynthesize()`, only when the project is created for the first time.
+
+It does not run on later `projen` invocations. It only fires for `projen new` (or `Projects.createProject`).
+It is also skipped when post-synthesis steps are disabled, e.g. `--no-post` or `PROJEN_DISABLE_POST`.
+Use it for one-off setup that can be turned off by the user, like running a task to give the user immediate
+feedback on their new project. Order across components is not guaranteed.
+
+###### `initProject`<sup>Required</sup> <a name="initProject" id="projen.Dockerfile.postProjectCreation.parameter.initProject"></a>
+
+- *Type:* <a href="#projen.InitProject">InitProject</a>
+
+Details about how the project was created, e.g. its type and the original CLI args.
+
+---
+
+##### `postSynthesize` <a name="postSynthesize" id="projen.Dockerfile.postSynthesize"></a>
+
+```typescript
+public postSynthesize(): void
+```
+
+Called after synthesis.
+
+Order is *not* guaranteed.
+
+##### `preSynthesize` <a name="preSynthesize" id="projen.Dockerfile.preSynthesize"></a>
+
+```typescript
+public preSynthesize(): void
+```
+
+Called before synthesis.
+
+##### `projectCreation` <a name="projectCreation" id="projen.Dockerfile.projectCreation"></a>
+
+```typescript
+public projectCreation(initProject: InitProject): void
+```
+
+Called once, right after `synthesize()`, only when the project is created for the first time.
+
+It does not run on later `projen` invocations. It only fires for `projen new` (or `Projects.createProject`).
+Use it for deterministic, one-off file generation. Order across components is not guaranteed.
+
+###### `initProject`<sup>Required</sup> <a name="initProject" id="projen.Dockerfile.projectCreation.parameter.initProject"></a>
+
+- *Type:* <a href="#projen.InitProject">InitProject</a>
+
+Details about how the project was created, e.g. its type and the original CLI args.
+
+---
+
+##### `synthesize` <a name="synthesize" id="projen.Dockerfile.synthesize"></a>
+
+```typescript
+public synthesize(): void
+```
+
+Writes the file to the project's output directory.
+
+##### `diff` <a name="diff" id="projen.Dockerfile.diff"></a>
+
+```typescript
+public diff(colorize?: boolean, contextLines?: number): string[]
+```
+
+Returns a unified diff of the old and new file contents with context lines and hunk headers.
+
+Only available after synthesis.
+
+This is an expensive operation and should only be used on non time-critical
+code paths, like debug output.
+
+###### `colorize`<sup>Optional</sup> <a name="colorize" id="projen.Dockerfile.diff.parameter.colorize"></a>
+
+- *Type:* boolean
+
+Whether to colorize the diff output.
+
+---
+
+###### `contextLines`<sup>Optional</sup> <a name="contextLines" id="projen.Dockerfile.diff.parameter.contextLines"></a>
+
+- *Type:* number
+
+Number of context lines around changes.
+
+---
+
+##### `addStage` <a name="addStage" id="projen.Dockerfile.addStage"></a>
+
+```typescript
+public addStage(options: DockerfileStageOptions): DockerfileStage
+```
+
+Adds a build stage.
+
+Stages are rendered in the order they are added.
+
+###### `options`<sup>Required</sup> <a name="options" id="projen.Dockerfile.addStage.parameter.options"></a>
+
+- *Type:* <a href="#projen.DockerfileStageOptions">DockerfileStageOptions</a>
+
+---
+
+##### `tryFindStage` <a name="tryFindStage" id="projen.Dockerfile.tryFindStage"></a>
+
+```typescript
+public tryFindStage(id: string | number): DockerfileStage
+```
+
+Finds a stage by its `id`, or by its position when given a number.
+
+###### `id`<sup>Required</sup> <a name="id" id="projen.Dockerfile.tryFindStage.parameter.id"></a>
+
+- *Type:* string | number
+
+The stage `id`, or the zero-based index of the stage.
+
+---
+
+#### Static Functions <a name="Static Functions" id="Static Functions"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.Dockerfile.isConstruct">isConstruct</a></code> | Checks if `x` is a construct. |
+| <code><a href="#projen.Dockerfile.isComponent">isComponent</a></code> | Test whether the given construct is a component. |
+
+---
+
+##### `isConstruct` <a name="isConstruct" id="projen.Dockerfile.isConstruct"></a>
+
+```typescript
+import { Dockerfile } from 'projen'
+
+Dockerfile.isConstruct(x: any)
+```
+
+Checks if `x` is a construct.
+
+Use this method instead of `instanceof` to properly detect `Construct`
+instances, even when the construct library is symlinked.
+
+Explanation: in JavaScript, multiple copies of the `constructs` library on
+disk are seen as independent, completely different libraries. As a
+consequence, the class `Construct` in each copy of the `constructs` library
+is seen as a different class, and an instance of one class will not test as
+`instanceof` the other class. `npm install` will not create installations
+like this, but users may manually symlink construct libraries together or
+use a monorepo tool: in those cases, multiple copies of the `constructs`
+library can be accidentally installed, and `instanceof` will behave
+unpredictably. It is safest to avoid using `instanceof`, and using
+this type-testing method instead.
+
+###### `x`<sup>Required</sup> <a name="x" id="projen.Dockerfile.isConstruct.parameter.x"></a>
+
+- *Type:* any
+
+Any object.
+
+---
+
+##### `isComponent` <a name="isComponent" id="projen.Dockerfile.isComponent"></a>
+
+```typescript
+import { Dockerfile } from 'projen'
+
+Dockerfile.isComponent(x: any)
+```
+
+Test whether the given construct is a component.
+
+###### `x`<sup>Required</sup> <a name="x" id="projen.Dockerfile.isComponent.parameter.x"></a>
+
+- *Type:* any
+
+---
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.Dockerfile.property.node">node</a></code> | <code>constructs.Node</code> | The tree node. |
+| <code><a href="#projen.Dockerfile.property.project">project</a></code> | <code><a href="#projen.Project">Project</a></code> | *No description.* |
+| <code><a href="#projen.Dockerfile.property.absolutePath">absolutePath</a></code> | <code>string</code> | The absolute path of this file. |
+| <code><a href="#projen.Dockerfile.property.committed">committed</a></code> | <code>boolean</code> | Indicates if the file will be committed. |
+| <code><a href="#projen.Dockerfile.property.path">path</a></code> | <code>string</code> | The file path, relative to the project's outdir. |
+| <code><a href="#projen.Dockerfile.property.changed">changed</a></code> | <code>boolean</code> | Indicates if the file has been changed during synthesis. |
+| <code><a href="#projen.Dockerfile.property.marker">marker</a></code> | <code>string</code> | The projen marker, used to identify files as projen-generated. |
+| <code><a href="#projen.Dockerfile.property.executable">executable</a></code> | <code>boolean</code> | Indicates if the file should be marked as executable. |
+| <code><a href="#projen.Dockerfile.property.readonly">readonly</a></code> | <code>boolean</code> | Indicates if the file should be read-only or read-write. |
+
+---
+
+##### `node`<sup>Required</sup> <a name="node" id="projen.Dockerfile.property.node"></a>
+
+```typescript
+public readonly node: Node;
+```
+
+- *Type:* constructs.Node
+
+The tree node.
+
+---
+
+##### `project`<sup>Required</sup> <a name="project" id="projen.Dockerfile.property.project"></a>
+
+```typescript
+public readonly project: Project;
+```
+
+- *Type:* <a href="#projen.Project">Project</a>
+
+---
+
+##### `absolutePath`<sup>Required</sup> <a name="absolutePath" id="projen.Dockerfile.property.absolutePath"></a>
+
+```typescript
+public readonly absolutePath: string;
+```
+
+- *Type:* string
+
+The absolute path of this file.
+
+---
+
+##### `committed`<sup>Required</sup> <a name="committed" id="projen.Dockerfile.property.committed"></a>
+
+```typescript
+public readonly committed: boolean;
+```
+
+- *Type:* boolean
+
+Indicates if the file will be committed.
+
+---
+
+##### `path`<sup>Required</sup> <a name="path" id="projen.Dockerfile.property.path"></a>
+
+```typescript
+public readonly path: string;
+```
+
+- *Type:* string
+
+The file path, relative to the project's outdir.
+
+---
+
+##### `changed`<sup>Optional</sup> <a name="changed" id="projen.Dockerfile.property.changed"></a>
+
+```typescript
+public readonly changed: boolean;
+```
+
+- *Type:* boolean
+
+Indicates if the file has been changed during synthesis.
+
+This property is
+only available in `postSynthesize()` hooks. If this is `undefined`, the
+file has not been synthesized yet.
+
+---
+
+##### `marker`<sup>Optional</sup> <a name="marker" id="projen.Dockerfile.property.marker"></a>
+
+```typescript
+public readonly marker: string;
+```
+
+- *Type:* string
+
+The projen marker, used to identify files as projen-generated.
+
+Value is undefined if the project is being ejected.
+
+---
+
+##### `executable`<sup>Required</sup> <a name="executable" id="projen.Dockerfile.property.executable"></a>
+
+```typescript
+public readonly executable: boolean;
+```
+
+- *Type:* boolean
+
+Indicates if the file should be marked as executable.
+
+---
+
+##### `readonly`<sup>Required</sup> <a name="readonly" id="projen.Dockerfile.property.readonly"></a>
+
+```typescript
+public readonly readonly: boolean;
+```
+
+- *Type:* boolean
+
+Indicates if the file should be read-only or read-write.
+
+---
+
+
 ### FileBase <a name="FileBase" id="projen.FileBase"></a>
 
 - *Implements:* constructs.IConstruct, constructs.IDependable
@@ -14756,6 +15161,695 @@ Type of volume.
 
 ---
 
+### DockerfileAddOptions <a name="DockerfileAddOptions" id="projen.DockerfileAddOptions"></a>
+
+Options for an `ADD` instruction.
+
+#### Initializer <a name="Initializer" id="projen.DockerfileAddOptions.Initializer"></a>
+
+```typescript
+import { DockerfileAddOptions } from 'projen'
+
+const dockerfileAddOptions: DockerfileAddOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.DockerfileAddOptions.property.dest">dest</a></code> | <code>string</code> | Destination path. |
+| <code><a href="#projen.DockerfileAddOptions.property.src">src</a></code> | <code>string \| string[]</code> | Source path or paths. |
+| <code><a href="#projen.DockerfileAddOptions.property.checksum">checksum</a></code> | <code>string</code> | Value for the `--checksum` flag, as `sha256:<hash>`. |
+| <code><a href="#projen.DockerfileAddOptions.property.chmod">chmod</a></code> | <code>string</code> | Value for the `--chmod` flag, for example `755`. |
+| <code><a href="#projen.DockerfileAddOptions.property.chown">chown</a></code> | <code>string</code> | Value for the `--chown` flag, as `<user>[:<group>]`. |
+| <code><a href="#projen.DockerfileAddOptions.property.keepGitDir">keepGitDir</a></code> | <code>boolean</code> | Adds the `--keep-git-dir` flag, to keep `.git` when `src` is a Git repository. |
+| <code><a href="#projen.DockerfileAddOptions.property.link">link</a></code> | <code>boolean</code> | Adds the `--link` flag. |
+
+---
+
+##### `dest`<sup>Required</sup> <a name="dest" id="projen.DockerfileAddOptions.property.dest"></a>
+
+```typescript
+public readonly dest: string;
+```
+
+- *Type:* string
+
+Destination path.
+
+---
+
+##### `src`<sup>Required</sup> <a name="src" id="projen.DockerfileAddOptions.property.src"></a>
+
+```typescript
+public readonly src: string | string[];
+```
+
+- *Type:* string | string[]
+
+Source path or paths.
+
+Several sources use the JSON array form.
+
+---
+
+##### `checksum`<sup>Optional</sup> <a name="checksum" id="projen.DockerfileAddOptions.property.checksum"></a>
+
+```typescript
+public readonly checksum: string;
+```
+
+- *Type:* string
+- *Default:* not set
+
+Value for the `--checksum` flag, as `sha256:<hash>`.
+
+---
+
+##### `chmod`<sup>Optional</sup> <a name="chmod" id="projen.DockerfileAddOptions.property.chmod"></a>
+
+```typescript
+public readonly chmod: string;
+```
+
+- *Type:* string
+- *Default:* not set
+
+Value for the `--chmod` flag, for example `755`.
+
+---
+
+##### `chown`<sup>Optional</sup> <a name="chown" id="projen.DockerfileAddOptions.property.chown"></a>
+
+```typescript
+public readonly chown: string;
+```
+
+- *Type:* string
+- *Default:* not set
+
+Value for the `--chown` flag, as `<user>[:<group>]`.
+
+---
+
+##### `keepGitDir`<sup>Optional</sup> <a name="keepGitDir" id="projen.DockerfileAddOptions.property.keepGitDir"></a>
+
+```typescript
+public readonly keepGitDir: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Adds the `--keep-git-dir` flag, to keep `.git` when `src` is a Git repository.
+
+---
+
+##### `link`<sup>Optional</sup> <a name="link" id="projen.DockerfileAddOptions.property.link"></a>
+
+```typescript
+public readonly link: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Adds the `--link` flag.
+
+---
+
+### DockerfileCopyOptions <a name="DockerfileCopyOptions" id="projen.DockerfileCopyOptions"></a>
+
+Options for a `COPY` instruction.
+
+#### Initializer <a name="Initializer" id="projen.DockerfileCopyOptions.Initializer"></a>
+
+```typescript
+import { DockerfileCopyOptions } from 'projen'
+
+const dockerfileCopyOptions: DockerfileCopyOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.DockerfileCopyOptions.property.dest">dest</a></code> | <code>string</code> | Destination path. |
+| <code><a href="#projen.DockerfileCopyOptions.property.src">src</a></code> | <code>string \| string[]</code> | Source path or paths. |
+| <code><a href="#projen.DockerfileCopyOptions.property.chmod">chmod</a></code> | <code>string</code> | Value for the `--chmod` flag, for example `755`. |
+| <code><a href="#projen.DockerfileCopyOptions.property.chown">chown</a></code> | <code>string</code> | Value for the `--chown` flag, as `<user>[:<group>]`. |
+| <code><a href="#projen.DockerfileCopyOptions.property.from">from</a></code> | <code>string \| number</code> | Value for the `--from` flag: a stage `id`, an image or build context name, or the index of an earlier stage. |
+| <code><a href="#projen.DockerfileCopyOptions.property.link">link</a></code> | <code>boolean</code> | Adds the `--link` flag. |
+
+---
+
+##### `dest`<sup>Required</sup> <a name="dest" id="projen.DockerfileCopyOptions.property.dest"></a>
+
+```typescript
+public readonly dest: string;
+```
+
+- *Type:* string
+
+Destination path.
+
+---
+
+##### `src`<sup>Required</sup> <a name="src" id="projen.DockerfileCopyOptions.property.src"></a>
+
+```typescript
+public readonly src: string | string[];
+```
+
+- *Type:* string | string[]
+
+Source path or paths.
+
+Several sources use the JSON array form.
+
+---
+
+##### `chmod`<sup>Optional</sup> <a name="chmod" id="projen.DockerfileCopyOptions.property.chmod"></a>
+
+```typescript
+public readonly chmod: string;
+```
+
+- *Type:* string
+- *Default:* not set
+
+Value for the `--chmod` flag, for example `755`.
+
+---
+
+##### `chown`<sup>Optional</sup> <a name="chown" id="projen.DockerfileCopyOptions.property.chown"></a>
+
+```typescript
+public readonly chown: string;
+```
+
+- *Type:* string
+- *Default:* not set
+
+Value for the `--chown` flag, as `<user>[:<group>]`.
+
+---
+
+##### `from`<sup>Optional</sup> <a name="from" id="projen.DockerfileCopyOptions.property.from"></a>
+
+```typescript
+public readonly from: string | number;
+```
+
+- *Type:* string | number
+- *Default:* copy from the build context
+
+Value for the `--from` flag: a stage `id`, an image or build context name, or the index of an earlier stage.
+
+---
+
+##### `link`<sup>Optional</sup> <a name="link" id="projen.DockerfileCopyOptions.property.link"></a>
+
+```typescript
+public readonly link: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Adds the `--link` flag.
+
+---
+
+### DockerfileHealthcheckOptions <a name="DockerfileHealthcheckOptions" id="projen.DockerfileHealthcheckOptions"></a>
+
+Options for a `HEALTHCHECK` instruction.
+
+#### Initializer <a name="Initializer" id="projen.DockerfileHealthcheckOptions.Initializer"></a>
+
+```typescript
+import { DockerfileHealthcheckOptions } from 'projen'
+
+const dockerfileHealthcheckOptions: DockerfileHealthcheckOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.DockerfileHealthcheckOptions.property.command">command</a></code> | <code>string \| string[]</code> | The check command. |
+| <code><a href="#projen.DockerfileHealthcheckOptions.property.disable">disable</a></code> | <code>boolean</code> | Renders `HEALTHCHECK NONE`, disabling a healthcheck inherited from the base image. |
+| <code><a href="#projen.DockerfileHealthcheckOptions.property.interval">interval</a></code> | <code>string</code> | Value for the `--interval` flag, for example `30s`. |
+| <code><a href="#projen.DockerfileHealthcheckOptions.property.retries">retries</a></code> | <code>number</code> | Value for the `--retries` flag. |
+| <code><a href="#projen.DockerfileHealthcheckOptions.property.startInterval">startInterval</a></code> | <code>string</code> | Value for the `--start-interval` flag, for example `5s`. |
+| <code><a href="#projen.DockerfileHealthcheckOptions.property.startPeriod">startPeriod</a></code> | <code>string</code> | Value for the `--start-period` flag, for example `40s`. |
+| <code><a href="#projen.DockerfileHealthcheckOptions.property.timeout">timeout</a></code> | <code>string</code> | Value for the `--timeout` flag, for example `5s`. |
+
+---
+
+##### `command`<sup>Optional</sup> <a name="command" id="projen.DockerfileHealthcheckOptions.property.command"></a>
+
+```typescript
+public readonly command: string | string[];
+```
+
+- *Type:* string | string[]
+- *Default:* none
+
+The check command.
+
+A string uses the shell form and an array the exec form.
+Required unless `disable` is `true`.
+
+---
+
+##### `disable`<sup>Optional</sup> <a name="disable" id="projen.DockerfileHealthcheckOptions.property.disable"></a>
+
+```typescript
+public readonly disable: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Renders `HEALTHCHECK NONE`, disabling a healthcheck inherited from the base image.
+
+---
+
+##### `interval`<sup>Optional</sup> <a name="interval" id="projen.DockerfileHealthcheckOptions.property.interval"></a>
+
+```typescript
+public readonly interval: string;
+```
+
+- *Type:* string
+- *Default:* not set
+
+Value for the `--interval` flag, for example `30s`.
+
+---
+
+##### `retries`<sup>Optional</sup> <a name="retries" id="projen.DockerfileHealthcheckOptions.property.retries"></a>
+
+```typescript
+public readonly retries: number;
+```
+
+- *Type:* number
+- *Default:* not set
+
+Value for the `--retries` flag.
+
+---
+
+##### `startInterval`<sup>Optional</sup> <a name="startInterval" id="projen.DockerfileHealthcheckOptions.property.startInterval"></a>
+
+```typescript
+public readonly startInterval: string;
+```
+
+- *Type:* string
+- *Default:* not set
+
+Value for the `--start-interval` flag, for example `5s`.
+
+---
+
+##### `startPeriod`<sup>Optional</sup> <a name="startPeriod" id="projen.DockerfileHealthcheckOptions.property.startPeriod"></a>
+
+```typescript
+public readonly startPeriod: string;
+```
+
+- *Type:* string
+- *Default:* not set
+
+Value for the `--start-period` flag, for example `40s`.
+
+---
+
+##### `timeout`<sup>Optional</sup> <a name="timeout" id="projen.DockerfileHealthcheckOptions.property.timeout"></a>
+
+```typescript
+public readonly timeout: string;
+```
+
+- *Type:* string
+- *Default:* not set
+
+Value for the `--timeout` flag, for example `5s`.
+
+---
+
+### DockerfileInstruction <a name="DockerfileInstruction" id="projen.DockerfileInstruction"></a>
+
+A raw Dockerfile instruction.
+
+#### Initializer <a name="Initializer" id="projen.DockerfileInstruction.Initializer"></a>
+
+```typescript
+import { DockerfileInstruction } from 'projen'
+
+const dockerfileInstruction: DockerfileInstruction = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.DockerfileInstruction.property.arguments">arguments</a></code> | <code>string</code> | Everything after the keyword, written as given. |
+| <code><a href="#projen.DockerfileInstruction.property.command">command</a></code> | <code>string</code> | The instruction keyword, for example `RUN` or `COPY`. |
+
+---
+
+##### `arguments`<sup>Required</sup> <a name="arguments" id="projen.DockerfileInstruction.property.arguments"></a>
+
+```typescript
+public readonly arguments: string;
+```
+
+- *Type:* string
+
+Everything after the keyword, written as given.
+
+---
+
+##### `command`<sup>Required</sup> <a name="command" id="projen.DockerfileInstruction.property.command"></a>
+
+```typescript
+public readonly command: string;
+```
+
+- *Type:* string
+
+The instruction keyword, for example `RUN` or `COPY`.
+
+---
+
+### DockerfileOptions <a name="DockerfileOptions" id="projen.DockerfileOptions"></a>
+
+Options for `Dockerfile`.
+
+#### Initializer <a name="Initializer" id="projen.DockerfileOptions.Initializer"></a>
+
+```typescript
+import { DockerfileOptions } from 'projen'
+
+const dockerfileOptions: DockerfileOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.DockerfileOptions.property.committed">committed</a></code> | <code>boolean</code> | Indicates whether this file should be committed to git or ignored. |
+| <code><a href="#projen.DockerfileOptions.property.editGitignore">editGitignore</a></code> | <code>boolean</code> | Update the project's .gitignore file. |
+| <code><a href="#projen.DockerfileOptions.property.executable">executable</a></code> | <code>boolean</code> | Whether the generated file should be marked as executable. |
+| <code><a href="#projen.DockerfileOptions.property.marker">marker</a></code> | <code>boolean</code> | Adds the projen marker to the file. |
+| <code><a href="#projen.DockerfileOptions.property.readonly">readonly</a></code> | <code>boolean</code> | Whether the generated file should be readonly. |
+| <code><a href="#projen.DockerfileOptions.property.stages">stages</a></code> | <code><a href="#projen.DockerfileStageOptions">DockerfileStageOptions</a>[]</code> | Stages of the Dockerfile, in build order. |
+| <code><a href="#projen.DockerfileOptions.property.syntax">syntax</a></code> | <code>string</code> | Dockerfile frontend image, rendered as the `# syntax=<syntax>` parser directive on the first line. |
+
+---
+
+##### `committed`<sup>Optional</sup> <a name="committed" id="projen.DockerfileOptions.property.committed"></a>
+
+```typescript
+public readonly committed: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Indicates whether this file should be committed to git or ignored.
+
+By
+default, all generated files are committed and anti-tamper is used to
+protect against manual modifications.
+
+---
+
+##### `editGitignore`<sup>Optional</sup> <a name="editGitignore" id="projen.DockerfileOptions.property.editGitignore"></a>
+
+```typescript
+public readonly editGitignore: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Update the project's .gitignore file.
+
+---
+
+##### `executable`<sup>Optional</sup> <a name="executable" id="projen.DockerfileOptions.property.executable"></a>
+
+```typescript
+public readonly executable: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Whether the generated file should be marked as executable.
+
+---
+
+##### `marker`<sup>Optional</sup> <a name="marker" id="projen.DockerfileOptions.property.marker"></a>
+
+```typescript
+public readonly marker: boolean;
+```
+
+- *Type:* boolean
+- *Default:* marker will be included as long as the project is not ejected
+
+Adds the projen marker to the file.
+
+---
+
+##### `readonly`<sup>Optional</sup> <a name="readonly" id="projen.DockerfileOptions.property.readonly"></a>
+
+```typescript
+public readonly readonly: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Whether the generated file should be readonly.
+
+---
+
+##### `stages`<sup>Optional</sup> <a name="stages" id="projen.DockerfileOptions.property.stages"></a>
+
+```typescript
+public readonly stages: DockerfileStageOptions[];
+```
+
+- *Type:* <a href="#projen.DockerfileStageOptions">DockerfileStageOptions</a>[]
+- *Default:* []
+
+Stages of the Dockerfile, in build order.
+
+---
+
+##### `syntax`<sup>Optional</sup> <a name="syntax" id="projen.DockerfileOptions.property.syntax"></a>
+
+```typescript
+public readonly syntax: string;
+```
+
+- *Type:* string
+- *Default:* the frontend built into BuildKit
+
+Dockerfile frontend image, rendered as the `# syntax=<syntax>` parser directive on the first line.
+
+Needed for features of newer or labs frontends, such as `RUN --security`.
+
+---
+
+*Example*
+
+```typescript
+"docker/dockerfile:1-labs"
+```
+
+
+### DockerfileRunOptions <a name="DockerfileRunOptions" id="projen.DockerfileRunOptions"></a>
+
+Options for a `RUN` instruction.
+
+#### Initializer <a name="Initializer" id="projen.DockerfileRunOptions.Initializer"></a>
+
+```typescript
+import { DockerfileRunOptions } from 'projen'
+
+const dockerfileRunOptions: DockerfileRunOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.DockerfileRunOptions.property.command">command</a></code> | <code>string \| string[]</code> | The command. |
+| <code><a href="#projen.DockerfileRunOptions.property.mounts">mounts</a></code> | <code>string[]</code> | Values for `--mount` flags. |
+| <code><a href="#projen.DockerfileRunOptions.property.network">network</a></code> | <code><a href="#projen.DockerfileRunNetwork">DockerfileRunNetwork</a></code> | Value for the `--network` flag. |
+| <code><a href="#projen.DockerfileRunOptions.property.security">security</a></code> | <code><a href="#projen.DockerfileRunSecurity">DockerfileRunSecurity</a></code> | Value for the `--security` flag. |
+
+---
+
+##### `command`<sup>Required</sup> <a name="command" id="projen.DockerfileRunOptions.property.command"></a>
+
+```typescript
+public readonly command: string | string[];
+```
+
+- *Type:* string | string[]
+
+The command.
+
+A string uses the shell form and is written as given.
+An array uses the exec form.
+
+---
+
+##### `mounts`<sup>Optional</sup> <a name="mounts" id="projen.DockerfileRunOptions.property.mounts"></a>
+
+```typescript
+public readonly mounts: string[];
+```
+
+- *Type:* string[]
+- *Default:* no mounts
+
+Values for `--mount` flags.
+
+---
+
+*Example*
+
+```typescript
+["type=cache,target=/root/.npm"]
+```
+
+
+##### `network`<sup>Optional</sup> <a name="network" id="projen.DockerfileRunOptions.property.network"></a>
+
+```typescript
+public readonly network: DockerfileRunNetwork;
+```
+
+- *Type:* <a href="#projen.DockerfileRunNetwork">DockerfileRunNetwork</a>
+- *Default:* not set
+
+Value for the `--network` flag.
+
+---
+
+##### `security`<sup>Optional</sup> <a name="security" id="projen.DockerfileRunOptions.property.security"></a>
+
+```typescript
+public readonly security: DockerfileRunSecurity;
+```
+
+- *Type:* <a href="#projen.DockerfileRunSecurity">DockerfileRunSecurity</a>
+- *Default:* not set
+
+Value for the `--security` flag.
+
+---
+
+### DockerfileStageOptions <a name="DockerfileStageOptions" id="projen.DockerfileStageOptions"></a>
+
+Options for a Dockerfile build stage.
+
+#### Initializer <a name="Initializer" id="projen.DockerfileStageOptions.Initializer"></a>
+
+```typescript
+import { DockerfileStageOptions } from 'projen'
+
+const dockerfileStageOptions: DockerfileStageOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.DockerfileStageOptions.property.fromImage">fromImage</a></code> | <code>string</code> | The base image of the stage, or the `id` of an earlier stage. |
+| <code><a href="#projen.DockerfileStageOptions.property.id">id</a></code> | <code>string</code> | Name of the stage, rendered as `FROM <image> AS <id>`. |
+| <code><a href="#projen.DockerfileStageOptions.property.instructions">instructions</a></code> | <code><a href="#projen.DockerfileInstruction">DockerfileInstruction</a>[]</code> | Instructions to start the stage with. |
+| <code><a href="#projen.DockerfileStageOptions.property.platform">platform</a></code> | <code>string</code> | Platform of the base image, rendered as `--platform=<platform>`. |
+
+---
+
+##### `fromImage`<sup>Required</sup> <a name="fromImage" id="projen.DockerfileStageOptions.property.fromImage"></a>
+
+```typescript
+public readonly fromImage: string;
+```
+
+- *Type:* string
+
+The base image of the stage, or the `id` of an earlier stage.
+
+---
+
+*Example*
+
+```typescript
+"node:22-slim"
+```
+
+
+##### `id`<sup>Optional</sup> <a name="id" id="projen.DockerfileStageOptions.property.id"></a>
+
+```typescript
+public readonly id: string;
+```
+
+- *Type:* string
+- *Default:* the stage is only referenced by its index
+
+Name of the stage, rendered as `FROM <image> AS <id>`.
+
+Later stages can refer to it in `copy({ from })`.
+
+---
+
+##### `instructions`<sup>Optional</sup> <a name="instructions" id="projen.DockerfileStageOptions.property.instructions"></a>
+
+```typescript
+public readonly instructions: DockerfileInstruction[];
+```
+
+- *Type:* <a href="#projen.DockerfileInstruction">DockerfileInstruction</a>[]
+- *Default:* []
+
+Instructions to start the stage with.
+
+---
+
+##### `platform`<sup>Optional</sup> <a name="platform" id="projen.DockerfileStageOptions.property.platform"></a>
+
+```typescript
+public readonly platform: string;
+```
+
+- *Type:* string
+- *Default:* the platform of the build
+
+Platform of the base image, rendered as `--platform=<platform>`.
+
+---
+
+*Example*
+
+```typescript
+"linux/amd64"
+```
+
+
 ### FileBaseOptions <a name="FileBaseOptions" id="projen.FileBaseOptions"></a>
 
 #### Initializer <a name="Initializer" id="projen.FileBaseOptions.Initializer"></a>
@@ -19629,6 +20723,385 @@ Run in privileged mode.
 ---
 
 
+### DockerfileStage <a name="DockerfileStage" id="projen.DockerfileStage"></a>
+
+A build stage of a `Dockerfile`.
+
+Create it with `Dockerfile.addStage()`.
+
+#### Initializers <a name="Initializers" id="projen.DockerfileStage.Initializer"></a>
+
+```typescript
+import { DockerfileStage } from 'projen'
+
+new DockerfileStage(dockerfile: Dockerfile, options: DockerfileStageOptions)
+```
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.DockerfileStage.Initializer.parameter.dockerfile">dockerfile</a></code> | <code><a href="#projen.Dockerfile">Dockerfile</a></code> | The Dockerfile the stage belongs to. |
+| <code><a href="#projen.DockerfileStage.Initializer.parameter.options">options</a></code> | <code><a href="#projen.DockerfileStageOptions">DockerfileStageOptions</a></code> | Options. |
+
+---
+
+##### `dockerfile`<sup>Required</sup> <a name="dockerfile" id="projen.DockerfileStage.Initializer.parameter.dockerfile"></a>
+
+- *Type:* <a href="#projen.Dockerfile">Dockerfile</a>
+
+The Dockerfile the stage belongs to.
+
+---
+
+##### `options`<sup>Required</sup> <a name="options" id="projen.DockerfileStage.Initializer.parameter.options"></a>
+
+- *Type:* <a href="#projen.DockerfileStageOptions">DockerfileStageOptions</a>
+
+Options.
+
+---
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.DockerfileStage.add">add</a></code> | Adds an `ADD` instruction. |
+| <code><a href="#projen.DockerfileStage.arg">arg</a></code> | Adds an `ARG` instruction. |
+| <code><a href="#projen.DockerfileStage.cmd">cmd</a></code> | Adds a `CMD` instruction. |
+| <code><a href="#projen.DockerfileStage.comment">comment</a></code> | Adds a comment. |
+| <code><a href="#projen.DockerfileStage.copy">copy</a></code> | Adds a `COPY` instruction. |
+| <code><a href="#projen.DockerfileStage.entrypoint">entrypoint</a></code> | Adds an `ENTRYPOINT` instruction. |
+| <code><a href="#projen.DockerfileStage.env">env</a></code> | Adds an `ENV` instruction. |
+| <code><a href="#projen.DockerfileStage.expose">expose</a></code> | Adds an `EXPOSE` instruction. |
+| <code><a href="#projen.DockerfileStage.healthcheck">healthcheck</a></code> | Adds a `HEALTHCHECK` instruction. |
+| <code><a href="#projen.DockerfileStage.instruction">instruction</a></code> | Adds an instruction as given, for instructions this class has no method for. |
+| <code><a href="#projen.DockerfileStage.label">label</a></code> | Adds a `LABEL` instruction. |
+| <code><a href="#projen.DockerfileStage.run">run</a></code> | Adds a `RUN` instruction. |
+| <code><a href="#projen.DockerfileStage.shell">shell</a></code> | Adds a `SHELL` instruction. |
+| <code><a href="#projen.DockerfileStage.stopsignal">stopsignal</a></code> | Adds a `STOPSIGNAL` instruction. |
+| <code><a href="#projen.DockerfileStage.user">user</a></code> | Adds a `USER` instruction. |
+| <code><a href="#projen.DockerfileStage.volume">volume</a></code> | Adds a `VOLUME` instruction. |
+| <code><a href="#projen.DockerfileStage.workdir">workdir</a></code> | Adds a `WORKDIR` instruction. |
+
+---
+
+##### `add` <a name="add" id="projen.DockerfileStage.add"></a>
+
+```typescript
+public add(options: DockerfileAddOptions): DockerfileStage
+```
+
+Adds an `ADD` instruction.
+
+*Example*
+
+```typescript
+stage.add({ src: "https://example.com/app.tar.gz", dest: "/app/", checksum: "sha256:..." });
+// ADD --checksum=sha256:... https://example.com/app.tar.gz /app/
+```
+
+
+###### `options`<sup>Required</sup> <a name="options" id="projen.DockerfileStage.add.parameter.options"></a>
+
+- *Type:* <a href="#projen.DockerfileAddOptions">DockerfileAddOptions</a>
+
+---
+
+##### `arg` <a name="arg" id="projen.DockerfileStage.arg"></a>
+
+```typescript
+public arg(args: string | string[]): DockerfileStage
+```
+
+Adds an `ARG` instruction.
+
+###### `args`<sup>Required</sup> <a name="args" id="projen.DockerfileStage.arg.parameter.args"></a>
+
+- *Type:* string | string[]
+
+Argument names, each optionally with a default as `name=value`.
+
+---
+
+##### `cmd` <a name="cmd" id="projen.DockerfileStage.cmd"></a>
+
+```typescript
+public cmd(args: string | string[]): DockerfileStage
+```
+
+Adds a `CMD` instruction.
+
+A string uses the shell form and an array the exec form.
+
+###### `args`<sup>Required</sup> <a name="args" id="projen.DockerfileStage.cmd.parameter.args"></a>
+
+- *Type:* string | string[]
+
+---
+
+##### `comment` <a name="comment" id="projen.DockerfileStage.comment"></a>
+
+```typescript
+public comment(comment: string): DockerfileStage
+```
+
+Adds a comment.
+
+Each line of `comment` becomes a comment line.
+
+###### `comment`<sup>Required</sup> <a name="comment" id="projen.DockerfileStage.comment.parameter.comment"></a>
+
+- *Type:* string
+
+---
+
+##### `copy` <a name="copy" id="projen.DockerfileStage.copy"></a>
+
+```typescript
+public copy(options: DockerfileCopyOptions): DockerfileStage
+```
+
+Adds a `COPY` instruction.
+
+*Example*
+
+```typescript
+stage.copy({ from: "builder", src: "dist", dest: "/app/", chown: "node:node" });
+// COPY --chown=node:node --from=builder dist /app/
+```
+
+
+###### `options`<sup>Required</sup> <a name="options" id="projen.DockerfileStage.copy.parameter.options"></a>
+
+- *Type:* <a href="#projen.DockerfileCopyOptions">DockerfileCopyOptions</a>
+
+---
+
+##### `entrypoint` <a name="entrypoint" id="projen.DockerfileStage.entrypoint"></a>
+
+```typescript
+public entrypoint(args: string | string[]): DockerfileStage
+```
+
+Adds an `ENTRYPOINT` instruction.
+
+A string uses the shell form and an array the exec form.
+
+###### `args`<sup>Required</sup> <a name="args" id="projen.DockerfileStage.entrypoint.parameter.args"></a>
+
+- *Type:* string | string[]
+
+---
+
+##### `env` <a name="env" id="projen.DockerfileStage.env"></a>
+
+```typescript
+public env(args: string | string[] | {[ key: string ]: string | number}): DockerfileStage
+```
+
+Adds an `ENV` instruction.
+
+Record values are written as JSON strings.
+
+###### `args`<sup>Required</sup> <a name="args" id="projen.DockerfileStage.env.parameter.args"></a>
+
+- *Type:* string | string[] | {[ key: string ]: string | number}
+
+`KEY=value` pairs, or a record of names and values.
+
+---
+
+##### `expose` <a name="expose" id="projen.DockerfileStage.expose"></a>
+
+```typescript
+public expose(ports: string | number | (string | number)[]): DockerfileStage
+```
+
+Adds an `EXPOSE` instruction.
+
+###### `ports`<sup>Required</sup> <a name="ports" id="projen.DockerfileStage.expose.parameter.ports"></a>
+
+- *Type:* string | number | string | number[]
+
+Ports, each optionally with a protocol, for example `8080` or `"53/udp"`.
+
+---
+
+##### `healthcheck` <a name="healthcheck" id="projen.DockerfileStage.healthcheck"></a>
+
+```typescript
+public healthcheck(options: DockerfileHealthcheckOptions): DockerfileStage
+```
+
+Adds a `HEALTHCHECK` instruction.
+
+*Example*
+
+```typescript
+stage.healthcheck({ command: ["curl", "-f", "http://localhost/"], interval: "30s" });
+// HEALTHCHECK --interval=30s CMD ["curl","-f","http://localhost/"]
+```
+
+
+###### `options`<sup>Required</sup> <a name="options" id="projen.DockerfileStage.healthcheck.parameter.options"></a>
+
+- *Type:* <a href="#projen.DockerfileHealthcheckOptions">DockerfileHealthcheckOptions</a>
+
+---
+
+##### `instruction` <a name="instruction" id="projen.DockerfileStage.instruction"></a>
+
+```typescript
+public instruction(instruction: DockerfileInstruction): DockerfileStage
+```
+
+Adds an instruction as given, for instructions this class has no method for.
+
+###### `instruction`<sup>Required</sup> <a name="instruction" id="projen.DockerfileStage.instruction.parameter.instruction"></a>
+
+- *Type:* <a href="#projen.DockerfileInstruction">DockerfileInstruction</a>
+
+---
+
+##### `label` <a name="label" id="projen.DockerfileStage.label"></a>
+
+```typescript
+public label(args: string | string[] | {[ key: string ]: string | number}): DockerfileStage
+```
+
+Adds a `LABEL` instruction.
+
+Record values are written as JSON strings.
+
+###### `args`<sup>Required</sup> <a name="args" id="projen.DockerfileStage.label.parameter.args"></a>
+
+- *Type:* string | string[] | {[ key: string ]: string | number}
+
+`key=value` pairs, or a record of keys and values.
+
+---
+
+##### `run` <a name="run" id="projen.DockerfileStage.run"></a>
+
+```typescript
+public run(options: DockerfileRunOptions): DockerfileStage
+```
+
+Adds a `RUN` instruction.
+
+*Example*
+
+```typescript
+stage.run({ command: "npm ci", mounts: ["type=cache,target=/root/.npm"] });
+// RUN --mount=type=cache,target=/root/.npm npm ci
+```
+
+
+###### `options`<sup>Required</sup> <a name="options" id="projen.DockerfileStage.run.parameter.options"></a>
+
+- *Type:* <a href="#projen.DockerfileRunOptions">DockerfileRunOptions</a>
+
+---
+
+##### `shell` <a name="shell" id="projen.DockerfileStage.shell"></a>
+
+```typescript
+public shell(args: string[]): DockerfileStage
+```
+
+Adds a `SHELL` instruction.
+
+###### `args`<sup>Required</sup> <a name="args" id="projen.DockerfileStage.shell.parameter.args"></a>
+
+- *Type:* string[]
+
+The shell executable followed by its arguments.
+
+---
+
+##### `stopsignal` <a name="stopsignal" id="projen.DockerfileStage.stopsignal"></a>
+
+```typescript
+public stopsignal(signal: string | number): DockerfileStage
+```
+
+Adds a `STOPSIGNAL` instruction.
+
+###### `signal`<sup>Required</sup> <a name="signal" id="projen.DockerfileStage.stopsignal.parameter.signal"></a>
+
+- *Type:* string | number
+
+A signal name such as `SIGTERM`, or its number.
+
+---
+
+##### `user` <a name="user" id="projen.DockerfileStage.user"></a>
+
+```typescript
+public user(user: string): DockerfileStage
+```
+
+Adds a `USER` instruction.
+
+###### `user`<sup>Required</sup> <a name="user" id="projen.DockerfileStage.user.parameter.user"></a>
+
+- *Type:* string
+
+`<user>[:<group>]` or `<uid>[:<gid>]`.
+
+---
+
+##### `volume` <a name="volume" id="projen.DockerfileStage.volume"></a>
+
+```typescript
+public volume(mountpoints: string | string[]): DockerfileStage
+```
+
+Adds a `VOLUME` instruction.
+
+Several paths use the JSON array form.
+
+###### `mountpoints`<sup>Required</sup> <a name="mountpoints" id="projen.DockerfileStage.volume.parameter.mountpoints"></a>
+
+- *Type:* string | string[]
+
+---
+
+##### `workdir` <a name="workdir" id="projen.DockerfileStage.workdir"></a>
+
+```typescript
+public workdir(path: string): DockerfileStage
+```
+
+Adds a `WORKDIR` instruction.
+
+###### `path`<sup>Required</sup> <a name="path" id="projen.DockerfileStage.workdir.parameter.path"></a>
+
+- *Type:* string
+
+---
+
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.DockerfileStage.property.id">id</a></code> | <code>string</code> | The name of the stage. |
+
+---
+
+##### `id`<sup>Optional</sup> <a name="id" id="projen.DockerfileStage.property.id"></a>
+
+```typescript
+public readonly id: string;
+```
+
+- *Type:* string
+
+The name of the stage.
+
+---
+
+
 ### JsonPatch <a name="JsonPatch" id="projen.JsonPatch"></a>
 
 Utility for applying RFC-6902 JSON-Patch to a document.
@@ -21307,6 +22780,71 @@ TCP protocol.
 ##### `UDP` <a name="UDP" id="projen.DockerComposeProtocol.UDP"></a>
 
 UDP protocol.
+
+---
+
+
+### DockerfileRunNetwork <a name="DockerfileRunNetwork" id="projen.DockerfileRunNetwork"></a>
+
+Network mode of a `RUN` instruction.
+
+#### Members <a name="Members" id="Members"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.DockerfileRunNetwork.DEFAULT">DEFAULT</a></code> | Run in the default network. |
+| <code><a href="#projen.DockerfileRunNetwork.NONE">NONE</a></code> | Run with no network access. |
+| <code><a href="#projen.DockerfileRunNetwork.HOST">HOST</a></code> | Run in the host's network. |
+
+---
+
+##### `DEFAULT` <a name="DEFAULT" id="projen.DockerfileRunNetwork.DEFAULT"></a>
+
+Run in the default network.
+
+---
+
+
+##### `NONE` <a name="NONE" id="projen.DockerfileRunNetwork.NONE"></a>
+
+Run with no network access.
+
+---
+
+
+##### `HOST` <a name="HOST" id="projen.DockerfileRunNetwork.HOST"></a>
+
+Run in the host's network.
+
+---
+
+
+### DockerfileRunSecurity <a name="DockerfileRunSecurity" id="projen.DockerfileRunSecurity"></a>
+
+Security mode of a `RUN` instruction.
+
+#### Members <a name="Members" id="Members"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.DockerfileRunSecurity.INSECURE">INSECURE</a></code> | Run without sandboxing. |
+| <code><a href="#projen.DockerfileRunSecurity.SANDBOX">SANDBOX</a></code> | Run in the default sandbox. |
+
+---
+
+##### `INSECURE` <a name="INSECURE" id="projen.DockerfileRunSecurity.INSECURE"></a>
+
+Run without sandboxing.
+
+Requires the `security.insecure` entitlement
+and a labs frontend, see `DockerfileOptions.syntax`.
+
+---
+
+
+##### `SANDBOX` <a name="SANDBOX" id="projen.DockerfileRunSecurity.SANDBOX"></a>
+
+Run in the default sandbox.
 
 ---
 
