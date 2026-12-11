@@ -63,7 +63,7 @@ const project = new javascript.NodeProject({
 
 The Client ID is a different value from the App ID. `actions/create-github-app-token` has deprecated the App ID in favor of the Client ID, so the token step passes `client-id: ${{ secrets.PROJEN_APP_CLIENT_ID || secrets.PROJEN_APP_ID }}`. A repo that only has the older `PROJEN_APP_ID` secret keeps working, and each workflow run logs a warning until `PROJEN_APP_CLIENT_ID` is added. Adding the secret switches the repo to the Client ID without a code change.
 
-If you set a custom `appIdSecret` (for example for a separate auto-approve approver App), the token step passes only that secret, never the default `PROJEN_APP_CLIENT_ID`, and each run logs a warning. To switch that App to its Client ID, add the Client ID as a secret and set `clientIdSecret` to its name in place of `appIdSecret`.
+If you set `appIdSecret` yourself, even to `PROJEN_APP_ID` (for example for a separate auto-approve approver App), the token step passes only the secrets you named, never the default `PROJEN_APP_CLIENT_ID`. With only `appIdSecret` set, each run logs a warning. To switch that App to its Client ID, add the Client ID as a secret and set `clientIdSecret` to its name. Set it in place of `appIdSecret`, or alongside it to keep using the App ID until the Client ID secret is added.
 
 If the GitHub app you are using has additional permissions assigned, you can limit the permissions used on the token within the jobs in the workflow to only allow access to write repository contents and create the pull request:
 
