@@ -107,7 +107,7 @@
     "fast-json-patch": "^3.1.3",
     "ini": "^2.0.0",
     "parse-conflict-json": "^4.0.0",
-    "properties-file": "^5.0.7",
+    "properties-file": "^5.0.8",
     "semver": "^7.8.6",
     "xmlbuilder2": "^4.1.0",
     "yaml": "^2.2.2",
