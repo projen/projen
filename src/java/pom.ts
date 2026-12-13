@@ -300,7 +300,8 @@ export class Pom extends Component {
   /**
    * Adds a runtime dependency.
    *
-   * @param spec Format `<groupId>/<artifactId>@<semver>`
+   * @param spec Format `<groupId>/<artifactId>@<version>`, where `<version>` is a SemVer range
+   * (converted to a Maven version range) or a Maven version such as `2.7.0.Final` (used as-is)
    */
   public addDependency(spec: string) {
     this.project.deps.addDependency(spec, DependencyType.RUNTIME);
@@ -309,7 +310,8 @@ export class Pom extends Component {
   /**
    * Adds a test dependency.
    *
-   * @param spec Format `<groupId>/<artifactId>@<semver>`
+   * @param spec Format `<groupId>/<artifactId>@<version>`, where `<version>` is a SemVer range
+   * (converted to a Maven version range) or a Maven version such as `2.7.0.Final` (used as-is)
    */
   public addTestDependency(spec: string) {
     this.project.deps.addDependency(spec, DependencyType.TEST);
@@ -462,7 +464,8 @@ export interface PluginOptions {
   /**
    * You could configure the dependencies for the plugin.
    *
-   * Dependencies are in `<groupId>/<artifactId>@<semver>` format.
+   * Dependencies use the format `<groupId>/<artifactId>@<version>`, where `<version>` is a SemVer range
+   * (converted to a Maven version range) or a Maven version such as `2.7.0.Final` (used as-is).
    *
    * @default []
    */

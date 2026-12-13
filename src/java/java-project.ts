@@ -30,7 +30,8 @@ export interface JavaProjectCommonOptions
   /**
    * List of runtime dependencies for this project.
    *
-   * Dependencies use the format: `<groupId>/<artifactId>@<semver>`
+   * Dependencies use the format `<groupId>/<artifactId>@<version>`, where `<version>` is a SemVer range
+   * (converted to a Maven version range) or a Maven version such as `2.7.0.Final` (used as-is).
    *
    * Additional dependencies can be added via `project.addDependency()`.
    *
@@ -42,7 +43,8 @@ export interface JavaProjectCommonOptions
   /**
    * List of test dependencies for this project.
    *
-   * Dependencies use the format: `<groupId>/<artifactId>@<semver>`
+   * Dependencies use the format `<groupId>/<artifactId>@<version>`, where `<version>` is a SemVer range
+   * (converted to a Maven version range) or a Maven version such as `2.7.0.Final` (used as-is).
    *
    * Additional dependencies can be added via `project.addTestDependency()`.
    *
@@ -220,7 +222,8 @@ export class JavaProject extends GitHubProject {
   /**
    * Adds a runtime dependency.
    *
-   * @param spec Format `<groupId>/<artifactId>@<semver>`
+   * @param spec Format `<groupId>/<artifactId>@<version>`, where `<version>` is a SemVer range
+   * (converted to a Maven version range) or a Maven version such as `2.7.0.Final` (used as-is)
    */
   public addDependency(spec: string) {
     return this.pom.addDependency(spec);
@@ -229,7 +232,8 @@ export class JavaProject extends GitHubProject {
   /**
    * Adds a test dependency.
    *
-   * @param spec Format `<groupId>/<artifactId>@<semver>`
+   * @param spec Format `<groupId>/<artifactId>@<version>`, where `<version>` is a SemVer range
+   * (converted to a Maven version range) or a Maven version such as `2.7.0.Final` (used as-is)
    */
   public addTestDependency(spec: string) {
     return this.pom.addTestDependency(spec);
