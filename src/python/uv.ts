@@ -10,6 +10,7 @@ import { Component } from "../component";
 import type { PythonExecutableOptions } from "./python-project";
 import type { UvConfiguration } from "./uv-config";
 import { toJson_UvConfiguration } from "./uv-config";
+import { Defer } from "../deferred";
 import type { Dependency } from "../dependencies";
 import { DependencyType } from "../dependencies";
 import type { Task } from "../task";
@@ -91,12 +92,16 @@ export class Uv
         name: options.project?.name ?? this.project.name,
         requiresPython,
         ...options.project,
-        dependencies: (() => [
-          ...(options?.project?.dependencies ?? []),
-          ...this.synthDependencies(),
-        ]) as any,
+        dependencies: Defer.listFrom({
+          produce: () => [
+            ...(options?.project?.dependencies ?? []),
+            ...this.synthDependencies(),
+          ],
+        }) as any,
       },
-      dependencyGroups: (() => this.synthDependencyGroups()) as any,
+      dependencyGroups: Defer.objectFrom({
+        produce: () => this.synthDependencyGroups(),
+      }) as any,
       buildSystem: options.buildSystem,
       tool: {
         uv: toJson_UvConfiguration(options.uv),

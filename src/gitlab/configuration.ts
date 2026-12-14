@@ -15,6 +15,7 @@ import type {
   Workflow,
 } from "./configuration-model";
 import { Component } from "../component";
+import { Defer } from "../deferred";
 import type { Project } from "../project";
 import { YamlFile } from "../yaml";
 
@@ -169,7 +170,7 @@ export class CiConfiguration extends Component {
         : `.gitlab/ci-templates/${name.toLocaleLowerCase()}.yml`;
     this.path = options?.path ?? derivedPath;
     this.file = new YamlFile(this.project, this.path, {
-      obj: () => this.renderCI(),
+      obj: Defer.objectFrom({ produce: () => this.renderCI() }),
       // GitLab needs to read the file from the repository in order to work.
       committed: true,
     });
