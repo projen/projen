@@ -18,9 +18,39 @@ export enum MergeMethod {
 }
 
 /**
+ * The event that triggers the auto-queue workflow.
+ */
+export enum AutoQueueTrigger {
+  /**
+   * Trigger on `pull_request_target` events.
+   */
+  PULL_REQUEST_TARGET = "pull_request_target",
+
+  /**
+   * Trigger on `workflow_run` completed events, looking up the PR by head SHA,
+   * skipping fork PRs, and passing `--match-head-commit` to `gh pr merge`.
+   */
+  WORKFLOW_RUN = "workflow_run",
+}
+
+/**
  * Options for 'AutoQueue'
  */
 export interface AutoQueueOptions extends RunsOnOptions {
+  /**
+   * The event that triggers the auto-queue workflow.
+   *
+   * @default AutoQueueTrigger.PULL_REQUEST_TARGET
+   */
+  readonly trigger?: AutoQueueTrigger;
+
+  /**
+   * Workflow names to trigger on when `trigger` is `AutoQueueTrigger.WORKFLOW_RUN`.
+   *
+   * @default - any workflow
+   */
+  readonly workflowRunWorkflows?: string[];
+
   /**
    * Only pull requests authored by these Github usernames will have auto-queue enabled.
    * @default - pull requests from all users are eligible for auto-queuing
@@ -174,6 +204,66 @@ export class AutoQueue extends Component {
       );
     }
 
+    const trigger = options.trigger ?? AutoQueueTrigger.PULL_REQUEST_TARGET;
+    const workflow = workflowEngine.addWorkflow("auto-queue");
+
+    if (trigger === AutoQueueTrigger.WORKFLOW_RUN) {
+      const queueWorkflowRunScript = [
+        "set -euo pipefail",
+        'PR_JSON="$(gh pr list --repo "$GH_REPO" --state open --search "$HEAD_SHA" --json number,isCrossRepository,headRefOid,baseRefName,labels,author)"',
+        'PR_NUMBER="$(node -e \'',
+        "const prs = JSON.parse(process.argv[1]);",
+        "const sha = process.env.HEAD_SHA;",
+        "const branches = process.env.TARGET_BRANCHES.split(\",\").filter(Boolean);",
+        "const labels = process.env.ALLOWED_LABELS ? process.env.ALLOWED_LABELS.split(\",\") : [];",
+        "const users = process.env.ALLOWED_USERS ? process.env.ALLOWED_USERS.split(\",\") : [];",
+        "const pr = prs.find((p) => p.headRefOid === sha && !p.isCrossRepository && branches.includes(p.baseRefName) && (labels.length === 0 || labels.some((l) => p.labels.some((pl) => pl.name === l))) && (users.length === 0 || users.includes(p.author?.login)));",
+        "if (pr) console.log(pr.number);",
+        '\' "$PR_JSON")"',
+        'if [ -n "$PR_NUMBER" ]; then',
+        `  gh pr merge --auto --${mergeMethod} --match-head-commit "$HEAD_SHA" "$PR_NUMBER" --repo "$GH_REPO"`,
+        "fi",
+      ].join("\n");
+
+      const autoQueueJob: workflows.Job = {
+        name: "Set AutoQueue on PR",
+        ...workflowEngine.runsOnConfig(options),
+        permissions: {
+          pullRequests: workflows.JobPermission.WRITE,
+          contents: workflows.JobPermission.WRITE,
+        },
+        if: "github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request'",
+        environment: credentials.environment,
+        steps: [
+          ...credentials.setupSteps,
+          {
+            id: "auto-queue-pr",
+            run: queueWorkflowRunScript,
+            env: {
+              GH_TOKEN: credentials.tokenRef,
+              GH_REPO: "${{ github.repository }}",
+              HEAD_SHA: "${{ github.event.workflow_run.head_sha }}",
+              TARGET_BRANCHES: branches.join(","),
+              ALLOWED_LABELS: labels.join(","),
+              ALLOWED_USERS: usernames.join(","),
+            },
+          },
+        ],
+      };
+
+      workflow.on({
+        workflowRun: {
+          types: ["completed"],
+          ...(options.workflowRunWorkflows
+            ? { workflows: options.workflowRunWorkflows }
+            : {}),
+          branches,
+        },
+      });
+      workflow.addJobs({ enableAutoQueue: autoQueueJob });
+      return;
+    }
+
     const autoQueueJob: workflows.Job = {
       name: "Set AutoQueue on PR #${{ github.event.number }}",
       ...workflowEngine.runsOnConfig(options),
@@ -197,7 +287,6 @@ export class AutoQueue extends Component {
       ],
     };
 
-    const workflow = workflowEngine.addWorkflow("auto-queue");
     workflow.on({
       // The 'pull request' event gives the workflow 'read-only' permissions on some
       // pull requests (such as the ones from dependabot) when using the `GITHUB_TOKEN`

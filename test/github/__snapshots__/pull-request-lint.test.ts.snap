@@ -43,7 +43,7 @@ exports[`contributor statement can exempt users and labels 1`] = `
 
 name: pull-request-lint
 on:
-  pull_request_target:
+  pull_request:
     types:
       - labeled
       - opened
@@ -126,7 +126,7 @@ exports[`contributor statement validates pull requests 1`] = `
 
 name: pull-request-lint
 on:
-  pull_request_target:
+  pull_request:
     types:
       - labeled
       - opened
@@ -201,7 +201,7 @@ exports[`default 1`] = `
 
 name: pull-request-lint
 on:
-  pull_request_target:
+  pull_request:
     types:
       - labeled
       - opened
@@ -249,7 +249,7 @@ exports[`semantic titles configure scopes 1`] = `
 
 name: pull-request-lint
 on:
-  pull_request_target:
+  pull_request:
     types:
       - labeled
       - opened
@@ -300,7 +300,7 @@ exports[`semantic titles configure types 1`] = `
 
 name: pull-request-lint
 on:
-  pull_request_target:
+  pull_request:
     types:
       - labeled
       - opened
@@ -347,7 +347,7 @@ exports[`semantic titles require scope 1`] = `
 
 name: pull-request-lint
 on:
-  pull_request_target:
+  pull_request:
     types:
       - labeled
       - opened

@@ -32,7 +32,7 @@ export interface PullRequestLintOptions extends RunsOnOptions {
   /**
    * The pull request event that triggers the workflow.
    *
-   * @default PullRequestLintTrigger.PULL_REQUEST_TARGET
+   * @default PullRequestLintTrigger.PULL_REQUEST
    */
   readonly trigger?: PullRequestLintTrigger;
 
@@ -276,7 +276,7 @@ export class PullRequestLint extends Component {
       ],
     };
     const trigger =
-      this.options.trigger ?? PullRequestLintTrigger.PULL_REQUEST_TARGET;
+      this.options.trigger ?? PullRequestLintTrigger.PULL_REQUEST;
 
     this.workflow = this.github.addWorkflow("pull-request-lint");
     this.workflow.on({
