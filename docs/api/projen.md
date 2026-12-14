@@ -18459,7 +18459,7 @@ Applies to `JsonFile`, `YamlFile`, `TomlFile`, `IniFile`, `XmlFile`, `Properties
 The parser is selected by the type of the file component, not by the file extension.
 All other files are returned as strings.
 
-Some formats do not keep value types: INI, XML and properties values are parsed as strings,
+Some formats do not keep all value types: INI numbers and all XML and properties values are parsed as strings,
 and properties keys stay flattened (e.g. `{ "a.b": "1" }`).
 
 ---
@@ -18471,7 +18471,7 @@ public readonly parsers: {[ key: string ]: SnapshotParser};
 ```
 
 - *Type:* {[ key: string ]: <a href="#projen.SnapshotParser">SnapshotParser</a>}
-- *Default:* {} the parser is selected by the type of the file component
+- *Default:* the parser is selected by the type of the file component
 
 Parsers for specific files, keyed by file path relative to the project's outdir.
 
@@ -21842,7 +21842,7 @@ Parse as TOML.
 
 Parse as INI.
 
-All values are strings.
+Numbers are returned as strings.
 
 ---
 
