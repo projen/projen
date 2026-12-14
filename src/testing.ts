@@ -12,7 +12,7 @@ import type { Project } from "./project";
 import { PropertiesFile } from "./properties-file";
 import { TomlFile } from "./toml";
 import type { SnapshotOptions } from "./util/synth";
-import { cleanCommentArrays, synthSnapshot } from "./util/synth";
+import { cleanCommentArrays, synthOutput } from "./util/synth";
 import { XmlFile } from "./xmlfile";
 import { YamlFile } from "./yaml";
 
@@ -85,7 +85,7 @@ export class Testing {
     project: Project,
     options: TestingSnapshotOptions = {},
   ): Record<string, any> {
-    const output = synthSnapshot(project, { parseJson: false });
+    const output = synthOutput(project, { parseJson: false });
 
     const parsers: Record<string, SnapshotParser> = {};
     if (options.parseFiles ?? true) {
@@ -124,7 +124,7 @@ export class Testing {
     project: Project,
     options: SnapshotOptions = {},
   ): Record<string, any> {
-    return synthSnapshot(project, options);
+    return synthOutput(project, options);
   }
 
   private constructor() {} // utility
