@@ -68,14 +68,15 @@ export class TextFile extends FileBase {
     this.lines.push(line);
   }
 
-  protected synthesizeContent(_: IResolver): string | undefined {
+  protected synthesizeContent(resolver: IResolver): string | undefined {
+    const lines: string[] = resolver.resolve(this.lines);
     const marker = this.marker;
     if (marker) {
       const markerLine = this.markerCommentPrefix
         ? `${this.markerCommentPrefix} ${marker}`
         : marker;
-      return [markerLine, ...this.lines].join("\n");
+      return [markerLine, ...lines].join("\n");
     }
-    return this.lines.join("\n");
+    return lines.join("\n");
   }
 }
