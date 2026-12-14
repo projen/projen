@@ -217,6 +217,21 @@ describe("Testing.snapshot", () => {
       }),
     ).toThrow(/Cannot parse "missing.yml" as yaml: no such file/);
   });
+  test("skips post-synthesis steps by default", () => {
+    const project = new TestProject();
+
+    const output = Testing.snapshot(project);
+
+    expect(output[".postsynth"]).toBeUndefined();
+  });
+
+  test("runs post-synthesis steps when post is true", () => {
+    const project = new TestProject();
+
+    const output = Testing.snapshot(project, { post: true });
+
+    expect(output[".postsynth"]).toBe("# postsynth");
+  });
 });
 
 describe("Testing.synth", () => {

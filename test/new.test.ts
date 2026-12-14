@@ -9,10 +9,10 @@ import {
   mkdtemp,
   sanitizeOutput,
   synthSnapshot,
-  synthSnapshotWithPost,
   TestProject,
   withProjectDir,
 } from "./util";
+import { Testing } from "../src";
 import * as inventory from "../src/inventory";
 import { normalizePersistedPath } from "../src/util";
 import { git, npm } from "../src/util/exec";
@@ -273,9 +273,9 @@ describe("projen new --from", () => {
     describe("post-synthesis option", () => {
       test("is enabled", () => {
         const project = new TestProject();
-        expect(synthSnapshotWithPost(project)[".postsynth"]).toContain(
-          "postsynth",
-        );
+        expect(
+          Testing.snapshot(project, { post: true })[".postsynth"],
+        ).toContain("postsynth");
       });
 
       test("is disabled", () => {

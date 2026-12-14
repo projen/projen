@@ -37,13 +37,22 @@ export function synthSnapshot(
   return synthOutput(project, options);
 }
 
+export interface SynthOutputOptions extends SnapshotOptions {
+  /**
+   * Run post-synthesis steps.
+   * @default false
+   */
+  readonly post?: boolean;
+}
+
 /**
  * Synthesizes the project into its tmpdir outdir and returns a snapshot of the files.
  */
 export function synthOutput(
   project: Project,
-  options: SnapshotOptions = {},
+  options: SynthOutputOptions = {},
 ): SynthOutput {
+  const { post, ...snapshotOptions } = options;
   // defensive: verify that "outdir" is actually in a temporary directory
   // (tmpdir may be a symlink, e.g. /var -> /private/var on macOS)
   const outdir = path.resolve(project.outdir);
@@ -66,11 +75,15 @@ export function synthOutput(
 
   const ENV_PROJEN_DISABLE_POST = process.env.PROJEN_DISABLE_POST;
   try {
-    process.env.PROJEN_DISABLE_POST = "true";
+    if (post) {
+      delete process.env.PROJEN_DISABLE_POST;
+    } else {
+      process.env.PROJEN_DISABLE_POST = "true";
+    }
     project.synth();
     const ignoreExts = ["png", "ico"];
     return directorySnapshot(project.outdir, {
-      ...options,
+      ...snapshotOptions,
       excludeGlobs: ignoreExts.map((ext) => `**/*.${ext}`),
       supportJsonComments: project.files.some(
         // At least one json file in project supports comments
