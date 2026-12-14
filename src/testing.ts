@@ -26,7 +26,7 @@ export enum SnapshotParser {
   YAML = "yaml",
   /** Parse as TOML. */
   TOML = "toml",
-  /** Parse as INI. All values are strings. */
+  /** Parse as INI. Numbers are returned as strings. */
   INI = "ini",
   /** Parse as XML using the xmlbuilder2 object format. All values are strings. */
   XML = "xml",
@@ -47,7 +47,7 @@ export interface TestingSnapshotOptions {
    * The parser is selected by the type of the file component, not by the file extension.
    * All other files are returned as strings.
    *
-   * Some formats do not keep value types: INI, XML and properties values are parsed as strings,
+   * Some formats do not keep all value types: INI numbers and all XML and properties values are parsed as strings,
    * and properties keys stay flattened (e.g. `{ "a.b": "1" }`).
    *
    * @default true
@@ -60,7 +60,7 @@ export interface TestingSnapshotOptions {
    * Use this for files that are not created by an object file component, or to override the parser for a file.
    * Takes precedence over `parseFiles`.
    *
-   * @default {} the parser is selected by the type of the file component
+   * @default - the parser is selected by the type of the file component
    */
   readonly parsers?: { [filePath: string]: SnapshotParser };
 }

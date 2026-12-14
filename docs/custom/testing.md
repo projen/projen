@@ -140,8 +140,8 @@ const snapshot = Testing.snapshot(project, {
 ```
 
 :::note
-Not every format keeps value types. INI, XML and properties values are
-parsed as strings, and properties keys stay flattened (for example
+Not every format keeps value types. INI numbers and all XML and properties
+values are parsed as strings, and properties keys stay flattened (for example
 `{ "a.b": "1" }`). The projen marker is kept where the format stores it as
 data, such as the `"//"` key in JSON or the `"!"` key in XML.
 :::
