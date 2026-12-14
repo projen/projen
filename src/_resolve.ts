@@ -1,5 +1,6 @@
 import { types } from "util";
 import { Deferred, type IResolveContext } from "./deferred/deferred";
+import { isOpaque } from "./deferred/private/opaque";
 import { describeType } from "./deferred/private/state";
 import type { TokenType } from "./deferred/private/tokens";
 import {
@@ -58,6 +59,11 @@ function resolveAt(
 
   if (Deferred.isDeferred(value)) {
     return recurse(value.resolve(contextAt(context, path)));
+  }
+
+  // already resolved, and the file knows how to write it (e.g. code)
+  if (isOpaque(value)) {
+    return value;
   }
 
   if (isResolvable(value)) {

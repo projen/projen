@@ -38,6 +38,11 @@ export interface KindSpec {
   readonly name: string;
   /** Returns true if `value` is of this kind. `undefined` is always allowed. */
   readonly test: (value: any) => boolean;
+  /**
+   * Set to stop casts to `string`, `number` and `string[]`. Holds the error
+   * message. For values that must not leak into plain data.
+   */
+  readonly castError?: string;
 }
 
 const states = new WeakMap<object, DeferredState>();
@@ -57,6 +62,10 @@ export class DeferredState {
     const state = new DeferredState(className);
     states.set(owner, state);
     return state;
+  }
+
+  public static find(owner: object): DeferredState | undefined {
+    return states.get(owner);
   }
 
   public static of(owner: object): DeferredState {

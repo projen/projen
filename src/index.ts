@@ -1,5 +1,6 @@
 export * from "./ai-instructions";
 export type * from "./compare";
+export * from "./code-file";
 export * from "./component";
 export * from "./deferred";
 export * from "./dev-env";

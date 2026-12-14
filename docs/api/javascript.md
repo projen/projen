@@ -1606,6 +1606,451 @@ Jest config file.
 ---
 
 
+### JsModuleFile <a name="JsModuleFile" id="projen.javascript.JsModuleFile"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable, projen.ICodeFile
+
+A JavaScript module that is generated from code values.
+
+Imports used by `JsCode` in the file are collected and written at the top.
+
+#### Initializers <a name="Initializers" id="projen.javascript.JsModuleFile.Initializer"></a>
+
+```typescript
+import { javascript } from 'projen'
+
+new javascript.JsModuleFile(scope: IConstruct, filePath: string, options?: JsModuleFileOptions)
+```
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.javascript.JsModuleFile.Initializer.parameter.scope">scope</a></code> | <code>constructs.IConstruct</code> | *No description.* |
+| <code><a href="#projen.javascript.JsModuleFile.Initializer.parameter.filePath">filePath</a></code> | <code>string</code> | *No description.* |
+| <code><a href="#projen.javascript.JsModuleFile.Initializer.parameter.options">options</a></code> | <code><a href="#projen.javascript.JsModuleFileOptions">JsModuleFileOptions</a></code> | *No description.* |
+
+---
+
+##### `scope`<sup>Required</sup> <a name="scope" id="projen.javascript.JsModuleFile.Initializer.parameter.scope"></a>
+
+- *Type:* constructs.IConstruct
+
+---
+
+##### `filePath`<sup>Required</sup> <a name="filePath" id="projen.javascript.JsModuleFile.Initializer.parameter.filePath"></a>
+
+- *Type:* string
+
+---
+
+##### `options`<sup>Optional</sup> <a name="options" id="projen.javascript.JsModuleFile.Initializer.parameter.options"></a>
+
+- *Type:* <a href="#projen.javascript.JsModuleFileOptions">JsModuleFileOptions</a>
+
+---
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.javascript.JsModuleFile.toString">toString</a></code> | Returns a string representation of this construct. |
+| <code><a href="#projen.javascript.JsModuleFile.with">with</a></code> | Applies one or more mixins to this construct. |
+| <code><a href="#projen.javascript.JsModuleFile.postProjectCreation">postProjectCreation</a></code> | Called once, right after `postSynthesize()`, only when the project is created for the first time. |
+| <code><a href="#projen.javascript.JsModuleFile.postSynthesize">postSynthesize</a></code> | Called after synthesis. |
+| <code><a href="#projen.javascript.JsModuleFile.preSynthesize">preSynthesize</a></code> | Called before synthesis. |
+| <code><a href="#projen.javascript.JsModuleFile.projectCreation">projectCreation</a></code> | Called once, right after `synthesize()`, only when the project is created for the first time. |
+| <code><a href="#projen.javascript.JsModuleFile.synthesize">synthesize</a></code> | Writes the file to the project's output directory. |
+| <code><a href="#projen.javascript.JsModuleFile.diff">diff</a></code> | Returns a unified diff of the old and new file contents with context lines and hunk headers. |
+| <code><a href="#projen.javascript.JsModuleFile.addImport">addImport</a></code> | Make sure the file imports something and return the name to use for it in the code. |
+| <code><a href="#projen.javascript.JsModuleFile.addStatement">addStatement</a></code> | Add a statement before the export. |
+| <code><a href="#projen.javascript.JsModuleFile.exportDefault">exportDefault</a></code> | Set the default export. |
+
+---
+
+##### `toString` <a name="toString" id="projen.javascript.JsModuleFile.toString"></a>
+
+```typescript
+public toString(): string
+```
+
+Returns a string representation of this construct.
+
+##### `with` <a name="with" id="projen.javascript.JsModuleFile.with"></a>
+
+```typescript
+public with(mixins: ...IMixin[]): IConstruct
+```
+
+Applies one or more mixins to this construct.
+
+Mixins are applied in order. The list of constructs is captured at the
+start of the call, so constructs added by a mixin will not be visited.
+Use multiple `with()` calls if subsequent mixins should apply to added
+constructs.
+
+###### `mixins`<sup>Required</sup> <a name="mixins" id="projen.javascript.JsModuleFile.with.parameter.mixins"></a>
+
+- *Type:* ...constructs.IMixin[]
+
+The mixins to apply.
+
+---
+
+##### `postProjectCreation` <a name="postProjectCreation" id="projen.javascript.JsModuleFile.postProjectCreation"></a>
+
+```typescript
+public postProjectCreation(initProject: InitProject): void
+```
+
+Called once, right after `postSynthesize()`, only when the project is created for the first time.
+
+It does not run on later `projen` invocations. It only fires for `projen new` (or `Projects.createProject`).
+It is also skipped when post-synthesis steps are disabled, e.g. `--no-post` or `PROJEN_DISABLE_POST`.
+Use it for one-off setup that can be turned off by the user, like running a task to give the user immediate
+feedback on their new project. Order across components is not guaranteed.
+
+###### `initProject`<sup>Required</sup> <a name="initProject" id="projen.javascript.JsModuleFile.postProjectCreation.parameter.initProject"></a>
+
+- *Type:* projen.InitProject
+
+Details about how the project was created, e.g. its type and the original CLI args.
+
+---
+
+##### `postSynthesize` <a name="postSynthesize" id="projen.javascript.JsModuleFile.postSynthesize"></a>
+
+```typescript
+public postSynthesize(): void
+```
+
+Called after synthesis.
+
+Order is *not* guaranteed.
+
+##### `preSynthesize` <a name="preSynthesize" id="projen.javascript.JsModuleFile.preSynthesize"></a>
+
+```typescript
+public preSynthesize(): void
+```
+
+Called before synthesis.
+
+##### `projectCreation` <a name="projectCreation" id="projen.javascript.JsModuleFile.projectCreation"></a>
+
+```typescript
+public projectCreation(initProject: InitProject): void
+```
+
+Called once, right after `synthesize()`, only when the project is created for the first time.
+
+It does not run on later `projen` invocations. It only fires for `projen new` (or `Projects.createProject`).
+Use it for deterministic, one-off file generation. Order across components is not guaranteed.
+
+###### `initProject`<sup>Required</sup> <a name="initProject" id="projen.javascript.JsModuleFile.projectCreation.parameter.initProject"></a>
+
+- *Type:* projen.InitProject
+
+Details about how the project was created, e.g. its type and the original CLI args.
+
+---
+
+##### `synthesize` <a name="synthesize" id="projen.javascript.JsModuleFile.synthesize"></a>
+
+```typescript
+public synthesize(): void
+```
+
+Writes the file to the project's output directory.
+
+##### `diff` <a name="diff" id="projen.javascript.JsModuleFile.diff"></a>
+
+```typescript
+public diff(colorize?: boolean, contextLines?: number): string[]
+```
+
+Returns a unified diff of the old and new file contents with context lines and hunk headers.
+
+Only available after synthesis.
+
+This is an expensive operation and should only be used on non time-critical
+code paths, like debug output.
+
+###### `colorize`<sup>Optional</sup> <a name="colorize" id="projen.javascript.JsModuleFile.diff.parameter.colorize"></a>
+
+- *Type:* boolean
+
+Whether to colorize the diff output.
+
+---
+
+###### `contextLines`<sup>Optional</sup> <a name="contextLines" id="projen.javascript.JsModuleFile.diff.parameter.contextLines"></a>
+
+- *Type:* number
+
+Number of context lines around changes.
+
+---
+
+##### `addImport` <a name="addImport" id="projen.javascript.JsModuleFile.addImport"></a>
+
+```typescript
+public addImport(module: string, name?: string, alias?: string): string
+```
+
+Make sure the file imports something and return the name to use for it in the code.
+
+The same import always gives the same name, so it is safe to call this
+more than once. The name can differ from the one asked for, to avoid a
+clash with another import or a reserved word.
+
+###### `module`<sup>Required</sup> <a name="module" id="projen.javascript.JsModuleFile.addImport.parameter.module"></a>
+
+- *Type:* string
+
+---
+
+###### `name`<sup>Optional</sup> <a name="name" id="projen.javascript.JsModuleFile.addImport.parameter.name"></a>
+
+- *Type:* string
+
+---
+
+###### `alias`<sup>Optional</sup> <a name="alias" id="projen.javascript.JsModuleFile.addImport.parameter.alias"></a>
+
+- *Type:* string
+
+---
+
+##### `addStatement` <a name="addStatement" id="projen.javascript.JsModuleFile.addStatement"></a>
+
+```typescript
+public addStatement(code: any): void
+```
+
+Add a statement before the export.
+
+###### `code`<sup>Required</sup> <a name="code" id="projen.javascript.JsModuleFile.addStatement.parameter.code"></a>
+
+- *Type:* any
+
+Text (written as code) or `JsCode`.
+
+---
+
+##### `exportDefault` <a name="exportDefault" id="projen.javascript.JsModuleFile.exportDefault"></a>
+
+```typescript
+public exportDefault(value: any): void
+```
+
+Set the default export.
+
+###### `value`<sup>Required</sup> <a name="value" id="projen.javascript.JsModuleFile.exportDefault.parameter.value"></a>
+
+- *Type:* any
+
+Data, which may hold `JsCode`.
+
+---
+
+#### Static Functions <a name="Static Functions" id="Static Functions"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.javascript.JsModuleFile.isConstruct">isConstruct</a></code> | Checks if `x` is a construct. |
+| <code><a href="#projen.javascript.JsModuleFile.isComponent">isComponent</a></code> | Test whether the given construct is a component. |
+
+---
+
+##### `isConstruct` <a name="isConstruct" id="projen.javascript.JsModuleFile.isConstruct"></a>
+
+```typescript
+import { javascript } from 'projen'
+
+javascript.JsModuleFile.isConstruct(x: any)
+```
+
+Checks if `x` is a construct.
+
+Use this method instead of `instanceof` to properly detect `Construct`
+instances, even when the construct library is symlinked.
+
+Explanation: in JavaScript, multiple copies of the `constructs` library on
+disk are seen as independent, completely different libraries. As a
+consequence, the class `Construct` in each copy of the `constructs` library
+is seen as a different class, and an instance of one class will not test as
+`instanceof` the other class. `npm install` will not create installations
+like this, but users may manually symlink construct libraries together or
+use a monorepo tool: in those cases, multiple copies of the `constructs`
+library can be accidentally installed, and `instanceof` will behave
+unpredictably. It is safest to avoid using `instanceof`, and using
+this type-testing method instead.
+
+###### `x`<sup>Required</sup> <a name="x" id="projen.javascript.JsModuleFile.isConstruct.parameter.x"></a>
+
+- *Type:* any
+
+Any object.
+
+---
+
+##### `isComponent` <a name="isComponent" id="projen.javascript.JsModuleFile.isComponent"></a>
+
+```typescript
+import { javascript } from 'projen'
+
+javascript.JsModuleFile.isComponent(x: any)
+```
+
+Test whether the given construct is a component.
+
+###### `x`<sup>Required</sup> <a name="x" id="projen.javascript.JsModuleFile.isComponent.parameter.x"></a>
+
+- *Type:* any
+
+---
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.javascript.JsModuleFile.property.node">node</a></code> | <code>constructs.Node</code> | The tree node. |
+| <code><a href="#projen.javascript.JsModuleFile.property.project">project</a></code> | <code>projen.Project</code> | *No description.* |
+| <code><a href="#projen.javascript.JsModuleFile.property.absolutePath">absolutePath</a></code> | <code>string</code> | The absolute path of this file. |
+| <code><a href="#projen.javascript.JsModuleFile.property.committed">committed</a></code> | <code>boolean</code> | Indicates if the file will be committed. |
+| <code><a href="#projen.javascript.JsModuleFile.property.path">path</a></code> | <code>string</code> | The file path, relative to the project's outdir. |
+| <code><a href="#projen.javascript.JsModuleFile.property.changed">changed</a></code> | <code>boolean</code> | Indicates if the file has been changed during synthesis. |
+| <code><a href="#projen.javascript.JsModuleFile.property.marker">marker</a></code> | <code>string</code> | The projen marker, used to identify files as projen-generated. |
+| <code><a href="#projen.javascript.JsModuleFile.property.executable">executable</a></code> | <code>boolean</code> | Indicates if the file should be marked as executable. |
+| <code><a href="#projen.javascript.JsModuleFile.property.readonly">readonly</a></code> | <code>boolean</code> | Indicates if the file should be read-only or read-write. |
+| <code><a href="#projen.javascript.JsModuleFile.property.codeLanguage">codeLanguage</a></code> | <code>projen.CodeLanguage</code> | The language the file is written in. |
+
+---
+
+##### `node`<sup>Required</sup> <a name="node" id="projen.javascript.JsModuleFile.property.node"></a>
+
+```typescript
+public readonly node: Node;
+```
+
+- *Type:* constructs.Node
+
+The tree node.
+
+---
+
+##### `project`<sup>Required</sup> <a name="project" id="projen.javascript.JsModuleFile.property.project"></a>
+
+```typescript
+public readonly project: Project;
+```
+
+- *Type:* projen.Project
+
+---
+
+##### `absolutePath`<sup>Required</sup> <a name="absolutePath" id="projen.javascript.JsModuleFile.property.absolutePath"></a>
+
+```typescript
+public readonly absolutePath: string;
+```
+
+- *Type:* string
+
+The absolute path of this file.
+
+---
+
+##### `committed`<sup>Required</sup> <a name="committed" id="projen.javascript.JsModuleFile.property.committed"></a>
+
+```typescript
+public readonly committed: boolean;
+```
+
+- *Type:* boolean
+
+Indicates if the file will be committed.
+
+---
+
+##### `path`<sup>Required</sup> <a name="path" id="projen.javascript.JsModuleFile.property.path"></a>
+
+```typescript
+public readonly path: string;
+```
+
+- *Type:* string
+
+The file path, relative to the project's outdir.
+
+---
+
+##### `changed`<sup>Optional</sup> <a name="changed" id="projen.javascript.JsModuleFile.property.changed"></a>
+
+```typescript
+public readonly changed: boolean;
+```
+
+- *Type:* boolean
+
+Indicates if the file has been changed during synthesis.
+
+This property is
+only available in `postSynthesize()` hooks. If this is `undefined`, the
+file has not been synthesized yet.
+
+---
+
+##### `marker`<sup>Optional</sup> <a name="marker" id="projen.javascript.JsModuleFile.property.marker"></a>
+
+```typescript
+public readonly marker: string;
+```
+
+- *Type:* string
+
+The projen marker, used to identify files as projen-generated.
+
+Value is undefined if the project is being ejected.
+
+---
+
+##### `executable`<sup>Required</sup> <a name="executable" id="projen.javascript.JsModuleFile.property.executable"></a>
+
+```typescript
+public readonly executable: boolean;
+```
+
+- *Type:* boolean
+
+Indicates if the file should be marked as executable.
+
+---
+
+##### `readonly`<sup>Required</sup> <a name="readonly" id="projen.javascript.JsModuleFile.property.readonly"></a>
+
+```typescript
+public readonly readonly: boolean;
+```
+
+- *Type:* boolean
+
+Indicates if the file should be read-only or read-write.
+
+---
+
+##### `codeLanguage`<sup>Required</sup> <a name="codeLanguage" id="projen.javascript.JsModuleFile.property.codeLanguage"></a>
+
+```typescript
+public readonly codeLanguage: CodeLanguage;
+```
+
+- *Type:* projen.CodeLanguage
+
+The language the file is written in.
+
+---
+
+
 ### LicenseChecker <a name="LicenseChecker" id="projen.javascript.LicenseChecker"></a>
 
 - *Implements:* constructs.IConstruct, constructs.IDependable
@@ -10157,6 +10602,149 @@ public readonly updateSnapshot: UpdateSnapshot;
 - *Default:* ALWAYS
 
 Whether to update snapshots in task "test" (which is executed in task "build" and build workflows), or create a separate task "test:update" for updating snapshots.
+
+---
+
+### JsModuleFileOptions <a name="JsModuleFileOptions" id="projen.javascript.JsModuleFileOptions"></a>
+
+Options for `JsModuleFile`.
+
+#### Initializer <a name="Initializer" id="projen.javascript.JsModuleFileOptions.Initializer"></a>
+
+```typescript
+import { javascript } from 'projen'
+
+const jsModuleFileOptions: javascript.JsModuleFileOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.javascript.JsModuleFileOptions.property.committed">committed</a></code> | <code>boolean</code> | Indicates whether this file should be committed to git or ignored. |
+| <code><a href="#projen.javascript.JsModuleFileOptions.property.editGitignore">editGitignore</a></code> | <code>boolean</code> | Update the project's .gitignore file. |
+| <code><a href="#projen.javascript.JsModuleFileOptions.property.executable">executable</a></code> | <code>boolean</code> | Whether the generated file should be marked as executable. |
+| <code><a href="#projen.javascript.JsModuleFileOptions.property.marker">marker</a></code> | <code>boolean</code> | Adds the projen marker to the file. |
+| <code><a href="#projen.javascript.JsModuleFileOptions.property.readonly">readonly</a></code> | <code>boolean</code> | Whether the generated file should be readonly. |
+| <code><a href="#projen.javascript.JsModuleFileOptions.property.defaultExport">defaultExport</a></code> | <code>any</code> | The value the module exports as default. |
+| <code><a href="#projen.javascript.JsModuleFileOptions.property.moduleType">moduleType</a></code> | <code><a href="#projen.javascript.ModuleType">ModuleType</a></code> | ESM or CommonJS. Decides how imports and the default export are written. |
+| <code><a href="#projen.javascript.JsModuleFileOptions.property.statements">statements</a></code> | <code>any[]</code> | Code to write before the export, one statement each. |
+
+---
+
+##### `committed`<sup>Optional</sup> <a name="committed" id="projen.javascript.JsModuleFileOptions.property.committed"></a>
+
+```typescript
+public readonly committed: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Indicates whether this file should be committed to git or ignored.
+
+By
+default, all generated files are committed and anti-tamper is used to
+protect against manual modifications.
+
+---
+
+##### `editGitignore`<sup>Optional</sup> <a name="editGitignore" id="projen.javascript.JsModuleFileOptions.property.editGitignore"></a>
+
+```typescript
+public readonly editGitignore: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Update the project's .gitignore file.
+
+---
+
+##### `executable`<sup>Optional</sup> <a name="executable" id="projen.javascript.JsModuleFileOptions.property.executable"></a>
+
+```typescript
+public readonly executable: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Whether the generated file should be marked as executable.
+
+---
+
+##### `marker`<sup>Optional</sup> <a name="marker" id="projen.javascript.JsModuleFileOptions.property.marker"></a>
+
+```typescript
+public readonly marker: boolean;
+```
+
+- *Type:* boolean
+- *Default:* marker will be included as long as the project is not ejected
+
+Adds the projen marker to the file.
+
+---
+
+##### `readonly`<sup>Optional</sup> <a name="readonly" id="projen.javascript.JsModuleFileOptions.property.readonly"></a>
+
+```typescript
+public readonly readonly: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Whether the generated file should be readonly.
+
+---
+
+##### `defaultExport`<sup>Optional</sup> <a name="defaultExport" id="projen.javascript.JsModuleFileOptions.property.defaultExport"></a>
+
+```typescript
+public readonly defaultExport: any;
+```
+
+- *Type:* any
+- *Default:* no export
+
+The value the module exports as default.
+
+It is written as a JavaScript literal and may hold `JsCode`, deferred
+values and tokens. `export default` for ESM and `module.exports =` for
+CommonJS.
+
+---
+
+##### `moduleType`<sup>Optional</sup> <a name="moduleType" id="projen.javascript.JsModuleFileOptions.property.moduleType"></a>
+
+```typescript
+public readonly moduleType: ModuleType;
+```
+
+- *Type:* <a href="#projen.javascript.ModuleType">ModuleType</a>
+- *Default:* ModuleType.ESM
+
+ESM or CommonJS. Decides how imports and the default export are written.
+
+The file name is not changed. Pick one that fits, e.g. `.mjs` or `.cjs`.
+
+---
+
+##### `statements`<sup>Optional</sup> <a name="statements" id="projen.javascript.JsModuleFileOptions.property.statements"></a>
+
+```typescript
+public readonly statements: any[];
+```
+
+- *Type:* any[]
+- *Default:* []
+
+Code to write before the export, one statement each.
+
+Text is written as code. It may also be `JsCode`.
 
 ---
 
@@ -28293,6 +28881,246 @@ new javascript.JestReporter(name: string, options?: {[ key: string ]: any})
 
 
 
+
+### JsCode <a name="JsCode" id="projen.javascript.JsCode"></a>
+
+- *Implements:* projen.IDeferred
+
+JavaScript code that is written as it is, not as a quoted string.
+
+It resolves only in a file that implements `ICodeFile` for JavaScript,
+such as `JsModuleFile`. Code that needs an import asks the file for it, so
+the same code can be used more than once.
+
+Code can't be turned into a string with `Token.asString()` or a template
+string, because the text would lose its imports. Use `JsCode.concat()`.
+
+*Example*
+
+```typescript
+const join = JsCode.importFrom("node:path", "join");
+JsCode.concat(join, "(__dirname, 'a')");
+```
+
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.javascript.JsCode.resolve">resolve</a></code> | Write the code for the file it is used in. |
+| <code><a href="#projen.javascript.JsCode.toJSON">toJSON</a></code> | Deferred values can't be turned into JSON directly. |
+| <code><a href="#projen.javascript.JsCode.toString">toString</a></code> | Cast to a string token, e.g. for template strings. |
+
+---
+
+##### `resolve` <a name="resolve" id="projen.javascript.JsCode.resolve"></a>
+
+```typescript
+public resolve(context?: IResolveContext): any
+```
+
+Write the code for the file it is used in.
+
+Throws without a context, and in files that don't hold JavaScript.
+
+###### `context`<sup>Optional</sup> <a name="context" id="projen.javascript.JsCode.resolve.parameter.context"></a>
+
+- *Type:* projen.IResolveContext
+
+Details about the file being written.
+
+---
+
+##### `toJSON` <a name="toJSON" id="projen.javascript.JsCode.toJSON"></a>
+
+```typescript
+public toJSON(): any
+```
+
+Deferred values can't be turned into JSON directly.
+
+Throws an error.
+
+##### `toString` <a name="toString" id="projen.javascript.JsCode.toString"></a>
+
+```typescript
+public toString(): string
+```
+
+Cast to a string token, e.g. for template strings.
+
+The value must resolve to a string, a number or a boolean.
+
+#### Static Functions <a name="Static Functions" id="Static Functions"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.javascript.JsCode.isDeferred">isDeferred</a></code> | Checks if `x` is a deferred value. |
+| <code><a href="#projen.javascript.JsCode.concat">concat</a></code> | Code made of several parts, written one after the other. |
+| <code><a href="#projen.javascript.JsCode.data">data</a></code> | Data written as a JavaScript literal. It may hold `JsCode` anywhere, and deferred values and tokens. |
+| <code><a href="#projen.javascript.JsCode.importFrom">importFrom</a></code> | A reference to something imported from a module. |
+| <code><a href="#projen.javascript.JsCode.literal">literal</a></code> | Code written exactly as given. |
+
+---
+
+##### `isDeferred` <a name="isDeferred" id="projen.javascript.JsCode.isDeferred"></a>
+
+```typescript
+import { javascript } from 'projen'
+
+javascript.JsCode.isDeferred(x: any)
+```
+
+Checks if `x` is a deferred value.
+
+###### `x`<sup>Required</sup> <a name="x" id="projen.javascript.JsCode.isDeferred.parameter.x"></a>
+
+- *Type:* any
+
+---
+
+##### `concat` <a name="concat" id="projen.javascript.JsCode.concat"></a>
+
+```typescript
+import { javascript } from 'projen'
+
+javascript.JsCode.concat(parts: ...any[])
+```
+
+Code made of several parts, written one after the other.
+
+###### `parts`<sup>Required</sup> <a name="parts" id="projen.javascript.JsCode.concat.parameter.parts"></a>
+
+- *Type:* ...any[]
+
+Text (written as code), numbers, `JsCode` and tokens.
+
+---
+
+##### `data` <a name="data" id="projen.javascript.JsCode.data"></a>
+
+```typescript
+import { javascript } from 'projen'
+
+javascript.JsCode.data(value: any)
+```
+
+Data written as a JavaScript literal. It may hold `JsCode` anywhere, and deferred values and tokens.
+
+Strings are quoted, `JsCode` is not. Without this, code inside data
+would be written as a quoted string.
+
+*Example*
+
+```typescript
+JsCode.data({ plugins: [JsCode.importFrom("my-plugin")], root: true });
+```
+
+
+###### `value`<sup>Required</sup> <a name="value" id="projen.javascript.JsCode.data.parameter.value"></a>
+
+- *Type:* any
+
+---
+
+##### `importFrom` <a name="importFrom" id="projen.javascript.JsCode.importFrom"></a>
+
+```typescript
+import { javascript } from 'projen'
+
+javascript.JsCode.importFrom(module: string, name?: string, alias?: string)
+```
+
+A reference to something imported from a module.
+
+It resolves to the name the file gives the import. Importing the same
+thing again gives the same name.
+
+###### `module`<sup>Required</sup> <a name="module" id="projen.javascript.JsCode.importFrom.parameter.module"></a>
+
+- *Type:* string
+
+The module to import from, e.g. `"node:path"`.
+
+---
+
+###### `name`<sup>Optional</sup> <a name="name" id="projen.javascript.JsCode.importFrom.parameter.name"></a>
+
+- *Type:* string
+
+What to import.
+
+Leave it out for the default export.
+
+---
+
+###### `alias`<sup>Optional</sup> <a name="alias" id="projen.javascript.JsCode.importFrom.parameter.alias"></a>
+
+- *Type:* string
+
+The name to use in the code, if the file can.
+
+---
+
+##### `literal` <a name="literal" id="projen.javascript.JsCode.literal"></a>
+
+```typescript
+import { javascript } from 'projen'
+
+javascript.JsCode.literal(text: string)
+```
+
+Code written exactly as given.
+
+It may hold tokens.
+
+###### `text`<sup>Required</sup> <a name="text" id="projen.javascript.JsCode.literal.parameter.text"></a>
+
+- *Type:* string
+
+---
+
+
+
+### ModuleType <a name="ModuleType" id="projen.javascript.ModuleType"></a>
+
+How a JavaScript file loads and shares code.
+
+
+
+
+#### Constants <a name="Constants" id="Constants"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.javascript.ModuleType.property.COMMON_JS">COMMON_JS</a></code> | <code><a href="#projen.javascript.ModuleType">ModuleType</a></code> | CommonJS: `require()` and `module.exports`. |
+| <code><a href="#projen.javascript.ModuleType.property.ESM">ESM</a></code> | <code><a href="#projen.javascript.ModuleType">ModuleType</a></code> | ECMAScript modules: `import` and `export`. |
+
+---
+
+##### `COMMON_JS`<sup>Required</sup> <a name="COMMON_JS" id="projen.javascript.ModuleType.property.COMMON_JS"></a>
+
+```typescript
+public readonly COMMON_JS: ModuleType;
+```
+
+- *Type:* <a href="#projen.javascript.ModuleType">ModuleType</a>
+
+CommonJS: `require()` and `module.exports`.
+
+---
+
+##### `ESM`<sup>Required</sup> <a name="ESM" id="projen.javascript.ModuleType.property.ESM"></a>
+
+```typescript
+public readonly ESM: ModuleType;
+```
+
+- *Type:* <a href="#projen.javascript.ModuleType">ModuleType</a>
+
+ECMAScript modules: `import` and `export`.
+
+---
 
 ### PnpmWorkspaceYamlSchemaLinkWorkspacePackages <a name="PnpmWorkspaceYamlSchemaLinkWorkspacePackages" id="projen.javascript.PnpmWorkspaceYamlSchemaLinkWorkspacePackages"></a>
 

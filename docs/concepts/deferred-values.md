@@ -296,6 +296,60 @@ Instances of any class that implements `IDeferred` also work in file data.
 Plain object literals are always treated as data, so a data key named
 `resolve` keeps working.
 
+## Code in JavaScript files
+
+Some values are code, not data: a reference to an import, or an expression.
+`JsCode` values are written as they are, not as quoted strings, and they ask
+the file for the imports they need.
+
+```ts
+import { javascript } from "projen";
+const { JsCode, JsModuleFile, ModuleType } = javascript;
+
+const defineConfig = JsCode.importFrom("my-lib/config", "defineConfig");
+
+new JsModuleFile(project, "my.config.mjs", {
+  moduleType: ModuleType.ESM, // or ModuleType.COMMON_JS
+  defaultExport: JsCode.concat(defineConfig, "(", JsCode.data({
+    plugin: JsCode.importFrom("my-plugin"),
+    name: "app",
+  }), ")"),
+});
+```
+
+```js
+// my.config.mjs
+import { defineConfig } from "my-lib/config";
+import myPlugin from "my-plugin";
+
+export default defineConfig({
+  "plugin": myPlugin,
+  "name": "app",
+});
+```
+
+| Value                                      | Writes                                              |
+| ------------------------------------------ | --------------------------------------------------- |
+| `JsCode.literal(text)`                     | the text as code                                    |
+| `JsCode.importFrom(module, name?, alias?)` | the local name of an import; no `name` is the default export |
+| `JsCode.concat(...parts)`                  | text, numbers, `JsCode` and tokens, joined          |
+| `JsCode.data(value)`                       | data as a JavaScript literal; strings are quoted, `JsCode` is not |
+
+Using the same import again gives the same name, so one value can be used
+many times. When two imports want the same name, the second gets a number
+(`x1`). A reserved word gets an underscore (`delete_`).
+
+Code only resolves in a file that implements `ICodeFile` for JavaScript, such
+as `JsModuleFile`. In a `JsonFile`, in a `TextFile` or without a file
+(`resolve()`) it throws. Code can't be cast with `Token.asString()` or put in
+a template string either, because the text would lose its imports. Use
+`JsCode.concat()`. `JsCode` inside `Defer.list()` or `Defer.object()` works
+when the result is used in `defaultExport` or `JsCode.data()`.
+
+To write code in your own file type, implement `ICodeFile`: set
+`codeLanguage` to `CodeLanguage.JAVASCRIPT` and return the final name from
+`addImport()`.
+
 ## Other languages
 
 Everything above works from Python, Java and Go. Producers and mappers are

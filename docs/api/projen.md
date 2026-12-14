@@ -19183,6 +19183,90 @@ Maximum line width (set to 0 to disable folding).
 
 ## Classes <a name="Classes" id="Classes"></a>
 
+### CodeLanguage <a name="CodeLanguage" id="projen.CodeLanguage"></a>
+
+A language that code in a file is written in.
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.CodeLanguage.toString">toString</a></code> | The name of the language. |
+
+---
+
+##### `toString` <a name="toString" id="projen.CodeLanguage.toString"></a>
+
+```typescript
+public toString(): string
+```
+
+The name of the language.
+
+#### Static Functions <a name="Static Functions" id="Static Functions"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.CodeLanguage.of">of</a></code> | A language by name, e.g. `"python"`. The same name gives the same language, and names are not case sensitive. |
+
+---
+
+##### `of` <a name="of" id="projen.CodeLanguage.of"></a>
+
+```typescript
+import { CodeLanguage } from 'projen'
+
+CodeLanguage.of(name: string)
+```
+
+A language by name, e.g. `"python"`. The same name gives the same language, and names are not case sensitive.
+
+###### `name`<sup>Required</sup> <a name="name" id="projen.CodeLanguage.of.parameter.name"></a>
+
+- *Type:* string
+
+---
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.CodeLanguage.property.name">name</a></code> | <code>string</code> | The name of the language, in lower case. |
+
+---
+
+##### `name`<sup>Required</sup> <a name="name" id="projen.CodeLanguage.property.name"></a>
+
+```typescript
+public readonly name: string;
+```
+
+- *Type:* string
+
+The name of the language, in lower case.
+
+---
+
+#### Constants <a name="Constants" id="Constants"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.CodeLanguage.property.JAVASCRIPT">JAVASCRIPT</a></code> | <code><a href="#projen.CodeLanguage">CodeLanguage</a></code> | JavaScript, including its module systems (ESM and CommonJS). |
+
+---
+
+##### `JAVASCRIPT`<sup>Required</sup> <a name="JAVASCRIPT" id="projen.CodeLanguage.property.JAVASCRIPT"></a>
+
+```typescript
+public readonly JAVASCRIPT: CodeLanguage;
+```
+
+- *Type:* <a href="#projen.CodeLanguage">CodeLanguage</a>
+
+JavaScript, including its module systems (ESM and CommonJS).
+
+---
+
 ### Defer <a name="Defer" id="projen.Defer"></a>
 
 Creates deferred values.
@@ -22610,6 +22694,82 @@ public produce(): boolean
 Return the value, or `undefined` to leave it out.
 
 
+### ICodeFile <a name="ICodeFile" id="projen.ICodeFile"></a>
+
+- *Implemented By:* projen.javascript.JsModuleFile, <a href="#projen.ICodeFile">ICodeFile</a>
+
+A file that holds code, and tracks what the code needs from the file.
+
+Deferred values that write code, such as `JsCode`, look at
+`IResolveContext.file`. They only resolve in a file that implements this
+interface for their language.
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.ICodeFile.addImport">addImport</a></code> | Make sure the file imports something and return the name to use for it in the code. |
+
+---
+
+##### `addImport` <a name="addImport" id="projen.ICodeFile.addImport"></a>
+
+```typescript
+public addImport(module: string, name?: string, alias?: string): string
+```
+
+Make sure the file imports something and return the name to use for it in the code.
+
+The same import always gives the same name, so it is safe to call this
+more than once. The name can differ from the one asked for, to avoid a
+clash with another import or a reserved word.
+
+###### `module`<sup>Required</sup> <a name="module" id="projen.ICodeFile.addImport.parameter.module"></a>
+
+- *Type:* string
+
+The module to import from, e.g. `"node:path"`.
+
+---
+
+###### `name`<sup>Optional</sup> <a name="name" id="projen.ICodeFile.addImport.parameter.name"></a>
+
+- *Type:* string
+
+What to import.
+
+Leave it out for the default export.
+
+---
+
+###### `alias`<sup>Optional</sup> <a name="alias" id="projen.ICodeFile.addImport.parameter.alias"></a>
+
+- *Type:* string
+
+The name to use in the code.
+
+---
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.ICodeFile.property.codeLanguage">codeLanguage</a></code> | <code><a href="#projen.CodeLanguage">CodeLanguage</a></code> | The language the file is written in. |
+
+---
+
+##### `codeLanguage`<sup>Required</sup> <a name="codeLanguage" id="projen.ICodeFile.property.codeLanguage"></a>
+
+```typescript
+public readonly codeLanguage: CodeLanguage;
+```
+
+- *Type:* <a href="#projen.CodeLanguage">CodeLanguage</a>
+
+The language the file is written in.
+
+---
+
 ### IComparator <a name="IComparator" id="projen.IComparator"></a>
 
 - *Implemented By:* <a href="#projen.IComparator">IComparator</a>
@@ -22682,7 +22842,7 @@ The second string.
 
 ### IDeferred <a name="IDeferred" id="projen.IDeferred"></a>
 
-- *Implemented By:* <a href="#projen.Deferred">Deferred</a>, <a href="#projen.DeferredBoolean">DeferredBoolean</a>, <a href="#projen.DeferredList">DeferredList</a>, <a href="#projen.DeferredNumber">DeferredNumber</a>, <a href="#projen.DeferredObject">DeferredObject</a>, <a href="#projen.DeferredString">DeferredString</a>, <a href="#projen.IDeferred">IDeferred</a>
+- *Implemented By:* projen.javascript.JsCode, <a href="#projen.Deferred">Deferred</a>, <a href="#projen.DeferredBoolean">DeferredBoolean</a>, <a href="#projen.DeferredList">DeferredList</a>, <a href="#projen.DeferredNumber">DeferredNumber</a>, <a href="#projen.DeferredObject">DeferredObject</a>, <a href="#projen.DeferredString">DeferredString</a>, <a href="#projen.IDeferred">IDeferred</a>
 
 A value that is worked out later.
 

@@ -1,5 +1,6 @@
 import type { IDeferred } from "./deferred";
 import { Deferred } from "./deferred";
+import { DeferredState } from "./private/state";
 import {
   decodeNumber,
   exactListToken,
@@ -26,6 +27,7 @@ export class Token {
    * The value must resolve to a string, a number or a boolean.
    */
   public static asString(value: IDeferred): string {
+    assertCastable(value);
     return stringToken(register(value, "string"));
   }
 
@@ -36,6 +38,7 @@ export class Token {
    * an error; use `x.plus(1)` instead.
    */
   public static asNumber(value: IDeferred): number {
+    assertCastable(value);
     return numberToken(register(value, "number"));
   }
 
@@ -46,6 +49,7 @@ export class Token {
    * place.
    */
   public static asStringList(value: IDeferred): string[] {
+    assertCastable(value);
     return [listToken(register(value, "list"))];
   }
 
@@ -57,6 +61,13 @@ export class Token {
   }
 
   private constructor() {}
+}
+
+function assertCastable(value: IDeferred) {
+  const error = DeferredState.find(value)?.kind?.castError;
+  if (error) {
+    throw new Error(error);
+  }
 }
 
 function isUnresolved(value: any, seen: Set<any>): boolean {
