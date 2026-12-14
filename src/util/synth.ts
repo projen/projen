@@ -9,6 +9,7 @@ import type { Project } from "../project";
 
 /**
  * Options for the Snapshot synthesis
+ * @deprecated use `TestingSnapshotOptions` with `Testing.snapshot()`
  */
 export interface SnapshotOptions {
   /**
@@ -149,7 +150,7 @@ export function directorySnapshot(
  * if there are no comments stored in it.
  * Prevents strict checks from failing.
  */
-function cleanCommentArrays(obj: any): typeof obj {
+export function cleanCommentArrays(obj: any): typeof obj {
   if (Array.isArray(obj) || isCommentArrayWithoutComments(obj)) {
     return Array.from(obj).map(cleanCommentArrays);
   }

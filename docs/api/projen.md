@@ -17396,7 +17396,9 @@ const snapshotOptions: SnapshotOptions = { ... }
 
 ---
 
-##### `parseJson`<sup>Optional</sup> <a name="parseJson" id="projen.SnapshotOptions.property.parseJson"></a>
+##### ~~`parseJson`~~<sup>Optional</sup> <a name="parseJson" id="projen.SnapshotOptions.property.parseJson"></a>
+
+- *Deprecated:* use `TestingSnapshotOptions` with `Testing.snapshot()`
 
 ```typescript
 public readonly parseJson: boolean;
@@ -18418,6 +18420,63 @@ public readonly shell: TaskShell;
 The shell used to run this step, overriding the task/project shell.
 
 > [{@link TaskCommonOptions.shell }]({@link TaskCommonOptions.shell })
+
+---
+
+### TestingSnapshotOptions <a name="TestingSnapshotOptions" id="projen.TestingSnapshotOptions"></a>
+
+Options for `Testing.snapshot()`.
+
+#### Initializer <a name="Initializer" id="projen.TestingSnapshotOptions.Initializer"></a>
+
+```typescript
+import { TestingSnapshotOptions } from 'projen'
+
+const testingSnapshotOptions: TestingSnapshotOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.TestingSnapshotOptions.property.parseFiles">parseFiles</a></code> | <code>boolean</code> | Parse files created by object file components into JS objects. |
+| <code><a href="#projen.TestingSnapshotOptions.property.parsers">parsers</a></code> | <code>{[ key: string ]: <a href="#projen.SnapshotParser">SnapshotParser</a>}</code> | Parsers for specific files, keyed by file path relative to the project's outdir. |
+
+---
+
+##### `parseFiles`<sup>Optional</sup> <a name="parseFiles" id="projen.TestingSnapshotOptions.property.parseFiles"></a>
+
+```typescript
+public readonly parseFiles: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Parse files created by object file components into JS objects.
+
+Applies to `JsonFile`, `YamlFile`, `TomlFile`, `IniFile`, `XmlFile`, `PropertiesFile` and their subclasses.
+The parser is selected by the type of the file component, not by the file extension.
+All other files are returned as strings.
+
+Some formats do not keep value types: INI, XML and properties values are parsed as strings,
+and properties keys stay flattened (e.g. `{ "a.b": "1" }`).
+
+---
+
+##### `parsers`<sup>Optional</sup> <a name="parsers" id="projen.TestingSnapshotOptions.property.parsers"></a>
+
+```typescript
+public readonly parsers: {[ key: string ]: SnapshotParser};
+```
+
+- *Type:* {[ key: string ]: <a href="#projen.SnapshotParser">SnapshotParser</a>}
+- *Default:* {} the parser is selected by the type of the file component
+
+Parsers for specific files, keyed by file path relative to the project's outdir.
+
+Use this for files that are not created by an object file component, or to override the parser for a file.
+Takes precedence over `parseFiles`.
 
 ---
 
@@ -20735,12 +20794,14 @@ Windows they cannot run `.cmd`/`.bat` shims such as npm-installed CLIs.
 
 ### Testing <a name="Testing" id="projen.Testing"></a>
 
-A Testing static class with a .synth helper for getting a snapshots of construct outputs. Useful for snapshot testing with Jest.
+A Testing static class with helpers for getting snapshots of construct outputs.
+
+Useful for snapshot testing with Jest.
 
 *Example*
 
 ```typescript
-`expect(Testing.synth(someProject)).toMatchSnapshot()`
+`expect(Testing.snapshot(someProject)).toMatchSnapshot()`
 ```
 
 
@@ -20749,11 +20810,39 @@ A Testing static class with a .synth helper for getting a snapshots of construct
 
 | **Name** | **Description** |
 | --- | --- |
+| <code><a href="#projen.Testing.snapshot">snapshot</a></code> | Synthesizes the project and returns the contents of all generated files, keyed by file path. |
 | <code><a href="#projen.Testing.synth">synth</a></code> | Produces a simple JS object that represents the contents of the projects with field names being file paths. |
 
 ---
 
-##### `synth` <a name="synth" id="projen.Testing.synth"></a>
+##### `snapshot` <a name="snapshot" id="projen.Testing.snapshot"></a>
+
+```typescript
+import { Testing } from 'projen'
+
+Testing.snapshot(project: Project, options?: TestingSnapshotOptions)
+```
+
+Synthesizes the project and returns the contents of all generated files, keyed by file path.
+
+Files created by object file components (e.g. `JsonFile`, `YamlFile`) are returned as JS objects,
+all other files as strings.
+
+###### `project`<sup>Required</sup> <a name="project" id="projen.Testing.snapshot.parameter.project"></a>
+
+- *Type:* <a href="#projen.Project">Project</a>
+
+the project to produce a snapshot for.
+
+---
+
+###### `options`<sup>Optional</sup> <a name="options" id="projen.Testing.snapshot.parameter.options"></a>
+
+- *Type:* <a href="#projen.TestingSnapshotOptions">TestingSnapshotOptions</a>
+
+---
+
+##### ~~`synth`~~ <a name="synth" id="projen.Testing.synth"></a>
 
 ```typescript
 import { Testing } from 'projen'
@@ -21704,6 +21793,81 @@ Schedule for weekends.
 ##### `WEEKDAYS` <a name="WEEKDAYS" id="projen.RenovatebotScheduleInterval.WEEKDAYS"></a>
 
 Schedule for weekdays.
+
+---
+
+
+### SnapshotParser <a name="SnapshotParser" id="projen.SnapshotParser"></a>
+
+A parser used by `Testing.snapshot()` to turn the content of a file into a JS value.
+
+#### Members <a name="Members" id="Members"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.SnapshotParser.JSON">JSON</a></code> | Parse as JSON. |
+| <code><a href="#projen.SnapshotParser.YAML">YAML</a></code> | Parse as YAML. |
+| <code><a href="#projen.SnapshotParser.TOML">TOML</a></code> | Parse as TOML. |
+| <code><a href="#projen.SnapshotParser.INI">INI</a></code> | Parse as INI. |
+| <code><a href="#projen.SnapshotParser.XML">XML</a></code> | Parse as XML using the xmlbuilder2 object format. |
+| <code><a href="#projen.SnapshotParser.PROPERTIES">PROPERTIES</a></code> | Parse as a Java properties file. |
+| <code><a href="#projen.SnapshotParser.TEXT">TEXT</a></code> | Do not parse, return the content as a string. |
+
+---
+
+##### `JSON` <a name="JSON" id="projen.SnapshotParser.JSON"></a>
+
+Parse as JSON.
+
+Comments are allowed and removed.
+
+---
+
+
+##### `YAML` <a name="YAML" id="projen.SnapshotParser.YAML"></a>
+
+Parse as YAML.
+
+---
+
+
+##### `TOML` <a name="TOML" id="projen.SnapshotParser.TOML"></a>
+
+Parse as TOML.
+
+---
+
+
+##### `INI` <a name="INI" id="projen.SnapshotParser.INI"></a>
+
+Parse as INI.
+
+All values are strings.
+
+---
+
+
+##### `XML` <a name="XML" id="projen.SnapshotParser.XML"></a>
+
+Parse as XML using the xmlbuilder2 object format.
+
+All values are strings.
+
+---
+
+
+##### `PROPERTIES` <a name="PROPERTIES" id="projen.SnapshotParser.PROPERTIES"></a>
+
+Parse as a Java properties file.
+
+Keys stay flattened and all values are strings.
+
+---
+
+
+##### `TEXT` <a name="TEXT" id="projen.SnapshotParser.TEXT"></a>
+
+Do not parse, return the content as a string.
 
 ---
 
