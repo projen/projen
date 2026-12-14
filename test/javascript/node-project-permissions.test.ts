@@ -1,15 +1,10 @@
-import * as yaml from "yaml";
+import { Testing } from "../../src";
 import { JsiiProject } from "../../src/cdk";
 import type { JobPermissions } from "../../src/github/workflows-model";
 import { JobPermission } from "../../src/github/workflows-model";
 import type { NodeProjectOptions } from "../../src/javascript";
 import { CodeArtifactAuthProvider, NodeProject } from "../../src/javascript";
-import {
-  directorySnapshot,
-  mkdtemp,
-  synthSnapshot,
-  type SynthOutput,
-} from "../util";
+import { directorySnapshot, mkdtemp, type SynthOutput } from "../util";
 
 const codeArtifact: Partial<NodeProjectOptions> = {
   scopedPackagesOptions: [
@@ -34,8 +29,7 @@ function project(options: Partial<NodeProjectOptions> = {}) {
 }
 
 function permissions(output: SynthOutput, workflow: string, job: string) {
-  return yaml.parse(output[`.github/workflows/${workflow}.yml`]).jobs[job]
-    .permissions;
+  return output[`.github/workflows/${workflow}.yml`].jobs[job].permissions;
 }
 
 function expectMainJobs(output: SynthOutput, extra: Record<string, string>) {
@@ -54,16 +48,18 @@ function expectMainJobs(output: SynthOutput, extra: Record<string, string>) {
 }
 
 test("omitted, undefined and empty permissions preserve default synthesis", () => {
-  const defaults = synthSnapshot(project());
+  const defaults = Testing.snapshot(project());
   expectMainJobs(defaults, {});
-  expect(synthSnapshot(project({ workflowPermissions: undefined }))).toEqual(
+  expect(Testing.snapshot(project({ workflowPermissions: undefined }))).toEqual(
     defaults,
   );
-  expect(synthSnapshot(project({ workflowPermissions: {} }))).toEqual(defaults);
+  expect(Testing.snapshot(project({ workflowPermissions: {} }))).toEqual(
+    defaults,
+  );
 });
 
 test("explicit OIDC permissions reach build, release and upgrade jobs", () => {
-  const output = synthSnapshot(
+  const output = Testing.snapshot(
     project({ workflowPermissions: { idToken: JobPermission.WRITE } }),
   );
   expectMainJobs(output, { "id-token": "write" });
@@ -72,7 +68,7 @@ test("explicit OIDC permissions reach build, release and upgrade jobs", () => {
 test.each([JobPermission.NONE, JobPermission.READ, JobPermission.WRITE])(
   "explicit %s permissions override the corresponding job defaults",
   (permission) => {
-    const output = synthSnapshot(
+    const output = Testing.snapshot(
       project({
         workflowPermissions: {
           contents: permission,
@@ -94,10 +90,10 @@ test.each([JobPermission.NONE, JobPermission.READ, JobPermission.WRITE])(
 test.each([codeArtifact, { codeCov: true }])(
   "automatic OIDC permissions survive unrelated and undefined overrides: %j",
   (automaticOptions) => {
-    expectMainJobs(synthSnapshot(project(automaticOptions)), {
+    expectMainJobs(Testing.snapshot(project(automaticOptions)), {
       "id-token": "write",
     });
-    const output = synthSnapshot(
+    const output = Testing.snapshot(
       project({
         ...automaticOptions,
         workflowPermissions: {
@@ -111,7 +107,7 @@ test.each([codeArtifact, { codeCov: true }])(
 );
 
 test("an explicit NONE can revoke an automatically inferred permission", () => {
-  const output = synthSnapshot(
+  const output = Testing.snapshot(
     project({
       ...codeArtifact,
       workflowPermissions: { idToken: JobPermission.NONE },
@@ -126,7 +122,7 @@ test.each([
 ])(
   "build-specific permissions remain a complete replacement: %j",
   (workflowPermissions) => {
-    const output = synthSnapshot(
+    const output = Testing.snapshot(
       project({
         ...codeArtifact,
         workflowPermissions,
@@ -156,7 +152,7 @@ test("upgrade-specific permissions merge by field without changing other jobs", 
     contents: JobPermission.NONE,
     checks: JobPermission.WRITE,
   });
-  const output = synthSnapshot(
+  const output = Testing.snapshot(
     project({
       workflowPermissions,
       depsUpgradeOptions: {
@@ -189,7 +185,7 @@ test("upgrade-specific permissions merge by field without changing other jobs", 
 });
 
 test("permissions apply to every release and upgrade branch", () => {
-  const output = synthSnapshot(
+  const output = Testing.snapshot(
     project({
       majorVersion: 2,
       releaseBranches: { "1.x": { majorVersion: 1 } },
@@ -213,8 +209,8 @@ test.each([
   { depsUpgrade: false },
   { github: false },
 ])("permissions do not enable disabled workflows: %j", (disabled) => {
-  const defaults = synthSnapshot(project(disabled));
-  const output = synthSnapshot(
+  const defaults = Testing.snapshot(project(disabled));
+  const output = Testing.snapshot(
     project({
       ...disabled,
       workflowPermissions: { idToken: JobPermission.WRITE },
@@ -225,7 +221,7 @@ test.each([
 
 test("only the main jobs change in jsii projects; package and publish jobs stay unchanged", () => {
   const synth = (workflowPermissions?: JobPermissions) =>
-    synthSnapshot(
+    Testing.snapshot(
       new JsiiProject({
         name: "permissions-test",
         defaultReleaseBranch: "main",
@@ -253,8 +249,8 @@ test("only the main jobs change in jsii projects; package and publish jobs stay 
       expect(output[file]).toEqual(defaults[file]);
       continue;
     }
-    const actual = yaml.parse(output[file]);
-    const expected = yaml.parse(defaults[file]);
+    const actual = output[file];
+    const expected = defaults[file];
     const mainJob = mainJobs[file];
     if (mainJob) {
       expect(actual.jobs[mainJob].permissions).toEqual({

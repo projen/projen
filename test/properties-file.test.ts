@@ -1,5 +1,7 @@
-import { synthSnapshot, TestProject } from "./util";
-import { PropertiesFile } from "../src";
+import { TestProject } from "./util";
+import { PropertiesFile, SnapshotParser, Testing } from "../src";
+
+const asText = { parsers: { "my.properties": SnapshotParser.TEXT } };
 
 test("generates a properties file with flat key=value pairs", () => {
   const prj = new TestProject();
@@ -12,9 +14,11 @@ test("generates a properties file with flat key=value pairs", () => {
     marker: false,
   });
 
-  const out = synthSnapshot(prj)["my.properties"];
-  expect(out).toContain("my.key=my-value\n");
-  expect(out).toContain("another.key=another-value\n");
+  const out = Testing.snapshot(prj)["my.properties"];
+  expect(out).toEqual({
+    "my.key": "my-value",
+    "another.key": "another-value",
+  });
 });
 
 test("flattens nested objects into dotted keys", () => {
@@ -33,10 +37,12 @@ test("flattens nested objects into dotted keys", () => {
     marker: false,
   });
 
-  const out = synthSnapshot(prj)["my.properties"];
-  expect(out).toContain("sonar.projectKey=my-project\n");
-  expect(out).toContain("sonar.sources=src\n");
-  expect(out).toContain("sonar.coverage.exclusions=**/test/**\n");
+  const out = Testing.snapshot(prj)["my.properties"];
+  expect(out).toEqual({
+    "sonar.projectKey": "my-project",
+    "sonar.sources": "src",
+    "sonar.coverage.exclusions": "**/test/**",
+  });
 });
 
 test("deeply nested objects produce correct dotted keys", () => {
@@ -55,8 +61,8 @@ test("deeply nested objects produce correct dotted keys", () => {
     marker: false,
   });
 
-  const out = synthSnapshot(prj)["my.properties"];
-  expect(out).toContain("a.b.c.d=deep-value\n");
+  const out = Testing.snapshot(prj)["my.properties"];
+  expect(out).toEqual({ "a.b.c.d": "deep-value" });
 });
 
 test("object can be mutated before synthesis", () => {
@@ -70,9 +76,11 @@ test("object can be mutated before synthesis", () => {
 
   obj.second = { key: "second-value" };
 
-  const out = synthSnapshot(prj)["my.properties"];
-  expect(out).toContain("first.key=first-value\n");
-  expect(out).toContain("second.key=second-value\n");
+  const out = Testing.snapshot(prj)["my.properties"];
+  expect(out).toEqual({
+    "first.key": "first-value",
+    "second.key": "second-value",
+  });
 });
 
 test("includes projen marker as comment when enabled", () => {
@@ -83,7 +91,7 @@ test("includes projen marker as comment when enabled", () => {
     marker: true,
   });
 
-  const out = synthSnapshot(prj)["my.properties"];
+  const out = Testing.snapshot(prj, asText)["my.properties"];
   const firstLine = out.split("\n")[0];
   expect(firstLine).toBe(`# ${file.marker}`);
 });
@@ -97,7 +105,7 @@ test("supports additional comment lines", () => {
     marker: false,
   });
 
-  const out = synthSnapshot(prj)["my.properties"];
+  const out = Testing.snapshot(prj, asText)["my.properties"];
   expect(out).toContain("# This is a custom comment\n");
   expect(out).toContain("# Second line of comment\n");
 });
@@ -114,10 +122,8 @@ test("omits null and undefined values", () => {
     marker: false,
   });
 
-  const out = synthSnapshot(prj)["my.properties"];
-  expect(out).toContain("present=value\n");
-  expect(out).not.toContain("nullKey");
-  expect(out).not.toContain("undefinedKey");
+  const out = Testing.snapshot(prj)["my.properties"];
+  expect(out).toEqual({ present: "value" });
 });
 
 test("comma-joins arrays of scalars", () => {
@@ -131,9 +137,11 @@ test("comma-joins arrays of scalars", () => {
     marker: false,
   });
 
-  const out = synthSnapshot(prj)["my.properties"];
-  expect(out).toContain("exclusions=**/node_modules/**,**/coverage/**\n");
-  expect(out).toContain("flags=true,1,three\n");
+  const out = Testing.snapshot(prj)["my.properties"];
+  expect(out).toEqual({
+    exclusions: "**/node_modules/**,**/coverage/**",
+    flags: "true,1,three",
+  });
 });
 
 test("throws on arrays containing non-scalar elements", () => {
@@ -148,7 +156,7 @@ test("throws on arrays containing non-scalar elements", () => {
     marker: false,
   });
 
-  expect(() => synthSnapshot(prj)).toThrow(
+  expect(() => Testing.snapshot(prj)).toThrow(
     /Invalid value for property "sonar.bad"/,
   );
 });
@@ -166,7 +174,7 @@ test("throws on duplicate keys after flattening", () => {
     marker: false,
   });
 
-  expect(() => synthSnapshot(prj)).toThrow(
+  expect(() => Testing.snapshot(prj)).toThrow(
     /Duplicate property key "sonar.sources"/,
   );
 });
@@ -185,8 +193,8 @@ test("supports addOverride with dot-notation paths", () => {
 
   file.addOverride("sonar.sources", "overridden-value");
 
-  const out = synthSnapshot(prj)["my.properties"];
-  expect(out).toContain("sonar.sources=overridden-value\n");
+  const out = Testing.snapshot(prj)["my.properties"];
+  expect(out["sonar.sources"]).toBe("overridden-value");
 });
 
 test("addOverride can add new nested paths", () => {
@@ -203,9 +211,9 @@ test("addOverride can add new nested paths", () => {
 
   file.addOverride("sonar.java.binaries", "target/classes");
 
-  const out = synthSnapshot(prj)["my.properties"];
-  expect(out).toContain("sonar.projectKey=my-project\n");
-  expect(out).toContain("sonar.java.binaries=target/classes\n");
+  const out = Testing.snapshot(prj)["my.properties"];
+  expect(out["sonar.projectKey"]).toBe("my-project");
+  expect(out["sonar.java.binaries"]).toBe("target/classes");
 });
 
 test("returns undefined content when obj resolves to empty with omitEmpty", () => {
@@ -217,7 +225,7 @@ test("returns undefined content when obj resolves to empty with omitEmpty", () =
     marker: false,
   });
 
-  const out = synthSnapshot(prj);
+  const out = Testing.snapshot(prj);
   expect(out["my.properties"]).toBeUndefined();
 });
 
@@ -230,7 +238,7 @@ test("renders marker before comment", () => {
     marker: true,
   });
 
-  const out = synthSnapshot(prj)["my.properties"];
+  const out = Testing.snapshot(prj, asText)["my.properties"];
   const lines = out.split("\n");
   expect(lines[0]).toBe(`# ${file.marker}`);
   // blank line separates marker from comment
@@ -249,7 +257,7 @@ test("escapes special characters in keys and values per Java spec", () => {
     marker: false,
   });
 
-  const out = synthSnapshot(prj)["my.properties"];
+  const out = Testing.snapshot(prj, asText)["my.properties"];
   // Spaces in keys are escaped with backslash
   expect(out).toContain("key\\ with\\ spaces=");
   // Values with = sign are NOT escaped (= is only special in keys)

@@ -1,13 +1,15 @@
-import * as YAML from "yaml";
+import { Testing } from "../../src";
 import type { StaleBehavior } from "../../src/github";
 import { renderBehavior } from "../../src/github/stale-util";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 const defaults = { stale: 10, close: 11, type: "issue" };
 
 test("default project behavior", () => {
   const project = new TestProject();
-  expect(synthSnapshot(project)[".github/workflows/stale.yml"]).toBeUndefined();
+  expect(
+    Testing.snapshot(project)[".github/workflows/stale.yml"],
+  ).toBeUndefined();
 });
 
 test("stale enabled", () => {
@@ -16,7 +18,7 @@ test("stale enabled", () => {
   });
 
   expect(
-    synthSnapshot(project)[".github/workflows/stale.yml"],
+    Testing.snapshot(project)[".github/workflows/stale.yml"],
   ).toMatchSnapshot();
 });
 
@@ -34,7 +36,7 @@ test("customizations", () => {
   });
 
   expect(
-    synthSnapshot(project)[".github/workflows/stale.yml"],
+    Testing.snapshot(project)[".github/workflows/stale.yml"],
   ).toMatchSnapshot();
 });
 
@@ -46,9 +48,9 @@ test("with custom runner", () => {
     },
   });
 
-  expect(synthSnapshot(project)[".github/workflows/stale.yml"]).toContain(
-    "runs-on: self-hosted",
-  );
+  expect(
+    Testing.snapshot(project)[".github/workflows/stale.yml"],
+  ).toHaveProperty("jobs.stale.runs-on", "self-hosted");
 });
 
 test("with custom runner group", () => {
@@ -62,8 +64,8 @@ test("with custom runner group", () => {
     },
   });
 
-  const snapshot = synthSnapshot(project);
-  const build = YAML.parse(snapshot[".github/workflows/stale.yml"]);
+  const snapshot = Testing.snapshot(project);
+  const build = snapshot[".github/workflows/stale.yml"];
 
   expect(build).toHaveProperty("jobs.stale.runs-on.group", "Default");
   expect(build).toHaveProperty("jobs.stale.runs-on.labels", [
@@ -152,9 +154,7 @@ test("exempt labels in workflow output", () => {
     },
   });
 
-  const workflow = YAML.parse(
-    synthSnapshot(project)[".github/workflows/stale.yml"],
-  );
+  const workflow = Testing.snapshot(project)[".github/workflows/stale.yml"];
 
   expect(workflow.jobs.stale.steps[0]).toStrictEqual({
     id: "run-actions-stale",

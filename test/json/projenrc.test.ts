@@ -1,7 +1,8 @@
 import * as path from "path";
+import { Testing } from "../../src";
 import { renderProjenInitOptions } from "../../src/javascript/render-options";
 import { ProjenrcJson } from "../../src/projenrc-json";
-import { synthSnapshot, TestProject, withProjectDir } from "../util";
+import { TestProject, withProjectDir } from "../util";
 
 test("projenrc.json default project", () => {
   // GIVEN
@@ -11,7 +12,7 @@ test("projenrc.json default project", () => {
   new ProjenrcJson(project);
 
   // THEN
-  expect(synthSnapshot(project)).toMatchSnapshot();
+  expect(Testing.snapshot(project)).toMatchSnapshot();
 });
 
 test("projenrc.json with typed options", () => {
@@ -35,7 +36,7 @@ test("projenrc.json with typed options", () => {
   new ProjenrcJson(project);
 
   // THEN
-  expect(synthSnapshot(project)).toMatchSnapshot();
+  expect(Testing.snapshot(project)).toMatchSnapshot();
 });
 
 test("projenrc.json new project in outdir", async () => {

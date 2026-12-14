@@ -1,6 +1,6 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
-import type { Project } from "../../../src";
+import { Testing, type Project } from "../../../src";
 import type { biome_config } from "../../../src/javascript";
 import { Biome } from "../../../src/javascript";
 import { NodeProject } from "../../../src/javascript/node-project";
@@ -9,7 +9,7 @@ import {
   TypeScriptProject,
   type TypeScriptProjectOptions,
 } from "../../../src/typescript";
-import { mkdtemp, simulateProjenNew, synthSnapshot } from "../../util";
+import { mkdtemp, simulateProjenNew } from "../../util";
 
 const getTestProject = (
   projenOptions: Partial<TypeScriptProjectOptions>,
@@ -397,7 +397,7 @@ describe("postProjectCreation", () => {
       .mockImplementation(() => {});
 
     // WHEN
-    synthSnapshot(project);
+    Testing.snapshot(project);
 
     // THEN
     expect(runTask).not.toHaveBeenCalledWith(biome.task.name);
@@ -440,7 +440,7 @@ describe("postProjectCreation", () => {
       });
       new Biome(project);
 
-      const config = synthSnapshot(project)["biome.jsonc"];
+      const config = Testing.snapshot(project)["biome.jsonc"];
       expect(config.$schema).toBe(
         "node_modules/@biomejs/biome/configuration_schema.json",
       );
@@ -468,7 +468,7 @@ describe("postProjectCreation", () => {
         .mockReturnValue(resolvedPath);
       new Biome(project);
 
-      const config = synthSnapshot(project)["biome.jsonc"];
+      const config = Testing.snapshot(project)["biome.jsonc"];
       expect(config.$schema).toBe(
         "node_modules/.pnpm/@biomejs+biome@2.6.3/node_modules/@biomejs/biome/configuration_schema.json",
       );
@@ -496,7 +496,7 @@ describe("postProjectCreation", () => {
         );
       new Biome(project);
 
-      const config = synthSnapshot(project)["biome.jsonc"];
+      const config = Testing.snapshot(project)["biome.jsonc"];
       expect(config.$schema).toBe(
         "https://biomejs.dev/schemas/latest/schema.json",
       );
@@ -507,5 +507,5 @@ describe("postProjectCreation", () => {
 function snapshotBiomeConfig(
   project: Project,
 ): biome_config.BiomeConfiguration {
-  return synthSnapshot(project)["biome.jsonc"];
+  return Testing.snapshot(project)["biome.jsonc"];
 }

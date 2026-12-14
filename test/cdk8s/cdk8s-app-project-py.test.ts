@@ -1,6 +1,5 @@
-import * as yaml from "yaml";
+import { Testing } from "../../src";
 import { Cdk8sPythonApp } from "../../src/cdk8s";
-import { synthSnapshot } from "../util";
 
 test("basic options", () => {
   // GIVEN
@@ -14,7 +13,7 @@ test("basic options", () => {
   });
 
   // WHEN
-  const output = synthSnapshot(project);
+  const output = Testing.snapshot(project);
 
   // THEN
   // expect a synth task
@@ -25,7 +24,7 @@ test("basic options", () => {
   ]);
 
   // expect cdk8s.yaml to contain the k8s import
-  expect(yaml.parse(output["cdk8s.yaml"])).toStrictEqual({
+  expect(output["cdk8s.yaml"]).toStrictEqual({
     app: "python app.py",
     imports: ["k8s"],
     language: "python",
@@ -52,7 +51,7 @@ test("CDK8s version pinning", () => {
   });
 
   // WHEN
-  const output = synthSnapshot(project);
+  const output = Testing.snapshot(project);
 
   // THEN
   expect(output["requirements.txt"]).toContain("cdk8s==1.1.0");
@@ -70,7 +69,7 @@ test("CDK8s V1 and constructs version undefined", () => {
   });
 
   // WHEN
-  const output = synthSnapshot(project);
+  const output = Testing.snapshot(project);
 
   // THEN
   expect(output["requirements.txt"]).toContain("cdk8s>=1.5.53, <2.0.0");
@@ -90,7 +89,7 @@ test("CDK8s V1 and constructs version defined", () => {
   });
 
   // WHEN
-  const output = synthSnapshot(project);
+  const output = Testing.snapshot(project);
 
   // THEN
   expect(output["requirements.txt"]).toContain("cdk8s>=1.1.0, <2.0.0");
@@ -109,7 +108,7 @@ test("CDK8s V2 and constructs version undefined", () => {
   });
 
   // WHEN
-  const output = synthSnapshot(project);
+  const output = Testing.snapshot(project);
 
   // THEN
   expect(output["requirements.txt"]).toContain("cdk8s>=2.3.33, <3.0.0");
@@ -129,7 +128,7 @@ test("CDK8s V2 and constructs version defined", () => {
   });
 
   // WHEN
-  const output = synthSnapshot(project);
+  const output = Testing.snapshot(project);
 
   // THEN
   expect(output["requirements.txt"]).toContain("cdk8s>=2.3.33, <3.0.0");
@@ -150,7 +149,7 @@ test("CDK8s V2 and constructs version pinning", () => {
   });
 
   // WHEN
-  const output = synthSnapshot(project);
+  const output = Testing.snapshot(project);
 
   // THEN
   expect(output["requirements.txt"]).toContain("cdk8s>=2.3.33, <3.0.0");
@@ -169,7 +168,7 @@ test("cdk8s-plus-22 undefined", () => {
   });
 
   // WHEN
-  const output = synthSnapshot(project);
+  const output = Testing.snapshot(project);
 
   // THEN
   expect(output["requirements.txt"]).toContain(
@@ -190,7 +189,7 @@ test("cdk8s-plus-22 defined", () => {
   });
 
   // WHEN
-  const output = synthSnapshot(project);
+  const output = Testing.snapshot(project);
 
   // THEN
   expect(output["requirements.txt"]).toContain(
@@ -212,7 +211,7 @@ test("cdk8s-plus-22 pinning", () => {
   });
 
   // WHEN
-  const output = synthSnapshot(project);
+  const output = Testing.snapshot(project);
 
   // THEN
   expect(output["requirements.txt"]).toContain("cdk8s-plus-22==2.0.0.rc26");

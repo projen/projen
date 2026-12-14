@@ -1,5 +1,5 @@
-import { synthSnapshot, TestProject } from "./util";
-import { XmlFile } from "../src";
+import { TestProject } from "./util";
+import { SnapshotParser, Testing, XmlFile } from "../src";
 
 test("simple use", () => {
   // WHEN
@@ -21,5 +21,9 @@ test("simple use", () => {
   });
 
   // THEN
-  expect(synthSnapshot(project)["pom.xml"]).toMatchSnapshot();
+  expect(
+    Testing.snapshot(project, {
+      parsers: { "pom.xml": SnapshotParser.TEXT },
+    })["pom.xml"],
+  ).toMatchSnapshot();
 });

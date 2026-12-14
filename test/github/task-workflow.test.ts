@@ -1,8 +1,8 @@
-import * as yaml from "yaml";
+import { Testing } from "../../src";
 import { TaskWorkflow } from "../../src/github/task-workflow";
 import { CheckoutSubmodules } from "../../src/github/workflow-steps";
 import { Task } from "../../src/task";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 describe("task-workflow", () => {
   test("default", () => {
@@ -14,7 +14,7 @@ describe("task-workflow", () => {
       permissions: {},
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     expect(snapshot[".github/workflows/task-workflow.yml"]).toBeDefined();
     expect(snapshot[".github/workflows/task-workflow.yml"]).toMatchSnapshot();
@@ -30,7 +30,7 @@ describe("task-workflow", () => {
       permissions: {},
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     expect(snapshot[".github/workflows/task-workflow.yml"]).toMatchSnapshot();
   });
@@ -63,10 +63,11 @@ describe("task-workflow", () => {
       runsOn: ["self-hosted"],
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
-    expect(snapshot[".github/workflows/task-workflow.yml"]).toContain(
-      "runs-on: self-hosted",
+    expect(snapshot[".github/workflows/task-workflow.yml"]).toHaveProperty(
+      "jobs.build.runs-on",
+      "self-hosted",
     );
   });
 
@@ -83,8 +84,8 @@ describe("task-workflow", () => {
       },
     });
 
-    const snapshot = synthSnapshot(project);
-    const build = yaml.parse(snapshot[".github/workflows/task-workflow.yml"]);
+    const snapshot = Testing.snapshot(project);
+    const build = snapshot[".github/workflows/task-workflow.yml"];
 
     expect(build).toHaveProperty("jobs.build.runs-on.group", "Default");
     expect(build).toHaveProperty("jobs.build.runs-on.labels", [
@@ -107,12 +108,12 @@ describe("task-workflow", () => {
       permissions: {},
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     // LFS is enabled in the workflows
-    expect(snapshot[".github/workflows/task-workflow.yml"]).toContain(
-      "lfs: true",
-    );
+    expect(
+      checkoutStep(snapshot[".github/workflows/task-workflow.yml"]).with.lfs,
+    ).toBe(true);
     expect(snapshot[".gitattributes"]).toContain("*.bin filter=lfs");
   });
 
@@ -129,11 +130,12 @@ describe("task-workflow", () => {
       permissions: {},
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
-    expect(snapshot[".github/workflows/task-workflow.yml"]).toContain(
-      "submodules: true",
-    );
+    expect(
+      checkoutStep(snapshot[".github/workflows/task-workflow.yml"]).with
+        .submodules,
+    ).toBe(true);
   });
 
   test("checkoutSubmodules: 'recursive' is preserved in the workflow", () => {
@@ -149,11 +151,12 @@ describe("task-workflow", () => {
       permissions: {},
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
-    expect(snapshot[".github/workflows/task-workflow.yml"]).toContain(
-      "submodules: recursive",
-    );
+    expect(
+      checkoutStep(snapshot[".github/workflows/task-workflow.yml"]).with
+        .submodules,
+    ).toBe("recursive");
   });
 
   test("with custom runner, multiple labels", () => {
@@ -166,13 +169,18 @@ describe("task-workflow", () => {
       runsOn: ["self-hosted", "ubuntu-18.04"],
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
-    expect(snapshot[".github/workflows/task-workflow.yml"]).toMatch(
-      /runs-on:\n\s+- self-hosted\n\s+- ubuntu-18\.04/m,
+    expect(snapshot[".github/workflows/task-workflow.yml"]).toHaveProperty(
+      "jobs.build.runs-on",
+      ["self-hosted", "ubuntu-18.04"],
     );
   });
 });
+
+function checkoutStep(workflow: any): any {
+  return workflow.jobs.build.steps.find((s: any) => s.id === "checkout");
+}
 
 const task = new Task("gh-workflow-test", {
   description: "Task GitHub workflow test",

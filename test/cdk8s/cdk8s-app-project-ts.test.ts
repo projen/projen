@@ -1,7 +1,6 @@
-import * as yaml from "yaml";
+import { Testing } from "../../src";
 import { Cdk8sTypeScriptApp } from "../../src/cdk8s";
 import { ProjenTaskRunner } from "../../src/task-runner";
-import { synthSnapshot } from "../util";
 
 test("test if cdk8s synth is possible", () => {
   const project = new Cdk8sTypeScriptApp({
@@ -12,7 +11,7 @@ test("test if cdk8s synth is possible", () => {
     constructsVersion: "3.3.75",
   });
 
-  const output = synthSnapshot(project);
+  const output = Testing.snapshot(project);
 
   // expect a synth script
   expect(output["package.json"].scripts.synth).toContain("projen synth");
@@ -32,7 +31,7 @@ test("test if cdk8s synth is possible", () => {
   ]);
 
   // expect cdk8s.yaml to contain the k8s import
-  expect(yaml.parse(output["cdk8s.yaml"])).toStrictEqual({
+  expect(output["cdk8s.yaml"]).toStrictEqual({
     app: "node lib/main.js",
     imports: ["k8s"],
     language: "typescript",
@@ -62,7 +61,7 @@ test("adding cdk8sImports", () => {
   });
 
   // WHEN
-  const output = synthSnapshot(project);
+  const output = Testing.snapshot(project);
 
   // THEN
   expect(output[".projen/tasks.json"].tasks.import.steps).toStrictEqual([
@@ -70,7 +69,7 @@ test("adding cdk8sImports", () => {
       execArgs: ["cdk8s", "import", "-o", "src/imports"],
     },
   ]);
-  expect(yaml.parse(output["cdk8s.yaml"])).toStrictEqual({
+  expect(output["cdk8s.yaml"]).toStrictEqual({
     app: "node lib/main.js",
     imports: ["k8s@1.20.0", "github:crossplane/crossplane@0.14.0"],
     language: "typescript",
@@ -85,7 +84,7 @@ test("constructs version undefined", () => {
     release: true,
   });
 
-  const output = synthSnapshot(project);
+  const output = Testing.snapshot(project);
 
   expect(output["package.json"].dependencies).toStrictEqual({
     cdk8s: "^1.0.0-beta.11",
@@ -104,7 +103,7 @@ test("constructs version pinning", () => {
     constructsVersionPinning: true,
   });
 
-  const output = synthSnapshot(project);
+  const output = Testing.snapshot(project);
 
   expect(output["package.json"].dependencies).toStrictEqual({
     cdk8s: "^1.0.0-beta.18",
@@ -122,7 +121,7 @@ test("cdk8sPlusVersion undefined", () => {
     constructsVersion: "3.3.75",
   });
 
-  const output = synthSnapshot(project);
+  const output = Testing.snapshot(project);
 
   expect(output["package.json"].dependencies).toStrictEqual({
     cdk8s: "^1.0.0-beta.11",
@@ -141,7 +140,7 @@ test("cdk8sPlusVersion defined", () => {
     cdk8sPlusVersion: "1.0.0-beta.200",
   });
 
-  const output = synthSnapshot(project);
+  const output = Testing.snapshot(project);
 
   expect(output["package.json"].dependencies).toStrictEqual({
     cdk8s: "^1.0.0-beta.11",
@@ -160,7 +159,7 @@ test("cdk8sPlusVersion pinning", () => {
     constructsVersion: "3.3.75",
   });
 
-  const output = synthSnapshot(project);
+  const output = Testing.snapshot(project);
 
   expect(output["package.json"].dependencies).toStrictEqual({
     cdk8s: "^1.0.0-beta.11",
@@ -181,7 +180,7 @@ test("upgrade task ignores pinned versions", () => {
     release: true,
     constructsVersion: "3.3.75",
   });
-  const tasks = synthSnapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
   // notice cdk8s and constructs isn't here
   expect(tasks.upgrade.steps).toMatchInlineSnapshot(`
    [

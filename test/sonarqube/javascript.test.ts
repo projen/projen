@@ -1,5 +1,6 @@
+import { Testing } from "../../src";
 import { SonarqubeJavascriptProperties } from "../../src/sonarqube";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 test("javascript preset generates correct defaults", () => {
   const prj = new TestProject();
@@ -9,24 +10,20 @@ test("javascript preset generates correct defaults", () => {
     fileOptions: { marker: false },
   });
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
-  expect(out).toContain("sonar.projectKey=my-js-project\n");
-  expect(out).toContain("sonar.language=js\n");
-  expect(out).toContain("sonar.sources=src\n");
-  expect(out).toContain("sonar.tests=test\n");
-  expect(out).toContain("sonar.sourceEncoding=UTF-8\n");
-  expect(out).toContain("sonar.profile=Sonar Way\n");
-  expect(out).toContain("sonar.scm.provider=git\n");
-  expect(out).toContain(
-    "sonar.javascript.lcov.reportPaths=coverage/lcov.info\n",
-  );
-  expect(out).toContain(
-    "sonar.coverage.exclusions=**/test/**,**/__tests__/**\n",
-  );
-  expect(out).toContain(
-    "sonar.cpd.exclusions=**/test/**/*.json,**/__tests__/**/*.json\n",
-  );
-  expect(out).toContain("sonar.exclusions=");
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  expect(out).toMatchObject({
+    "sonar.projectKey": "my-js-project",
+    "sonar.language": "js",
+    "sonar.sources": "src",
+    "sonar.tests": "test",
+    "sonar.sourceEncoding": "UTF-8",
+    "sonar.profile": "Sonar Way",
+    "sonar.scm.provider": "git",
+    "sonar.javascript.lcov.reportPaths": "coverage/lcov.info",
+    "sonar.coverage.exclusions": "**/test/**,**/__tests__/**",
+    "sonar.cpd.exclusions": "**/test/**/*.json,**/__tests__/**/*.json",
+  });
+  expect(out).toHaveProperty(["sonar.exclusions"]);
 });
 
 test("javascript preset allows overriding defaults", () => {
@@ -39,11 +36,13 @@ test("javascript preset allows overriding defaults", () => {
     fileOptions: { marker: false },
   });
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
-  expect(out).toContain("sonar.sources=lib\n");
-  expect(out).toContain("sonar.tests=spec\n");
-  // Language default still applies
-  expect(out).toContain("sonar.language=js\n");
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  expect(out).toMatchObject({
+    "sonar.sources": "lib",
+    "sonar.tests": "spec",
+    // Language default still applies
+    "sonar.language": "js",
+  });
 });
 
 test("javascript preset deep-merges partial nested overrides with defaults", () => {
@@ -56,9 +55,9 @@ test("javascript preset deep-merges partial nested overrides with defaults", () 
     fileOptions: { marker: false },
   });
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
-  expect(out).toContain("sonar.coverage.exclusions=**/fixtures/**\n");
-  expect(out).toContain(
-    "sonar.javascript.lcov.reportPaths=coverage/lcov.info\n",
-  );
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  expect(out).toMatchObject({
+    "sonar.coverage.exclusions": "**/fixtures/**",
+    "sonar.javascript.lcov.reportPaths": "coverage/lcov.info",
+  });
 });

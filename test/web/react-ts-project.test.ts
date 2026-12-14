@@ -1,12 +1,13 @@
+import { Testing } from "../../src";
 import { PROJEN_MARKER } from "../../src/common";
 import { NodePackageManager } from "../../src/javascript";
 import type { ReactTypeScriptProjectOptions } from "../../src/web";
 import { ReactTypeScriptProject } from "../../src/web";
-import { execProjenCLI, synthSnapshot } from "../util";
+import { execProjenCLI } from "../util";
 
 test("defaults", () => {
   const p = new TestReactTypeScriptProject();
-  expect(synthSnapshot(p)).toMatchSnapshot();
+  expect(Testing.snapshot(p)).toMatchSnapshot();
 });
 
 test("rewire marker names the TypeScript projenrc", () => {
@@ -14,7 +15,7 @@ test("rewire marker names the TypeScript projenrc", () => {
     projenrcTs: true,
     rewire: { "module.prop1": false },
   });
-  const overrides = synthSnapshot(p)[".projen/react-config-overrides.js"];
+  const overrides = Testing.snapshot(p)[".projen/react-config-overrides.js"];
   expect(overrides.split("\n")[0]).toBe(
     `// ${PROJEN_MARKER}. To modify, edit .projenrc.ts and run "npx projen".`,
   );
@@ -35,7 +36,7 @@ test("deps can be overridden", () => {
     "web-vitals@7.2",
   );
 
-  const pkg = synthSnapshot(p)["package.json"];
+  const pkg = Testing.snapshot(p)["package.json"];
 
   expect(pkg.dependencies).toBeUndefined();
   expect(pkg.devDependencies.react).toStrictEqual("^2");
@@ -47,7 +48,7 @@ test("deps can be overridden", () => {
 test("eslint configured to support test cases", () => {
   const p = new TestReactTypeScriptProject();
 
-  const rules = synthSnapshot(p)[".eslintrc.json"].rules;
+  const rules = Testing.snapshot(p)[".eslintrc.json"].rules;
   expect(rules).toMatchObject({
     "import/no-extraneous-dependencies": [
       "error",
@@ -66,7 +67,7 @@ test("eslint.allowDevDeps() adds to the react test patterns", () => {
   p.eslint?.allowDevDeps("**/src/**/*.stories.tsx");
 
   const rule =
-    synthSnapshot(p)[".eslintrc.json"].rules[
+    Testing.snapshot(p)[".eslintrc.json"].rules[
       "import/no-extraneous-dependencies"
     ];
   expect(rule[1].devDependencies).toEqual(
@@ -80,7 +81,7 @@ test("eslint.allowDevDeps() adds to the react test patterns", () => {
 
 test("CommonJS not ESnext", () => {
   const p = new TestReactTypeScriptProject();
-  const out = synthSnapshot(p);
+  const out = Testing.snapshot(p);
   expect(out["tsconfig.json"]).toBeDefined();
   expect(out["tsconfig.json"].compilerOptions).toBeDefined();
   expect(out["tsconfig.json"].compilerOptions.module).toEqual("commonjs");
@@ -88,7 +89,7 @@ test("CommonJS not ESnext", () => {
 
 test("sample code mounts the app with createRoot", () => {
   const p = new TestReactTypeScriptProject();
-  const index = synthSnapshot(p)["src/index.tsx"];
+  const index = Testing.snapshot(p)["src/index.tsx"];
   expect(index).toContain("import ReactDOM from 'react-dom/client';");
   expect(index).toContain(
     "const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);",

@@ -1,4 +1,5 @@
-import { synthSnapshot, TestProject } from "./util";
+import { TestProject } from "./util";
+import { Testing } from "../src";
 import * as logging from "../src/logging";
 
 logging.disable();
@@ -9,7 +10,7 @@ describe("SampleReadProps", () => {
     const project = new TestProject();
 
     // WHEN
-    const output = synthSnapshot(project);
+    const output = Testing.snapshot(project);
 
     // THEN
     const upper = output["README.md"];
@@ -27,7 +28,7 @@ describe("SampleReadProps", () => {
     });
 
     // WHEN
-    const output = synthSnapshot(project);
+    const output = Testing.snapshot(project);
 
     // THEN
     const upper = output["README.md"];
@@ -45,7 +46,7 @@ describe("SampleReadProps", () => {
     });
 
     // WHEN
-    const output = synthSnapshot(project);
+    const output = Testing.snapshot(project);
 
     // THEN
     const upper = output["README.md"];
@@ -63,7 +64,7 @@ describe("SampleReadProps", () => {
     });
 
     // WHEN
-    const output = synthSnapshot(project);
+    const output = Testing.snapshot(project);
 
     // THEN
     const readme = output["README.md"];

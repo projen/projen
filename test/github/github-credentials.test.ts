@@ -1,7 +1,6 @@
-import * as yaml from "yaml";
+import { Testing } from "../../src";
 import { GithubCredentials, workflows } from "../../src/github";
 import { NodeProject } from "../../src/javascript/node-project";
-import { synthSnapshot } from "../../src/util/synth";
 
 test("with a GitHub app for authentication with limited permissions", () => {
   const project = new NodeProject({
@@ -19,10 +18,8 @@ test("with a GitHub app for authentication with limited permissions", () => {
     },
   });
 
-  const output = synthSnapshot(project);
-  const selfMutation = yaml.parse(
-    output[".github/workflows/self-mutation.yml"],
-  );
+  const output = Testing.snapshot(project);
+  const selfMutation = output[".github/workflows/self-mutation.yml"];
   expect(selfMutation.jobs["self-mutation"].steps[2]).toMatchObject({
     name: "Generate token",
     with: {
@@ -45,10 +42,8 @@ test("by default, the token step prefers the Client ID and falls back to the App
     },
   });
 
-  const output = synthSnapshot(project);
-  const selfMutation = yaml.parse(
-    output[".github/workflows/self-mutation.yml"],
-  );
+  const output = Testing.snapshot(project);
+  const selfMutation = output[".github/workflows/self-mutation.yml"];
   const steps = selfMutation.jobs["self-mutation"].steps;
   expect(steps[1]).toMatchObject({
     name: "Check GitHub App credentials",
@@ -138,10 +133,8 @@ test("with environment for PAT credentials", () => {
     },
   });
 
-  const output = synthSnapshot(project);
-  const selfMutation = yaml.parse(
-    output[".github/workflows/self-mutation.yml"],
-  );
+  const output = Testing.snapshot(project);
+  const selfMutation = output[".github/workflows/self-mutation.yml"];
   expect(selfMutation.jobs["self-mutation"].environment).toBe("protected-env");
 });
 
@@ -156,10 +149,8 @@ test("with environment for GitHub App credentials", () => {
     },
   });
 
-  const output = synthSnapshot(project);
-  const selfMutation = yaml.parse(
-    output[".github/workflows/self-mutation.yml"],
-  );
+  const output = Testing.snapshot(project);
+  const selfMutation = output[".github/workflows/self-mutation.yml"];
   expect(selfMutation.jobs["self-mutation"].environment).toBe("app-env");
 });
 
@@ -169,9 +160,7 @@ test("no environment by default", () => {
     name: "node-project",
   });
 
-  const output = synthSnapshot(project);
-  const selfMutation = yaml.parse(
-    output[".github/workflows/self-mutation.yml"],
-  );
+  const output = Testing.snapshot(project);
+  const selfMutation = output[".github/workflows/self-mutation.yml"];
   expect(selfMutation.jobs["self-mutation"].environment).toBeUndefined();
 });

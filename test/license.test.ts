@@ -1,4 +1,5 @@
-import { synthSnapshot, TestProject } from "./util";
+import { TestProject } from "./util";
+import { Testing } from "../src";
 import { License } from "../src/license";
 
 test("apache with defaults", () => {
@@ -8,7 +9,7 @@ test("apache with defaults", () => {
     spdx: "Apache-2.0",
   });
 
-  expect(synthSnapshot(project).LICENSE).toMatchSnapshot();
+  expect(Testing.snapshot(project).LICENSE).toMatchSnapshot();
 });
 
 test("fails for MIT with no owner because substitution is required", () => {
@@ -30,7 +31,7 @@ test("MIT with owner", () => {
     copyrightOwner: "John Doe",
   });
 
-  expect(synthSnapshot(project).LICENSE).toMatchSnapshot();
+  expect(Testing.snapshot(project).LICENSE).toMatchSnapshot();
 });
 
 test("MIT with owner and period", () => {
@@ -42,7 +43,7 @@ test("MIT with owner and period", () => {
     copyrightPeriod: "1900-1920",
   });
 
-  expect(synthSnapshot(project).LICENSE).toMatchSnapshot();
+  expect(Testing.snapshot(project).LICENSE).toMatchSnapshot();
 });
 
 test("fails for MIT-0 with no owner because substitution is required", () => {
@@ -64,7 +65,7 @@ test("MIT-0 with owner", () => {
     copyrightOwner: "John Doe",
   });
 
-  expect(synthSnapshot(project).LICENSE).toMatchSnapshot();
+  expect(Testing.snapshot(project).LICENSE).toMatchSnapshot();
 });
 
 test("MIT-0 with owner and period", () => {
@@ -76,5 +77,5 @@ test("MIT-0 with owner and period", () => {
     copyrightPeriod: "1900-1920",
   });
 
-  expect(synthSnapshot(project).LICENSE).toMatchSnapshot();
+  expect(Testing.snapshot(project).LICENSE).toMatchSnapshot();
 });

@@ -1,7 +1,6 @@
-import * as TOML from "@iarna/toml";
 import { TestPythonProject } from "./util";
+import { Testing } from "../../src";
 import * as logging from "../../src/logging";
-import { synthSnapshot } from "../util";
 
 test("poetry enabled", () => {
   const p = new TestPythonProject({
@@ -12,16 +11,14 @@ test("poetry enabled", () => {
     classifiers: ["Development Status :: 4 - Beta"],
   });
 
-  const snapshot = synthSnapshot(p);
-  expect(snapshot["pyproject.toml"]).toContain("First Last");
-  expect(snapshot["pyproject.toml"]).toContain("email@example.com");
-  expect(snapshot["pyproject.toml"]).toContain("http://www.example.com");
-  expect(snapshot["pyproject.toml"]).toContain("a short project description");
-  expect(snapshot["pyproject.toml"]).toContain("Apache-2.0");
-  expect(snapshot["pyproject.toml"]).toContain(
-    "Development Status :: 4 - Beta",
-  );
-  expect(snapshot["pyproject.toml"]).toContain('python = "^3.8"'); // default python version
+  const snapshot = Testing.snapshot(p);
+  const poetry = snapshot["pyproject.toml"].tool.poetry;
+  expect(poetry.authors).toEqual(["First Last <email@example.com>"]);
+  expect(poetry.homepage).toEqual("http://www.example.com");
+  expect(poetry.description).toEqual("a short project description");
+  expect(poetry.license).toEqual("Apache-2.0");
+  expect(poetry.classifiers).toEqual(["Development Status :: 4 - Beta"]);
+  expect(poetry.dependencies.python).toEqual("^3.8"); // default python version
 });
 
 test("poetry and venv fails", () => {
@@ -75,16 +72,14 @@ test("poetry enabled", () => {
     classifiers: ["Development Status :: 4 - Beta"],
   });
 
-  const snapshot = synthSnapshot(p);
-  expect(snapshot["pyproject.toml"]).toContain("First Last");
-  expect(snapshot["pyproject.toml"]).toContain("email@example.com");
-  expect(snapshot["pyproject.toml"]).toContain("http://www.example.com");
-  expect(snapshot["pyproject.toml"]).toContain("a short project description");
-  expect(snapshot["pyproject.toml"]).toContain("Apache-2.0");
-  expect(snapshot["pyproject.toml"]).toContain(
-    "Development Status :: 4 - Beta",
-  );
-  expect(snapshot["pyproject.toml"]).toContain('python = "^3.8"'); // default python version
+  const snapshot = Testing.snapshot(p);
+  const poetry = snapshot["pyproject.toml"].tool.poetry;
+  expect(poetry.authors).toEqual(["First Last <email@example.com>"]);
+  expect(poetry.homepage).toEqual("http://www.example.com");
+  expect(poetry.description).toEqual("a short project description");
+  expect(poetry.license).toEqual("Apache-2.0");
+  expect(poetry.classifiers).toEqual(["Development Status :: 4 - Beta"]);
+  expect(poetry.dependencies.python).toEqual("^3.8"); // default python version
 });
 
 test("poetry enabled with specified python version", () => {
@@ -97,8 +92,10 @@ test("poetry enabled with specified python version", () => {
   });
   p.addDependency("python@^3.8,<=3.11");
 
-  const snapshot = synthSnapshot(p);
-  expect(snapshot["pyproject.toml"]).toContain('python = "^3.8,<=3.11"');
+  const snapshot = Testing.snapshot(p);
+  expect(snapshot["pyproject.toml"].tool.poetry.dependencies.python).toEqual(
+    "^3.8,<=3.11",
+  );
 });
 
 describe("poetry enabled with poetry-specific options", () => {
@@ -145,9 +142,8 @@ describe("poetry enabled with poetry-specific options", () => {
       packageMode: false,
     },
   });
-  const snapshot = synthSnapshot(p);
-  const actualTomlContent = snapshot["pyproject.toml"];
-  const actualObjectContent = TOML.parse(actualTomlContent) as any;
+  const snapshot = Testing.snapshot(p);
+  const actualObjectContent = snapshot["pyproject.toml"];
   it("should match the snapshot", () => {
     expect(snapshot).toMatchSnapshot();
   });
@@ -172,9 +168,8 @@ describe("poetry correctly handles dependencies with toml inline tables", () => 
     ],
   });
 
-  const snapshot = synthSnapshot(p);
-  const actualTomlContent = snapshot["pyproject.toml"];
-  const actualObjectContent = TOML.parse(actualTomlContent) as any;
+  const snapshot = Testing.snapshot(p);
+  const actualObjectContent = snapshot["pyproject.toml"];
   it("should not have a value for package-mode", () => {
     expect(actualObjectContent.tool.poetry["package-mode"]).toBeUndefined();
   });
@@ -216,7 +211,7 @@ describe("poetry correctly handles dependencies with toml inline tables", () => 
     ]);
   });
   it("should match the snapshot for the pyproject.toml file", () => {
-    expect(actualTomlContent).toMatchSnapshot();
+    expect(actualObjectContent).toMatchSnapshot();
   });
 });
 
@@ -229,7 +224,7 @@ test("poetry environment is setup with pythonExec", () => {
   });
 
   // WHEN
-  synthSnapshot(p);
+  Testing.snapshot(p);
   try {
     p.envManager.setupEnvironment();
   } catch {
@@ -255,10 +250,8 @@ test("generates correct pyproject.toml content", () => {
     devDeps: ["black@^24.2.0", "flake8@^7.0.0"],
   });
 
-  const snapshot = synthSnapshot(project);
-  const actualTomlContent = snapshot["pyproject.toml"];
-
-  const actualContentObject = TOML.parse(actualTomlContent);
+  const snapshot = Testing.snapshot(project);
+  const actualContentObject = snapshot["pyproject.toml"];
 
   const expectedContentObject = {
     tool: {

@@ -1,9 +1,10 @@
 import * as path from "path";
+import { Testing } from "../../src";
 import type { InventoryProjectOption } from "../../src/inventory";
 import { generateJavaOptionNames, Pom } from "../../src/java";
 import { Projenrc, getJavaImport } from "../../src/java/projenrc";
 import { renderProjenInitOptions } from "../../src/javascript/render-options";
-import { synthSnapshot, TestProject, withProjectDir } from "../util";
+import { TestProject, withProjectDir } from "../util";
 
 test("projenrc.java support", () => {
   // GIVEN
@@ -20,7 +21,7 @@ test("projenrc.java support", () => {
   });
 
   // THEN
-  expect(synthSnapshot(project)).toMatchSnapshot();
+  expect(Testing.snapshot(project)).toMatchSnapshot();
 });
 
 test("use a non-test scope", () => {
@@ -39,7 +40,7 @@ test("use a non-test scope", () => {
   });
 
   // THEN
-  expect(synthSnapshot(project)).toMatchSnapshot();
+  expect(Testing.snapshot(project)).toMatchSnapshot();
 });
 
 test("set the class name", () => {
@@ -58,7 +59,7 @@ test("set the class name", () => {
   });
 
   // THEN
-  expect(synthSnapshot(project)).toMatchSnapshot();
+  expect(Testing.snapshot(project)).toMatchSnapshot();
 });
 
 test("generate projenrc in java", () => {
@@ -77,7 +78,7 @@ test("generate projenrc in java", () => {
 
   // THEN
   expect(
-    synthSnapshot(project)["src/test/java/projenrc.java"],
+    Testing.snapshot(project)["src/test/java/projenrc.java"],
   ).toMatchSnapshot();
 });
 

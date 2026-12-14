@@ -8,7 +8,6 @@ import {
   execProjenCLI,
   mkdtemp,
   sanitizeOutput,
-  synthSnapshot,
   TestProject,
   withProjectDir,
 } from "./util";
@@ -280,7 +279,7 @@ describe("projen new --from", () => {
 
       test("is disabled", () => {
         const project = new TestProject();
-        expect(synthSnapshot(project)[".postsynth"]).toBeUndefined();
+        expect(Testing.snapshot(project)[".postsynth"]).toBeUndefined();
       });
     });
 
@@ -381,7 +380,10 @@ describe("projen new --from", () => {
           "--no-synth",
         ]);
 
-        const projenrc = directorySnapshot(projectdir)[".projenrc.js"];
+        const projenrc = readFileSync(
+          join(projectdir, ".projenrc.js"),
+          "utf-8",
+        );
         expect(projenrc).toBeDefined();
         expect(projenrc).not.toMatch("//");
       });
@@ -410,7 +412,10 @@ describe("projen new --from", () => {
           "--no-synth",
         ]);
 
-        const projenrc = directorySnapshot(projectdir)[".projenrc.js"];
+        const projenrc = readFileSync(
+          join(projectdir, ".projenrc.js"),
+          "utf-8",
+        );
         expect(projenrc).toMatchSnapshot();
       });
     });
@@ -424,7 +429,9 @@ describe("projen new --from", () => {
           "--no-synth",
         ]);
 
-        const projenrc = directorySnapshot(projectdir)[".projenrc.json"];
+        const projenrc = JSON.parse(
+          readFileSync(join(projectdir, ".projenrc.json"), "utf-8"),
+        );
         expect(projenrc).toMatchSnapshot();
       });
     });
@@ -458,7 +465,9 @@ describe("projen new --from", () => {
 
         // exclude node_modules to work around bug where node_modules is generated AND one of the
         // dependencies includes a file with .json extension that isn't valid JSON
-        const projenrc = directorySnapshot(projectdir)[".projenrc.json"];
+        const projenrc = JSON.parse(
+          readFileSync(join(projectdir, ".projenrc.json"), "utf-8"),
+        );
         expect(projenrc).toMatchSnapshot();
       });
     });
@@ -518,7 +527,7 @@ describe("typescript project", () => {
         "--projenrc-ts",
       ]);
 
-      const projenrc = directorySnapshot(projectdir)[".projenrc.ts"];
+      const projenrc = readFileSync(join(projectdir, ".projenrc.ts"), "utf-8");
 
       expect(projenrc).toBeDefined();
       expect(projenrc).toMatchSnapshot();

@@ -1,6 +1,6 @@
+import { Testing } from "../../src";
 import type { NodeProjectOptions } from "../../src/javascript";
 import { NodeProject } from "../../src/javascript";
-import { synthSnapshot } from "../util";
 
 describe("mergify", () => {
   test("default", () => {
@@ -9,7 +9,7 @@ describe("mergify", () => {
 
     // WHEN
     // THEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     expect(snapshot[".mergify.yml"]).toBeDefined();
     expect(snapshot[".mergify.yml"]).toMatchSnapshot();
   });
@@ -25,12 +25,11 @@ describe("mergify", () => {
     });
 
     // THEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     expect(snapshot[".mergify.yml"]).toBeDefined();
-    expect(snapshot[".mergify.yml"]).toContain(
-      "- -label~=(do-not-merge|missing-tests)",
-    );
-    expect(snapshot[".mergify.yml"]).toContain('- "#approved-reviews-by>=3"');
+    const conditions = snapshot[".mergify.yml"].queue_rules[0].queue_conditions;
+    expect(conditions).toContain("-label~=(do-not-merge|missing-tests)");
+    expect(conditions).toContain("#approved-reviews-by>=3");
     expect(snapshot[".mergify.yml"]).toMatchSnapshot();
   });
 
@@ -41,7 +40,7 @@ describe("mergify", () => {
     });
 
     // THEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     expect(snapshot[".mergify.yml"]).toBeUndefined();
   });
 
@@ -63,7 +62,7 @@ describe("mergify", () => {
     });
 
     // THEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     expect(snapshot[".mergify.yml"]).toBeDefined();
     expect(snapshot[".mergify.yml"]).toMatchSnapshot();
   });
@@ -78,10 +77,11 @@ describe("mergify", () => {
       },
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     expect(snapshot[".mergify.yml"]).toBeDefined();
-    expect(snapshot[".mergify.yml"]).not.toContain("commit_message_format");
-    expect(snapshot[".mergify.yml"]).not.toContain("commit_message_template");
+    const queue = snapshot[".mergify.yml"].queue_rules[0];
+    expect(queue).not.toHaveProperty("commit_message_format");
+    expect(queue).not.toHaveProperty("commit_message_template");
   });
 
   test("queue fails when both commit message config options are set", () => {
@@ -123,9 +123,11 @@ describe("mergify", () => {
       },
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     expect(snapshot[".mergify.yml"]).toBeDefined();
-    expect(snapshot[".mergify.yml"]).toContain("commit_message_template");
+    expect(snapshot[".mergify.yml"].queue_rules[0]).toHaveProperty(
+      "commit_message_template",
+    );
   });
 });
 

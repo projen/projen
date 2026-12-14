@@ -1,4 +1,5 @@
-import { synthSnapshot, TestProject } from "./util";
+import { TestProject } from "./util";
+import { Testing } from "../src";
 import { GitHub } from "../src/github";
 
 const PULL_REQUEST_TEMPLATE_FILE = ".github/pull_request_template.md";
@@ -12,7 +13,7 @@ test("default", () => {
   github.addPullRequestTemplate();
 
   // THEN
-  expect(synthSnapshot(project)[PULL_REQUEST_TEMPLATE_FILE]).toStrictEqual(
+  expect(Testing.snapshot(project)[PULL_REQUEST_TEMPLATE_FILE]).toStrictEqual(
     "Fixes #",
   );
 });
@@ -26,7 +27,7 @@ test("custom content", () => {
   github.addPullRequestTemplate("hello", "world", "", "foobar");
 
   // THEN
-  expect(synthSnapshot(project)[PULL_REQUEST_TEMPLATE_FILE]).toStrictEqual(
+  expect(Testing.snapshot(project)[PULL_REQUEST_TEMPLATE_FILE]).toStrictEqual(
     ["hello", "world", "", "foobar"].join("\n"),
   );
 });

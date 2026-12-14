@@ -1,7 +1,7 @@
-import * as YAML from "yaml";
+import { Testing } from "../../src";
 import { WorkflowSteps } from "../../src/github";
 import { GithubWorkflow } from "../../src/github/workflows";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 describe("github-workflow", () => {
   const workflowName = "test-workflow";
@@ -11,11 +11,9 @@ describe("github-workflow", () => {
 
     new GithubWorkflow(project.github!, workflowName);
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
-    const workflow = YAML.parse(
-      snapshot[`.github/workflows/${workflowName}.yml`],
-    );
+    const workflow = snapshot[`.github/workflows/${workflowName}.yml`];
 
     expect(workflow.env).toBeUndefined();
   });
@@ -25,11 +23,9 @@ describe("github-workflow", () => {
 
     new GithubWorkflow(project.github!, workflowName, { env: { FOO: "bar" } });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
-    const workflow = YAML.parse(
-      snapshot[`.github/workflows/${workflowName}.yml`],
-    );
+    const workflow = snapshot[`.github/workflows/${workflowName}.yml`];
 
     console.log(JSON.stringify(workflow, null, 2));
 
@@ -41,11 +37,9 @@ describe("github-workflow", () => {
 
     new GithubWorkflow(project.github!, workflowName);
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
-    const workflow = YAML.parse(
-      snapshot[`.github/workflows/${workflowName}.yml`],
-    );
+    const workflow = snapshot[`.github/workflows/${workflowName}.yml`];
 
     expect(workflow.concurrency).toBeUndefined();
   });
@@ -57,11 +51,9 @@ describe("github-workflow", () => {
       limitConcurrency: true,
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
-    const workflow = YAML.parse(
-      snapshot[`.github/workflows/${workflowName}.yml`],
-    );
+    const workflow = snapshot[`.github/workflows/${workflowName}.yml`];
 
     expect(workflow.concurrency).toEqual({
       "cancel-in-progress": false,
@@ -80,11 +72,9 @@ describe("github-workflow", () => {
       },
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
-    const workflow = YAML.parse(
-      snapshot[`.github/workflows/${workflowName}.yml`],
-    );
+    const workflow = snapshot[`.github/workflows/${workflowName}.yml`];
 
     expect(workflow.concurrency).toEqual({
       "cancel-in-progress": true,
@@ -100,7 +90,7 @@ describe("github-workflow", () => {
       fileName,
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     expect(snapshot[`.github/workflows/${fileName}`]).not.toBeUndefined();
   });
 
@@ -137,7 +127,7 @@ describe("github-workflow", () => {
       },
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     expect(snapshot[`.github/workflows/${workflowName}.yml`]).toMatchSnapshot();
   });
@@ -156,7 +146,7 @@ describe("github-workflow", () => {
       secrets: "inherit",
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     expect(snapshot[`.github/workflows/${workflowName}.yml`]).toMatchSnapshot();
   });
@@ -171,7 +161,7 @@ describe("github-workflow", () => {
       steps: [{ run: "ls", workingDirectory: ".github/workflows" }],
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     expect(snapshot[`.github/workflows/${workflowName}.yml`]).toMatchSnapshot();
   });
@@ -217,7 +207,7 @@ describe("github-workflow", () => {
       },
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     expect(snapshot[`.github/workflows/${workflowName}.yml`]).toMatchSnapshot();
   });
@@ -246,7 +236,7 @@ describe("github-workflow", () => {
       },
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     expect(snapshot[`.github/workflows/${workflowName}.yml`]).toMatchSnapshot();
   });
@@ -262,13 +252,11 @@ describe("github-workflow", () => {
     });
     workflow.removeJob("working-dir");
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     expect(snapshot[`.github/workflows/${workflowName}.yml`]).toMatchSnapshot();
 
-    const workflowYAML = YAML.parse(
-      snapshot[`.github/workflows/${workflowName}.yml`],
-    );
+    const workflowYAML = snapshot[`.github/workflows/${workflowName}.yml`];
     expect(workflowYAML.jobs["working-dir"]).toBeUndefined();
   });
 
@@ -287,12 +275,10 @@ describe("github-workflow", () => {
       steps: [{ uses: "actions/checkout@v2" }],
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     expect(snapshot[`.github/workflows/${workflowName}.yml`]).toMatchSnapshot();
-    const workflowYAML = YAML.parse(
-      snapshot[`.github/workflows/${workflowName}.yml`],
-    );
+    const workflowYAML = snapshot[`.github/workflows/${workflowName}.yml`];
     expect(workflowYAML.jobs["working-dir"].steps[0].uses).toEqual(
       "actions/checkout@v2",
     );
@@ -309,7 +295,7 @@ describe("github-workflow", () => {
         steps: [{ uses: "actions/checkout@v4" }],
       });
 
-      const snapshot = synthSnapshot(project);
+      const snapshot = Testing.snapshot(project);
 
       expect(
         snapshot[`.github/workflows/${workflowName}.yml`],
@@ -331,11 +317,12 @@ describe("github-workflow", () => {
         "replacement/checkout",
       );
 
-      const snapshot = synthSnapshot(project);
+      const snapshot = Testing.snapshot(project);
       const wf = snapshot[`.github/workflows/${workflowName}.yml`];
 
-      expect(wf).not.toContain("actions/checkout@v4");
-      expect(wf).toContain("replacement/checkout");
+      expect(wf.jobs["working-dir"].steps.map((s: any) => s.uses)).toEqual([
+        "replacement/checkout",
+      ]);
     });
 
     test("can override action without explicitly defining version", () => {
@@ -350,11 +337,12 @@ describe("github-workflow", () => {
 
       project.github?.actions.set("actions/checkout", "replacement/checkout");
 
-      const snapshot = synthSnapshot(project);
+      const snapshot = Testing.snapshot(project);
       const wf = snapshot[`.github/workflows/${workflowName}.yml`];
 
-      expect(wf).not.toContain("actions/checkout@v4");
-      expect(wf).toContain("replacement/checkout");
+      expect(wf.jobs["working-dir"].steps.map((s: any) => s.uses)).toEqual([
+        "replacement/checkout",
+      ]);
     });
 
     test("can override multiple versions and the default", () => {
@@ -380,15 +368,15 @@ describe("github-workflow", () => {
         "actions/checkout@generic-override",
       );
 
-      const snapshot = synthSnapshot(project);
+      const snapshot = Testing.snapshot(project);
       const wf = snapshot[`.github/workflows/${workflowName}.yml`];
 
       expect(wf).toMatchSnapshot();
-      expect(wf).not.toContain("actions/checkout@v2");
-      expect(wf).not.toContain("actions/checkout@v3");
-      expect(wf).not.toContain("actions/checkout@v4");
-      expect(wf).toContain("actions/checkout@explicit-v4");
-      expect(wf).toContain("actions/checkout@generic-override");
+      expect(wf.jobs["working-dir"].steps.map((s: any) => s.uses)).toEqual([
+        "actions/checkout@generic-override",
+        "actions/checkout@generic-override",
+        "actions/checkout@explicit-v4",
+      ]);
     });
   });
 
@@ -406,22 +394,26 @@ describe("github-workflow", () => {
         steps: [WorkflowSteps.downloadArtifact()],
       });
 
-      const snapshot = synthSnapshot(project)[workflow.file?.path!];
+      const snapshot = Testing.snapshot(project)[workflow.file?.path!];
 
       expect(snapshot).toMatchInlineSnapshot(`
-       "# ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
-
-       name: DownloadArtifact
-       on: {}
-       jobs:
-         downloading-artifact:
-           runs-on: ubuntu-latest
-           permissions: {}
-           steps:
-             - name: Download artifact
-               id: download_artifact
-               uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-       "
+       {
+         "jobs": {
+           "downloading-artifact": {
+             "permissions": {},
+             "runs-on": "ubuntu-latest",
+             "steps": [
+               {
+                 "id": "download_artifact",
+                 "name": "Download artifact",
+                 "uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+               },
+             ],
+           },
+         },
+         "name": "DownloadArtifact",
+         "on": {},
+       }
       `);
     });
 
@@ -442,23 +434,28 @@ describe("github-workflow", () => {
         ],
       });
 
-      const snapshot = synthSnapshot(project)[workflow.file?.path!];
+      const snapshot = Testing.snapshot(project)[workflow.file?.path!];
       expect(snapshot).toMatchInlineSnapshot(`
-       "# ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
-
-       name: DownloadArtifact
-       on: {}
-       jobs:
-         downloading-artifact:
-           runs-on: ubuntu-latest
-           permissions: {}
-           steps:
-             - name: Download artifact
-               id: download_artifact
-               uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-               with:
-                 name: foobar
-       "
+       {
+         "jobs": {
+           "downloading-artifact": {
+             "permissions": {},
+             "runs-on": "ubuntu-latest",
+             "steps": [
+               {
+                 "id": "download_artifact",
+                 "name": "Download artifact",
+                 "uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+                 "with": {
+                   "name": "foobar",
+                 },
+               },
+             ],
+           },
+         },
+         "name": "DownloadArtifact",
+         "on": {},
+       }
       `);
     });
 
@@ -479,23 +476,28 @@ describe("github-workflow", () => {
         ],
       });
 
-      const snapshot = synthSnapshot(project)[workflow.file?.path!];
+      const snapshot = Testing.snapshot(project)[workflow.file?.path!];
       expect(snapshot).toMatchInlineSnapshot(`
-       "# ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
-
-       name: DownloadArtifact
-       on: {}
-       jobs:
-         downloading-artifact:
-           runs-on: ubuntu-latest
-           permissions: {}
-           steps:
-             - name: Download artifact
-               id: download_artifact
-               uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-               with:
-                 artifact-ids: 123,456
-       "
+       {
+         "jobs": {
+           "downloading-artifact": {
+             "permissions": {},
+             "runs-on": "ubuntu-latest",
+             "steps": [
+               {
+                 "id": "download_artifact",
+                 "name": "Download artifact",
+                 "uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+                 "with": {
+                   "artifact-ids": "123,456",
+                 },
+               },
+             ],
+           },
+         },
+         "name": "DownloadArtifact",
+         "on": {},
+       }
       `);
     });
 
@@ -516,22 +518,26 @@ describe("github-workflow", () => {
         ],
       });
 
-      const snapshot = synthSnapshot(project)[workflow.file?.path!];
+      const snapshot = Testing.snapshot(project)[workflow.file?.path!];
       expect(snapshot).toMatchInlineSnapshot(`
-       "# ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
-
-       name: DownloadArtifact
-       on: {}
-       jobs:
-         downloading-artifact:
-           runs-on: ubuntu-latest
-           permissions: {}
-           steps:
-             - name: Download artifact
-               id: download_artifact
-               uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-               with: {}
-       "
+       {
+         "jobs": {
+           "downloading-artifact": {
+             "permissions": {},
+             "runs-on": "ubuntu-latest",
+             "steps": [
+               {
+                 "id": "download_artifact",
+                 "name": "Download artifact",
+                 "uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+                 "with": {},
+               },
+             ],
+           },
+         },
+         "name": "DownloadArtifact",
+         "on": {},
+       }
       `);
     });
   });

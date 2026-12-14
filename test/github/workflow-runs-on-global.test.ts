@@ -1,7 +1,6 @@
-import * as YAML from "yaml";
+import { Testing } from "../../src";
 import type { NodeProjectOptions } from "../../src/javascript";
 import { NodeProject } from "../../src/javascript";
-import { synthSnapshot } from "../util";
 
 /**
  * Tests that `workflowRunsOn` set on the `GitHub` component propagates
@@ -20,10 +19,8 @@ describe("global workflowRunsOn propagation", () => {
         },
       });
 
-      const snapshot = synthSnapshot(project);
-      const workflow = YAML.parse(
-        snapshot[".github/workflows/auto-approve.yml"],
-      );
+      const snapshot = Testing.snapshot(project);
+      const workflow = snapshot[".github/workflows/auto-approve.yml"];
 
       expect(workflow.jobs.approve["runs-on"]).toEqual("self-hosted");
     });
@@ -36,8 +33,8 @@ describe("global workflowRunsOn propagation", () => {
         stale: true,
       });
 
-      const snapshot = synthSnapshot(project);
-      const workflow = YAML.parse(snapshot[".github/workflows/stale.yml"]);
+      const snapshot = Testing.snapshot(project);
+      const workflow = snapshot[".github/workflows/stale.yml"];
 
       expect(workflow.jobs.stale["runs-on"]).toEqual("self-hosted");
     });
@@ -50,10 +47,8 @@ describe("global workflowRunsOn propagation", () => {
         },
       });
 
-      const snapshot = synthSnapshot(project);
-      const workflow = YAML.parse(
-        snapshot[".github/workflows/pull-request-lint.yml"],
-      );
+      const snapshot = Testing.snapshot(project);
+      const workflow = snapshot[".github/workflows/pull-request-lint.yml"];
 
       expect(workflow.jobs.validate["runs-on"]).toEqual("self-hosted");
     });
@@ -66,10 +61,8 @@ describe("global workflowRunsOn propagation", () => {
         },
       });
 
-      const snapshot = synthSnapshot(project);
-      const workflow = YAML.parse(
-        snapshot[".github/workflows/dependency-review.yml"],
-      );
+      const snapshot = Testing.snapshot(project);
+      const workflow = snapshot[".github/workflows/dependency-review.yml"];
 
       expect(workflow.jobs["dependency-review"]["runs-on"]).toEqual(
         "self-hosted",
@@ -85,8 +78,8 @@ describe("global workflowRunsOn propagation", () => {
         },
       });
 
-      const snapshot = synthSnapshot(project);
-      const workflow = YAML.parse(snapshot[".github/workflows/auto-queue.yml"]);
+      const snapshot = Testing.snapshot(project);
+      const workflow = snapshot[".github/workflows/auto-queue.yml"];
 
       expect(workflow.jobs.enableAutoQueue["runs-on"]).toEqual("self-hosted");
     });
@@ -102,8 +95,8 @@ describe("global workflowRunsOn propagation", () => {
         },
       });
 
-      const snapshot = synthSnapshot(project);
-      const workflow = YAML.parse(snapshot[".github/workflows/backport.yml"]);
+      const snapshot = Testing.snapshot(project);
+      const workflow = snapshot[".github/workflows/backport.yml"];
 
       expect(workflow.jobs.backport["runs-on"]).toEqual("self-hosted");
     });
@@ -116,10 +109,8 @@ describe("global workflowRunsOn propagation", () => {
         depsUpgrade: true,
       });
 
-      const snapshot = synthSnapshot(project);
-      const workflow = YAML.parse(
-        snapshot[".github/workflows/upgrade-main.yml"],
-      );
+      const snapshot = Testing.snapshot(project);
+      const workflow = snapshot[".github/workflows/upgrade-main.yml"];
 
       expect(workflow.jobs.upgrade["runs-on"]).toEqual("self-hosted");
       expect(workflow.jobs.pr["runs-on"]).toEqual("self-hosted");
@@ -132,8 +123,8 @@ describe("global workflowRunsOn propagation", () => {
         },
       });
 
-      const snapshot = synthSnapshot(project);
-      const workflow = YAML.parse(snapshot[".github/workflows/build.yml"]);
+      const snapshot = Testing.snapshot(project);
+      const workflow = snapshot[".github/workflows/build.yml"];
 
       expect(workflow.jobs.build["runs-on"]).toEqual("self-hosted");
     });
@@ -145,8 +136,8 @@ describe("global workflowRunsOn propagation", () => {
         },
       });
 
-      const snapshot = synthSnapshot(project);
-      const workflow = YAML.parse(snapshot[".github/workflows/release.yml"]);
+      const snapshot = Testing.snapshot(project);
+      const workflow = snapshot[".github/workflows/release.yml"];
 
       expect(workflow.jobs.release["runs-on"]).toEqual("self-hosted");
     });
@@ -162,12 +153,10 @@ describe("global workflowRunsOn propagation", () => {
         stale: true,
       });
 
-      const snapshot = synthSnapshot(project);
-      const build = YAML.parse(snapshot[".github/workflows/build.yml"]);
-      const approve = YAML.parse(
-        snapshot[".github/workflows/auto-approve.yml"],
-      );
-      const stale = YAML.parse(snapshot[".github/workflows/stale.yml"]);
+      const snapshot = Testing.snapshot(project);
+      const build = snapshot[".github/workflows/build.yml"];
+      const approve = snapshot[".github/workflows/auto-approve.yml"];
+      const stale = snapshot[".github/workflows/stale.yml"];
 
       const expected = ["self-hosted", "linux", "x64"];
       expect(build.jobs.build["runs-on"]).toEqual(expected);
@@ -190,10 +179,8 @@ describe("global workflowRunsOn propagation", () => {
         },
       });
 
-      const snapshot = synthSnapshot(project);
-      const workflow = YAML.parse(
-        snapshot[".github/workflows/auto-approve.yml"],
-      );
+      const snapshot = Testing.snapshot(project);
+      const workflow = snapshot[".github/workflows/auto-approve.yml"];
 
       expect(workflow.jobs.approve["runs-on"]).toEqual({
         group: "Default",
@@ -212,8 +199,8 @@ describe("global workflowRunsOn propagation", () => {
         stale: true,
       });
 
-      const snapshot = synthSnapshot(project);
-      const workflow = YAML.parse(snapshot[".github/workflows/stale.yml"]);
+      const snapshot = Testing.snapshot(project);
+      const workflow = snapshot[".github/workflows/stale.yml"];
 
       expect(workflow.jobs.stale["runs-on"]).toEqual({
         group: "Default",
@@ -232,10 +219,8 @@ describe("global workflowRunsOn propagation", () => {
         depsUpgrade: true,
       });
 
-      const snapshot = synthSnapshot(project);
-      const workflow = YAML.parse(
-        snapshot[".github/workflows/upgrade-main.yml"],
-      );
+      const snapshot = Testing.snapshot(project);
+      const workflow = snapshot[".github/workflows/upgrade-main.yml"];
 
       expect(workflow.jobs.upgrade["runs-on"]).toEqual({
         group: "Default",
@@ -260,10 +245,8 @@ describe("global workflowRunsOn propagation", () => {
         },
       });
 
-      const snapshot = synthSnapshot(project);
-      const workflow = YAML.parse(
-        snapshot[".github/workflows/auto-approve.yml"],
-      );
+      const snapshot = Testing.snapshot(project);
+      const workflow = snapshot[".github/workflows/auto-approve.yml"];
 
       expect(workflow.jobs.approve["runs-on"]).toEqual("custom-runner");
     });
@@ -279,8 +262,8 @@ describe("global workflowRunsOn propagation", () => {
         },
       });
 
-      const snapshot = synthSnapshot(project);
-      const workflow = YAML.parse(snapshot[".github/workflows/stale.yml"]);
+      const snapshot = Testing.snapshot(project);
+      const workflow = snapshot[".github/workflows/stale.yml"];
 
       expect(workflow.jobs.stale["runs-on"]).toEqual("custom-runner");
     });
@@ -298,10 +281,8 @@ describe("global workflowRunsOn propagation", () => {
         },
       });
 
-      const snapshot = synthSnapshot(project);
-      const workflow = YAML.parse(
-        snapshot[".github/workflows/upgrade-main.yml"],
-      );
+      const snapshot = Testing.snapshot(project);
+      const workflow = snapshot[".github/workflows/upgrade-main.yml"];
 
       expect(workflow.jobs.upgrade["runs-on"]).toEqual("custom-runner");
       expect(workflow.jobs.pr["runs-on"]).toEqual("custom-runner");
@@ -317,8 +298,8 @@ describe("global workflowRunsOn propagation", () => {
         },
       });
 
-      const snapshot = synthSnapshot(project);
-      const workflow = YAML.parse(snapshot[".github/workflows/build.yml"]);
+      const snapshot = Testing.snapshot(project);
+      const workflow = snapshot[".github/workflows/build.yml"];
 
       expect(workflow.jobs.build["runs-on"]).toEqual("custom-runner");
     });
@@ -334,10 +315,8 @@ describe("global workflowRunsOn propagation", () => {
         },
       });
 
-      const snapshot = synthSnapshot(project);
-      const workflow = YAML.parse(
-        snapshot[".github/workflows/pull-request-lint.yml"],
-      );
+      const snapshot = Testing.snapshot(project);
+      const workflow = snapshot[".github/workflows/pull-request-lint.yml"];
 
       expect(workflow.jobs.validate["runs-on"]).toEqual("custom-runner");
     });
@@ -353,10 +332,8 @@ describe("global workflowRunsOn propagation", () => {
         },
       });
 
-      const snapshot = synthSnapshot(project);
-      const workflow = YAML.parse(
-        snapshot[".github/workflows/dependency-review.yml"],
-      );
+      const snapshot = Testing.snapshot(project);
+      const workflow = snapshot[".github/workflows/dependency-review.yml"];
 
       expect(workflow.jobs["dependency-review"]["runs-on"]).toEqual(
         "custom-runner",
@@ -377,8 +354,8 @@ describe("global workflowRunsOn propagation", () => {
         },
       });
 
-      const snapshot = synthSnapshot(project);
-      const workflow = YAML.parse(snapshot[".github/workflows/auto-queue.yml"]);
+      const snapshot = Testing.snapshot(project);
+      const workflow = snapshot[".github/workflows/auto-queue.yml"];
 
       expect(workflow.jobs.enableAutoQueue["runs-on"]).toEqual("custom-runner");
     });
@@ -395,8 +372,8 @@ describe("global workflowRunsOn propagation", () => {
         },
       });
 
-      const snapshot = synthSnapshot(project);
-      const workflow = YAML.parse(snapshot[".github/workflows/backport.yml"]);
+      const snapshot = Testing.snapshot(project);
+      const workflow = snapshot[".github/workflows/backport.yml"];
 
       expect(workflow.jobs.backport["runs-on"]).toEqual("custom-runner");
     });

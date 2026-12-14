@@ -1,7 +1,8 @@
 import * as path from "path";
+import { Testing } from "../../src";
 import { renderProjenInitOptions } from "../../src/javascript/render-options";
 import { Projenrc, resolvePythonImportName } from "../../src/python/projenrc";
-import { synthSnapshot, TestProject, withProjectDir } from "../util";
+import { TestProject, withProjectDir } from "../util";
 
 test("projenrc.py support", () => {
   // GIVEN
@@ -13,7 +14,7 @@ test("projenrc.py support", () => {
   });
 
   // THEN
-  expect(synthSnapshot(project)).toMatchSnapshot();
+  expect(Testing.snapshot(project)).toMatchSnapshot();
 });
 
 test("generate projenrc in python", () => {
@@ -26,7 +27,7 @@ test("generate projenrc in python", () => {
   new Projenrc(project);
 
   // THEN
-  expect(synthSnapshot(project)[".projenrc.py"]).toMatchSnapshot();
+  expect(Testing.snapshot(project)[".projenrc.py"]).toMatchSnapshot();
 });
 
 test("javascript values are translated to python", () => {
@@ -47,7 +48,7 @@ test("javascript values are translated to python", () => {
   new Projenrc(project);
 
   // THEN
-  expect(synthSnapshot(project)[".projenrc.py"]).toMatchSnapshot();
+  expect(Testing.snapshot(project)[".projenrc.py"]).toMatchSnapshot();
 });
 
 test("ensure python import is correctly resolved when python module exists", () => {

@@ -1,13 +1,12 @@
 import { mkdirSync, writeFileSync } from "fs";
 import { join } from "path";
-import * as YAML from "yaml";
 import { awscdk, LogLevel, Testing } from "../../src";
 import type { AwsCdkConstructLibraryOptions } from "../../src/awscdk";
 import { AwsCdkConstructLibrary } from "../../src/awscdk";
 import { toDeterministicSingletonUuid } from "../../src/awscdk/internal";
 import { NpmAccess } from "../../src/javascript";
 import { writeFile } from "../../src/util";
-import { mkdtemp, synthSnapshot } from "../util";
+import { mkdtemp } from "../util";
 
 describe("constructs dependency selection", () => {
   test("for cdk 2.x", () => {
@@ -15,7 +14,7 @@ describe("constructs dependency selection", () => {
     const project = new TestProject({ cdkVersion: "2.0.0-alpha.5" });
 
     // WHEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     // THEN
     expect(snapshot["package.json"]?.peerDependencies?.constructs).toMatch(
@@ -78,7 +77,7 @@ describe("lambda functions", () => {
     });
 
     // THEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     expect(snapshot["src/my-function.ts"]).not.toBeUndefined();
     expect(
       snapshot[".projen/tasks.json"].tasks["bundle:my.lambda"].steps,
@@ -116,7 +115,7 @@ describe("lambda functions", () => {
     );
 
     // THEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     expect(snapshot["src/my-function.ts"]).toBeUndefined();
     expect(snapshot[".projen/tasks.json"].tasks["bundle:my"]).toBeUndefined();
   });
@@ -133,7 +132,7 @@ describe("lambda functions", () => {
       singletonLambdaAutoDiscover: true,
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     const generatedSource = snapshot["src/my-function.ts"];
 
     expect(generatedSource).toContain(
@@ -148,8 +147,8 @@ describe("lambda functions", () => {
 describe("node version in workflow", () => {
   it("does setup default version", () => {
     const project = new TestProject({ cdkVersion: "2.12.0" });
-    const snapshot = synthSnapshot(project);
-    const buildWorkflow = YAML.parse(snapshot[".github/workflows/build.yml"]);
+    const snapshot = Testing.snapshot(project);
+    const buildWorkflow = snapshot[".github/workflows/build.yml"];
     expect(buildWorkflow.jobs.build).toMatchSnapshot();
     expect(buildWorkflow.jobs.build.steps).toEqual(
       expect.arrayContaining([
@@ -169,8 +168,8 @@ describe("node version in workflow", () => {
       cdkVersion: "2.12.0",
       minNodeVersion: "18.0.0",
     });
-    const snapshot = synthSnapshot(project);
-    const buildWorkflow = YAML.parse(snapshot[".github/workflows/build.yml"]);
+    const snapshot = Testing.snapshot(project);
+    const buildWorkflow = snapshot[".github/workflows/build.yml"];
     expect(buildWorkflow.jobs.build).toMatchSnapshot();
     expect(buildWorkflow.jobs.build.steps).toEqual(
       expect.arrayContaining([
@@ -191,8 +190,8 @@ describe("node version in workflow", () => {
       minNodeVersion: "16.0.0",
       workflowNodeVersion: "20.17.0",
     });
-    const snapshot = synthSnapshot(project);
-    const buildWorkflow = YAML.parse(snapshot[".github/workflows/build.yml"]);
+    const snapshot = Testing.snapshot(project);
+    const buildWorkflow = snapshot[".github/workflows/build.yml"];
     expect(buildWorkflow.jobs.build).toMatchSnapshot();
     expect(buildWorkflow.jobs.build.steps).toEqual(
       expect.arrayContaining([
@@ -211,15 +210,15 @@ describe("node version in workflow", () => {
 describe("workflow container image", () => {
   it("does not use an image by default for cdk v1", () => {
     const project = new TestProject({ cdkVersion: "2.189.1" });
-    const snapshot = synthSnapshot(project);
-    const buildWorkflow = YAML.parse(snapshot[".github/workflows/build.yml"]);
+    const snapshot = Testing.snapshot(project);
+    const buildWorkflow = snapshot[".github/workflows/build.yml"];
     expect(buildWorkflow.jobs.build).not.toHaveProperty("container");
   });
 
   it("does not use an image by default for cdk v2", () => {
     const project = new TestProject({ cdkVersion: "2.12.0" });
-    const snapshot = synthSnapshot(project);
-    const buildWorkflow = YAML.parse(snapshot[".github/workflows/build.yml"]);
+    const snapshot = Testing.snapshot(project);
+    const buildWorkflow = snapshot[".github/workflows/build.yml"];
     expect(buildWorkflow.jobs.build).not.toHaveProperty("container");
   });
 
@@ -228,8 +227,8 @@ describe("workflow container image", () => {
       cdkVersion: "2.12.0",
       workflowContainerImage: "my-custom-image",
     });
-    const snapshot = synthSnapshot(project);
-    const buildWorkflow = YAML.parse(snapshot[".github/workflows/build.yml"]);
+    const snapshot = Testing.snapshot(project);
+    const buildWorkflow = snapshot[".github/workflows/build.yml"];
     expect(buildWorkflow.jobs.build.container.image).toStrictEqual(
       "my-custom-image",
     );
@@ -243,7 +242,7 @@ describe("integ-runner", () => {
       experimentalIntegRunner: true,
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     expect(
       snapshot["package.json"]?.devDependencies["@aws-cdk/integ-runner"],
@@ -282,7 +281,7 @@ describe("integ-runner", () => {
       experimentalIntegRunner: true,
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     expect(snapshot["package.json"].jest.testPathIgnorePatterns).toContain(
       "/integ\\.[^/]*\\.ts$",
@@ -307,7 +306,7 @@ it("warns the user if they add CDK v1 dependencies to a CDK v2 project", () => {
   });
 
   // WHEN
-  Testing.synth(project);
+  Testing.snapshot(project);
 
   // THEN
   expect(console.error).toHaveBeenCalledWith(
@@ -327,7 +326,7 @@ describe("sample code", () => {
     });
 
     // WHEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     // THEN
     expect(snapshot["src/index.ts"]).toContain(
@@ -345,7 +344,7 @@ describe("sample code", () => {
     const project = new TestProject({ cdkVersion: "2.1.0" });
 
     // WHEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     // THEN
     expect(snapshot["src/index.ts"]).toContain("class MyConstruct");
@@ -362,7 +361,7 @@ describe("sample code", () => {
     });
 
     // WHEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     // THEN
     expect(snapshot["src/index.ts"]).toBeUndefined();
@@ -381,7 +380,7 @@ describe("sample code", () => {
     });
 
     // WHEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     // THEN
     expect(snapshot["src/index.ts"]).toEqual("export const x = 1;");
@@ -400,7 +399,7 @@ describe("sample code", () => {
     });
 
     // WHEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     // THEN
     expect(snapshot["src/index.ts"]).toContain("class MyConstruct");

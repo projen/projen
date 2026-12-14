@@ -1,4 +1,4 @@
-import { simulateProjenNew, synthSnapshot, TestProject } from "./util";
+import { simulateProjenNew, TestProject } from "./util";
 import { Testing } from "../src";
 import { Component } from "../src/component";
 import type { InitProject } from "../src/project";
@@ -54,8 +54,8 @@ test("projectCreation still runs when post-synthesis steps are disabled, but pos
   const comp = new RecordingComponent(project);
 
   // WHEN
-  // synthSnapshot sets PROJEN_DISABLE_POST=true for the duration of synth()
-  synthSnapshot(project);
+  // Testing.snapshot sets PROJEN_DISABLE_POST=true for the duration of synth()
+  Testing.snapshot(project);
 
   // THEN
   expect(comp.projectCreationCalls).toHaveLength(1);

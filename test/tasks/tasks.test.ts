@@ -4,13 +4,14 @@ import { join } from "path";
 import {
   Task,
   TaskShell,
+  Testing,
   type Project,
   type TasksManifest,
   type TaskStep,
 } from "../../src";
 import * as logging from "../../src/logging";
 import { ProjenTaskRunner } from "../../src/task-runner";
-import { TestProject, synthSnapshot } from "../util";
+import { TestProject } from "../util";
 
 test("default tasks", () => {
   const p = new TestProject();
@@ -667,7 +668,7 @@ test("it is possible to edit the description", () => {
   t2.description = "world";
 
   // THEN
-  const files = synthSnapshot(p);
+  const files = Testing.snapshot(p);
   expect(files[".projen/tasks.json"].tasks.t1.description).toBe("hello");
   expect(files[".projen/tasks.json"].tasks.t2.description).toBe("world");
 });
@@ -982,7 +983,7 @@ describe("shell", () => {
 });
 
 function synthTasksManifest(p: Project) {
-  return synthSnapshot(p)[ProjenTaskRunner.MANIFEST_FILE];
+  return Testing.snapshot(p)[ProjenTaskRunner.MANIFEST_FILE];
 }
 
 describe("TaskShell", () => {

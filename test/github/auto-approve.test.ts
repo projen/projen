@@ -1,10 +1,9 @@
-import * as YAML from "yaml";
+import { Testing } from "../../src";
 import { AutoApprove } from "../../src/github/auto-approve";
 import { GithubCredentials } from "../../src/github/github-credentials";
 import { PullRequestSource } from "../../src/github/pull-request-source";
 import type { NodeProjectOptions } from "../../src/javascript";
 import { NodeProject } from "../../src/javascript";
-import { synthSnapshot } from "../util";
 
 describe("auto-approve", () => {
   test("default", () => {
@@ -12,7 +11,7 @@ describe("auto-approve", () => {
 
     new AutoApprove(project.github!);
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     expect(snapshot[".github/workflows/auto-approve.yml"]).toBeDefined();
     expect(snapshot[".github/workflows/auto-approve.yml"]).toMatchSnapshot();
@@ -27,7 +26,7 @@ describe("auto-approve", () => {
       allowedUsernames: ["bot-1", "bot-2"],
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     expect(snapshot[".github/workflows/auto-approve.yml"]).toMatchSnapshot();
   });
@@ -40,7 +39,7 @@ describe("auto-approve", () => {
       allowedUsernames: [],
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     expect(snapshot[".github/workflows/auto-approve.yml"]).toMatchSnapshot();
   });
@@ -55,9 +54,8 @@ describe("auto-approve", () => {
       }),
     });
 
-    const workflow = YAML.parse(
-      synthSnapshot(project)[".github/workflows/auto-approve.yml"],
-    );
+    const workflow =
+      Testing.snapshot(project)[".github/workflows/auto-approve.yml"];
 
     expect(workflow).toHaveProperty("jobs.approve.environment", "approver");
     expect(workflow.jobs.approve.steps).toHaveLength(1);
@@ -73,9 +71,8 @@ describe("auto-approve", () => {
       credentials: GithubCredentials.fromApp({ environment: "approver" }),
     });
 
-    const workflow = YAML.parse(
-      synthSnapshot(project)[".github/workflows/auto-approve.yml"],
-    );
+    const workflow =
+      Testing.snapshot(project)[".github/workflows/auto-approve.yml"];
     const steps = workflow.jobs.approve.steps;
 
     expect(workflow).toHaveProperty("jobs.approve.environment", "approver");
@@ -202,7 +199,7 @@ describe("auto-approve", () => {
 
     new AutoApprove(project.github!, { sources: [] });
 
-    expect(() => synthSnapshot(project)).toThrow(
+    expect(() => Testing.snapshot(project)).toThrow(
       "AutoApprove has no sources, so no pull request would ever be approved.",
     );
   });
@@ -267,10 +264,11 @@ describe("auto-approve", () => {
       runsOn: ["self-hosted"],
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
-    expect(snapshot[".github/workflows/auto-approve.yml"]).toContain(
-      "runs-on: self-hosted",
+    expect(snapshot[".github/workflows/auto-approve.yml"]).toHaveProperty(
+      "jobs.approve.runs-on",
+      "self-hosted",
     );
   });
 
@@ -285,8 +283,8 @@ describe("auto-approve", () => {
       },
     });
 
-    const snapshot = synthSnapshot(project);
-    const build = YAML.parse(snapshot[".github/workflows/auto-approve.yml"]);
+    const snapshot = Testing.snapshot(project);
+    const build = snapshot[".github/workflows/auto-approve.yml"];
 
     expect(build).toHaveProperty("jobs.approve.runs-on.group", "Default");
     expect(build).toHaveProperty("jobs.approve.runs-on.labels", [
@@ -298,9 +296,8 @@ describe("auto-approve", () => {
 });
 
 function approveCondition(project: NodeProject): string {
-  const workflow = YAML.parse(
-    synthSnapshot(project)[".github/workflows/auto-approve.yml"],
-  );
+  const workflow =
+    Testing.snapshot(project)[".github/workflows/auto-approve.yml"];
   return workflow.jobs.approve.if;
 }
 

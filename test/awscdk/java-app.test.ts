@@ -1,4 +1,3 @@
-import * as xml from "xmlbuilder2";
 import { awscdk } from "../../src";
 import { Testing } from "../../src/testing";
 
@@ -12,7 +11,7 @@ test("happy flow", () => {
     version: "0.1.0",
   });
 
-  const snapshot = Testing.synth(p);
+  const snapshot = Testing.snapshot(p);
   expect(Object.keys(snapshot).sort()).toStrictEqual([
     ".gitattributes",
     ".github/workflows/pull-request-lint.yml",
@@ -44,7 +43,7 @@ test("mainClass", () => {
     version: "0.1.0",
   });
 
-  const snapshot = Testing.synth(p);
+  const snapshot = Testing.snapshot(p);
   expect(snapshot["cdk.json"].app).toStrictEqual(
     "mvn exec:java --quiet -Dexec.mainClass=org.acme.jojo.MyApp",
   );
@@ -60,12 +59,8 @@ test("deps cdkv2", () => {
     version: "0.1.0",
   });
 
-  const snapshot = Testing.synth(p);
-  const pom = JSON.parse(
-    xml.convert(snapshot["pom.xml"], {
-      format: "json",
-    }),
-  );
+  const snapshot = Testing.snapshot(p);
+  const pom = snapshot["pom.xml"];
 
   expect(
     pom.project.dependencies.dependency.filter(
@@ -104,7 +99,7 @@ test("can disable sample code", () => {
     version: "0.1.0",
   });
 
-  const snapshot = Testing.synth(p);
+  const snapshot = Testing.snapshot(p);
 
   expect(Object.keys(snapshot)).not.toContain(
     "src/main/java/org/acme/jojo/MyApp.java",

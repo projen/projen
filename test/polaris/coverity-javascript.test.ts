@@ -1,6 +1,6 @@
-import * as YAML from "yaml";
+import { Testing } from "../../src";
 import { PolarisJavascriptCoverity } from "../../src/polaris/coverity-javascript";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 test("javascript preset excludes common JS/TS build artifacts and includes javascript language", () => {
   const project = new TestProject();
@@ -9,7 +9,7 @@ test("javascript preset excludes common JS/TS build artifacts and includes javas
     commit: {},
   });
 
-  const yaml = YAML.parse(synthSnapshot(project)["coverity.yml"]);
+  const yaml = Testing.snapshot(project)["coverity.yml"];
   expect(yaml).toStrictEqual({
     version: 1,
     capture: {
@@ -37,7 +37,7 @@ test("javascript preset allows overriding defaults", () => {
     },
   });
 
-  const yaml = YAML.parse(synthSnapshot(project)["coverity.yml"]);
+  const yaml = Testing.snapshot(project)["coverity.yml"];
   expect(yaml.capture.files["exclude-regex"]).toEqual("custom-regex");
   // Language default still applies
   expect(yaml.capture.languages.include).toEqual(["javascript"]);
@@ -54,7 +54,7 @@ test("javascript preset deep-merges partial nested overrides with defaults", () 
     },
   });
 
-  const yaml = YAML.parse(synthSnapshot(project)["coverity.yml"]);
+  const yaml = Testing.snapshot(project)["coverity.yml"];
   expect(yaml.capture.encoding).toEqual("US-ASCII");
   expect(yaml.capture.files["exclude-regex"]).toEqual(
     "(node_modules/.*|lib/.*|dist/.*|coverage/.*|.*\\.d\\.ts|.*\\.js\\.map)",

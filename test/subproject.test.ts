@@ -1,8 +1,8 @@
 import * as fs from "fs";
 import * as path from "path";
-import { synthSnapshot, TestProject } from "./util";
+import { TestProject } from "./util";
 import type { ProjectOptions, Component } from "../src";
-import { Project, TextFile, JsonFile } from "../src";
+import { Project, TextFile, JsonFile, Testing } from "../src";
 import { PROJEN_MARKER } from "../src/common";
 import { GitHubProject } from "../src/github";
 
@@ -136,7 +136,7 @@ test("subproject generated json files can be synthed", () => {
     },
   });
 
-  const out = synthSnapshot(root);
+  const out = Testing.snapshot(root);
   expect(out["subproject/test.jsonc"]).toMatchInlineSnapshot(`
     {
       "test": "data",
@@ -176,7 +176,7 @@ test("subprojects use root level default task", () => {
   });
 
   // THEN
-  const out = synthSnapshot(root);
+  const out = Testing.snapshot(root);
   expect(out["one/.projen/tasks.json"]).toMatchSnapshot();
   expect(out["one/.projen/tasks.json"].tasks.default.steps).toEqual([
     {
@@ -209,7 +209,7 @@ test("files are annotated as generated on subproject", () => {
   new TextFile(child, "file.txt", { lines: ["Content"] });
 
   // THEN
-  const out = synthSnapshot(parent);
+  const out = Testing.snapshot(parent);
   expect(out[".gitattributes"].includes("file.txt")).toBe(false);
   expect(out["packages/child/.gitattributes"].includes("file.txt")).toBe(true);
 });

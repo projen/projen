@@ -1,7 +1,7 @@
+import { Testing } from "../../src";
 import type { ConstructLibraryCdktfOptions } from "../../src/cdktf";
 import { ConstructLibraryCdktf } from "../../src/cdktf";
 import { NpmAccess } from "../../src/javascript";
-import { synthSnapshot } from "../util";
 
 describe("cdktf dependency selection", () => {
   test("user-selected", () => {
@@ -9,7 +9,7 @@ describe("cdktf dependency selection", () => {
     const project = new TestProject({ cdktfVersion: "0.99" });
 
     // WHEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     // THEN
     expect(snapshot["package.json"]?.peerDependencies?.cdktf).toBe("0.99");
@@ -27,7 +27,7 @@ describe("constructs dependency selection", () => {
     });
 
     // WHEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     // THEN
     expect(snapshot["package.json"]?.peerDependencies?.constructs).toBe(
@@ -48,7 +48,7 @@ describe("constructs dependency selection", () => {
     });
 
     // WHEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     // THEN
     expect(snapshot["package.json"]?.peerDependencies?.constructs).toBe(

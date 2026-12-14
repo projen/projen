@@ -1,6 +1,6 @@
 import * as util from "util";
-import { FutureComponent, TextFile } from "../src";
-import { synthSnapshot, TestProject } from "./util";
+import { FutureComponent, Testing, TextFile } from "../src";
+import { TestProject } from "./util";
 import { recreate } from "../src/util/recreate";
 
 interface MyFutureOptions {
@@ -90,7 +90,7 @@ test("files created during init are synthesized", () => {
   const p = new TestProject();
   new MyFuture({ content: "hello future" }).attach(p);
 
-  const snapshot = synthSnapshot(p);
+  const snapshot = Testing.snapshot(p);
   expect(snapshot["future.txt"]).toContain("hello future");
 });
 
@@ -127,8 +127,8 @@ test("copy produces an independent detached variant", () => {
   const realB = b.attach(p2) as MyFuture;
 
   expect(realB).not.toBe(realA);
-  expect(synthSnapshot(p1)["future.txt"]).toContain("a");
-  expect(synthSnapshot(p2)["future.txt"]).toContain("b");
+  expect(Testing.snapshot(p1)["future.txt"]).toContain("a");
+  expect(Testing.snapshot(p2)["future.txt"]).toContain("b");
 });
 
 test("uses the provided construct id, else an auto id", () => {

@@ -1,5 +1,5 @@
-import { synthSnapshot, TestProject } from "./util";
-import { Makefile } from "../src";
+import { TestProject } from "./util";
+import { Makefile, Testing } from "../src";
 
 test("makefile synthesizes correctly", () => {
   const prj = new TestProject();
@@ -25,7 +25,7 @@ test("makefile synthesizes correctly", () => {
     ],
   });
 
-  expect(synthSnapshot(prj).Makefile).toStrictEqual(
+  expect(Testing.snapshot(prj).Makefile).toStrictEqual(
     [
       ".PHONY: all",
       "all: one two three",
@@ -68,7 +68,7 @@ test("makefile synthesizes correctly using imperative API", () => {
     .addAll("one")
     .addAlls("two", "three");
 
-  expect(synthSnapshot(prj).Makefile).toStrictEqual(
+  expect(Testing.snapshot(prj).Makefile).toStrictEqual(
     [
       ".PHONY: all",
       "all: one two three",

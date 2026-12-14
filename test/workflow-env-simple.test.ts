@@ -1,5 +1,5 @@
-import * as YAML from "yaml";
-import { synthSnapshot, TestProject } from "./util";
+import { TestProject } from "./util";
+import { Testing } from "../src";
 import { BuildWorkflow } from "../src/build";
 import { NodeProject } from "../src/javascript";
 
@@ -15,9 +15,8 @@ describe("Workflow Environment Variables", () => {
       },
     });
 
-    const snapshot = synthSnapshot(project);
-    const workflow = snapshot[".github/workflows/build.yml"];
-    const parsedWorkflow = YAML.parse(workflow);
+    const snapshot = Testing.snapshot(project);
+    const parsedWorkflow = snapshot[".github/workflows/build.yml"];
 
     expect(parsedWorkflow.jobs.build.env).toEqual({
       CI: "true",
@@ -33,9 +32,8 @@ describe("Workflow Environment Variables", () => {
       artifactsDirectory: "./dist",
     });
 
-    const snapshot = synthSnapshot(project);
-    const workflow = snapshot[".github/workflows/build.yml"];
-    const parsedWorkflow = YAML.parse(workflow);
+    const snapshot = Testing.snapshot(project);
+    const parsedWorkflow = snapshot[".github/workflows/build.yml"];
 
     expect(parsedWorkflow.jobs.build.env).toEqual({
       CI: "true",
@@ -54,9 +52,8 @@ describe("Workflow Environment Variables", () => {
       },
     });
 
-    const snapshot = synthSnapshot(project);
-    const workflow = snapshot[".github/workflows/build.yml"];
-    const parsedWorkflow = YAML.parse(workflow);
+    const snapshot = Testing.snapshot(project);
+    const parsedWorkflow = snapshot[".github/workflows/build.yml"];
 
     // The user's env variables are merged with defaults
     expect(parsedWorkflow.jobs.build.env.CI).toEqual("false");
@@ -79,9 +76,8 @@ describe("Workflow Environment Variables", () => {
       },
     });
 
-    const snapshot = synthSnapshot(project);
-    const workflow = snapshot[".github/workflows/release.yml"];
-    const parsedWorkflow = YAML.parse(workflow);
+    const snapshot = Testing.snapshot(project);
+    const parsedWorkflow = snapshot[".github/workflows/release.yml"];
 
     expect(parsedWorkflow.jobs.release.env).toEqual({
       CI: "true",
@@ -99,9 +95,8 @@ describe("Workflow Environment Variables", () => {
       release: true,
     });
 
-    const snapshot = synthSnapshot(project);
-    const workflow = snapshot[".github/workflows/release.yml"];
-    const parsedWorkflow = YAML.parse(workflow);
+    const snapshot = Testing.snapshot(project);
+    const parsedWorkflow = snapshot[".github/workflows/release.yml"];
 
     expect(parsedWorkflow.jobs.release.env).toEqual({
       CI: "true",
@@ -125,9 +120,8 @@ describe("Workflow Environment Variables", () => {
       },
     });
 
-    const snapshot = synthSnapshot(project);
-    const workflow = snapshot[".github/workflows/upgrade-main.yml"];
-    const parsedWorkflow = YAML.parse(workflow);
+    const snapshot = Testing.snapshot(project);
+    const parsedWorkflow = snapshot[".github/workflows/upgrade-main.yml"];
 
     expect(parsedWorkflow.jobs.upgrade.env).toEqual({
       NPM_TOKEN: "${{ secrets.NPM_TOKEN }}",
@@ -146,9 +140,8 @@ describe("Workflow Environment Variables", () => {
       },
     });
 
-    const snapshot = synthSnapshot(project);
-    const workflow = snapshot[".github/workflows/upgrade-main.yml"];
-    const parsedWorkflow = YAML.parse(workflow);
+    const snapshot = Testing.snapshot(project);
+    const parsedWorkflow = snapshot[".github/workflows/upgrade-main.yml"];
 
     // When no env is specified, the env property should be undefined
     expect(parsedWorkflow.jobs.upgrade.env).toBeUndefined();
@@ -175,12 +168,10 @@ describe("Workflow Environment Variables", () => {
       },
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
 
     // Check release workflow
-    const releaseWorkflow = YAML.parse(
-      snapshot[".github/workflows/release.yml"],
-    );
+    const releaseWorkflow = snapshot[".github/workflows/release.yml"];
     expect(releaseWorkflow.jobs.release.env.NPM_TOKEN).toBe(
       "${{ secrets.NPM_TOKEN }}",
     );
@@ -189,9 +180,7 @@ describe("Workflow Environment Variables", () => {
     );
 
     // Check upgrade workflow
-    const upgradeWorkflow = YAML.parse(
-      snapshot[".github/workflows/upgrade-main.yml"],
-    );
+    const upgradeWorkflow = snapshot[".github/workflows/upgrade-main.yml"];
     expect(upgradeWorkflow.jobs.upgrade.env.NPM_TOKEN).toBe(
       "${{ secrets.NPM_TOKEN }}",
     );

@@ -1,5 +1,5 @@
+import { Testing } from "../../src";
 import { JsiiProject } from "../../src/cdk";
-import { synthSnapshot } from "../util";
 
 // `release: false` keeps this focused on the compat task itself, without
 // synthesizing the release workflow.
@@ -17,7 +17,7 @@ test("compat runs jsii-diff as a shell-free argv, carrying values verbatim", () 
     compatIgnore: ".my compatignore",
   });
 
-  const tasks = synthSnapshot(project)[".projen/tasks.json"].tasks;
+  const tasks = Testing.snapshot(project)[".projen/tasks.json"].tasks;
 
   expect(tasks.compat.steps).toStrictEqual([
     {

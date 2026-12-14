@@ -1,15 +1,15 @@
+import { Testing } from "../../src";
 import type { NextJsProjectOptions } from "../../src/web";
 import { NextJsProject } from "../../src/web";
-import { synthSnapshot } from "../util";
 
 test("defaults", () => {
   const p = new TestNextJsProject();
-  expect(synthSnapshot(p)).toMatchSnapshot();
+  expect(Testing.snapshot(p)).toMatchSnapshot();
 });
 
 test("tailwind enabled", () => {
   const p = new TestNextJsProject();
-  const pkg = synthSnapshot(p);
+  const pkg = Testing.snapshot(p);
   expect(pkg["postcss.config.json"].plugins).toStrictEqual({
     "@tailwindcss/postcss": {},
   });

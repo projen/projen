@@ -1,10 +1,11 @@
 import * as fs from "fs";
 import * as path from "path";
 import { NodeRelease } from "@jsii/check-node";
+import { Testing } from "../../src";
 import type { JsiiProjectOptions } from "../../src/cdk";
 import { JsiiProject } from "../../src/cdk";
 import { NodePackageManager } from "../../src/javascript";
-import { execProjenCLI, synthSnapshot } from "../util";
+import { execProjenCLI } from "../util";
 
 /**
  * Returns a list of supported jsii versions
@@ -39,7 +40,7 @@ describe("JsiiProject with default settings", () => {
   it("synthesizes", () => {
     const project = new TestJsiiProject();
 
-    const output = synthSnapshot(project);
+    const output = Testing.snapshot(project);
     expect(output).toMatchSnapshot({
       "package.json": {
         devDependencies: {
@@ -79,7 +80,7 @@ describe("JsiiProject with modern jsiiVersion", () => {
       jsiiVersion: "~5.9.0",
     });
 
-    const output = synthSnapshot(project);
+    const output = Testing.snapshot(project);
     expect(output).toMatchSnapshot({
       "package.json": {
         devDependencies: {
@@ -109,7 +110,7 @@ describe("JsiiProject with jsiiVersion: '*'", () => {
       jsiiVersion: "*",
     });
 
-    const output = synthSnapshot(project);
+    const output = Testing.snapshot(project);
     expect(output).toMatchSnapshot({
       "package.json": {
         devDependencies: {

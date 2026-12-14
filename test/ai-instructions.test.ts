@@ -1,5 +1,5 @@
-import { synthSnapshot, TestProject } from "./util";
-import { javascript } from "../src";
+import { TestProject } from "./util";
+import { javascript, Testing } from "../src";
 import { AiInstructions, AiAgent } from "../src/ai-instructions";
 import { NodeProject } from "../src/javascript";
 import { PythonProject } from "../src/python";
@@ -9,7 +9,7 @@ describe("AiInstructions", () => {
     const project = new TestProject();
     new AiInstructions(project);
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     expect(snapshot[".github/copilot-instructions.md"]).toBeDefined();
     expect(snapshot[".cursor/rules/project.md"]).toBeDefined();
     expect(snapshot["CLAUDE.md"]).toBeDefined();
@@ -25,7 +25,7 @@ describe("AiInstructions", () => {
     });
     new AiInstructions(project);
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     const copilotInstructions = snapshot[".github/copilot-instructions.md"];
 
     expect(copilotInstructions).toContain("projen");
@@ -46,7 +46,7 @@ describe("AiInstructions", () => {
       version: "0.1.0",
     });
     new AiInstructions(project);
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     const copilotInstructions = snapshot[".github/copilot-instructions.md"];
 
     expect(copilotInstructions).toContain("projen");
@@ -60,7 +60,7 @@ describe("AiInstructions", () => {
       agents: [AiAgent.GITHUB_COPILOT, AiAgent.CURSOR],
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     expect(snapshot[".github/copilot-instructions.md"]).toBeDefined();
     expect(snapshot[".cursor/rules/project.md"]).toBeDefined();
     expect(snapshot["CLAUDE.md"]).toBeUndefined();
@@ -74,7 +74,7 @@ describe("AiInstructions", () => {
       agents: [AiAgent.GITHUB_COPILOT],
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     expect(snapshot[".github/copilot-instructions.md"]).toBeDefined();
     expect(snapshot[".cursor/rules/project.md"]).toBeUndefined();
     expect(snapshot["CLAUDE.md"]).toBeUndefined();
@@ -88,7 +88,7 @@ describe("AiInstructions", () => {
     });
     new AiInstructions(project);
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     const instructions = snapshot[".github/copilot-instructions.md"];
 
     expect(instructions).toContain("npx projen");
@@ -101,7 +101,7 @@ describe("AiInstructions", () => {
     });
     new AiInstructions(project);
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     const instructions = snapshot[".github/copilot-instructions.md"];
 
     expect(instructions).toContain("bunx projen");
@@ -115,7 +115,7 @@ describe("AiInstructions", () => {
     ai.addInstructions("Always use functional programming patterns.");
     ai.addInstructions("Prefer immutability.");
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     const instructions = snapshot[".github/copilot-instructions.md"];
 
     expect(instructions).toContain(
@@ -133,7 +133,7 @@ describe("AiInstructions", () => {
       "Use descriptive commit messages.",
     );
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     const copilotInstructions = snapshot[".github/copilot-instructions.md"];
     const cursorInstructions = snapshot[".cursor/rules/project.md"];
 
@@ -151,7 +151,7 @@ describe("AiInstructions", () => {
       },
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     const cursorInstructions = snapshot[".cursor/rules/project.md"];
 
     expect(cursorInstructions).toContain("Cursor-specific instruction.");
@@ -165,7 +165,7 @@ describe("AiInstructions", () => {
       },
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     const claudeInstructions = snapshot["CLAUDE.md"];
 
     expect(claudeInstructions).toContain("First instruction.");
@@ -195,7 +195,7 @@ describe("AiInstructions", () => {
     const project = new TestProject();
     new AiInstructions(project);
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     const copilotContent = snapshot[".github/copilot-instructions.md"];
     const cursorContent = snapshot[".cursor/rules/project.md"];
     const claudeContent = snapshot["CLAUDE.md"];
@@ -222,7 +222,7 @@ describe("AiInstructions", () => {
 
     ai.addInstructions("General instruction for all agents.");
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     const copilotInstructions = snapshot[".github/copilot-instructions.md"];
     const cursorInstructions = snapshot[".cursor/rules/project.md"];
 
@@ -239,7 +239,7 @@ describe("AiInstructions", () => {
     const project = new TestProject();
     new AiInstructions(project);
 
-    expect(synthSnapshot(project)).toMatchSnapshot();
+    expect(Testing.snapshot(project)).toMatchSnapshot();
   });
 
   it("snapshots - custom agents and instructions", () => {
@@ -258,14 +258,14 @@ describe("AiInstructions", () => {
 
     ai.addInstructions("Follow the project's coding standards.");
 
-    expect(synthSnapshot(project)).toMatchSnapshot();
+    expect(Testing.snapshot(project)).toMatchSnapshot();
   });
 
   it("includes build instructions by default", () => {
     const project = new TestProject();
     new AiInstructions(project);
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     const instructions = snapshot[".github/copilot-instructions.md"];
 
     expect(instructions).toContain("Development Best Practices");
@@ -282,7 +282,7 @@ describe("AiInstructions", () => {
       includeDefaultInstructions: false,
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     const instructions = snapshot[".github/copilot-instructions.md"];
 
     expect(instructions).not.toContain("Development Best Practices");
@@ -295,7 +295,7 @@ describe("AiInstructions", () => {
       instructions: ["Use functional programming.", "Write tests."],
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     const instructions = snapshot[".github/copilot-instructions.md"];
 
     expect(instructions).toContain("Use functional programming.");
@@ -308,7 +308,7 @@ describe("AiInstructions", () => {
       agents: [AiAgent.KIRO],
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     expect(snapshot[".kiro/steering/project.md"]).toBeDefined();
     expect(snapshot[".github/copilot-instructions.md"]).toBeUndefined();
   });
@@ -319,7 +319,7 @@ describe("AiInstructions", () => {
       agents: [AiAgent.CODEX],
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     expect(snapshot["AGENTS.md"]).toBeDefined();
     expect(snapshot[".github/copilot-instructions.md"]).toBeUndefined();
   });
@@ -350,7 +350,7 @@ describe("AiInstructions", () => {
 
     ai.addAgentSpecificInstructions(AiAgent.CURSOR, "Cursor instruction.");
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     expect(snapshot[".cursor/rules/project.md"]).toBeDefined();
     expect(snapshot[".cursor/rules/project.md"]).toContain(
       "Cursor instruction.",
@@ -364,7 +364,7 @@ describe("AiInstructions", () => {
     });
     new AiInstructions(project);
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     expect(snapshot[".npmignore"]).toContain(".github/copilot-instructions.md");
     expect(snapshot[".npmignore"]).toContain(".cursor/rules/project.md");
     expect(snapshot[".npmignore"]).toContain("CLAUDE.md");
@@ -400,7 +400,7 @@ describe("AiInstructions", () => {
       "Second instruction",
     );
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     const content = snapshot[".github/copilot-instructions.md"];
 
     expect(content).toBe("First instruction\n\nSecond instruction\n");
@@ -417,7 +417,7 @@ describe("AiInstructions", () => {
       },
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     expect(snapshot[".github/copilot-instructions.md"]).toContain(
       "Copilot instruction",
     );
@@ -442,7 +442,7 @@ describe("AiInstructions", () => {
       "Always write tests.",
     );
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     const instructions = snapshot[".github/copilot-instructions.md"];
 
     expect(instructions).toContain("Use functional programming patterns.");
@@ -461,7 +461,7 @@ describe("AiInstructions", () => {
       "Write clear documentation.",
     );
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     const copilotInstructions = snapshot[".github/copilot-instructions.md"];
 
     expect(copilotInstructions).toContain("Use descriptive commit messages.");
@@ -475,7 +475,7 @@ describe("AiInstructions", () => {
       agents: ["unknown-agent" as AiAgent],
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     expect(snapshot["AGENTS.md"]).toBeDefined();
     expect(snapshot["AGENTS.md"]).toContain(
       "Projen-managed Project Instructions",

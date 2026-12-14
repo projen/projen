@@ -1,9 +1,10 @@
+import { Testing } from "../../src";
 import {
   SonarqubeLogLevel,
   SonarqubeProperties,
   SonarqubeRegion,
 } from "../../src/sonarqube";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 // ---------------------------------------------------------------------------
 // SonarqubeProperties (base)
@@ -17,8 +18,8 @@ test("generates sonar-project.properties with mandatory projectKey", () => {
     fileOptions: { marker: false },
   });
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
-  expect(out).toContain("sonar.projectKey=my-org_my-project\n");
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  expect(out["sonar.projectKey"]).toEqual("my-org_my-project");
 });
 
 test("includes organization when specified", () => {
@@ -30,8 +31,8 @@ test("includes organization when specified", () => {
     fileOptions: { marker: false },
   });
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
-  expect(out).toContain("sonar.organization=my-org\n");
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  expect(out["sonar.organization"]).toEqual("my-org");
 });
 
 test("generates full configuration with nested options", () => {
@@ -60,25 +61,24 @@ test("generates full configuration with nested options", () => {
     fileOptions: { marker: false },
   });
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
 
-  expect(out).toContain("sonar.projectKey=example-project\n");
-  expect(out).toContain("sonar.projectVersion=0.0.1\n");
-  expect(out).toContain("sonar.scm.provider=git\n");
-  expect(out).toContain("sonar.sources=src\n");
-  expect(out).toContain("sonar.tests=test\n");
-  expect(out).toContain(
-    "sonar.exclusions=**/node_modules/**,**/coverage/**,**/test/**,**/*.test.ts,test.setup.js\n",
-  );
-  expect(out).toContain(
-    "sonar.javascript.lcov.reportPaths=coverage/lcov.info\n",
-  );
-  expect(out).toContain("sonar.typescript.tsconfigPath=tsconfig.json\n");
-  expect(out).toContain("sonar.coverage.exclusions=**/test/**,**/bin/**\n");
-  expect(out).toContain("sonar.cpd.exclusions=**/test/**/*.json\n");
-  expect(out).toContain("sonar.sourceEncoding=UTF-8\n");
-  expect(out).toContain("sonar.language=ts\n");
-  expect(out).toContain("sonar.profile=Sonar Way\n");
+  expect(out).toMatchObject({
+    "sonar.projectKey": "example-project",
+    "sonar.projectVersion": "0.0.1",
+    "sonar.scm.provider": "git",
+    "sonar.sources": "src",
+    "sonar.tests": "test",
+    "sonar.exclusions":
+      "**/node_modules/**,**/coverage/**,**/test/**,**/*.test.ts,test.setup.js",
+    "sonar.javascript.lcov.reportPaths": "coverage/lcov.info",
+    "sonar.typescript.tsconfigPath": "tsconfig.json",
+    "sonar.coverage.exclusions": "**/test/**,**/bin/**",
+    "sonar.cpd.exclusions": "**/test/**/*.json",
+    "sonar.sourceEncoding": "UTF-8",
+    "sonar.language": "ts",
+    "sonar.profile": "Sonar Way",
+  });
 });
 
 test("does not include region when not set", () => {
@@ -89,8 +89,10 @@ test("does not include region when not set", () => {
     fileOptions: { marker: false },
   });
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
-  expect(out).not.toContain("sonar.region");
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  expect(Object.keys(out)).not.toContainEqual(
+    expect.stringMatching(/^sonar\.region/),
+  );
 });
 
 test("includes region when explicitly set, even to the EU default value", () => {
@@ -102,8 +104,8 @@ test("includes region when explicitly set, even to the EU default value", () => 
     fileOptions: { marker: false },
   });
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
-  expect(out).toContain("sonar.region=eu\n");
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  expect(out["sonar.region"]).toEqual("eu");
 });
 
 test("includes region for US", () => {
@@ -115,8 +117,8 @@ test("includes region for US", () => {
     fileOptions: { marker: false },
   });
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
-  expect(out).toContain("sonar.region=us\n");
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  expect(out["sonar.region"]).toEqual("us");
 });
 
 test("does not include log level when not set", () => {
@@ -127,8 +129,10 @@ test("does not include log level when not set", () => {
     fileOptions: { marker: false },
   });
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
-  expect(out).not.toContain("sonar.log.level");
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  expect(Object.keys(out)).not.toContainEqual(
+    expect.stringMatching(/^sonar\.log\.level/),
+  );
 });
 
 test("includes log level when explicitly set, even to the INFO default value", () => {
@@ -140,8 +144,8 @@ test("includes log level when explicitly set, even to the INFO default value", (
     fileOptions: { marker: false },
   });
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
-  expect(out).toContain("sonar.log.level=INFO\n");
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  expect(out["sonar.log.level"]).toEqual("INFO");
 });
 
 test("includes quality gate wait when enabled", () => {
@@ -153,8 +157,8 @@ test("includes quality gate wait when enabled", () => {
     fileOptions: { marker: false },
   });
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
-  expect(out).toContain("sonar.qualitygate.wait=true\n");
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  expect(out["sonar.qualitygate.wait"]).toEqual("true");
 });
 
 test("does not include quality gate when not configured", () => {
@@ -165,8 +169,10 @@ test("does not include quality gate when not configured", () => {
     fileOptions: { marker: false },
   });
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
-  expect(out).not.toContain("sonar.qualitygate");
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  expect(Object.keys(out)).not.toContainEqual(
+    expect.stringMatching(/^sonar\.qualitygate/),
+  );
 });
 
 test("includes quality gate timeout when explicitly set, even to the 300 default value", () => {
@@ -178,9 +184,9 @@ test("includes quality gate timeout when explicitly set, even to the 300 default
     fileOptions: { marker: false },
   });
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
-  expect(out).toContain("sonar.qualitygate.wait=false\n");
-  expect(out).toContain("sonar.qualitygate.timeout=300\n");
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  expect(out["sonar.qualitygate.wait"]).toEqual("false");
+  expect(out["sonar.qualitygate.timeout"]).toEqual("300");
 });
 
 test("supports extra arbitrary properties, sonar- and non-sonar-prefixed alike", () => {
@@ -195,9 +201,9 @@ test("supports extra arbitrary properties, sonar- and non-sonar-prefixed alike",
     fileOptions: { marker: false },
   });
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
-  expect(out).toContain("sonar.java.binaries=target/classes\n");
-  expect(out).toContain("custom.non.sonar.key=custom-value\n");
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  expect(out["sonar.java.binaries"]).toEqual("target/classes");
+  expect(out["custom.non.sonar.key"]).toEqual("custom-value");
 });
 
 test("extraProperties replaces the whole subtree of a typed option prefix", () => {
@@ -212,9 +218,11 @@ test("extraProperties replaces the whole subtree of a typed option prefix", () =
     fileOptions: { marker: false },
   });
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
-  expect(out).toContain("sonar.coverage.exclusions=**/generated/**\n");
-  expect(out).not.toContain("**/test/**");
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  expect(out["sonar.coverage.exclusions"]).toEqual("**/generated/**");
+  expect(Object.values(out)).not.toContainEqual(
+    expect.stringContaining("**/test/**"),
+  );
 });
 
 test("file.addOverride can add properties after construction", () => {
@@ -227,8 +235,8 @@ test("file.addOverride can add properties after construction", () => {
 
   sonar.file.addOverride("sonar.custom.property", "custom-value");
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
-  expect(out).toContain("sonar.custom.property=custom-value\n");
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  expect(out["sonar.custom.property"]).toEqual("custom-value");
 });
 
 test("includes scm.exclusions.disabled when set", () => {
@@ -240,8 +248,8 @@ test("includes scm.exclusions.disabled when set", () => {
     fileOptions: { marker: false },
   });
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
-  expect(out).toContain("sonar.scm.exclusions.disabled=true\n");
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  expect(out["sonar.scm.exclusions.disabled"]).toEqual("true");
 });
 
 test("includes scm.exclusions.disabled when explicitly set to false", () => {
@@ -253,8 +261,8 @@ test("includes scm.exclusions.disabled when explicitly set to false", () => {
     fileOptions: { marker: false },
   });
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
-  expect(out).toContain("sonar.scm.exclusions.disabled=false\n");
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  expect(out["sonar.scm.exclusions.disabled"]).toEqual("false");
 });
 
 test("includes projectName when specified", () => {
@@ -266,8 +274,8 @@ test("includes projectName when specified", () => {
     fileOptions: { marker: false },
   });
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
-  expect(out).toContain("sonar.projectName=My Project\n");
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  expect(out["sonar.projectName"]).toEqual("My Project");
 });
 
 test("includes projectBaseDir when specified", () => {
@@ -279,8 +287,8 @@ test("includes projectBaseDir when specified", () => {
     fileOptions: { marker: false },
   });
 
-  const out = synthSnapshot(prj)["sonar-project.properties"];
-  expect(out).toContain("sonar.projectBaseDir=../other-dir\n");
+  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  expect(out["sonar.projectBaseDir"]).toEqual("../other-dir");
 });
 
 test("exposes the underlying PropertiesFile", () => {

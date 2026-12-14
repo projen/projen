@@ -1,6 +1,6 @@
-import * as YAML from "yaml";
+import { Testing } from "../../src";
 import { PnpmWorkspaceYaml } from "../../src/javascript/pnpm-workspace";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 test("renders onlyBuiltDependencies", () => {
   const project = new TestProject();
@@ -9,8 +9,8 @@ test("renders onlyBuiltDependencies", () => {
     onlyBuiltDependencies: ["esbuild", "@biomejs/biome"],
   });
 
-  const files = synthSnapshot(project);
-  const workspaceYaml = YAML.parse(files["pnpm-workspace.yaml"]);
+  const files = Testing.snapshot(project);
+  const workspaceYaml = files["pnpm-workspace.yaml"];
   expect(workspaceYaml.onlyBuiltDependencies).toStrictEqual([
     "esbuild",
     "@biomejs/biome",
@@ -27,8 +27,8 @@ test("supports arbitrary pnpm-workspace.yaml settings from the generated schema"
     dangerouslyAllowAllBuilds: false,
   });
 
-  const files = synthSnapshot(project);
-  const workspaceYaml = YAML.parse(files["pnpm-workspace.yaml"]);
+  const files = Testing.snapshot(project);
+  const workspaceYaml = files["pnpm-workspace.yaml"];
   expect(workspaceYaml).toStrictEqual({
     packages: ["packages/*"],
     onlyBuiltDependencies: ["esbuild"],
@@ -42,7 +42,7 @@ test("omits empty file when no options are provided", () => {
 
   new PnpmWorkspaceYaml(project);
 
-  const files = synthSnapshot(project);
+  const files = Testing.snapshot(project);
   expect(files["pnpm-workspace.yaml"]).toBeUndefined();
 });
 
@@ -77,8 +77,8 @@ test("file can be customized after construction", () => {
 
   PnpmWorkspaceYaml.of(project)?.file.addOverride("packages", ["packages/*"]);
 
-  const files = synthSnapshot(project);
-  const workspaceYaml = YAML.parse(files["pnpm-workspace.yaml"]);
+  const files = Testing.snapshot(project);
+  const workspaceYaml = files["pnpm-workspace.yaml"];
   expect(workspaceYaml).toStrictEqual({
     onlyBuiltDependencies: ["esbuild"],
     packages: ["packages/*"],

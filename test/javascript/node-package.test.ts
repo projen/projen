@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "fs";
 import { dirname, join } from "path";
 import * as semver from "semver";
 import * as YAML from "yaml";
-import { Project, DependencyType, Component } from "../../src";
+import { Project, DependencyType, Component, Testing } from "../../src";
 import {
   NodeProject,
   YarnNodeLinker,
@@ -15,7 +15,7 @@ import {
 } from "../../src/javascript/node-package";
 import { minVersion } from "../../src/javascript/util";
 import { Tasks } from "../../src/tasks";
-import { mkdtemp, synthSnapshot, TestProject } from "../util";
+import { mkdtemp, TestProject } from "../util";
 
 /**
  * Mocks a yarn install, writing to yarn.lock
@@ -138,7 +138,7 @@ test("all bugs field present", () => {
     bugsUrl: "bugs.foobar.local",
   });
 
-  expect(synthSnapshot(project)["package.json"].bugs).toMatchSnapshot();
+  expect(Testing.snapshot(project)["package.json"].bugs).toMatchSnapshot();
 });
 
 test("no bugs field present", () => {
@@ -146,7 +146,7 @@ test("no bugs field present", () => {
 
   new NodePackage(project, {});
 
-  const snps = synthSnapshot(project);
+  const snps = Testing.snapshot(project);
 
   expect(snps["package.json"].bugs).toMatchSnapshot();
 
@@ -162,7 +162,7 @@ test("single bugs field present", () => {
     bugsEmail: _email,
   });
 
-  const snps = synthSnapshot(project);
+  const snps = Testing.snapshot(project);
 
   expect(snps["package.json"].bugs).toMatchSnapshot();
 
@@ -184,19 +184,21 @@ test("package.json config preserves JSON-compatible values", () => {
 
   new NodePackage(project, { config });
 
-  expect(synthSnapshot(project)["package.json"].config).toStrictEqual(config);
+  expect(Testing.snapshot(project)["package.json"].config).toStrictEqual(
+    config,
+  );
 });
 
 test("package.json config is omitted by default and preserves an empty object", () => {
   const defaultProject = new TestProject();
   new NodePackage(defaultProject, {});
-  const defaultManifest = synthSnapshot(defaultProject)["package.json"];
+  const defaultManifest = Testing.snapshot(defaultProject)["package.json"];
   expect(defaultManifest).not.toHaveProperty("config");
 
   const emptyConfigProject = new TestProject();
   new NodePackage(emptyConfigProject, { config: {} });
   const { config, ...unchangedManifest } =
-    synthSnapshot(emptyConfigProject)["package.json"];
+    Testing.snapshot(emptyConfigProject)["package.json"];
   expect(config).toStrictEqual({});
   expect(unchangedManifest).toStrictEqual(defaultManifest);
 });
@@ -208,7 +210,7 @@ test("NodeProject inherits the package.json config option", () => {
     config: { port: 3000 },
   });
 
-  expect(synthSnapshot(project)["package.json"].config).toStrictEqual({
+  expect(Testing.snapshot(project)["package.json"].config).toStrictEqual({
     port: 3000,
   });
 });
@@ -631,7 +633,7 @@ describe("peerDependenciesMeta", () => {
     const project = new Project({ name: "test" });
     new NodePackage(project, { peerDeps: ["ms@^1"] });
 
-    const pkgFile = synthSnapshot(project)["package.json"];
+    const pkgFile = Testing.snapshot(project)["package.json"];
     expect(pkgFile.peerDependenciesMeta).toBeUndefined();
   });
 
@@ -643,7 +645,7 @@ describe("peerDependenciesMeta", () => {
     });
     pkg.addPeerDependencyMeta("ms", { optional: true });
 
-    const pkgFile = synthSnapshot(project)["package.json"];
+    const pkgFile = Testing.snapshot(project)["package.json"];
     expect(pkgFile.peerDependenciesMeta).toStrictEqual({
       ms: { optional: true },
       semver: { optional: true },
@@ -658,7 +660,7 @@ describe("peerDependenciesMeta", () => {
       peerDependenciesMeta: { ms: { optional: true } },
     });
 
-    expect(() => synthSnapshot(project)).toThrow(
+    expect(() => Testing.snapshot(project)).toThrow(
       /"peerDependenciesMeta" contains packages that are not peer dependencies: ms/,
     );
   });
@@ -773,7 +775,7 @@ test("local dependencies can be specified using 'file:' prefix", () => {
       { name: "other-dep", type: "override" },
       { name: "some-dep", type: "override", version: "1.0.0" },
     ]);
-    const snps = synthSnapshot(project);
+    const snps = Testing.snapshot(project);
 
     expect(snps["package.json"].resolutions).toBeDefined();
     expect(snps["package.json"]).toMatchSnapshot();
@@ -795,7 +797,7 @@ test("npm overrides", () => {
     { name: "other-dep", type: "override" },
     { name: "some-dep", type: "override", version: "1.0.0" },
   ]);
-  const snps = synthSnapshot(project);
+  const snps = Testing.snapshot(project);
 
   expect(snps["package.json"].overrides).toBeDefined();
   expect(snps["package.json"]).toMatchSnapshot();
@@ -816,7 +818,7 @@ test("bun overrides", () => {
     { name: "other-dep", type: "override" },
     { name: "some-dep", type: "override", version: "1.0.0" },
   ]);
-  const snps = synthSnapshot(project);
+  const snps = Testing.snapshot(project);
 
   expect(snps["package.json"].overrides).toBeDefined();
   expect(snps["package.json"].resolutions).toBeUndefined();
@@ -834,7 +836,7 @@ test("removed override dependency will not be rendered in overrides", () => {
   pkg.addPackageResolutions("some-dep@1.0.0", "other-dep@another-dep@1.2.3");
   project.deps.removeDependency("some-dep", DependencyType.OVERRIDE);
 
-  const snps = synthSnapshot(project);
+  const snps = Testing.snapshot(project);
   const pkgJson = snps["package.json"];
 
   expect(pkgJson).toHaveProperty("dependencies.some-dep", "1.0.0");
@@ -856,7 +858,7 @@ test("pnpm overrides", () => {
     { name: "other-dep", type: "override" },
     { name: "some-dep", type: "override", version: "1.0.0" },
   ]);
-  const snps = synthSnapshot(project);
+  const snps = Testing.snapshot(project);
 
   expect(snps["package.json"].pnpm.overrides).toBeDefined();
   expect(snps["package.json"]).toMatchSnapshot();
@@ -877,7 +879,7 @@ test("pnpm overrides in root project only, not subprojects", () => {
     packageManager: NodePackageManager.PNPM,
   });
 
-  const snps = synthSnapshot(project);
+  const snps = Testing.snapshot(project);
 
   expect(snps["package.json"].pnpm).toBeDefined();
   expect(snps["package.json"]).toMatchSnapshot();
@@ -919,7 +921,7 @@ test("pnpm adds packageManager field to package.json with default version", () =
     packageManager: NodePackageManager.PNPM,
   });
 
-  const snps = synthSnapshot(project);
+  const snps = Testing.snapshot(project);
 
   expect(snps["package.json"]).toHaveProperty("packageManager", "pnpm@10.33.0");
 });
@@ -931,7 +933,7 @@ test("pnpm adds packageManager field to package.json with custom version", () =>
     pnpmVersion: "9.15.4",
   });
 
-  const snps = synthSnapshot(project);
+  const snps = Testing.snapshot(project);
 
   expect(snps["package.json"]).toHaveProperty("packageManager", "pnpm@9.15.4");
 });
@@ -963,7 +965,7 @@ test("typesVersions is not managed by projen, but can be manipulated", () => {
   pkg.file.addOverride("typesVersions.>=4\\.0", { "*": ["ts4.0/*"] });
 
   // ASSERT
-  const pkgFile = synthSnapshot(project)["package.json"];
+  const pkgFile = Testing.snapshot(project)["package.json"];
   expect(pkgFile.typesVersions).toStrictEqual({
     "<=3.9": { "*": ["ts3.9/*"] },
     ">=4.0": { "*": ["ts4.0/*"] },
@@ -1081,7 +1083,7 @@ test("project components should be able to change dependencies during preSynthes
     }
   })(project);
 
-  const snps = synthSnapshot(project);
+  const snps = Testing.snapshot(project);
 
   expect(snps["package.json"].devDependencies).toBeUndefined();
   expect(snps["package.json"].dependencies).toHaveProperty(
@@ -1100,7 +1102,7 @@ describe("yarn berry", () => {
       },
     });
 
-    const snps = synthSnapshot(project);
+    const snps = Testing.snapshot(project);
 
     expect(snps["package.json"]).toHaveProperty("packageManager", "yarn@3.6.4");
   });
@@ -1116,10 +1118,8 @@ describe("yarn berry", () => {
       },
     });
 
-    const snps = synthSnapshot(project);
-    const yarnrcLines = snps[".yarnrc.yml"].split("\n");
-
-    expect(yarnrcLines).toContain("nodeLinker: node-modules");
+    const snps = Testing.snapshot(project);
+    expect(snps[".yarnrc.yml"].nodeLinker).toBe("node-modules");
   });
 
   test(".yarnrc.yml is not readonly", () => {
@@ -1138,7 +1138,7 @@ describe("yarn berry", () => {
     });
     pkg.addBin({ "my-project": "bin/my-project" });
 
-    const snps = synthSnapshot(project);
+    const snps = Testing.snapshot(project);
 
     expect(snps["package.json"].bin).toBe("bin/my-project");
   });
@@ -1151,7 +1151,7 @@ describe("yarn berry", () => {
     });
     pkg.addBin({ "integ-runner": "bin/integ-runner" });
 
-    const snps = synthSnapshot(project);
+    const snps = Testing.snapshot(project);
 
     expect(snps["package.json"].bin).toBe("bin/integ-runner");
   });
@@ -1163,7 +1163,7 @@ describe("yarn berry", () => {
     });
     pkg.addBin({ "other-cmd": "bin/other-cmd" });
 
-    const snps = synthSnapshot(project);
+    const snps = Testing.snapshot(project);
 
     expect(snps["package.json"].bin).toEqual({ "other-cmd": "bin/other-cmd" });
   });
@@ -1178,7 +1178,7 @@ describe("yarn berry", () => {
       "other-cmd": "bin/other-cmd",
     });
 
-    const snps = synthSnapshot(project);
+    const snps = Testing.snapshot(project);
 
     expect(snps["package.json"].bin).toEqual({
       "my-project": "bin/my-project",
@@ -1196,7 +1196,7 @@ describe("yarn berry", () => {
         },
       });
 
-      const snps = synthSnapshot(project);
+      const snps = Testing.snapshot(project);
       const gitignoreLines = snps[".gitignore"].split("\n");
       expect(gitignoreLines).toEqual(
         expect.arrayContaining([
@@ -1220,7 +1220,7 @@ describe("yarn berry", () => {
         },
       });
 
-      const snps = synthSnapshot(project);
+      const snps = Testing.snapshot(project);
       const gitignoreLines = snps[".gitignore"].split("\n");
       expect(gitignoreLines).toEqual(
         expect.arrayContaining([
@@ -1281,7 +1281,7 @@ describe("yarn berry", () => {
         packageManager: NodePackageManager.NPM,
       });
 
-      const snps = synthSnapshot(project);
+      const snps = Testing.snapshot(project);
 
       expect(snps[".projen/tasks.json"].tasks.dedupe).toBeUndefined();
     });
@@ -1293,7 +1293,7 @@ describe("yarn berry", () => {
         dedupeDeps: true,
       });
 
-      const snps = synthSnapshot(project);
+      const snps = Testing.snapshot(project);
 
       expect(snps[".projen/tasks.json"].tasks.dedupe.steps).toEqual([
         { execArgs: ["npm", "dedupe"] },
@@ -1310,7 +1310,7 @@ describe("yarn berry", () => {
         dedupeDeps: true,
       });
 
-      const snps = synthSnapshot(project);
+      const snps = Testing.snapshot(project);
 
       expect(snps[".projen/tasks.json"].tasks.dedupe.steps).toEqual([
         { execArgs: ["pnpm", "dedupe"] },
@@ -1327,7 +1327,7 @@ describe("yarn berry", () => {
         dedupeDeps: true,
       });
 
-      const snps = synthSnapshot(project);
+      const snps = Testing.snapshot(project);
 
       expect(snps[".projen/tasks.json"].tasks.dedupe.steps).toEqual([
         { execArgs: ["yarn", "dedupe"] },
@@ -1346,7 +1346,7 @@ describe("yarn berry", () => {
         },
       });
 
-      const snps = synthSnapshot(project);
+      const snps = Testing.snapshot(project);
 
       expect(snps[".projen/tasks.json"].tasks.dedupe.steps).toEqual([
         { execArgs: ["yarn", "dedupe", "@aws-sdk/*", "some-package"] },
@@ -1366,7 +1366,7 @@ describe("yarn berry", () => {
         },
       });
 
-      const snps = synthSnapshot(project);
+      const snps = Testing.snapshot(project);
 
       expect(snps[".projen/tasks.json"].tasks.dedupe).toBeUndefined();
     });
@@ -1378,7 +1378,7 @@ describe("yarn berry", () => {
         dedupeDeps: true,
       });
 
-      const snps = synthSnapshot(project);
+      const snps = Testing.snapshot(project);
 
       expect(snps[".projen/tasks.json"].tasks.dedupe.steps).toEqual([
         {
@@ -1416,7 +1416,7 @@ describe("yarn berry", () => {
         depsUpgrade: true,
       });
 
-      const snps = synthSnapshot(project);
+      const snps = Testing.snapshot(project);
 
       expect(snps[".projen/tasks.json"]).toEqual(
         expect.objectContaining({
@@ -1457,7 +1457,7 @@ describe("npm provenance", () => {
       npmProvenance: true,
     });
 
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project);
     expect(files["package.json"].publishConfig).toHaveProperty(
       "access",
       "public",
@@ -1487,7 +1487,7 @@ describe("allowScripts", () => {
       allowScripts: ["esbuild", "@biomejs/biome"],
     });
 
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project);
     expect(files["package.json"].allowScripts).toStrictEqual({
       "@biomejs/biome": true,
       esbuild: true,
@@ -1501,7 +1501,7 @@ describe("allowScripts", () => {
       packageManager: NodePackageManager.NPM,
     });
 
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project);
     expect(files["package.json"].allowScripts).toBeUndefined();
   });
 
@@ -1513,7 +1513,7 @@ describe("allowScripts", () => {
       allowScripts: [],
     });
 
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project);
     expect(files["package.json"].allowScripts).toBeUndefined();
   });
 
@@ -1525,7 +1525,7 @@ describe("allowScripts", () => {
       allowScripts: ["esbuild", "@biomejs/biome"],
     });
 
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project);
     expect(files["package.json"].trustedDependencies).toStrictEqual([
       "@biomejs/biome",
       "esbuild",
@@ -1539,7 +1539,7 @@ describe("allowScripts", () => {
       packageManager: NodePackageManager.BUN,
     });
 
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project);
     expect(files["package.json"].trustedDependencies).toBeUndefined();
   });
 
@@ -1551,9 +1551,9 @@ describe("allowScripts", () => {
       allowScripts: ["esbuild", "@biomejs/biome"],
     });
 
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project);
     expect(files["pnpm-workspace.yaml"]).toBeDefined();
-    const workspaceYaml = YAML.parse(files["pnpm-workspace.yaml"]);
+    const workspaceYaml = files["pnpm-workspace.yaml"];
     expect(workspaceYaml.onlyBuiltDependencies).toStrictEqual([
       "@biomejs/biome",
       "esbuild",
@@ -1567,7 +1567,7 @@ describe("allowScripts", () => {
       packageManager: NodePackageManager.PNPM,
     });
 
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project);
     expect(files["pnpm-workspace.yaml"]).toBeUndefined();
   });
 
@@ -1585,8 +1585,8 @@ describe("allowScripts", () => {
       },
     });
 
-    const files = synthSnapshot(project);
-    const workspaceYaml = YAML.parse(files["pnpm-workspace.yaml"]);
+    const files = Testing.snapshot(project);
+    const workspaceYaml = files["pnpm-workspace.yaml"];
     expect(workspaceYaml).toStrictEqual({
       packages: ["packages/*"],
       onlyBuiltDependencies: ["esbuild"],
@@ -1607,8 +1607,8 @@ describe("allowScripts", () => {
       },
     });
 
-    const files = synthSnapshot(project);
-    const workspaceYaml = YAML.parse(files["pnpm-workspace.yaml"]);
+    const files = Testing.snapshot(project);
+    const workspaceYaml = files["pnpm-workspace.yaml"];
     expect(workspaceYaml.onlyBuiltDependencies).toStrictEqual([
       "@biomejs/biome",
       "esbuild",
@@ -1627,8 +1627,8 @@ describe("allowScripts", () => {
       },
     });
 
-    const files = synthSnapshot(project);
-    const workspaceYaml = YAML.parse(files["pnpm-workspace.yaml"]);
+    const files = Testing.snapshot(project);
+    const workspaceYaml = files["pnpm-workspace.yaml"];
     expect(workspaceYaml).toStrictEqual({ packages: ["packages/*"] });
   });
 
@@ -1642,12 +1642,12 @@ describe("allowScripts", () => {
         allowScripts: ["esbuild", "@biomejs/biome"],
       });
 
-      const files = synthSnapshot(project);
+      const files = Testing.snapshot(project);
       expect(files["package.json"].dependenciesMeta).toStrictEqual({
         "@biomejs/biome": { built: true },
         esbuild: { built: true },
       });
-      expect(YAML.parse(files[".yarnrc.yml"]).enableScripts).toBe(false);
+      expect(files[".yarnrc.yml"].enableScripts).toBe(false);
     },
   );
 
@@ -1658,9 +1658,9 @@ describe("allowScripts", () => {
       packageManager: NodePackageManager.YARN_BERRY,
     });
 
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project);
     expect(files["package.json"].dependenciesMeta).toBeUndefined();
-    expect(YAML.parse(files[".yarnrc.yml"]).enableScripts).toBeUndefined();
+    expect(files[".yarnrc.yml"].enableScripts).toBeUndefined();
   });
 
   test("yarn berry: respects an explicit enableScripts setting", () => {
@@ -1676,8 +1676,8 @@ describe("allowScripts", () => {
       },
     });
 
-    const files = synthSnapshot(project);
-    expect(YAML.parse(files[".yarnrc.yml"]).enableScripts).toBe(true);
+    const files = Testing.snapshot(project);
+    expect(files[".yarnrc.yml"].enableScripts).toBe(true);
     expect(files["package.json"].dependenciesMeta).toStrictEqual({
       esbuild: { built: true },
     });
@@ -1691,7 +1691,7 @@ describe("allowScripts", () => {
       allowScripts: ["esbuild@0.25.1"],
     });
 
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project);
     expect(files["package.json"].dependenciesMeta).toStrictEqual({
       "esbuild@0.25.1": { built: true },
     });
@@ -1735,7 +1735,7 @@ describe("allowScripts", () => {
     });
     pkg.addAllowedScripts("@biomejs/biome");
 
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project);
     expect(files["package.json"].allowScripts).toStrictEqual({
       "@biomejs/biome": true,
       esbuild: true,
@@ -1750,7 +1750,7 @@ describe("allowScripts", () => {
     });
     pkg.addAllowedScripts("esbuild");
 
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project);
     expect(files["package.json"].allowScripts).toStrictEqual({
       esbuild: true,
     });
@@ -1765,7 +1765,7 @@ describe("allowScripts", () => {
     });
     pkg.removeAllowedScripts("esbuild");
 
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project);
     expect(files["package.json"].allowScripts).toStrictEqual({
       "@biomejs/biome": true,
     });
@@ -1780,7 +1780,7 @@ describe("allowScripts", () => {
     pkg.addAllowedScripts("esbuild", "@biomejs/biome");
     pkg.removeAllowedScripts("esbuild");
 
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project);
     expect(files["package.json"].allowScripts).toStrictEqual({
       "@biomejs/biome": true,
     });
@@ -1795,7 +1795,7 @@ describe("allowScripts", () => {
     });
     pkg.removeAllowedScripts("esbuild");
 
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project);
     expect(files["package.json"].allowScripts).toBeUndefined();
   });
 
@@ -1808,7 +1808,7 @@ describe("allowScripts", () => {
     });
     pkg.removeAllowedScripts("not-in-the-list");
 
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project);
     expect(files["package.json"].allowScripts).toStrictEqual({
       esbuild: true,
     });
@@ -1822,8 +1822,8 @@ describe("allowScripts", () => {
     });
     pkg.addAllowedScripts("esbuild");
 
-    const files = synthSnapshot(project);
-    const workspaceYaml = YAML.parse(files["pnpm-workspace.yaml"]);
+    const files = Testing.snapshot(project);
+    const workspaceYaml = files["pnpm-workspace.yaml"];
     expect(workspaceYaml.onlyBuiltDependencies).toStrictEqual(["esbuild"]);
   });
 
@@ -1836,8 +1836,8 @@ describe("allowScripts", () => {
     });
     pkg.removeAllowedScripts("esbuild");
 
-    const files = synthSnapshot(project);
-    const workspaceYaml = YAML.parse(files["pnpm-workspace.yaml"]);
+    const files = Testing.snapshot(project);
+    const workspaceYaml = files["pnpm-workspace.yaml"];
     expect(workspaceYaml.onlyBuiltDependencies).toStrictEqual([
       "@biomejs/biome",
     ]);
@@ -1851,11 +1851,11 @@ describe("allowScripts", () => {
     });
     pkg.addAllowedScripts("esbuild");
 
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project);
     expect(files["package.json"].dependenciesMeta).toStrictEqual({
       esbuild: { built: true },
     });
-    expect(YAML.parse(files[".yarnrc.yml"]).enableScripts).toBe(false);
+    expect(files[".yarnrc.yml"].enableScripts).toBe(false);
   });
 
   test("yarn berry: removeAllowedScripts clearing every entry omits enableScripts", () => {
@@ -1867,9 +1867,9 @@ describe("allowScripts", () => {
     });
     pkg.removeAllowedScripts("esbuild");
 
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project);
     expect(files["package.json"].dependenciesMeta).toBeUndefined();
-    expect(YAML.parse(files[".yarnrc.yml"]).enableScripts).toBeUndefined();
+    expect(files[".yarnrc.yml"].enableScripts).toBeUndefined();
   });
 
   test("yarn classic: addAllowedScripts called after construction (no allowScripts option) still throws at synth time", () => {

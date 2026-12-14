@@ -1,7 +1,6 @@
 import { randomUUID } from "crypto";
-import * as TOML from "@iarna/toml";
-import { synthSnapshot, TestProject } from "./util";
-import { TomlFile } from "../src";
+import { TestProject } from "./util";
+import { SnapshotParser, Testing, TomlFile } from "../src";
 import { PythonProject } from "../src/python/python-project";
 
 test("toml object can be mutated before synthesis", () => {
@@ -18,8 +17,8 @@ test("toml object can be mutated before synthesis", () => {
     foo: 1234,
   };
 
-  const out = synthSnapshot(prj);
-  expect(TOML.parse(out["my/toml/file.toml"])).toStrictEqual({
+  const out = Testing.snapshot(prj);
+  expect(out["my/toml/file.toml"]).toStrictEqual({
     hello: "world",
     anotherField: { foo: 1234 },
   });
@@ -35,7 +34,9 @@ test("toml file can contain projen marker", () => {
     marker: true,
   });
 
-  const output = synthSnapshot(prj)["my/toml/file-marker.toml"];
+  const output = Testing.snapshot(prj, {
+    parsers: { "my/toml/file-marker.toml": SnapshotParser.TEXT },
+  })["my/toml/file-marker.toml"];
 
   const firstLine = output.split("\n")[0];
 
@@ -58,7 +59,9 @@ test("marker should use correct projenrc filename and projen command", () => {
     marker: true,
   });
 
-  const output = synthSnapshot(project)["my/toml/file-marker.toml"];
+  const output = Testing.snapshot(project, {
+    parsers: { "my/toml/file-marker.toml": SnapshotParser.TEXT },
+  })["my/toml/file-marker.toml"];
 
   const [firstLine] = output.split("\n", 1);
 

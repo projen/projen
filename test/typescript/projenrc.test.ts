@@ -1,10 +1,11 @@
 import * as path from "path";
+import { Testing } from "../../src";
 import {
   Projenrc,
   TypeScriptProject,
   TypeScriptRunner,
 } from "../../src/typescript";
-import { simulateProjenNew, withProjectDir, synthSnapshot } from "../util";
+import { simulateProjenNew, withProjectDir } from "../util";
 
 test("assert new Typescript project in foo outdir", async () => {
   await withProjectDir(async (projectdir) => {
@@ -27,7 +28,7 @@ test("defaults to the project runner (ts-node)", () => {
     projenrcTs: true,
   });
 
-  const snapshot = synthSnapshot(prj);
+  const snapshot = Testing.snapshot(prj);
   expect(snapshot[".projen/tasks.json"].tasks.default).toStrictEqual({
     description: "Synthesize project files",
     name: "default",
@@ -55,7 +56,7 @@ test("ts-node runner is used as provided", () => {
     },
   });
 
-  const snapshot = synthSnapshot(prj);
+  const snapshot = Testing.snapshot(prj);
   expect(snapshot[".projen/tasks.json"].tasks.default).toStrictEqual({
     description: "Synthesize project files",
     name: "default",
@@ -74,7 +75,7 @@ test("ts-node configured to use SWC via runner", () => {
     },
   });
 
-  const snapshot = synthSnapshot(prj);
+  const snapshot = Testing.snapshot(prj);
   expect(snapshot[".projen/tasks.json"].tasks.default).toStrictEqual({
     description: "Synthesize project files",
     name: "default",
@@ -93,7 +94,7 @@ test("deprecated swc option still works", () => {
     },
   });
 
-  const snapshot = synthSnapshot(prj);
+  const snapshot = Testing.snapshot(prj);
   expect(snapshot[".projen/tasks.json"].tasks.default).toStrictEqual({
     description: "Synthesize project files",
     name: "default",
@@ -122,7 +123,7 @@ test("node runner", () => {
     },
   });
 
-  const snapshot = synthSnapshot(prj);
+  const snapshot = Testing.snapshot(prj);
   expect(snapshot[".projen/tasks.json"].tasks.default).toStrictEqual({
     description: "Synthesize project files",
     name: "default",
@@ -147,7 +148,7 @@ test("node runner with disabled flags", () => {
     },
   });
 
-  const snapshot = synthSnapshot(prj);
+  const snapshot = Testing.snapshot(prj);
   expect(snapshot[".projen/tasks.json"].tasks.default).toStrictEqual({
     description: "Synthesize project files",
     name: "default",
@@ -165,7 +166,7 @@ test("tsx runner does not add ts-node", () => {
     },
   });
 
-  const snapshot = synthSnapshot(prj);
+  const snapshot = Testing.snapshot(prj);
   expect(snapshot["package.json"].devDependencies).toHaveProperty("tsx");
   expect(snapshot["package.json"].devDependencies).not.toHaveProperty(
     "ts-node",
@@ -181,7 +182,7 @@ test("adds .projenrc.ts to .gitignore DO NOT IGNORE and packageIgnore IGNORE", (
   });
 
   // THEN
-  const snapshot = synthSnapshot(prj);
+  const snapshot = Testing.snapshot(prj);
   expect(snapshot[".gitignore"]).toContain("!/.projenrc.ts"); // Don't ignore here
   expect(snapshot[".npmignore"]).toContain("/.projenrc.ts"); // Ignore here
 });
@@ -195,7 +196,7 @@ test("adds default projencodedir to jest testMatch patterns", () => {
   });
 
   // THEN
-  const snapshot = synthSnapshot(prj);
+  const snapshot = Testing.snapshot(prj);
   const testMatch = snapshot["package.json"].jest.testMatch;
   expect(testMatch).toContain(
     "<rootDir>/@(projenrc)/**/*(*.)@(spec|test).ts?(x)",
@@ -215,7 +216,7 @@ test("adds custom projencodedir to jest testMatch patterns", () => {
   });
 
   // THEN
-  const snapshot = synthSnapshot(prj);
+  const snapshot = Testing.snapshot(prj);
   const testMatch = snapshot["package.json"].jest.testMatch;
   expect(testMatch).toContain("<rootDir>/@(foo)/**/*(*.)@(spec|test).ts?(x)");
   expect(testMatch).toContain("<rootDir>/@(foo)/**/__tests__/**/*.ts?(x)");
@@ -229,7 +230,7 @@ test("project-level runner is used by projenrc by default", () => {
     runner: TypeScriptRunner.tsx(),
   });
 
-  const snapshot = synthSnapshot(prj);
+  const snapshot = Testing.snapshot(prj);
   const steps = snapshot[".projen/tasks.json"].tasks.default.steps;
   expect(steps).toStrictEqual([
     {
@@ -254,7 +255,7 @@ test("projenrc runner overrides project-level runner", () => {
     },
   });
 
-  const snapshot = synthSnapshot(prj);
+  const snapshot = Testing.snapshot(prj);
   const steps = snapshot[".projen/tasks.json"].tasks.default.steps;
   expect(steps).toStrictEqual([{ execArgs: ["node", ".projenrc.ts"] }]);
 });
@@ -269,7 +270,7 @@ test("tsx runner with typeCheck adds a typecheck step", () => {
     },
   });
 
-  const snapshot = synthSnapshot(prj);
+  const snapshot = Testing.snapshot(prj);
   const steps = snapshot[".projen/tasks.json"].tasks.default.steps;
   expect(steps).toHaveLength(2);
   expect(steps[0]).toStrictEqual({
@@ -291,7 +292,7 @@ test("tsx runner with typeCheck disabled produces single step", () => {
     },
   });
 
-  const snapshot = synthSnapshot(prj);
+  const snapshot = Testing.snapshot(prj);
   const steps = snapshot[".projen/tasks.json"].tasks.default.steps;
   expect(steps).toStrictEqual([{ execArgs: ["tsx", ".projenrc.ts"] }]);
 });
@@ -307,7 +308,7 @@ test("generates the bootstrap .projenrc.ts file on project creation", () => {
   new Projenrc(prj);
 
   // THEN
-  const snapshot = synthSnapshot(prj);
+  const snapshot = Testing.snapshot(prj);
   expect(snapshot[".projenrc.ts"]).toContain("project.synth();");
   expect(snapshot[".projenrc.ts"]).toContain(fqn.split(".").pop());
 });

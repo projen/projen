@@ -1,8 +1,8 @@
-import * as YAML from "yaml";
+import { Testing } from "../../src";
 import { GithubCredentials } from "../../src/github";
 import { AppPermission } from "../../src/github/workflows-model";
 import { Release } from "../../src/release";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 describe("publishToGo with githubCredentials", () => {
   test("uses a GitHub App token instead of a secret-based token", () => {
@@ -25,8 +25,8 @@ describe("publishToGo with githubCredentials", () => {
     });
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const workflow = YAML.parse(outdir[".github/workflows/release.yml"]);
+    const outdir = Testing.snapshot(project);
+    const workflow = outdir[".github/workflows/release.yml"];
     const job = workflow.jobs.release_golang;
     const releaseStep = job.steps.find((s: any) => s.name === "Release");
     const tokenStep = job.steps.find((s: any) => s.name === "Generate token");
@@ -74,8 +74,8 @@ describe("publishToGo with githubCredentials", () => {
     });
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const workflow = YAML.parse(outdir[".github/workflows/release.yml"]);
+    const outdir = Testing.snapshot(project);
+    const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_golang.environment).toBe("go-app-env");
   });
 
@@ -98,8 +98,8 @@ describe("publishToGo with githubCredentials", () => {
     });
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const workflow = YAML.parse(outdir[".github/workflows/release.yml"]);
+    const outdir = Testing.snapshot(project);
+    const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_golang.environment).toBe("explicit-env");
   });
 

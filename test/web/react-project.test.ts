@@ -1,12 +1,13 @@
+import { Testing } from "../../src";
 import { PROJEN_MARKER } from "../../src/common";
 import { NodePackageManager, Projenrc } from "../../src/javascript";
 import type { ReactProjectOptions } from "../../src/web";
 import { ReactProject } from "../../src/web";
-import { execProjenCLI, synthSnapshot } from "../util";
+import { execProjenCLI } from "../util";
 
 test("defaults", () => {
   const p = new TestReactProject();
-  expect(synthSnapshot(p)).toMatchSnapshot();
+  expect(Testing.snapshot(p)).toMatchSnapshot();
 });
 
 test("rewire creates config-overrides.js", () => {
@@ -19,7 +20,7 @@ test("rewire creates config-overrides.js", () => {
       "module.prop5": "one",
     },
   });
-  const snapshot = synthSnapshot(p)[".projen/react-config-overrides.js"];
+  const snapshot = Testing.snapshot(p)[".projen/react-config-overrides.js"];
   expect(snapshot.startsWith(`// ${PROJEN_MARKER}`)).toBe(true);
   expect(snapshot).toMatchSnapshot();
 });
@@ -32,7 +33,7 @@ test("rewire marker uses the projenrc registered after project construction", ()
   });
   new Projenrc(p, { filename: "project.js" });
 
-  const overrides = synthSnapshot(p)[".projen/react-config-overrides.js"];
+  const overrides = Testing.snapshot(p)[".projen/react-config-overrides.js"];
   expect(overrides.split("\n")[0]).toBe(
     `// ${PROJEN_MARKER}. To modify, edit project.js and run "node ./projen.js".`,
   );
@@ -43,7 +44,7 @@ test("rewire omits the config-overrides.js marker when ejecting", () => {
   try {
     process.env.PROJEN_EJECTING = "true";
     const p = new TestReactProject({ rewire: { "module.prop1": false } });
-    const overrides = synthSnapshot(p)[".projen/react-config-overrides.js"];
+    const overrides = Testing.snapshot(p)[".projen/react-config-overrides.js"];
     expect(overrides.startsWith("/**")).toBe(true);
     expect(overrides).not.toContain(PROJEN_MARKER);
     expect(overrides).not.toContain("// undefined");
@@ -86,7 +87,7 @@ test("rewire add a dependency on react-app-rewired", () => {
 
 test("sample code mounts the app with createRoot", () => {
   const p = new TestReactProject();
-  const index = synthSnapshot(p)["src/index.jsx"];
+  const index = Testing.snapshot(p)["src/index.jsx"];
   expect(index).toContain("import ReactDOM from 'react-dom/client';");
   expect(index).toContain(
     "const root = ReactDOM.createRoot(document.getElementById('root'));",

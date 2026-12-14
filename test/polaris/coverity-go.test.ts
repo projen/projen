@@ -1,6 +1,6 @@
-import * as YAML from "yaml";
+import { Testing } from "../../src";
 import { PolarisGoCoverity } from "../../src/polaris/coverity-go";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 test("go preset excludes common Go build artifacts, sets a build command and includes go language", () => {
   const project = new TestProject();
@@ -9,7 +9,7 @@ test("go preset excludes common Go build artifacts, sets a build command and inc
     commit: {},
   });
 
-  const yaml = YAML.parse(synthSnapshot(project)["coverity.yml"]);
+  const yaml = Testing.snapshot(project)["coverity.yml"];
   expect(yaml).toStrictEqual({
     version: 1,
     capture: {
@@ -42,7 +42,7 @@ test("go preset allows overriding defaults", () => {
     },
   });
 
-  const yaml = YAML.parse(synthSnapshot(project)["coverity.yml"]);
+  const yaml = Testing.snapshot(project)["coverity.yml"];
   expect(yaml.capture["build-capture"]["build-command"]).toEqual(
     "go build ./...",
   );
@@ -61,7 +61,7 @@ test("go preset deep-merges partial nested overrides with defaults", () => {
     },
   });
 
-  const yaml = YAML.parse(synthSnapshot(project)["coverity.yml"]);
+  const yaml = Testing.snapshot(project)["coverity.yml"];
   expect(yaml.capture.encoding).toEqual("US-ASCII");
   expect(yaml.capture.files["exclude-regex"]).toEqual(
     "(vendor/.*|bin/.*|dist/.*)",

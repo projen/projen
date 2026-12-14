@@ -1,6 +1,6 @@
-import * as YAML from "yaml";
+import { Testing } from "../../src";
 import { PolarisJavaCoverity } from "../../src/polaris/coverity-java";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 test("java preset excludes common Java build artifacts, sets build/clean commands and includes java language", () => {
   const project = new TestProject();
@@ -9,7 +9,7 @@ test("java preset excludes common Java build artifacts, sets build/clean command
     commit: {},
   });
 
-  const yaml = YAML.parse(synthSnapshot(project)["coverity.yml"]);
+  const yaml = Testing.snapshot(project)["coverity.yml"];
   expect(yaml).toStrictEqual({
     version: 1,
     capture: {
@@ -44,7 +44,7 @@ test("java preset allows overriding defaults", () => {
     },
   });
 
-  const yaml = YAML.parse(synthSnapshot(project)["coverity.yml"]);
+  const yaml = Testing.snapshot(project)["coverity.yml"];
   expect(yaml.capture["build-capture"]["build-command"]).toEqual(
     "gradle build",
   );
@@ -66,7 +66,7 @@ test("java preset deep-merges partial nested overrides with defaults", () => {
     },
   });
 
-  const yaml = YAML.parse(synthSnapshot(project)["coverity.yml"]);
+  const yaml = Testing.snapshot(project)["coverity.yml"];
   expect(yaml.capture.encoding).toEqual("US-ASCII");
   expect(yaml.capture.files["exclude-regex"]).toEqual(
     "(\\.settings/.*|dist/java/.*|target/.*)",

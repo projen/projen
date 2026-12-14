@@ -1,5 +1,5 @@
-import { synthSnapshot, TestProject } from "./util";
-import { ObjectFile } from "../src";
+import { TestProject } from "./util";
+import { ObjectFile, SnapshotParser, Testing } from "../src";
 import { JsonFile } from "../src/json";
 import { JsonPatch, TestFailureBehavior } from "../src/json-patch";
 
@@ -19,7 +19,11 @@ test("json object can be mutated before synthesis", () => {
     foo: 1234,
   };
 
-  expect(synthSnapshot(prj)["my/object/file.json"]).toStrictEqual({
+  expect(
+    Testing.snapshot(prj, {
+      parsers: { "my/object/file.json": SnapshotParser.JSON },
+    })["my/object/file.json"],
+  ).toStrictEqual({
     hello: "world",
     anotherField: { foo: 1234 },
   });
@@ -47,7 +51,11 @@ test("object file serializes RegExp, Set and Map", () => {
 
   new ChildObjectFile(prj, "my/object/file.json", { obj, marker: false });
 
-  expect(synthSnapshot(prj)["my/object/file.json"]).toMatchInlineSnapshot(`
+  expect(
+    Testing.snapshot(prj, {
+      parsers: { "my/object/file.json": SnapshotParser.JSON },
+    })["my/object/file.json"],
+  ).toMatchInlineSnapshot(`
     {
       "someBoxedString": "hello",
       "someMap": {
@@ -79,7 +87,7 @@ describe("overrides", () => {
     file.addOverride("use.dot.notation", "to create subtrees");
 
     // THEN
-    expect(synthSnapshot(prj)["my/object/file.json"]).toStrictEqual({
+    expect(Testing.snapshot(prj)["my/object/file.json"]).toStrictEqual({
       initialObj: "must be nonempty",
       use: { dot: { notation: "to create subtrees" } },
       metadata: { key: 12 },
@@ -101,7 +109,7 @@ describe("overrides", () => {
     file.addOverride("myArray.2.foo", "baz");
 
     // THEN
-    expect(synthSnapshot(prj)["my/object/file.json"]).toStrictEqual({
+    expect(Testing.snapshot(prj)["my/object/file.json"]).toStrictEqual({
       myArray: [123, 2, { foo: "baz" }],
     });
   });
@@ -125,7 +133,7 @@ describe("overrides", () => {
     file.addOverride("hello.world.value2", undefined);
 
     // THEN
-    expect(synthSnapshot(prj)["my/object/file.json"]).toStrictEqual({
+    expect(Testing.snapshot(prj)["my/object/file.json"]).toStrictEqual({
       hello: {
         world: {
           value1: "Hello",
@@ -147,7 +155,7 @@ describe("overrides", () => {
     file.addOverride("tree.does.not.exist", undefined);
 
     // THEN
-    expect(synthSnapshot(prj)["my/object/file.json"]).toStrictEqual({
+    expect(Testing.snapshot(prj)["my/object/file.json"]).toStrictEqual({
       initialObj: "must be nonempty",
       tree: {
         exists: 42,
@@ -175,7 +183,7 @@ describe("overrides", () => {
     file.addDeletionOverride("hello.world.value2");
 
     // THEN
-    expect(synthSnapshot(prj)["my/object/file.json"]).toStrictEqual({
+    expect(Testing.snapshot(prj)["my/object/file.json"]).toStrictEqual({
       hello: {
         world: {
           value1: "Hello",
@@ -203,7 +211,7 @@ describe("overrides", () => {
     file.addOverride("hello.world.foo.bar", 42);
 
     // THEN
-    expect(synthSnapshot(prj)["my/object/file.json"]).toStrictEqual({
+    expect(Testing.snapshot(prj)["my/object/file.json"]).toStrictEqual({
       hello: { world: { foo: { bar: 42 } } },
       override1: {
         override2: { foo: [1] },
@@ -227,7 +235,7 @@ describe("overrides", () => {
     file.addOverride("EndWith\\", 42); // Raw string cannot end with a backslash
 
     // THEN
-    expect(synthSnapshot(prj)["my/object/file.json"]).toStrictEqual({
+    expect(Testing.snapshot(prj)["my/object/file.json"]).toStrictEqual({
       initialObj: "cannot be empty",
       "Hello.World": { "Foo.Bar.Baz": 42 },
       SingleBackSlashes: 42,
@@ -255,7 +263,7 @@ describe("addToArray", () => {
     );
 
     // THEN
-    expect(synthSnapshot(prj)["my/object/file.json"]).toStrictEqual({
+    expect(Testing.snapshot(prj)["my/object/file.json"]).toStrictEqual({
       first: {
         second: {
           array: ["initial value", "first extra value", "second extra value"],
@@ -280,7 +288,7 @@ describe("addToArray", () => {
     );
 
     // THEN
-    expect(synthSnapshot(prj)["my/object/file.json"]).toStrictEqual({
+    expect(Testing.snapshot(prj)["my/object/file.json"]).toStrictEqual({
       first: {
         second: {
           array: ["first extra value", "second extra value"],
@@ -305,7 +313,7 @@ describe("addToArray", () => {
     );
 
     // THEN
-    expect(synthSnapshot(prj)["my/object/file.json"]).toStrictEqual({
+    expect(Testing.snapshot(prj)["my/object/file.json"]).toStrictEqual({
       first: {
         second: {
           object: ["first extra value", "second extra value"],
@@ -338,7 +346,7 @@ describe("addToArray", () => {
     );
 
     // THEN
-    expect(synthSnapshot(prj)["my/object/file.json"]).toStrictEqual({
+    expect(Testing.snapshot(prj)["my/object/file.json"]).toStrictEqual({
       first: {
         second: {
           array: ["initial value", "first extra value", "second extra value"],
@@ -359,7 +367,7 @@ describe("addToArray", () => {
     file.addToArray("first.second.array", "first extra value");
     file.addToArray("first.second.array", "second extra value");
     // THEN
-    expect(synthSnapshot(prj)["my/object/file.json"]).toStrictEqual({
+    expect(Testing.snapshot(prj)["my/object/file.json"]).toStrictEqual({
       first: {
         second: {
           array: ["first extra value", "second extra value"],
@@ -382,7 +390,7 @@ describe("patch", () => {
     file.patch(JsonPatch.add("/first/second/array/-", "second extra value"));
     file.patch(JsonPatch.add("/first/second/array/1", "third extra value"));
     // THEN
-    expect(synthSnapshot(prj)["my/object/file.json"]).toStrictEqual({
+    expect(Testing.snapshot(prj)["my/object/file.json"]).toStrictEqual({
       first: {
         second: {
           array: [
@@ -409,7 +417,7 @@ describe("patch", () => {
       JsonPatch.add("/first/second/array/-", "second extra value"),
     );
     // THEN
-    expect(synthSnapshot(prj)["my/object/file.json"]).toStrictEqual({
+    expect(Testing.snapshot(prj)["my/object/file.json"]).toStrictEqual({
       first: {
         second: {
           array: ["first extra value", "second extra value"],
@@ -447,7 +455,7 @@ describe("patch", () => {
     );
 
     // THEN
-    expect(synthSnapshot(prj)["my/object/file.json"]).toStrictEqual({
+    expect(Testing.snapshot(prj)["my/object/file.json"]).toStrictEqual({
       first: {
         second: ["first extra value", "second extra value"],
         third: "test2",
@@ -474,7 +482,7 @@ describe("patch", () => {
     );
 
     // THEN
-    expect(() => synthSnapshot(prj)["my/object/file.json"]).toThrow(
+    expect(() => Testing.snapshot(prj)["my/object/file.json"]).toThrow(
       "Test operation failed",
     );
   });
@@ -500,7 +508,7 @@ describe("patch", () => {
       JsonPatch.add("/first/second/array/-", "second extra value"),
     );
     // THEN
-    expect(synthSnapshot(prj)["my/object/file.json"]).toStrictEqual({
+    expect(Testing.snapshot(prj)["my/object/file.json"]).toStrictEqual({
       first: {
         second: {
           array: ["initial value", "first extra value", "second extra value"],

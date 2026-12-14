@@ -1,10 +1,11 @@
 import { mkdirSync, mkdtempSync, writeFileSync } from "fs";
 import { tmpdir } from "os";
 import { join } from "path";
+import { Testing } from "../../src";
 import { TaskRuntime } from "../../src/cli/task-runtime";
 import { Release } from "../../src/release";
 import { git, node } from "../../src/util/exec";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 /** Synthesizes a project with a `publish:npm` task for `branch`. */
 function publishTask(branch: string) {
@@ -18,7 +19,7 @@ function publishTask(branch: string) {
   });
   release.publisher.publishToNpm();
 
-  return synthSnapshot(project)[".projen/tasks.json"].tasks["publish:npm"];
+  return Testing.snapshot(project)[".projen/tasks.json"].tasks["publish:npm"];
 }
 
 test("the branch guard compares dynamic env instead of an interpolated command", () => {
