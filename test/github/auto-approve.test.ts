@@ -79,8 +79,9 @@ describe("auto-approve", () => {
     const steps = workflow.jobs.approve.steps;
 
     expect(workflow).toHaveProperty("jobs.approve.environment", "approver");
-    expect(steps[0].id).toBe("generate_token");
-    expect(steps[1].env.GH_TOKEN).toBe(
+    expect(steps[0].name).toBe("Check GitHub App credentials");
+    expect(steps[1].id).toBe("generate_token");
+    expect(steps[2].env.GH_TOKEN).toBe(
       "${{ steps.generate_token.outputs.token }}",
     );
   });

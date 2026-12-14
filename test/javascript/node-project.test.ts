@@ -1124,14 +1124,14 @@ test("buildWorkflow can use GitHub App for API access", () => {
   const selfMutation = yaml.parse(
     output[".github/workflows/self-mutation.yml"],
   );
-  expect(selfMutation.jobs["self-mutation"].steps[1]).toMatchObject({
+  expect(selfMutation.jobs["self-mutation"].steps[2]).toMatchObject({
     name: "Generate token",
     with: {
-      "app-id": `\${{ secrets.${appId} }}`,
+      "client-id": `\${{ secrets.${appId} }}`,
       "private-key": `\${{ secrets.${privateKey} }}`,
     },
   });
-  expect(selfMutation.jobs["self-mutation"].steps[2]).toMatchObject({
+  expect(selfMutation.jobs["self-mutation"].steps[3]).toMatchObject({
     name: "Checkout",
     with: {
       token: "${{ steps.generate_token.outputs.token }}",
