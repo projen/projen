@@ -135,7 +135,9 @@ export class CommitAndTagVersion {
    * would be empty).
    */
   public async regeneratePreviousChangeLog(version: string, latestTag: string) {
-    const oldCommit = git.capture(["rev-parse", latestTag], {
+    // For annotated tags this is the tag object, not the commit.
+    // Restoring the ref to it brings back the tag exactly as it was.
+    const oldRef = git.capture(["rev-parse", `refs/tags/${latestTag}`], {
       cwd: this.cwd,
     });
 
@@ -146,7 +148,9 @@ export class CommitAndTagVersion {
         skipBump: true,
       });
     } finally {
-      git.run(["tag", latestTag, oldCommit], { cwd: this.cwd });
+      git.run(["update-ref", `refs/tags/${latestTag}`, oldRef], {
+        cwd: this.cwd,
+      });
     }
   }
 

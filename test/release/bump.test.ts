@@ -265,6 +265,28 @@ test("already tagged version is not bumped again", async () => {
   expect(result.tag).toStrictEqual("v1.2.1");
 });
 
+test("already tagged version keeps the tag when git signs tags", async () => {
+  const result = await testBump({
+    commits: [
+      { message: "first version", tag: "v1.1.0" },
+      { message: "fix: bug", tag: "v1.1.1", annotation: "release notes" },
+    ],
+    // creating a tag would now need a message and a signature
+    gitConfig: {
+      "tag.gpgsign": "true",
+      "gpg.program": "false",
+      "core.editor": "false",
+    },
+  });
+
+  expect(result.version).toEqual("1.1.1");
+  expect(
+    git.capture(["tag", "-l", "--format=%(objecttype) %(contents)", "v1.1.1"], {
+      cwd: result.workdir,
+    }),
+  ).toEqual("tag release notes");
+});
+
 test("bump fails due to crossing major version", async () => {
   const commits = [
     { message: "first version", tag: "v1.1.0" },
@@ -684,7 +706,13 @@ describe("newline at the end of version file", () => {
 async function testBump(
   opts: {
     options?: Partial<BumpOptions>;
-    commits?: { message: string; tag?: string; path?: string }[];
+    commits?: {
+      message: string;
+      tag?: string;
+      annotation?: string;
+      path?: string;
+    }[];
+    gitConfig?: Record<string, string>;
   } = {},
 ) {
   const workdir = mkdtempSync(join(tmpdir(), "bump-test-"));
@@ -711,8 +739,16 @@ async function testBump(
   for (const c of opts.commits ?? []) {
     await commit(c.message, c.path);
     if (c.tag) {
-      run(["tag", c.tag]);
+      run(
+        c.annotation
+          ? ["tag", "-a", c.tag, "-m", c.annotation]
+          : ["tag", c.tag],
+      );
     }
+  }
+
+  for (const [key, value] of Object.entries(opts.gitConfig ?? {})) {
+    run(["config", key, value]);
   }
 
   // Generate the release tasks (bump + releasable-commits + next-version)
