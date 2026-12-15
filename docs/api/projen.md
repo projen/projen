@@ -18442,7 +18442,7 @@ const testingFilesOptions: TestingFilesOptions = { ... }
 | <code><a href="#projen.TestingFilesOptions.property.post">post</a></code> | <code>boolean</code> | Run post-synthesis steps, such as installing dependencies and `postSynthesize()` of components. |
 | <code><a href="#projen.TestingFilesOptions.property.resynth">resynth</a></code> | <code>boolean</code> | Synthesize the project again instead of returning the output of an earlier call. |
 | <code><a href="#projen.TestingFilesOptions.property.parseFiles">parseFiles</a></code> | <code>boolean</code> | Parse files created by object file components into JS objects. |
-| <code><a href="#projen.TestingFilesOptions.property.parsers">parsers</a></code> | <code>{[ key: string ]: <a href="#projen.SnapshotParser">SnapshotParser</a>}</code> | Parsers for specific files, keyed by file path relative to the project's outdir. |
+| <code><a href="#projen.TestingFilesOptions.property.parsers">parsers</a></code> | <code>{[ key: string ]: <a href="#projen.TestingFileParser">TestingFileParser</a>}</code> | Parsers for specific files, keyed by file path relative to the project's outdir. |
 
 ---
 
@@ -18497,10 +18497,10 @@ and properties keys stay flattened (e.g. `{ "a.b": "1" }`).
 ##### `parsers`<sup>Optional</sup> <a name="parsers" id="projen.TestingFilesOptions.property.parsers"></a>
 
 ```typescript
-public readonly parsers: {[ key: string ]: SnapshotParser};
+public readonly parsers: {[ key: string ]: TestingFileParser};
 ```
 
-- *Type:* {[ key: string ]: <a href="#projen.SnapshotParser">SnapshotParser</a>}
+- *Type:* {[ key: string ]: <a href="#projen.TestingFileParser">TestingFileParser</a>}
 - *Default:* the parser is selected by the type of the file component
 
 Parsers for specific files, keyed by file path relative to the project's outdir.
@@ -20933,7 +20933,8 @@ Testing.snapshot(project: Project, options?: TestingSnapshotOptions)
 
 Synthesizes the project and returns the text of all generated files, keyed by file path.
 
-The content is exactly what is written to disk. Use this for snapshot tests.
+The content is exactly what is written to disk. Binary `.png` and `.ico` files are not included.
+Use this for snapshot tests.
 
 ###### `project`<sup>Required</sup> <a name="project" id="projen.Testing.snapshot.parameter.project"></a>
 
@@ -21904,81 +21905,6 @@ Schedule for weekdays.
 ---
 
 
-### SnapshotParser <a name="SnapshotParser" id="projen.SnapshotParser"></a>
-
-A parser used by `Testing.files()` to turn the content of a file into a JS value.
-
-#### Members <a name="Members" id="Members"></a>
-
-| **Name** | **Description** |
-| --- | --- |
-| <code><a href="#projen.SnapshotParser.JSON">JSON</a></code> | Parse as JSON. |
-| <code><a href="#projen.SnapshotParser.YAML">YAML</a></code> | Parse as YAML. |
-| <code><a href="#projen.SnapshotParser.TOML">TOML</a></code> | Parse as TOML. |
-| <code><a href="#projen.SnapshotParser.INI">INI</a></code> | Parse as INI. |
-| <code><a href="#projen.SnapshotParser.XML">XML</a></code> | Parse as XML using the xmlbuilder2 object format. |
-| <code><a href="#projen.SnapshotParser.PROPERTIES">PROPERTIES</a></code> | Parse as a Java properties file. |
-| <code><a href="#projen.SnapshotParser.TEXT">TEXT</a></code> | Do not parse, return the content as a string. |
-
----
-
-##### `JSON` <a name="JSON" id="projen.SnapshotParser.JSON"></a>
-
-Parse as JSON.
-
-Comments are allowed and removed.
-
----
-
-
-##### `YAML` <a name="YAML" id="projen.SnapshotParser.YAML"></a>
-
-Parse as YAML.
-
----
-
-
-##### `TOML` <a name="TOML" id="projen.SnapshotParser.TOML"></a>
-
-Parse as TOML.
-
----
-
-
-##### `INI` <a name="INI" id="projen.SnapshotParser.INI"></a>
-
-Parse as INI.
-
-Numbers are returned as strings.
-
----
-
-
-##### `XML` <a name="XML" id="projen.SnapshotParser.XML"></a>
-
-Parse as XML using the xmlbuilder2 object format.
-
-All values are strings.
-
----
-
-
-##### `PROPERTIES` <a name="PROPERTIES" id="projen.SnapshotParser.PROPERTIES"></a>
-
-Parse as a Java properties file.
-
-Keys stay flattened and all values are strings.
-
----
-
-
-##### `TEXT` <a name="TEXT" id="projen.SnapshotParser.TEXT"></a>
-
-Do not parse, return the content as a string.
-
----
-
-
 ### TestFailureBehavior <a name="TestFailureBehavior" id="projen.TestFailureBehavior"></a>
 
 #### Members <a name="Members" id="Members"></a>
@@ -22000,6 +21926,81 @@ Skip the current patch operation and continue with the next operation.
 ##### `FAIL_SYNTHESIS` <a name="FAIL_SYNTHESIS" id="projen.TestFailureBehavior.FAIL_SYNTHESIS"></a>
 
 Fail the whole file synthesis.
+
+---
+
+
+### TestingFileParser <a name="TestingFileParser" id="projen.TestingFileParser"></a>
+
+A parser used by `Testing.files()` to turn the content of a file into a JS value.
+
+#### Members <a name="Members" id="Members"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.TestingFileParser.JSON">JSON</a></code> | Parse as JSON. |
+| <code><a href="#projen.TestingFileParser.YAML">YAML</a></code> | Parse as YAML. |
+| <code><a href="#projen.TestingFileParser.TOML">TOML</a></code> | Parse as TOML. |
+| <code><a href="#projen.TestingFileParser.INI">INI</a></code> | Parse as INI. |
+| <code><a href="#projen.TestingFileParser.XML">XML</a></code> | Parse as XML using the xmlbuilder2 object format. |
+| <code><a href="#projen.TestingFileParser.PROPERTIES">PROPERTIES</a></code> | Parse as a Java properties file. |
+| <code><a href="#projen.TestingFileParser.TEXT">TEXT</a></code> | Do not parse, return the content as a string. |
+
+---
+
+##### `JSON` <a name="JSON" id="projen.TestingFileParser.JSON"></a>
+
+Parse as JSON.
+
+Comments are allowed and removed.
+
+---
+
+
+##### `YAML` <a name="YAML" id="projen.TestingFileParser.YAML"></a>
+
+Parse as YAML.
+
+---
+
+
+##### `TOML` <a name="TOML" id="projen.TestingFileParser.TOML"></a>
+
+Parse as TOML.
+
+---
+
+
+##### `INI` <a name="INI" id="projen.TestingFileParser.INI"></a>
+
+Parse as INI.
+
+Numbers are returned as strings.
+
+---
+
+
+##### `XML` <a name="XML" id="projen.TestingFileParser.XML"></a>
+
+Parse as XML using the xmlbuilder2 object format.
+
+All values are strings.
+
+---
+
+
+##### `PROPERTIES` <a name="PROPERTIES" id="projen.TestingFileParser.PROPERTIES"></a>
+
+Parse as a Java properties file.
+
+Keys stay flattened and all values are strings.
+
+---
+
+
+##### `TEXT` <a name="TEXT" id="projen.TestingFileParser.TEXT"></a>
+
+Do not parse, return the content as a string.
 
 ---
 

@@ -89,7 +89,10 @@ export function synthOutput(
     const ignoreExts = ["png", "ico"];
     return directorySnapshot(project.outdir, {
       ...snapshotOptions,
-      excludeGlobs: ignoreExts.map((ext) => `**/*.${ext}`),
+      excludeGlobs: [
+        ...ignoreExts.map((ext) => `**/*.${ext}`),
+        ...(post ? ["**/node_modules/**"] : []),
+      ],
       supportJsonComments: project.files.some(
         // At least one json file in project supports comments
         (file) => file instanceof JsonFile && file.supportsComments,

@@ -124,17 +124,27 @@ The parser is selected by the type of the file component, not by the file
 extension. All other files are returned as strings. Set `parseFiles: false`
 to get every file as a string.
 
+:::note
+`Testing.snapshot()` and `Testing.files()` replace the deprecated
+`Testing.synth()`, which parsed only files with a `.json` extension and
+returned all other files as text. Switching a test changes its snapshots:
+`Testing.snapshot()` returns JSON files as text too, and `Testing.files()`
+parses YAML, TOML, INI, XML and properties files created by projen, while
+`.json` files not created by a `JsonFile` stay strings. Update the snapshots
+once after switching.
+:::
+
 To parse a file that projen doesn't manage, or to override the parser for a
 file, set `parsers` to a map of file paths to parsers. Paths are relative to
 the project's outdir:
 
 ```ts
-import { SnapshotParser, Testing } from "projen/lib/testing";
+import { TestingFileParser, Testing } from "projen/lib/testing";
 
 const files = Testing.files(project, {
   parsers: {
-    "config/settings.yml": SnapshotParser.YAML,
-    ".github/workflows/build.yml": SnapshotParser.TEXT,
+    "config/settings.yml": TestingFileParser.YAML,
+    ".github/workflows/build.yml": TestingFileParser.TEXT,
   },
 });
 ```

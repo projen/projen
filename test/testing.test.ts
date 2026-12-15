@@ -1,11 +1,13 @@
+import * as fs from "fs";
 import * as path from "path";
 import { TestProject } from "./util";
 import {
+  Component,
   IniFile,
   JsonFile,
   Project,
   PropertiesFile,
-  SnapshotParser,
+  TestingFileParser,
   Testing,
   TextFile,
   TomlFile,
@@ -43,6 +45,21 @@ describe("Testing.snapshot", () => {
     const output = Testing.snapshot(project, { post: true });
 
     expect(output[".postsynth"]).toBe("# postsynth");
+  });
+  test("excludes node_modules when post is true", () => {
+    const project = new TestProject();
+    new (class extends Component {
+      public postSynthesize() {
+        const installed = path.join(this.project.outdir, "node_modules", "dep");
+        fs.mkdirSync(installed, { recursive: true });
+        fs.writeFileSync(path.join(installed, "index.js"), "");
+      }
+    })(project);
+
+    const output = Testing.snapshot(project, { post: true });
+
+    expect(output["node_modules/dep/index.js"]).toBeUndefined();
+    expect(output[".postsynth"]).toBeDefined();
   });
 });
 
@@ -207,8 +224,8 @@ describe("Testing.files", () => {
 
     const output = Testing.files(project, {
       parsers: {
-        "file.yml": SnapshotParser.YAML,
-        "file.json": SnapshotParser.JSON,
+        "file.yml": TestingFileParser.YAML,
+        "file.json": TestingFileParser.JSON,
       },
     });
 
@@ -221,7 +238,7 @@ describe("Testing.files", () => {
     new YamlFile(project, "file.yml", { obj: { hello: "world" } });
 
     const output = Testing.files(project, {
-      parsers: { "file.yml": SnapshotParser.TEXT },
+      parsers: { "file.yml": TestingFileParser.TEXT },
     });
 
     expect(typeof output["file.yml"]).toBe("string");
@@ -234,7 +251,7 @@ describe("Testing.files", () => {
 
     const output = Testing.files(project, {
       parseFiles: false,
-      parsers: { "a.yml": SnapshotParser.YAML },
+      parsers: { "a.yml": TestingFileParser.YAML },
     });
 
     expect(output["a.yml"]).toStrictEqual({ hello: "a" });
@@ -246,7 +263,7 @@ describe("Testing.files", () => {
 
     expect(() =>
       Testing.files(project, {
-        parsers: { "missing.yml": SnapshotParser.YAML },
+        parsers: { "missing.yml": TestingFileParser.YAML },
       }),
     ).toThrow(/Cannot parse "missing.yml" as yaml: no such file/);
   });

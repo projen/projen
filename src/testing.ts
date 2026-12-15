@@ -19,7 +19,7 @@ import { YamlFile } from "./yaml";
 /**
  * A parser used by `Testing.files()` to turn the content of a file into a JS value.
  */
-export enum SnapshotParser {
+export enum TestingFileParser {
   /** Parse as JSON. Comments are allowed and removed. */
   JSON = "json",
   /** Parse as YAML. */
@@ -83,10 +83,13 @@ export interface TestingFilesOptions extends TestingSnapshotOptions {
    *
    * @default - the parser is selected by the type of the file component
    */
-  readonly parsers?: { [filePath: string]: SnapshotParser };
+  readonly parsers?: { [filePath: string]: TestingFileParser };
 }
 
-const synthCache = new WeakMap<Project, Map<boolean, Record<string, any>>>();
+const synthCache = new WeakMap<
+  Project,
+  Map<boolean, { [filePath: string]: string }>
+>();
 
 /**
  * A Testing static class with helpers for testing the files a project generates.
@@ -100,15 +103,15 @@ export class Testing {
   /**
    * Synthesizes the project and returns the text of all generated files, keyed by file path.
    *
-   * The content is exactly what is written to disk. Use this for snapshot tests.
+   * The content is exactly what is written to disk. Binary `.png` and `.ico` files are not included.
+   * Use this for snapshot tests.
    *
    * @param project the project to produce a snapshot for
-   * @return { [filename:string]: string }
    */
   public static snapshot(
     project: Project,
     options: TestingSnapshotOptions = {},
-  ): Record<string, any> {
+  ): { [filePath: string]: string } {
     return { ...synthesize(project, options) };
   }
 
@@ -127,7 +130,7 @@ export class Testing {
   ): Record<string, any> {
     const output = { ...synthesize(project, options) };
 
-    const parsers: Record<string, SnapshotParser> = {};
+    const parsers: Record<string, TestingFileParser> = {};
     if (options.parseFiles ?? true) {
       for (const file of allFiles(project)) {
         const parser = parserFor(file);
@@ -139,7 +142,7 @@ export class Testing {
     for (const [filePath, parser] of Object.entries(options.parsers ?? {})) {
       if (!(filePath in output)) {
         throw new Error(
-          `Cannot parse "${filePath}" as ${parser}: no such file in the snapshot. Use a path relative to the project's outdir.`,
+          `Cannot parse "${filePath}" as ${parser}: no such file in the output of Testing.files(). Use a path relative to the project's outdir.`,
         );
       }
       parsers[filePath] = parser;
@@ -174,7 +177,7 @@ export class Testing {
 function synthesize(
   project: Project,
   options: TestingSnapshotOptions,
-): Record<string, any> {
+): { [filePath: string]: string } {
   const post = options.post ?? false;
   let outputs = synthCache.get(project);
   if (!outputs || options.resynth) {
@@ -200,43 +203,43 @@ function relativePath(project: Project, file: FileBase): string {
     .join("/");
 }
 
-function parserFor(file: FileBase): SnapshotParser | undefined {
+function parserFor(file: FileBase): TestingFileParser | undefined {
   if (file instanceof JsonFile) {
-    return SnapshotParser.JSON;
+    return TestingFileParser.JSON;
   }
   if (file instanceof YamlFile) {
-    return SnapshotParser.YAML;
+    return TestingFileParser.YAML;
   }
   if (file instanceof TomlFile) {
-    return SnapshotParser.TOML;
+    return TestingFileParser.TOML;
   }
   if (file instanceof IniFile) {
-    return SnapshotParser.INI;
+    return TestingFileParser.INI;
   }
   if (file instanceof XmlFile) {
-    return SnapshotParser.XML;
+    return TestingFileParser.XML;
   }
   if (file instanceof PropertiesFile) {
-    return SnapshotParser.PROPERTIES;
+    return TestingFileParser.PROPERTIES;
   }
   return undefined;
 }
 
-function parse(parser: SnapshotParser, content: string): any {
+function parse(parser: TestingFileParser, content: string): any {
   switch (parser) {
-    case SnapshotParser.JSON:
+    case TestingFileParser.JSON:
       return cleanCommentArrays(JSONC.parse(content, undefined, true));
-    case SnapshotParser.YAML:
+    case TestingFileParser.YAML:
       return yaml.parse(content);
-    case SnapshotParser.TOML:
+    case TestingFileParser.TOML:
       return toml.parse(content);
-    case SnapshotParser.INI:
+    case TestingFileParser.INI:
       return ini.parse(content);
-    case SnapshotParser.XML:
+    case TestingFileParser.XML:
       return convertXml(content, { format: "object" });
-    case SnapshotParser.PROPERTIES:
+    case TestingFileParser.PROPERTIES:
       return getProperties(content);
-    case SnapshotParser.TEXT:
+    case TestingFileParser.TEXT:
       return content;
   }
 }
