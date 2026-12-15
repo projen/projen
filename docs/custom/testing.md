@@ -104,7 +104,7 @@ testing in conjunction with snapshot testing.
 
 ### Testing file contents
 
-`Testing.snapshot()` parses files created by object file components, such as
+`Testing.files()` parses files created by object file components, such as
 `JsonFile`, `YamlFile`, `TomlFile`, `IniFile`, `XmlFile` and `PropertiesFile`,
 into objects. You can use them to make assertions on individual values:
 
@@ -114,8 +114,8 @@ import { MyProject } from "../src/my-project";
 
 test("build workflow runs on ubuntu", () => {
   const project = new MyProject();
-  const snapshot = Testing.snapshot(project);
-  const workflow = snapshot[".github/workflows/build.yml"];
+  const files = Testing.files(project);
+  const workflow = files[".github/workflows/build.yml"];
   expect(workflow.jobs.build["runs-on"]).toEqual("ubuntu-latest");
 });
 ```
@@ -131,7 +131,7 @@ the project's outdir:
 ```ts
 import { SnapshotParser, Testing } from "projen/lib/testing";
 
-const snapshot = Testing.snapshot(project, {
+const files = Testing.files(project, {
   parsers: {
     "config/settings.yml": SnapshotParser.YAML,
     ".github/workflows/build.yml": SnapshotParser.TEXT,
@@ -145,6 +145,23 @@ values are parsed as strings, and properties keys stay flattened (for example
 `{ "a.b": "1" }`). The projen marker is kept where the format stores it as
 data, such as the `"//"` key in JSON or the `"!"` key in XML.
 :::
+
+### Synthesizing once
+
+`Testing.snapshot()` and `Testing.files()` synthesize a project once and reuse
+the output for later calls on the same project, so you can take a snapshot and
+assert on values without synthesizing twice. Calls with a different `post`
+value synthesize again. If you change the project after a call, pass
+`resynth: true` to synthesize it again:
+
+```ts
+const project = new MyProject();
+expect(Testing.snapshot(project)).toMatchSnapshot();
+
+project.addTask("hello");
+const files = Testing.files(project, { resynth: true });
+expect(files[".projen/tasks.json"].tasks.hello).toBeDefined();
+```
 
 ## Common Issues and Solutions
 
