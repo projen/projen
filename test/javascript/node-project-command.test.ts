@@ -1,12 +1,12 @@
 import { writeFileSync } from "fs";
 import { join } from "path";
-import * as yaml from "yaml";
+import { Testing } from "../../src";
 import {
   NodePackageManager,
   NodeProject,
   type NodeProjectOptions,
 } from "../../src/javascript";
-import { mkdtemp, synthSnapshot } from "../util";
+import { mkdtemp } from "../util";
 
 function createProject(
   manifest: Record<string, unknown>,
@@ -42,12 +42,12 @@ describe("projenCommand with an inferred package manager", () => {
     expect(project.projenCommand).toBe(command);
     expect(project.runTaskCommand(project.buildTask)).toBe(`${command} build`);
 
-    const output = synthSnapshot(project);
-    const workflow = yaml.parse(output[".github/workflows/build.yml"]);
+    const output = Testing.snapshot(project).files;
+    const workflow = output[".github/workflows/build.yml"];
     expect(workflow.jobs.build.steps).toContainEqual(
       expect.objectContaining({ run: `${command} build` }),
     );
-    expect(yaml.parse(output[".gitpod.yml"]).tasks).toContainEqual(
+    expect(output[".gitpod.yml"].tasks).toContainEqual(
       expect.objectContaining({ command: `${command} build` }),
     );
     expect(output[".devcontainer.json"].postCreateCommand).toBe(
@@ -63,7 +63,7 @@ describe("projenCommand with an inferred package manager", () => {
       { packageManager: spec },
       { packageManager },
     );
-    expect(output).toEqual(synthSnapshot(explicit));
+    expect(output).toEqual(Testing.snapshot(explicit).files);
   });
 
   test.each([
@@ -76,7 +76,7 @@ describe("projenCommand with an inferred package manager", () => {
       devEngines: { packageManager: { name, version } },
     });
     expect(project.projenCommand).toBe(command);
-    synthSnapshot(project);
+    Testing.snapshot(project);
   });
 
   test.each(['node "tools/custom runner.js" --mode=local', "npx projen", ""])(
@@ -90,9 +90,9 @@ describe("projenCommand with an inferred package manager", () => {
       expect(project.runTaskCommand(project.buildTask)).toBe(
         `${projenCommand} build`,
       );
-      expect(synthSnapshot(project)["package.json"].scripts.projen).toBe(
-        projenCommand,
-      );
+      expect(
+        Testing.snapshot(project).files["package.json"].scripts.projen,
+      ).toBe(projenCommand);
     },
   );
 
@@ -103,7 +103,7 @@ describe("projenCommand with an inferred package manager", () => {
     );
     expect(project.package.packageManager).toBe(NodePackageManager.NPM);
     expect(project.projenCommand).toBe("npx projen");
-    synthSnapshot(project);
+    Testing.snapshot(project);
   });
 
   test("retains the existing fallback without a configured manager", () => {
@@ -112,7 +112,7 @@ describe("projenCommand with an inferred package manager", () => {
       NodePackageManager.YARN_CLASSIC,
     );
     expect(project.projenCommand).toBe("npx projen");
-    synthSnapshot(project);
+    Testing.snapshot(project);
   });
 
   test("keeps the standalone command when ejecting", () => {

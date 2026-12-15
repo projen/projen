@@ -1,11 +1,11 @@
-import * as YAML from "yaml";
+import { Testing } from "../../src";
 import {
   AnalysisConfigurationLocation,
   LanguagesConfigurationInclude,
   LanguagesConfigurationExclude,
   PolarisCoverity,
 } from "../../src/polaris";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 test("defaults version to 1 and capture.encoding to UTF-8", () => {
   const project = new TestProject();
@@ -18,7 +18,7 @@ test("defaults version to 1 and capture.encoding to UTF-8", () => {
     },
   });
 
-  const yaml = YAML.parse(synthSnapshot(project)["coverity.yml"]);
+  const yaml = Testing.snapshot(project).files["coverity.yml"];
   expect(yaml).toStrictEqual({
     version: 1,
     capture: {
@@ -43,7 +43,7 @@ test("allows overriding the default version and capture.encoding", () => {
     },
   });
 
-  const yaml = YAML.parse(synthSnapshot(project)["coverity.yml"]);
+  const yaml = Testing.snapshot(project).files["coverity.yml"];
   expect(yaml).toStrictEqual({
     version: 2,
     capture: {
@@ -68,7 +68,7 @@ test("renders capture files and languages filters", () => {
     },
   });
 
-  const yaml = YAML.parse(synthSnapshot(project)["coverity.yml"]);
+  const yaml = Testing.snapshot(project).files["coverity.yml"];
   expect(yaml).toStrictEqual({
     version: 1,
     capture: {
@@ -113,7 +113,7 @@ test("renders build capture, encoding and compiler configuration", () => {
     },
   });
 
-  const yaml = YAML.parse(synthSnapshot(project)["coverity.yml"]);
+  const yaml = Testing.snapshot(project).files["coverity.yml"];
   expect(yaml).toStrictEqual({
     version: 1,
     capture: {
@@ -159,7 +159,7 @@ test("renders analyze section", () => {
     },
   });
 
-  const yaml = YAML.parse(synthSnapshot(project)["coverity.yml"]);
+  const yaml = Testing.snapshot(project).files["coverity.yml"];
   expect(yaml).toStrictEqual({
     version: 1,
     capture: {

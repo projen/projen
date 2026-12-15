@@ -1,5 +1,6 @@
 import { mkdirSync, writeFileSync } from "fs";
 import { dirname, join } from "path";
+import { Testing } from "../../src";
 import {
   AwsCdkTypeScriptApp,
   CdkFeatureFlags,
@@ -11,7 +12,7 @@ import {
 } from "../../src/awscdk/internal";
 import { NodePackageManager } from "../../src/javascript";
 import type { SynthOutput } from "../util";
-import { mkdtemp, synthSnapshot } from "../util";
+import { mkdtemp } from "../util";
 
 describe("cdk.json", () => {
   it("app fully overridden", () => {
@@ -21,7 +22,7 @@ describe("cdk.json", () => {
       cdkVersion: "2.189.1",
       app: "bun --smol my-app.ts",
     });
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project).files;
     expect(files["cdk.json"].app).toStrictEqual("bun --smol my-app.ts");
   });
 
@@ -32,7 +33,7 @@ describe("cdk.json", () => {
       cdkVersion: "2.189.1",
       packageManager: NodePackageManager.BUN,
     });
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project).files;
     expect(files["cdk.json"].app).toStrictEqual(
       "bun run --tsconfig-override=tsconfig.json ./src/main.ts",
     );
@@ -45,7 +46,7 @@ describe("cdk.json", () => {
       cdkVersion: "2.189.1",
       packageManager: NodePackageManager.PNPM,
     });
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project).files;
     expect(files["cdk.json"].app).toStrictEqual(
       "npx ts-node -P tsconfig.json --prefer-ts-exts src/main.ts",
     );
@@ -58,7 +59,7 @@ describe("cdk.json", () => {
       cdkVersion: "2.189.1",
       packageManager: NodePackageManager.NPM,
     });
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project).files;
     expect(files["cdk.json"].app).toStrictEqual(
       "npx ts-node -P tsconfig.json --prefer-ts-exts src/main.ts",
     );
@@ -71,7 +72,7 @@ describe("cdk.json", () => {
       cdkVersion: "2.189.1",
       packageManager: NodePackageManager.YARN_BERRY,
     });
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project).files;
     expect(files["cdk.json"].app).toStrictEqual(
       "npx ts-node -P tsconfig.json --prefer-ts-exts src/main.ts",
     );
@@ -84,7 +85,7 @@ describe("cdk.json", () => {
       cdkVersion: "2.189.1",
       packageManager: NodePackageManager.YARN_CLASSIC,
     });
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project).files;
     expect(files["cdk.json"].app).toStrictEqual(
       "npx ts-node -P tsconfig.json --prefer-ts-exts src/main.ts",
     );
@@ -96,7 +97,7 @@ describe("cdk.json", () => {
       defaultReleaseBranch: "main",
       cdkVersion: "2.189.1",
     });
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project).files;
     expect(files["cdk.json"].app).toStrictEqual(
       "npx ts-node -P tsconfig.json --prefer-ts-exts src/main.ts",
     );
@@ -109,7 +110,7 @@ describe("cdk.json", () => {
       cdkVersion: "2.189.1",
       appEntrypoint: "my-app.ts",
     });
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project).files;
     expect(files["cdk.json"].app).toStrictEqual(
       "npx ts-node -P tsconfig.json --prefer-ts-exts src/my-app.ts",
     );
@@ -136,7 +137,7 @@ describe("sample code", () => {
       cdkVersion: "2.189.1",
     });
 
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project).text;
 
     expect(files["src/main.ts"]).toContain(
       "export class MyStack extends Stack",
@@ -154,7 +155,7 @@ describe("sample code", () => {
       appEntrypoint: "bin/main.ts",
     });
 
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project).files;
 
     // the entrypoint must be created inside the (previously non-existent)
     // subdirectory - this used to crash because only `src` was created.
@@ -185,7 +186,7 @@ describe("sample code", () => {
 
     // THEN we don't pollute the user's source dir with sample code, and the
     // existing file is left untouched.
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project).text;
     expect(files["src/bin/main.ts"]).toBeUndefined();
     expect(files["src/other.ts"]).toStrictEqual("// pre-existing");
   });
@@ -204,7 +205,7 @@ describe("sample code", () => {
     });
 
     // THEN the recursive check finds it and no sample code is generated
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project).text;
     expect(files["src/main.ts"]).toBeUndefined();
   });
 
@@ -222,7 +223,7 @@ describe("sample code", () => {
     });
 
     // THEN sample code is still generated
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project).text;
     expect(files["src/main.ts"]).toContain(
       "export class MyStack extends Stack",
     );
@@ -244,7 +245,7 @@ describe("sample code", () => {
     });
 
     // THEN the existing file is preserved (not overwritten with the sample)
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project).text;
     expect(files["src/bin/main.ts"]).toStrictEqual("// my own entrypoint");
   });
 
@@ -262,7 +263,7 @@ describe("sample code", () => {
     });
 
     // THEN it is preserved
-    const files = synthSnapshot(project);
+    const files = Testing.snapshot(project).text;
     expect(files["src/main.ts"]).toStrictEqual("// my own main");
   });
 });
@@ -289,7 +290,7 @@ describe("lambda functions", () => {
     });
 
     // THEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot["src/my-function.ts"]).not.toBeUndefined();
     expect(
       snapshot[".projen/tasks.json"].tasks["bundle:my.lambda"].steps,
@@ -328,7 +329,7 @@ describe("lambda functions", () => {
     );
 
     // THEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot["src/my-function.ts"]).toBeUndefined();
     expect(
       snapshot[".projen/tasks.json"].tasks["bundle:src/my"],
@@ -349,7 +350,7 @@ describe("lambda functions", () => {
       singletonLambdaAutoDiscover: true,
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project).text;
     const generatedSource = snapshot["src/my-function.ts"];
 
     expect(generatedSource).toContain(
@@ -372,7 +373,7 @@ describe("synth", () => {
       cdkVersion: "2.189.1",
     });
 
-    files = synthSnapshot(project);
+    files = Testing.snapshot(project).files;
   });
 
   it('adds a "synth" task', () => {
@@ -410,7 +411,7 @@ describe("watch", () => {
       cdkVersion: "2.189.1",
     });
 
-    files = synthSnapshot(project);
+    files = Testing.snapshot(project).files;
   });
 
   it('adds a "watch" task', () => {
@@ -445,7 +446,7 @@ describe("integ-runner", () => {
       experimentalIntegRunner: true,
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project).files;
 
     expect(
       snapshot["package.json"]?.devDependencies["@aws-cdk/integ-runner"],
@@ -487,7 +488,7 @@ describe("CDK v2", () => {
       name: "test",
       featureFlags: CdkFeatureFlags.V2.ALL,
     });
-    snapshot = synthSnapshot(project);
+    snapshot = Testing.snapshot(project).files;
   });
   it("has a aws-cdk-lib runtime depdendency", () => {
     expect(snapshot["package.json"].dependencies).toMatchObject({
@@ -520,7 +521,7 @@ describe("CDK CLI version", () => {
       name: "test",
     });
 
-    const snap = synthSnapshot(project);
+    const snap = Testing.snapshot(project).files;
     expect(snap["package.json"].devDependencies).toEqual(
       expect.objectContaining({
         "aws-cdk": "3.0.0",
@@ -535,7 +536,7 @@ describe("CDK CLI version", () => {
       name: "test",
     });
 
-    const snap = synthSnapshot(project);
+    const snap = Testing.snapshot(project).files;
     expect(snap["package.json"].devDependencies).toEqual(
       expect.objectContaining({
         "aws-cdk": "^2",

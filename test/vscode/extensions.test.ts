@@ -1,16 +1,15 @@
+import { Testing } from "../../src";
 import { PROJEN_MARKER } from "../../src/common";
-import { synthSnapshot, TestProject } from "../util";
+import type { Project } from "../../src/project";
+import { TestProject } from "../util";
 
 const VSCODE_EXTENSIONS_FILE = ".vscode/extensions.json";
 
-const MARKER_COMMENT_OBJECT = {
-  [Symbol.for("before-all")]: [
-    {
-      type: "LineComment",
-      value: expect.stringContaining(PROJEN_MARKER),
-    },
-  ],
-};
+function synthExtensions(project: Project) {
+  const text: string = Testing.snapshot(project).text[VSCODE_EXTENSIONS_FILE];
+  const [firstLine, ...rest] = text.split("\n");
+  return { firstLine, object: JSON.parse(rest.join("\n")) };
+}
 
 test("no extensions configured", () => {
   // GIVEN
@@ -20,7 +19,9 @@ test("no extensions configured", () => {
   project.vscode?.extensions;
 
   // THEN
-  expect(synthSnapshot(project)).not.toHaveProperty(VSCODE_EXTENSIONS_FILE);
+  expect(Testing.snapshot(project).files).not.toHaveProperty(
+    VSCODE_EXTENSIONS_FILE,
+  );
 });
 
 test("recommend extensions", () => {
@@ -34,9 +35,10 @@ test("recommend extensions", () => {
   );
 
   // THEN
-  const extensionsObject = synthSnapshot(project)[VSCODE_EXTENSIONS_FILE];
-  expect(extensionsObject).toMatchObject(MARKER_COMMENT_OBJECT);
-  expect(extensionsObject).toStrictEqual({
+  const extensions = synthExtensions(project);
+  expect(extensions.firstLine).toMatch(/^\/\/.*/);
+  expect(extensions.firstLine).toContain(PROJEN_MARKER);
+  expect(extensions.object).toStrictEqual({
     recommendations: ["vscode.csharp", "dbaeumer.vscode-eslint"],
   });
 });
@@ -52,9 +54,10 @@ test("unwanted recommendations", () => {
   );
 
   // THEN
-  const extensionsObject = synthSnapshot(project)[VSCODE_EXTENSIONS_FILE];
-  expect(extensionsObject).toMatchObject(MARKER_COMMENT_OBJECT);
-  expect(extensionsObject).toStrictEqual({
+  const extensions = synthExtensions(project);
+  expect(extensions.firstLine).toMatch(/^\/\/.*/);
+  expect(extensions.firstLine).toContain(PROJEN_MARKER);
+  expect(extensions.object).toStrictEqual({
     unwantedRecommendations: [
       "amazonwebservices.aws-toolkit-vscode",
       "ms-toolsai.jupyter",
@@ -77,9 +80,10 @@ test("recommended extensions and unwanted recommendations", () => {
   );
 
   // THEN
-  const extensionsObject = synthSnapshot(project)[VSCODE_EXTENSIONS_FILE];
-  expect(extensionsObject).toMatchObject(MARKER_COMMENT_OBJECT);
-  expect(extensionsObject).toStrictEqual({
+  const extensions = synthExtensions(project);
+  expect(extensions.firstLine).toMatch(/^\/\/.*/);
+  expect(extensions.firstLine).toContain(PROJEN_MARKER);
+  expect(extensions.object).toStrictEqual({
     recommendations: ["vscode.csharp", "dbaeumer.vscode-eslint"],
     unwantedRecommendations: [
       "amazonwebservices.aws-toolkit-vscode",

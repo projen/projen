@@ -1,5 +1,5 @@
-import { synthSnapshot, TestProject } from "./util";
-import { SourceCode } from "../src";
+import { TestProject } from "./util";
+import { SourceCode, Testing } from "../src";
 import { PROJEN_MARKER } from "../src/common";
 
 afterEach(() => jest.restoreAllMocks());
@@ -10,7 +10,9 @@ test("emits a marker only when the caller adds it", () => {
   source.line(`// ${source.marker}`);
 
   expect(source.marker).toContain(PROJEN_MARKER);
-  expect(synthSnapshot(project)[source.filePath]).toBe(`// ${source.marker}`);
+  expect(Testing.snapshot(project).text[source.filePath]).toBe(
+    `// ${source.marker}`,
+  );
 });
 
 test("the marker is undefined when ejecting", () => {
@@ -30,7 +32,7 @@ test("lines", () => {
   hello.line(); // empty line
   hello.line("last line");
 
-  expect(synthSnapshot(project)["test.txt"]).toStrictEqual(
+  expect(Testing.snapshot(project).text["test.txt"]).toStrictEqual(
     ["this is my first source file", "", "last line"].join("\n"),
   );
 });
@@ -47,7 +49,7 @@ test("open/close", () => {
   hello.line("level1");
   hello.close();
   hello.line("level0");
-  expect(synthSnapshot(project)["test.txt"]).toStrictEqual(
+  expect(Testing.snapshot(project).text["test.txt"]).toStrictEqual(
     ["level0", "  level1", "    level2", "  level1", "level0"].join("\n"),
   );
 });
@@ -60,7 +62,7 @@ test("indent", () => {
   hello.line("level1");
   hello.close();
   hello.line("level0");
-  expect(synthSnapshot(project)["test.txt"]).toStrictEqual(
+  expect(Testing.snapshot(project).text["test.txt"]).toStrictEqual(
     ["level0", "    level1", "level0"].join("\n"),
   );
 });
@@ -75,7 +77,7 @@ test("trailing whitespace is trimmed", () => {
   hello.close();
   hello.close();
 
-  expect(synthSnapshot(project)["test.txt"]).toStrictEqual(
+  expect(Testing.snapshot(project).text["test.txt"]).toStrictEqual(
     ["", "        hello, world."].join("\n"),
   );
 });

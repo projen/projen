@@ -1,5 +1,5 @@
-import { synthSnapshot, TestProject } from "./util";
-import { IgnoreFile } from "../src";
+import { TestProject } from "./util";
+import { IgnoreFile, Testing } from "../src";
 
 test("ignorefile synthesizes correctly", () => {
   // GIVEN
@@ -9,7 +9,9 @@ test("ignorefile synthesizes correctly", () => {
   new IgnoreFile(prj, ".dockerignore");
 
   // THEN
-  expect(splitAndIgnoreMarker(synthSnapshot(prj)[".dockerignore"])).toEqual([]);
+  expect(
+    splitAndIgnoreMarker(Testing.snapshot(prj).text[".dockerignore"]),
+  ).toEqual([]);
 });
 
 test("ignorefile includes file after exclusion and inclusion", () => {
@@ -22,9 +24,9 @@ test("ignorefile includes file after exclusion and inclusion", () => {
   file.include("a.txt");
 
   // THEN
-  expect(splitAndIgnoreMarker(synthSnapshot(prj)[".dockerignore"])).toEqual([
-    "!a.txt",
-  ]);
+  expect(
+    splitAndIgnoreMarker(Testing.snapshot(prj).text[".dockerignore"]),
+  ).toEqual(["!a.txt"]);
 });
 
 test("ignorefile excludes file after inclusion and exclusion", () => {
@@ -37,9 +39,9 @@ test("ignorefile excludes file after inclusion and exclusion", () => {
   file.exclude("a.txt");
 
   // THEN
-  expect(splitAndIgnoreMarker(synthSnapshot(prj)[".dockerignore"])).toEqual([
-    "a.txt",
-  ]);
+  expect(
+    splitAndIgnoreMarker(Testing.snapshot(prj).text[".dockerignore"]),
+  ).toEqual(["a.txt"]);
 });
 
 test("ignorefile omits duplicated includes and excludes", () => {
@@ -54,12 +56,9 @@ test("ignorefile omits duplicated includes and excludes", () => {
   file.include("c.txt", "d.txt");
 
   // THEN
-  expect(splitAndIgnoreMarker(synthSnapshot(prj)[".dockerignore"])).toEqual([
-    "a.txt",
-    "b.txt",
-    "!c.txt",
-    "!d.txt",
-  ]);
+  expect(
+    splitAndIgnoreMarker(Testing.snapshot(prj).text[".dockerignore"]),
+  ).toEqual(["a.txt", "b.txt", "!c.txt", "!d.txt"]);
 });
 
 test('if include() is called with "!", then strip it', () => {
@@ -72,7 +71,7 @@ test('if include() is called with "!", then strip it', () => {
 
   // THEN
   expect(
-    splitAndIgnoreMarker(synthSnapshot(prj)[".myignorefile"]),
+    splitAndIgnoreMarker(Testing.snapshot(prj).text[".myignorefile"]),
   ).toStrictEqual(["!*.js"]);
 });
 
@@ -91,7 +90,7 @@ test("removePatters() can be used to remove previously added patters", () => {
 
   // THEN
   expect(
-    splitAndIgnoreMarker(synthSnapshot(prj)[".myignorefile"]),
+    splitAndIgnoreMarker(Testing.snapshot(prj).text[".myignorefile"]),
   ).toStrictEqual(["my_file", "*.zz", "boom/bam"]);
 });
 
@@ -108,7 +107,7 @@ test("comments are filtered out by default", () => {
 
   // THEN
   expect(
-    splitAndIgnoreMarker(synthSnapshot(prj)[".myignorefile"]),
+    splitAndIgnoreMarker(Testing.snapshot(prj).text[".myignorefile"]),
   ).toStrictEqual(["*.js", "!foo", "bar"]);
 });
 
@@ -127,7 +126,7 @@ test("comments are included when option specified", () => {
 
   // THEN
   expect(
-    splitAndIgnoreMarker(synthSnapshot(prj)[".myignorefile"]),
+    splitAndIgnoreMarker(Testing.snapshot(prj).text[".myignorefile"]),
   ).toStrictEqual(["*.js", "#comment", "!foo", "# hello world", "bar"]);
 });
 
@@ -146,7 +145,7 @@ test("empty lines are included when option specified", () => {
 
   // THEN
   expect(
-    splitAndIgnoreMarker(synthSnapshot(prj)[".myignorefile"]),
+    splitAndIgnoreMarker(Testing.snapshot(prj).text[".myignorefile"]),
   ).toStrictEqual(["*.js", "", "bar"]);
 });
 
@@ -163,7 +162,7 @@ test("included directories are removed when a parent directory is excluded", () 
 
   // THEN
   expect(
-    splitAndIgnoreMarker(synthSnapshot(prj)[".myignorefile"]),
+    splitAndIgnoreMarker(Testing.snapshot(prj).text[".myignorefile"]),
   ).toStrictEqual(["bloop/", "!floop/", "!src/"]);
 });
 
@@ -180,7 +179,7 @@ test("excluded directories are removed when a parent directory is included", () 
 
   // THEN
   expect(
-    splitAndIgnoreMarker(synthSnapshot(prj)[".myignorefile"]),
+    splitAndIgnoreMarker(Testing.snapshot(prj).text[".myignorefile"]),
   ).toStrictEqual(["bloop/", "!floop/", "src/"]);
 });
 
@@ -201,5 +200,7 @@ test("projects that share ignore options do not get each other's patterns", () =
 
   // THEN
   expect(gitIgnoreOptions.ignorePatterns).toEqual(["shared"]);
-  expect(synthSnapshot(second)[".gitignore"]).not.toContain("only-first");
+  expect(Testing.snapshot(second).text[".gitignore"]).not.toContain(
+    "only-first",
+  );
 });

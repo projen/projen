@@ -2,233 +2,235 @@
 
 exports[`TypeScriptProject with default settings synthesizes 1`] = `
 {
-  ".eslintrc.json": {
-    "env": {
-      "jest": true,
-      "node": true,
-    },
-    "extends": [
-      "plugin:import/typescript",
-    ],
-    "ignorePatterns": [
-      "*.js",
-      "*.d.ts",
-      "node_modules/",
-      "*.generated.ts",
-      "coverage",
-      "!.projenrc.js",
-    ],
-    "overrides": [
-      {
-        "files": [
-          ".projenrc.js",
-        ],
-        "rules": {
-          "@typescript-eslint/no-require-imports": "off",
-          "import/no-extraneous-dependencies": "off",
-        },
-      },
-    ],
-    "parser": "@typescript-eslint/parser",
-    "parserOptions": {
-      "ecmaVersion": 2018,
-      "projectService": {
-        "allowDefaultProject": [
-          ".projenrc.js",
-        ],
-        "defaultProject": "./tsconfig.json",
-      },
-      "sourceType": "module",
-    },
-    "plugins": [
-      "@typescript-eslint",
-      "import",
-      "@stylistic",
-    ],
-    "root": true,
-    "rules": {
-      "@stylistic/array-bracket-newline": [
-        "error",
-        "consistent",
-      ],
-      "@stylistic/array-bracket-spacing": [
-        "error",
-        "never",
-      ],
-      "@stylistic/brace-style": [
-        "error",
-        "1tbs",
-        {
-          "allowSingleLine": true,
-        },
-      ],
-      "@stylistic/comma-dangle": [
-        "error",
-        "always-multiline",
-      ],
-      "@stylistic/comma-spacing": [
-        "error",
-        {
-          "after": true,
-          "before": false,
-        },
-      ],
-      "@stylistic/indent": [
-        "error",
-        2,
-      ],
-      "@stylistic/key-spacing": [
-        "error",
-      ],
-      "@stylistic/keyword-spacing": [
-        "error",
-      ],
-      "@stylistic/max-len": [
-        "error",
-        {
-          "code": 150,
-          "ignoreComments": true,
-          "ignoreRegExpLiterals": true,
-          "ignoreStrings": true,
-          "ignoreTemplateLiterals": true,
-          "ignoreUrls": true,
-        },
-      ],
-      "@stylistic/member-delimiter-style": [
-        "error",
-      ],
-      "@stylistic/no-multi-spaces": [
-        "error",
-        {
-          "ignoreEOLComments": false,
-        },
-      ],
-      "@stylistic/no-multiple-empty-lines": [
-        "error",
-      ],
-      "@stylistic/no-trailing-spaces": [
-        "error",
-      ],
-      "@stylistic/object-curly-newline": [
-        "error",
-        {
-          "consistent": true,
-          "multiline": true,
-        },
-      ],
-      "@stylistic/object-curly-spacing": [
-        "error",
-        "always",
-      ],
-      "@stylistic/object-property-newline": [
-        "error",
-        {
-          "allowAllPropertiesOnSameLine": true,
-        },
-      ],
-      "@stylistic/quote-props": [
-        "error",
-        "consistent-as-needed",
-      ],
-      "@stylistic/quotes": [
-        "error",
-        "single",
-        {
-          "avoidEscape": true,
-        },
-      ],
-      "@stylistic/semi": [
-        "error",
-        "always",
-      ],
-      "@stylistic/space-before-blocks": [
-        "error",
-      ],
-      "@typescript-eslint/member-ordering": [
-        "error",
-        {
-          "default": [
-            "public-static-field",
-            "public-static-method",
-            "protected-static-field",
-            "protected-static-method",
-            "private-static-field",
-            "private-static-method",
-            "field",
-            "constructor",
-            "method",
-          ],
-        },
-      ],
-      "@typescript-eslint/no-floating-promises": "error",
-      "@typescript-eslint/no-require-imports": "error",
-      "@typescript-eslint/no-shadow": "error",
-      "@typescript-eslint/return-await": "error",
-      "curly": [
-        "error",
-        "multi-line",
-        "consistent",
-      ],
-      "dot-notation": [
-        "error",
-      ],
-      "import/no-duplicates": [
-        "error",
-      ],
-      "import/no-extraneous-dependencies": [
-        "error",
-        {
-          "devDependencies": [
-            "**/test/**",
-            "**/build-tools/**",
-            ".projenrc.js",
-          ],
-          "optionalDependencies": false,
-          "peerDependencies": true,
-        },
-      ],
-      "import/no-unresolved": [
-        "error",
-      ],
-      "import/order": [
-        "warn",
-        {
-          "alphabetize": {
-            "caseInsensitive": true,
-            "order": "asc",
-          },
-          "groups": [
-            "builtin",
-            "external",
-          ],
-        },
-      ],
-      "no-bitwise": [
-        "error",
-      ],
-      "no-return-await": [
-        "off",
-      ],
-      "no-shadow": [
-        "off",
-      ],
-    },
-    "settings": {
-      "import/parsers": {
-        "@typescript-eslint/parser": [
-          ".ts",
-          ".tsx",
-        ],
-      },
-      "import/resolver": {
-        "node": {},
-        "typescript": {
-          "alwaysTryTypes": true,
-          "project": "./tsconfig.json",
-        },
-      },
-    },
+  ".eslintrc.json": "// ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
+{
+  "env": {
+    "jest": true,
+    "node": true
   },
+  "root": true,
+  "plugins": [
+    "@typescript-eslint",
+    "import",
+    "@stylistic"
+  ],
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": 2018,
+    "sourceType": "module",
+    "projectService": {
+      "allowDefaultProject": [
+        ".projenrc.js"
+      ],
+      "defaultProject": "./tsconfig.json"
+    }
+  },
+  "extends": [
+    "plugin:import/typescript"
+  ],
+  "settings": {
+    "import/parsers": {
+      "@typescript-eslint/parser": [
+        ".ts",
+        ".tsx"
+      ]
+    },
+    "import/resolver": {
+      "node": {},
+      "typescript": {
+        "project": "./tsconfig.json",
+        "alwaysTryTypes": true
+      }
+    }
+  },
+  "ignorePatterns": [
+    "*.js",
+    "*.d.ts",
+    "node_modules/",
+    "*.generated.ts",
+    "coverage",
+    "!.projenrc.js"
+  ],
+  "rules": {
+    "@stylistic/indent": [
+      "error",
+      2
+    ],
+    "@stylistic/quotes": [
+      "error",
+      "single",
+      {
+        "avoidEscape": true
+      }
+    ],
+    "@stylistic/comma-dangle": [
+      "error",
+      "always-multiline"
+    ],
+    "@stylistic/comma-spacing": [
+      "error",
+      {
+        "before": false,
+        "after": true
+      }
+    ],
+    "@stylistic/no-multi-spaces": [
+      "error",
+      {
+        "ignoreEOLComments": false
+      }
+    ],
+    "@stylistic/array-bracket-spacing": [
+      "error",
+      "never"
+    ],
+    "@stylistic/array-bracket-newline": [
+      "error",
+      "consistent"
+    ],
+    "@stylistic/object-curly-spacing": [
+      "error",
+      "always"
+    ],
+    "@stylistic/object-curly-newline": [
+      "error",
+      {
+        "multiline": true,
+        "consistent": true
+      }
+    ],
+    "@stylistic/object-property-newline": [
+      "error",
+      {
+        "allowAllPropertiesOnSameLine": true
+      }
+    ],
+    "@stylistic/keyword-spacing": [
+      "error"
+    ],
+    "@stylistic/brace-style": [
+      "error",
+      "1tbs",
+      {
+        "allowSingleLine": true
+      }
+    ],
+    "@stylistic/space-before-blocks": [
+      "error"
+    ],
+    "@stylistic/member-delimiter-style": [
+      "error"
+    ],
+    "@stylistic/semi": [
+      "error",
+      "always"
+    ],
+    "@stylistic/max-len": [
+      "error",
+      {
+        "code": 150,
+        "ignoreUrls": true,
+        "ignoreStrings": true,
+        "ignoreTemplateLiterals": true,
+        "ignoreComments": true,
+        "ignoreRegExpLiterals": true
+      }
+    ],
+    "@stylistic/quote-props": [
+      "error",
+      "consistent-as-needed"
+    ],
+    "@stylistic/key-spacing": [
+      "error"
+    ],
+    "@stylistic/no-multiple-empty-lines": [
+      "error"
+    ],
+    "@stylistic/no-trailing-spaces": [
+      "error"
+    ],
+    "curly": [
+      "error",
+      "multi-line",
+      "consistent"
+    ],
+    "@typescript-eslint/no-require-imports": "error",
+    "import/no-extraneous-dependencies": [
+      "error",
+      {
+        "devDependencies": [
+          "**/test/**",
+          "**/build-tools/**",
+          ".projenrc.js"
+        ],
+        "optionalDependencies": false,
+        "peerDependencies": true
+      }
+    ],
+    "import/no-unresolved": [
+      "error"
+    ],
+    "import/order": [
+      "warn",
+      {
+        "groups": [
+          "builtin",
+          "external"
+        ],
+        "alphabetize": {
+          "order": "asc",
+          "caseInsensitive": true
+        }
+      }
+    ],
+    "import/no-duplicates": [
+      "error"
+    ],
+    "no-shadow": [
+      "off"
+    ],
+    "@typescript-eslint/no-shadow": "error",
+    "@typescript-eslint/no-floating-promises": "error",
+    "no-return-await": [
+      "off"
+    ],
+    "@typescript-eslint/return-await": "error",
+    "dot-notation": [
+      "error"
+    ],
+    "no-bitwise": [
+      "error"
+    ],
+    "@typescript-eslint/member-ordering": [
+      "error",
+      {
+        "default": [
+          "public-static-field",
+          "public-static-method",
+          "protected-static-field",
+          "protected-static-method",
+          "private-static-field",
+          "private-static-method",
+          "field",
+          "constructor",
+          "method"
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        ".projenrc.js"
+      ],
+      "rules": {
+        "@typescript-eslint/no-require-imports": "off",
+        "import/no-extraneous-dependencies": "off"
+      }
+    }
+  ]
+}
+",
   ".gitattributes": "# ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
 
 * text=auto eol=lf
@@ -715,465 +717,468 @@ tsconfig.tsbuildinfo
 /.gitattributes
 /.projenrc.js
 ",
-  ".projen/deps.json": {
-    "//": "~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".",
-    "dependencies": [
-      {
-        "name": "@stylistic/eslint-plugin",
-        "type": "build",
-        "version": "^2",
-      },
-      {
-        "name": "@types/jest",
-        "type": "build",
-      },
-      {
-        "name": "@types/node",
-        "type": "build",
-      },
-      {
-        "name": "@typescript-eslint/eslint-plugin",
-        "type": "build",
-        "version": "^8",
-      },
-      {
-        "name": "@typescript-eslint/parser",
-        "type": "build",
-        "version": "^8",
-      },
-      {
-        "name": "commit-and-tag-version",
-        "type": "build",
-        "version": "^13",
-      },
-      {
-        "name": "constructs",
-        "type": "build",
-        "version": "^10.0.0",
-      },
-      {
-        "name": "eslint-import-resolver-typescript",
-        "type": "build",
-      },
-      {
-        "name": "eslint-plugin-import",
-        "type": "build",
-      },
-      {
-        "name": "eslint",
-        "type": "build",
-        "version": "^9",
-      },
-      {
-        "name": "jest",
-        "type": "build",
-      },
-      {
-        "name": "jest-junit",
-        "type": "build",
-        "version": "^17",
-      },
-      {
-        "name": "projen",
-        "type": "build",
-      },
-      {
-        "name": "ts-jest",
-        "type": "build",
-      },
-      {
-        "name": "typescript",
-        "type": "build",
-      },
-    ],
-  },
-  ".projen/files.json": {
-    "//": "~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".",
-    "files": [
-      ".eslintrc.json",
-      ".gitattributes",
-      ".github/pull_request_template.md",
-      ".github/workflows/build.yml",
-      ".github/workflows/pull-request-lint.yml",
-      ".github/workflows/release.yml",
-      ".github/workflows/self-mutation.yml",
-      ".github/workflows/upgrade-main.yml",
-      ".gitignore",
-      ".mergify.yml",
-      ".npmignore",
-      ".projen/deps.json",
-      ".projen/files.json",
-      ".projen/tasks.json",
-      "LICENSE",
-      "test/tsconfig.json",
-      "tsconfig.json",
-    ],
-  },
-  ".projen/tasks.json": {
-    "//": "~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".",
-    "env": {
-      "PATH": "$(npx -c "node --print process.env.PATH")",
+  ".projen/deps.json": "{
+  "dependencies": [
+    {
+      "name": "@stylistic/eslint-plugin",
+      "version": "^2",
+      "type": "build"
     },
-    "manifestVersion": 3,
-    "tasks": {
-      "build": {
-        "description": "Full release build",
-        "name": "build",
-        "steps": [
-          {
-            "spawn": "default",
-          },
-          {
-            "spawn": "pre-compile",
-          },
-          {
-            "spawn": "compile",
-          },
-          {
-            "spawn": "post-compile",
-          },
-          {
-            "spawn": "test",
-          },
-          {
-            "spawn": "package",
-          },
-        ],
-      },
-      "bump": {
-        "condition": "git log --oneline -1 | grep -v "chore(release):" > /dev/null",
-        "description": "Bumps version based on latest git tag and generates a changelog entry",
-        "env": {
-          "BUMPFILE": "dist/version.txt",
-          "BUMP_PACKAGE": "commit-and-tag-version@^13",
-          "CHANGELOG": "dist/changelog.md",
-          "OUTFILE": "package.json",
-          "RELEASETAG": "dist/releasetag.txt",
-          "RELEASE_TAG_PREFIX": "",
-        },
-        "name": "bump",
-        "steps": [
-          {
-            "builtin": "release/resolve-latest-tag",
-            "outputEnv": "LATEST_TAG",
-          },
-          {
-            "condition": "git rev-parse --verify --quiet "refs/tags/$LATEST_TAG"",
-            "outputEnv": "RELEASABLE_COMMITS",
-            "spawn": "bump:releasable-commits",
-          },
-          {
-            "builtin": "release/suggest-version-bump",
-            "outputEnv": "SUGGESTED_BUMP",
-          },
-          {
-            "builtin": "release/apply-version-bump",
-          },
-        ],
-      },
-      "bump:releasable-commits": {
-        "description": "Print the releasable commits since the latest release",
-        "name": "bump:releasable-commits",
-        "steps": [
-          {
-            "exec": "git log --oneline $LATEST_TAG..HEAD",
-          },
-        ],
-      },
-      "clobber": {
-        "condition": "git diff --exit-code > /dev/null",
-        "description": "hard resets to HEAD of origin and cleans the local repo",
-        "env": {
-          "BRANCH": "$(git branch --show-current)",
-          "HEAD_COMMIT": "$(git rev-parse --short HEAD)",
-        },
-        "name": "clobber",
-        "steps": [
-          {
-            "exec": "git checkout -B "scratch-$HEAD_COMMIT"",
-            "name": "save current HEAD in a "scratch-<commit>" branch",
-          },
-          {
-            "exec": "git checkout "$BRANCH"",
-          },
-          {
-            "execArgs": [
-              "git",
-              "fetch",
-              "origin",
-            ],
-            "name": "fetch latest changes from origin",
-          },
-          {
-            "exec": "git reset --hard "origin/$BRANCH"",
-            "name": "hard reset to origin commit",
-          },
-          {
-            "execArgs": [
-              "git",
-              "clean",
-              "-fdx",
-            ],
-            "name": "clean all untracked files",
-          },
-          {
-            "say": "ready to rock! (unpushed commits are under a "scratch-<commit>" branch)",
-          },
-        ],
-      },
-      "compile": {
-        "description": "Only compile",
-        "name": "compile",
-        "steps": [
-          {
-            "execArgs": [
-              "tsc",
-              "--build",
-            ],
-          },
-        ],
-      },
-      "default": {
-        "description": "Synthesize project files",
-        "name": "default",
-        "steps": [
-          {
-            "execArgs": [
-              "node",
-              ".projenrc.js",
-            ],
-          },
-        ],
-      },
-      "eject": {
-        "description": "Remove projen from the project",
-        "env": {
-          "PROJEN_EJECTING": "true",
-        },
-        "name": "eject",
-        "steps": [
-          {
-            "spawn": "default",
-          },
-        ],
-      },
-      "eslint": {
-        "description": "Runs eslint against the codebase",
-        "env": {
-          "ESLINT_USE_FLAT_CONFIG": "false",
-          "NODE_NO_WARNINGS": "1",
-        },
-        "name": "eslint",
-        "steps": [
-          {
-            "execArgs": [
-              "eslint",
-              "--ext",
-              ".ts,.tsx",
-              "--fix",
-              "--no-error-on-unmatched-pattern",
-              "$@",
-              "src",
-              "test",
-              "build-tools",
-              ".projenrc.js",
-            ],
-            "receiveArgs": true,
-          },
-        ],
-      },
-      "install": {
-        "description": "Install project dependencies and update lockfile (non-frozen)",
-        "name": "install",
-        "steps": [
-          {
-            "exec": "npm install",
-          },
-        ],
-      },
-      "install:ci": {
-        "description": "Install project dependencies using frozen lockfile",
-        "name": "install:ci",
-        "steps": [
-          {
-            "exec": "npm ci",
-          },
-        ],
-      },
-      "package": {
-        "description": "Creates the distribution package",
-        "name": "package",
-        "steps": [
-          {
-            "execArgs": [
-              "mkdir",
-              "-p",
-              "dist/js",
-            ],
-          },
-          {
-            "execArgs": [
-              "npm",
-              "pack",
-              "--pack-destination",
-              "dist/js",
-            ],
-          },
-        ],
-      },
-      "post-compile": {
-        "description": "Runs after successful compilation",
-        "name": "post-compile",
-      },
-      "post-upgrade": {
-        "description": "Runs after upgrading dependencies",
-        "name": "post-upgrade",
-      },
-      "pre-compile": {
-        "description": "Prepare the project for compilation",
-        "name": "pre-compile",
-      },
-      "release": {
-        "condition": "git log --oneline -1 | grep -v "chore(release):" > /dev/null",
-        "description": "Prepare a release from "main" branch",
-        "env": {
-          "RELEASE": "true",
-        },
-        "name": "release",
-        "steps": [
-          {
-            "execArgs": [
-              "rm",
-              "-fr",
-              "dist",
-            ],
-          },
-          {
-            "spawn": "bump",
-          },
-          {
-            "spawn": "build",
-          },
-          {
-            "spawn": "unbump",
-          },
-          {
-            "exec": "git diff --ignore-space-at-eol --exit-code",
-          },
-        ],
-      },
-      "test": {
-        "description": "Run tests",
-        "name": "test",
-        "steps": [
-          {
-            "execArgs": [
-              "jest",
-              "--passWithNoTests",
-              "--updateSnapshot",
-            ],
-            "receiveArgs": true,
-          },
-          {
-            "spawn": "eslint",
-          },
-        ],
-      },
-      "test:watch": {
-        "description": "Run jest in watch mode",
-        "name": "test:watch",
-        "steps": [
-          {
-            "execArgs": [
-              "jest",
-              "--watch",
-            ],
-          },
-        ],
-      },
-      "unbump": {
-        "description": "Restores version to 0.0.0",
-        "env": {
-          "BUMPFILE": "dist/version.txt",
-          "BUMP_PACKAGE": "commit-and-tag-version@^13",
-          "CHANGELOG": "dist/changelog.md",
-          "OUTFILE": "package.json",
-          "RELEASETAG": "dist/releasetag.txt",
-          "RELEASE_TAG_PREFIX": "",
-        },
-        "name": "unbump",
-        "steps": [
-          {
-            "builtin": "release/reset-version",
-          },
-        ],
-      },
-      "upgrade": {
-        "description": "upgrade dependencies",
-        "env": {
-          "CI": "0",
-        },
-        "name": "upgrade",
-        "steps": [
-          {
-            "execArgs": [
-              "npx",
-              "npm-check-updates@22",
-              "--upgrade",
-              "--target=minor",
-              "--peer",
-              "--no-deprecated",
-              "--dep=dev,prod,peer,optional",
-              "--filter=@types/jest,@types/node,eslint-import-resolver-typescript,eslint-plugin-import,jest,projen,ts-jest,typescript",
-            ],
-          },
-          {
-            "exec": "npm install",
-          },
-          {
-            "execArgs": [
-              "npm",
-              "update",
-              "@stylistic/eslint-plugin",
-              "@types/jest",
-              "@types/node",
-              "@typescript-eslint/eslint-plugin",
-              "@typescript-eslint/parser",
-              "commit-and-tag-version",
-              "constructs",
-              "eslint-import-resolver-typescript",
-              "eslint-plugin-import",
-              "eslint",
-              "jest",
-              "jest-junit",
-              "projen",
-              "ts-jest",
-              "typescript",
-            ],
-          },
-          {
-            "exec": "npx projen",
-          },
-          {
-            "spawn": "post-upgrade",
-          },
-        ],
-      },
-      "watch": {
-        "description": "Watch & compile in the background",
-        "name": "watch",
-        "steps": [
-          {
-            "execArgs": [
-              "tsc",
-              "--build",
-              "-w",
-            ],
-          },
-        ],
-      },
+    {
+      "name": "@types/jest",
+      "type": "build"
     },
+    {
+      "name": "@types/node",
+      "type": "build"
+    },
+    {
+      "name": "@typescript-eslint/eslint-plugin",
+      "version": "^8",
+      "type": "build"
+    },
+    {
+      "name": "@typescript-eslint/parser",
+      "version": "^8",
+      "type": "build"
+    },
+    {
+      "name": "commit-and-tag-version",
+      "version": "^13",
+      "type": "build"
+    },
+    {
+      "name": "constructs",
+      "version": "^10.0.0",
+      "type": "build"
+    },
+    {
+      "name": "eslint-import-resolver-typescript",
+      "type": "build"
+    },
+    {
+      "name": "eslint-plugin-import",
+      "type": "build"
+    },
+    {
+      "name": "eslint",
+      "version": "^9",
+      "type": "build"
+    },
+    {
+      "name": "jest",
+      "type": "build"
+    },
+    {
+      "name": "jest-junit",
+      "version": "^17",
+      "type": "build"
+    },
+    {
+      "name": "projen",
+      "type": "build"
+    },
+    {
+      "name": "ts-jest",
+      "type": "build"
+    },
+    {
+      "name": "typescript",
+      "type": "build"
+    }
+  ],
+  "//": "~~ Generated by projen. To modify, edit .projenrc.js and run \\"npx projen\\"."
+}
+",
+  ".projen/files.json": "{
+  "files": [
+    ".eslintrc.json",
+    ".gitattributes",
+    ".github/pull_request_template.md",
+    ".github/workflows/build.yml",
+    ".github/workflows/pull-request-lint.yml",
+    ".github/workflows/release.yml",
+    ".github/workflows/self-mutation.yml",
+    ".github/workflows/upgrade-main.yml",
+    ".gitignore",
+    ".mergify.yml",
+    ".npmignore",
+    ".projen/deps.json",
+    ".projen/files.json",
+    ".projen/tasks.json",
+    "LICENSE",
+    "test/tsconfig.json",
+    "tsconfig.json"
+  ],
+  "//": "~~ Generated by projen. To modify, edit .projenrc.js and run \\"npx projen\\"."
+}
+",
+  ".projen/tasks.json": "{
+  "manifestVersion": 3,
+  "env": {
+    "PATH": "$(npx -c \\"node --print process.env.PATH\\")"
   },
+  "tasks": {
+    "build": {
+      "name": "build",
+      "description": "Full release build",
+      "steps": [
+        {
+          "spawn": "default"
+        },
+        {
+          "spawn": "pre-compile"
+        },
+        {
+          "spawn": "compile"
+        },
+        {
+          "spawn": "post-compile"
+        },
+        {
+          "spawn": "test"
+        },
+        {
+          "spawn": "package"
+        }
+      ]
+    },
+    "bump": {
+      "name": "bump",
+      "description": "Bumps version based on latest git tag and generates a changelog entry",
+      "env": {
+        "OUTFILE": "package.json",
+        "CHANGELOG": "dist/changelog.md",
+        "BUMPFILE": "dist/version.txt",
+        "RELEASETAG": "dist/releasetag.txt",
+        "RELEASE_TAG_PREFIX": "",
+        "BUMP_PACKAGE": "commit-and-tag-version@^13"
+      },
+      "steps": [
+        {
+          "builtin": "release/resolve-latest-tag",
+          "outputEnv": "LATEST_TAG"
+        },
+        {
+          "spawn": "bump:releasable-commits",
+          "outputEnv": "RELEASABLE_COMMITS",
+          "condition": "git rev-parse --verify --quiet \\"refs/tags/$LATEST_TAG\\""
+        },
+        {
+          "builtin": "release/suggest-version-bump",
+          "outputEnv": "SUGGESTED_BUMP"
+        },
+        {
+          "builtin": "release/apply-version-bump"
+        }
+      ],
+      "condition": "git log --oneline -1 | grep -v \\"chore(release):\\" > /dev/null"
+    },
+    "bump:releasable-commits": {
+      "name": "bump:releasable-commits",
+      "description": "Print the releasable commits since the latest release",
+      "steps": [
+        {
+          "exec": "git log --oneline $LATEST_TAG..HEAD"
+        }
+      ]
+    },
+    "clobber": {
+      "name": "clobber",
+      "description": "hard resets to HEAD of origin and cleans the local repo",
+      "env": {
+        "BRANCH": "$(git branch --show-current)",
+        "HEAD_COMMIT": "$(git rev-parse --short HEAD)"
+      },
+      "steps": [
+        {
+          "exec": "git checkout -B \\"scratch-$HEAD_COMMIT\\"",
+          "name": "save current HEAD in a \\"scratch-<commit>\\" branch"
+        },
+        {
+          "exec": "git checkout \\"$BRANCH\\""
+        },
+        {
+          "execArgs": [
+            "git",
+            "fetch",
+            "origin"
+          ],
+          "name": "fetch latest changes from origin"
+        },
+        {
+          "exec": "git reset --hard \\"origin/$BRANCH\\"",
+          "name": "hard reset to origin commit"
+        },
+        {
+          "execArgs": [
+            "git",
+            "clean",
+            "-fdx"
+          ],
+          "name": "clean all untracked files"
+        },
+        {
+          "say": "ready to rock! (unpushed commits are under a \\"scratch-<commit>\\" branch)"
+        }
+      ],
+      "condition": "git diff --exit-code > /dev/null"
+    },
+    "compile": {
+      "name": "compile",
+      "description": "Only compile",
+      "steps": [
+        {
+          "execArgs": [
+            "tsc",
+            "--build"
+          ]
+        }
+      ]
+    },
+    "default": {
+      "name": "default",
+      "description": "Synthesize project files",
+      "steps": [
+        {
+          "execArgs": [
+            "node",
+            ".projenrc.js"
+          ]
+        }
+      ]
+    },
+    "eject": {
+      "name": "eject",
+      "description": "Remove projen from the project",
+      "env": {
+        "PROJEN_EJECTING": "true"
+      },
+      "steps": [
+        {
+          "spawn": "default"
+        }
+      ]
+    },
+    "eslint": {
+      "name": "eslint",
+      "description": "Runs eslint against the codebase",
+      "env": {
+        "ESLINT_USE_FLAT_CONFIG": "false",
+        "NODE_NO_WARNINGS": "1"
+      },
+      "steps": [
+        {
+          "execArgs": [
+            "eslint",
+            "--ext",
+            ".ts,.tsx",
+            "--fix",
+            "--no-error-on-unmatched-pattern",
+            "$@",
+            "src",
+            "test",
+            "build-tools",
+            ".projenrc.js"
+          ],
+          "receiveArgs": true
+        }
+      ]
+    },
+    "install": {
+      "name": "install",
+      "description": "Install project dependencies and update lockfile (non-frozen)",
+      "steps": [
+        {
+          "exec": "npm install"
+        }
+      ]
+    },
+    "install:ci": {
+      "name": "install:ci",
+      "description": "Install project dependencies using frozen lockfile",
+      "steps": [
+        {
+          "exec": "npm ci"
+        }
+      ]
+    },
+    "package": {
+      "name": "package",
+      "description": "Creates the distribution package",
+      "steps": [
+        {
+          "execArgs": [
+            "mkdir",
+            "-p",
+            "dist/js"
+          ]
+        },
+        {
+          "execArgs": [
+            "npm",
+            "pack",
+            "--pack-destination",
+            "dist/js"
+          ]
+        }
+      ]
+    },
+    "post-compile": {
+      "name": "post-compile",
+      "description": "Runs after successful compilation"
+    },
+    "post-upgrade": {
+      "name": "post-upgrade",
+      "description": "Runs after upgrading dependencies"
+    },
+    "pre-compile": {
+      "name": "pre-compile",
+      "description": "Prepare the project for compilation"
+    },
+    "release": {
+      "name": "release",
+      "description": "Prepare a release from \\"main\\" branch",
+      "env": {
+        "RELEASE": "true"
+      },
+      "steps": [
+        {
+          "execArgs": [
+            "rm",
+            "-fr",
+            "dist"
+          ]
+        },
+        {
+          "spawn": "bump"
+        },
+        {
+          "spawn": "build"
+        },
+        {
+          "spawn": "unbump"
+        },
+        {
+          "exec": "git diff --ignore-space-at-eol --exit-code"
+        }
+      ],
+      "condition": "git log --oneline -1 | grep -v \\"chore(release):\\" > /dev/null"
+    },
+    "test": {
+      "name": "test",
+      "description": "Run tests",
+      "steps": [
+        {
+          "execArgs": [
+            "jest",
+            "--passWithNoTests",
+            "--updateSnapshot"
+          ],
+          "receiveArgs": true
+        },
+        {
+          "spawn": "eslint"
+        }
+      ]
+    },
+    "test:watch": {
+      "name": "test:watch",
+      "description": "Run jest in watch mode",
+      "steps": [
+        {
+          "execArgs": [
+            "jest",
+            "--watch"
+          ]
+        }
+      ]
+    },
+    "unbump": {
+      "name": "unbump",
+      "description": "Restores version to 0.0.0",
+      "env": {
+        "OUTFILE": "package.json",
+        "CHANGELOG": "dist/changelog.md",
+        "BUMPFILE": "dist/version.txt",
+        "RELEASETAG": "dist/releasetag.txt",
+        "RELEASE_TAG_PREFIX": "",
+        "BUMP_PACKAGE": "commit-and-tag-version@^13"
+      },
+      "steps": [
+        {
+          "builtin": "release/reset-version"
+        }
+      ]
+    },
+    "upgrade": {
+      "name": "upgrade",
+      "description": "upgrade dependencies",
+      "env": {
+        "CI": "0"
+      },
+      "steps": [
+        {
+          "execArgs": [
+            "npx",
+            "npm-check-updates@22",
+            "--upgrade",
+            "--target=minor",
+            "--peer",
+            "--no-deprecated",
+            "--dep=dev,prod,peer,optional",
+            "--filter=@types/jest,@types/node,eslint-import-resolver-typescript,eslint-plugin-import,jest,projen,ts-jest,typescript"
+          ]
+        },
+        {
+          "exec": "npm install"
+        },
+        {
+          "execArgs": [
+            "npm",
+            "update",
+            "@stylistic/eslint-plugin",
+            "@types/jest",
+            "@types/node",
+            "@typescript-eslint/eslint-plugin",
+            "@typescript-eslint/parser",
+            "commit-and-tag-version",
+            "constructs",
+            "eslint-import-resolver-typescript",
+            "eslint-plugin-import",
+            "eslint",
+            "jest",
+            "jest-junit",
+            "projen",
+            "ts-jest",
+            "typescript"
+          ]
+        },
+        {
+          "exec": "npx projen"
+        },
+        {
+          "spawn": "post-upgrade"
+        }
+      ]
+    },
+    "watch": {
+      "name": "watch",
+      "description": "Watch & compile in the background",
+      "steps": [
+        {
+          "execArgs": [
+            "tsc",
+            "--build",
+            "-w"
+          ]
+        }
+      ]
+    }
+  },
+  "//": "~~ Generated by projen. To modify, edit .projenrc.js and run \\"npx projen\\"."
+}
+",
   "LICENSE": "
                                  Apache License
                            Version 2.0, January 2004
@@ -1378,161 +1383,166 @@ tsconfig.tsbuildinfo
    limitations under the License.
 ",
   "README.md": "# replace this",
-  "package.json": {
-    "//": "~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".",
-    "devDependencies": {
-      "@stylistic/eslint-plugin": "^2",
-      "@types/jest": "*",
-      "@types/node": "*",
-      "@typescript-eslint/eslint-plugin": "^8",
-      "@typescript-eslint/parser": "^8",
-      "commit-and-tag-version": "^13",
-      "constructs": "^10.0.0",
-      "eslint": "^9",
-      "eslint-import-resolver-typescript": "*",
-      "eslint-plugin-import": "*",
-      "jest": "*",
-      "jest-junit": "^17",
-      "projen": "*",
-      "ts-jest": "*",
-      "typescript": "*",
-    },
-    "devEngines": {
-      "packageManager": {
-        "name": "npm",
-        "onFail": "ignore",
-      },
-    },
-    "jest": {
-      "clearMocks": true,
-      "collectCoverage": true,
-      "coverageDirectory": "coverage",
-      "coveragePathIgnorePatterns": [
-        "/node_modules/",
-      ],
-      "coverageProvider": "v8",
-      "coverageReporters": [
-        "json",
-        "lcov",
-        "clover",
-        "cobertura",
-        "text",
-      ],
-      "reporters": [
-        "default",
-        [
-          "jest-junit",
-          {
-            "outputDirectory": "test-reports",
-          },
-        ],
-      ],
-      "testMatch": [
-        "<rootDir>/@(src|test)/**/*(*.)@(spec|test).ts?(x)",
-        "<rootDir>/@(src|test)/**/__tests__/**/*.ts?(x)",
-      ],
-      "testPathIgnorePatterns": [
-        "/node_modules/",
-      ],
-      "transform": {
-        "^.+\\.[t]sx?$": [
-          "ts-jest",
-          {
-            "tsconfig": "test/tsconfig.json",
-          },
-        ],
-      },
-      "watchPathIgnorePatterns": [
-        "/node_modules/",
-      ],
-    },
-    "license": "Apache-2.0",
-    "main": "lib/index.js",
-    "name": "test",
-    "publishConfig": {
-      "access": "public",
-    },
-    "scripts": {
-      "build": "projen build",
-      "bump": "projen bump",
-      "bump:releasable-commits": "projen bump:releasable-commits",
-      "clobber": "projen clobber",
-      "compile": "projen compile",
-      "default": "projen default",
-      "eject": "projen eject",
-      "eslint": "projen eslint",
-      "package": "projen package",
-      "post-compile": "projen post-compile",
-      "post-upgrade": "projen post-upgrade",
-      "pre-compile": "projen pre-compile",
-      "projen": "projen",
-      "release": "projen release",
-      "test": "projen test",
-      "test:watch": "projen test:watch",
-      "unbump": "projen unbump",
-      "upgrade": "projen upgrade",
-      "watch": "projen watch",
-    },
-    "types": "lib/index.d.ts",
-    "version": "0.0.0",
+  "package.json": "{
+  "name": "test",
+  "scripts": {
+    "build": "projen build",
+    "bump": "projen bump",
+    "bump:releasable-commits": "projen bump:releasable-commits",
+    "clobber": "projen clobber",
+    "compile": "projen compile",
+    "default": "projen default",
+    "eject": "projen eject",
+    "eslint": "projen eslint",
+    "package": "projen package",
+    "post-compile": "projen post-compile",
+    "post-upgrade": "projen post-upgrade",
+    "pre-compile": "projen pre-compile",
+    "release": "projen release",
+    "test": "projen test",
+    "test:watch": "projen test:watch",
+    "unbump": "projen unbump",
+    "upgrade": "projen upgrade",
+    "watch": "projen watch",
+    "projen": "projen"
   },
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "^2",
+    "@types/jest": "*",
+    "@types/node": "*",
+    "@typescript-eslint/eslint-plugin": "^8",
+    "@typescript-eslint/parser": "^8",
+    "commit-and-tag-version": "^13",
+    "constructs": "^10.0.0",
+    "eslint": "^9",
+    "eslint-import-resolver-typescript": "*",
+    "eslint-plugin-import": "*",
+    "jest": "*",
+    "jest-junit": "^17",
+    "projen": "*",
+    "ts-jest": "*",
+    "typescript": "*"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "onFail": "ignore"
+    }
+  },
+  "main": "lib/index.js",
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "version": "0.0.0",
+  "jest": {
+    "coverageProvider": "v8",
+    "testMatch": [
+      "<rootDir>/@(src|test)/**/*(*.)@(spec|test).ts?(x)",
+      "<rootDir>/@(src|test)/**/__tests__/**/*.ts?(x)"
+    ],
+    "clearMocks": true,
+    "collectCoverage": true,
+    "coverageReporters": [
+      "json",
+      "lcov",
+      "clover",
+      "cobertura",
+      "text"
+    ],
+    "coverageDirectory": "coverage",
+    "coveragePathIgnorePatterns": [
+      "/node_modules/"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/"
+    ],
+    "watchPathIgnorePatterns": [
+      "/node_modules/"
+    ],
+    "reporters": [
+      "default",
+      [
+        "jest-junit",
+        {
+          "outputDirectory": "test-reports"
+        }
+      ]
+    ],
+    "transform": {
+      "^.+\\\\.[t]sx?$": [
+        "ts-jest",
+        {
+          "tsconfig": "test/tsconfig.json"
+        }
+      ]
+    }
+  },
+  "types": "lib/index.d.ts",
+  "//": "~~ Generated by projen. To modify, edit .projenrc.js and run \\"npx projen\\"."
+}
+",
   "src/index.ts": "export class Hello {
   public sayHello() {
     return 'hello, world!';
   }
 }",
-  "test/tsconfig.json": {
-    "compilerOptions": {
-      "noEmit": true,
-      "rootDir": "..",
-    },
-    "exclude": [
-      "node_modules",
-    ],
-    "extends": "../tsconfig.json",
-    "include": [
-      "**/*.ts",
-    ],
+  "test/tsconfig.json": "// ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".."
   },
-  "tsconfig.json": {
-    "compilerOptions": {
-      "alwaysStrict": true,
-      "declaration": true,
-      "esModuleInterop": true,
-      "experimentalDecorators": true,
-      "inlineSourceMap": true,
-      "inlineSources": true,
-      "lib": [
-        "es2020",
-      ],
-      "module": "CommonJS",
-      "noEmitOnError": false,
-      "noFallthroughCasesInSwitch": true,
-      "noImplicitAny": true,
-      "noImplicitReturns": true,
-      "noImplicitThis": true,
-      "noUnusedLocals": true,
-      "noUnusedParameters": true,
-      "outDir": "lib",
-      "resolveJsonModule": true,
-      "rootDir": "src",
-      "strict": true,
-      "strictNullChecks": true,
-      "strictPropertyInitialization": true,
-      "stripInternal": true,
-      "target": "ES2020",
-      "types": [
-        "jest",
-        "node",
-      ],
-    },
-    "exclude": [
-      "node_modules",
+  "include": [
+    "**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
+",
+  "tsconfig.json": "// ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
+{
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "lib",
+    "alwaysStrict": true,
+    "declaration": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "inlineSourceMap": true,
+    "inlineSources": true,
+    "lib": [
+      "es2020"
     ],
-    "include": [
-      "src/**/*.ts",
-    ],
+    "module": "CommonJS",
+    "noEmitOnError": false,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitAny": true,
+    "noImplicitReturns": true,
+    "noImplicitThis": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "resolveJsonModule": true,
+    "strict": true,
+    "strictNullChecks": true,
+    "strictPropertyInitialization": true,
+    "stripInternal": true,
+    "target": "ES2020",
+    "types": [
+      "jest",
+      "node"
+    ]
   },
+  "include": [
+    "src/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
+",
 }
 `;
 

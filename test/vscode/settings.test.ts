@@ -1,4 +1,5 @@
-import { synthSnapshot, TestProject } from "../util";
+import { Testing } from "../../src";
+import { TestProject } from "../util";
 
 const VSCODE_SETTINGS_FILE = ".vscode/settings.json";
 
@@ -10,7 +11,9 @@ test("no settings configured", () => {
   project.vscode?.settings;
 
   // THEN
-  expect(synthSnapshot(project)).not.toHaveProperty(VSCODE_SETTINGS_FILE);
+  expect(Testing.snapshot(project).files).not.toHaveProperty(
+    VSCODE_SETTINGS_FILE,
+  );
 });
 
 test("add single settings", () => {
@@ -38,7 +41,7 @@ test("add single settings", () => {
   );
 
   // THEN
-  const settings = synthSnapshot(project)[VSCODE_SETTINGS_FILE];
+  const settings = Testing.snapshot(project).files[VSCODE_SETTINGS_FILE];
 
   expect(settings).toStrictEqual({
     "//": expect.anything(),
@@ -83,7 +86,7 @@ test("batch add settings", () => {
   );
 
   // THEN
-  const settings = synthSnapshot(project)[VSCODE_SETTINGS_FILE];
+  const settings = Testing.snapshot(project).files[VSCODE_SETTINGS_FILE];
 
   expect(settings).toStrictEqual({
     "//": expect.anything(),

@@ -1,8 +1,7 @@
-import * as TOML from "@iarna/toml";
 import { TestPythonProject } from "./util";
+import { Testing } from "../../src";
 import { AnnotationStyle } from "../../src/python/uv-config";
 import * as util from "../../src/util/exec";
-import { synthSnapshot } from "../util";
 
 test("uv enabled", () => {
   const p = new TestPythonProject({
@@ -12,16 +11,16 @@ test("uv enabled", () => {
     license: "Apache-2.0",
     classifiers: ["Development Status :: 4 - Beta"],
   });
-  const snapshot = synthSnapshot(p);
-  expect(snapshot["pyproject.toml"]).toContain("First Last");
-  expect(snapshot["pyproject.toml"]).toContain("email@example.com");
-  expect(snapshot["pyproject.toml"]).toContain("http://www.example.com");
-  expect(snapshot["pyproject.toml"]).toContain("a short project description");
-  expect(snapshot["pyproject.toml"]).toContain("Apache-2.0");
-  expect(snapshot["pyproject.toml"]).toContain(
-    "Development Status :: 4 - Beta",
-  );
-  expect(snapshot["pyproject.toml"]).toContain('python = ">=3.12,<4.0"'); // default python version
+  const snapshot = Testing.snapshot(p).files;
+  const project = snapshot["pyproject.toml"].project;
+  expect(project.authors).toEqual([
+    { name: "First Last", email: "email@example.com" },
+  ]);
+  expect(project.urls.homepage).toEqual("http://www.example.com");
+  expect(project.description).toEqual("a short project description");
+  expect(project.license).toEqual("Apache-2.0");
+  expect(project.classifiers).toEqual(["Development Status :: 4 - Beta"]);
+  expect(project["requires-python"]).toEqual(">=3.12,<4.0"); // default python version
 });
 
 test.each([
@@ -68,8 +67,10 @@ test("uv add dependency", () => {
   });
   p.addDependency("ruff");
 
-  const snapshot = synthSnapshot(p);
-  expect(snapshot["pyproject.toml"]).toContain("ruff");
+  const snapshot = Testing.snapshot(p).files;
+  expect(snapshot["pyproject.toml"].project.dependencies).toContainEqual(
+    expect.stringMatching(/^ruff/),
+  );
 });
 
 test("uv add dev dependency", () => {
@@ -82,8 +83,10 @@ test("uv add dev dependency", () => {
   });
   p.addDevDependency("ruff");
 
-  const snapshot = synthSnapshot(p);
-  expect(snapshot["pyproject.toml"]).toContain("ruff");
+  const snapshot = Testing.snapshot(p).files;
+  expect(snapshot["pyproject.toml"]["dependency-groups"].dev).toContainEqual(
+    expect.stringMatching(/^ruff/),
+  );
 });
 
 test("uv options not using uv", () => {
@@ -146,7 +149,7 @@ test("uv enabled with uv-specific options", () => {
       },
     },
   });
-  const snapshot = synthSnapshot(p);
+  const snapshot = Testing.snapshot(p).text;
   expect(snapshot).toMatchSnapshot();
 });
 
@@ -188,10 +191,8 @@ test("generates correct pyproject.toml content", () => {
     },
   });
 
-  const snapshot = synthSnapshot(project);
-  const actualTomlContent = snapshot["pyproject.toml"];
-
-  const actualContentObject = TOML.parse(actualTomlContent);
+  const snapshot = Testing.snapshot(project).files;
+  const actualContentObject = snapshot["pyproject.toml"];
 
   const expectedContentObject = {
     "dependency-groups": {

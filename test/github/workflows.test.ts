@@ -1,7 +1,7 @@
-import * as YAML from "yaml";
+import { Testing } from "../../src";
 import type { JobStep } from "../../src/github/workflows-model";
 import type { Project } from "../../src/project";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 test("no workflow", () => {
   // GIVEN
@@ -24,7 +24,7 @@ test("adding empty workflow", () => {
   p.github?.addWorkflow("my-workflow");
 
   // THEN
-  const workflows = synthWorkflows(p);
+  const workflows = Testing.snapshot(p).text;
   expect(workflows[".github/workflows/my-workflow.yml"]).toMatchSnapshot();
 });
 
@@ -37,7 +37,7 @@ test("setting runName", () => {
   wf.runName = "This is a custom run-name";
 
   // THEN
-  const workflows = synthWorkflows(p);
+  const workflows = Testing.snapshot(p).text;
   expect(workflows[".github/workflows/run-name.yml"]).toMatchSnapshot();
 });
 
@@ -53,9 +53,9 @@ test("schedule trigger with timezone", () => {
 
   // THEN
   const workflows = synthWorkflows(p);
-  expect(workflows[".github/workflows/schedule-timezone.yml"]).toContain(
-    "    - cron: 0 1 * * 1\n      timezone: Asia/Seoul\n",
-  );
+  expect(
+    workflows[".github/workflows/schedule-timezone.yml"].on.schedule,
+  ).toEqual([{ cron: "0 1 * * 1", timezone: "Asia/Seoul" }]);
 });
 
 test("workflow triggers", () => {
@@ -101,7 +101,7 @@ test("workflow triggers", () => {
   });
 
   // THEN
-  const workflows = synthWorkflows(p);
+  const workflows = Testing.snapshot(p).text;
   expect(workflows[".github/workflows/triggers.yml"]).toMatchSnapshot();
 });
 
@@ -151,7 +151,7 @@ test("tryFind unknown workflow", () => {
 });
 
 function synthWorkflows(p: Project): any {
-  const snapshot = synthSnapshot(p);
+  const snapshot = Testing.snapshot(p).files;
   const filtered = Object.keys(snapshot)
     .filter((path) => path.startsWith(".github/workflows/"))
     .reduce((obj, key) => {
@@ -179,8 +179,8 @@ function createWorkflowWithSteps(steps: JobStep[]) {
 }
 
 function synthSteps(p: Project): any[] {
-  const snapshot = synthSnapshot(p);
-  const wf = YAML.parse(snapshot[".github/workflows/test-wf.yml"]);
+  const snapshot = Testing.snapshot(p).files;
+  const wf = snapshot[".github/workflows/test-wf.yml"];
   return wf.jobs.build.steps;
 }
 
@@ -541,7 +541,7 @@ describe("setupTools", () => {
       steps: [{ run: "echo hello" }],
     });
 
-    const workflows = synthWorkflows(p);
+    const workflows = Testing.snapshot(p).text;
     const content = workflows[".github/workflows/test-tools.yml"];
     expect(content).toMatchSnapshot();
   });
@@ -561,7 +561,7 @@ describe("setupTools", () => {
       steps: [{ run: "echo hello" }],
     });
 
-    const workflows = synthWorkflows(p);
+    const workflows = Testing.snapshot(p).text;
     const content = workflows[".github/workflows/test-tools.yml"];
     expect(content).toMatchSnapshot();
   });
@@ -595,7 +595,7 @@ describe("setupTools", () => {
       steps: [{ run: "echo hello" }],
     });
 
-    const workflows = synthWorkflows(p);
+    const workflows = Testing.snapshot(p).text;
     const content = workflows[".github/workflows/test-tools.yml"];
     expect(content).toMatchSnapshot();
   });
@@ -629,7 +629,7 @@ describe("setupTools", () => {
       steps: [{ run: "echo hello" }],
     });
 
-    const workflows = synthWorkflows(p);
+    const workflows = Testing.snapshot(p).text;
     const content = workflows[".github/workflows/test-tools.yml"];
     expect(content).toMatchSnapshot();
   });
@@ -648,7 +648,7 @@ describe("setupTools", () => {
 
     const workflows = synthWorkflows(p);
     const content = workflows[".github/workflows/test-tools.yml"];
-    expect(content).toContain("distribution: corretto");
+    expect(content.jobs.job.steps[0].with.distribution).toBe("corretto");
   });
 });
 
@@ -670,9 +670,7 @@ describe("reusable workflows", () => {
     });
 
     const workflows = synthWorkflows(p);
-    const content = YAML.parse(
-      workflows[".github/workflows/call-reusable.yml"],
-    );
+    const content = workflows[".github/workflows/call-reusable.yml"];
     expect(content.jobs.deploy.uses).toBe(
       "octo-org/example-repo/.github/workflows/deployment.yml@main",
     );
@@ -699,7 +697,7 @@ describe("reusable workflows", () => {
     });
 
     const workflows = synthWorkflows(p);
-    const content = YAML.parse(workflows[".github/workflows/call-inherit.yml"]);
+    const content = workflows[".github/workflows/call-inherit.yml"];
     expect(content.jobs.deploy.secrets).toBe("inherit");
   });
 
@@ -736,7 +734,7 @@ describe("reusable workflows", () => {
     });
 
     const workflows = synthWorkflows(p);
-    const content = YAML.parse(workflows[".github/workflows/reusable-wf.yml"]);
+    const content = workflows[".github/workflows/reusable-wf.yml"];
     expect(content.on.workflow_call.inputs.config_path).toEqual({
       description: "Path to the configuration file",
       required: true,
@@ -774,9 +772,7 @@ describe("reusable workflows", () => {
     });
 
     const workflows = synthWorkflows(p);
-    const content = YAML.parse(
-      workflows[".github/workflows/reusable-with-outputs.yml"],
-    );
+    const content = workflows[".github/workflows/reusable-with-outputs.yml"];
     expect(content.on.workflow_call.outputs.build_id).toEqual({
       description: "The build identifier",
       value: "${{ jobs.build.outputs.id }}",
@@ -814,7 +810,7 @@ describe("reusable workflows", () => {
     });
 
     const workflows = synthWorkflows(p);
-    const content = YAML.parse(workflows[".github/workflows/input-names.yml"]);
+    const content = workflows[".github/workflows/input-names.yml"];
     expect(Object.keys(content.on.workflow_dispatch.inputs)).toEqual([
       "logLevel",
     ]);
@@ -845,9 +841,7 @@ describe("reusable workflows", () => {
     });
 
     const workflows = synthWorkflows(p);
-    const content = YAML.parse(
-      workflows[".github/workflows/matrix-reusable.yml"],
-    );
+    const content = workflows[".github/workflows/matrix-reusable.yml"];
     expect(content.jobs.deploy.strategy.matrix.target).toEqual([
       "dev",
       "stage",

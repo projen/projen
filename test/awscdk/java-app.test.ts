@@ -1,4 +1,3 @@
-import * as xml from "xmlbuilder2";
 import { awscdk } from "../../src";
 import { Testing } from "../../src/testing";
 
@@ -12,7 +11,7 @@ test("happy flow", () => {
     version: "0.1.0",
   });
 
-  const snapshot = Testing.synth(p);
+  const { text, files: snapshot } = Testing.snapshot(p);
   expect(Object.keys(snapshot).sort()).toStrictEqual([
     ".gitattributes",
     ".github/workflows/pull-request-lint.yml",
@@ -26,9 +25,9 @@ test("happy flow", () => {
     "src/main/java/org/bacme/BoomApp.java",
     "src/test/java/org/bacme/MyTest.java",
   ]);
-  expect(snapshot["cdk.json"]).toMatchSnapshot();
-  expect(snapshot["pom.xml"]).toMatchSnapshot();
-  expect(snapshot["src/test/java/org/bacme/MyTest.java"]).toMatchSnapshot();
+  expect(text["cdk.json"]).toMatchSnapshot();
+  expect(text["pom.xml"]).toMatchSnapshot();
+  expect(text["src/test/java/org/bacme/MyTest.java"]).toMatchSnapshot();
   expect(snapshot["cdk.json"].app).toStrictEqual(
     "mvn exec:java --quiet -Dexec.mainClass=org.bacme.BoomApp",
   );
@@ -44,7 +43,7 @@ test("mainClass", () => {
     version: "0.1.0",
   });
 
-  const snapshot = Testing.synth(p);
+  const snapshot = Testing.snapshot(p).files;
   expect(snapshot["cdk.json"].app).toStrictEqual(
     "mvn exec:java --quiet -Dexec.mainClass=org.acme.jojo.MyApp",
   );
@@ -60,12 +59,8 @@ test("deps cdkv2", () => {
     version: "0.1.0",
   });
 
-  const snapshot = Testing.synth(p);
-  const pom = JSON.parse(
-    xml.convert(snapshot["pom.xml"], {
-      format: "json",
-    }),
-  );
+  const snapshot = Testing.snapshot(p).files;
+  const pom = snapshot["pom.xml"];
 
   expect(
     pom.project.dependencies.dependency.filter(
@@ -104,7 +99,7 @@ test("can disable sample code", () => {
     version: "0.1.0",
   });
 
-  const snapshot = Testing.synth(p);
+  const snapshot = Testing.snapshot(p).text;
 
   expect(Object.keys(snapshot)).not.toContain(
     "src/main/java/org/acme/jojo/MyApp.java",

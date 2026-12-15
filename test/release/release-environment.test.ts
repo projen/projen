@@ -1,6 +1,6 @@
-import * as YAML from "yaml";
+import { Testing } from "../../src";
 import { Release } from "../../src/release";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 describe("Release Environment Support", () => {
   test("releaseEnvironment is applied to publisher jobs", () => {
@@ -18,8 +18,8 @@ describe("Release Environment Support", () => {
     release.publisher.publishToNpm();
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const workflow = YAML.parse(outdir[".github/workflows/release.yml"]);
+    const outdir = Testing.snapshot(project).files;
+    const workflow = outdir[".github/workflows/release.yml"];
     // The release job should NOT get environment - only publish jobs should
     // This is because the release job just builds artifacts and doesn't need approval
     expect(workflow.jobs.release.environment).toBeUndefined();
@@ -46,11 +46,9 @@ describe("Release Environment Support", () => {
     release.publisher.publishToNpm();
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const mainWorkflow = YAML.parse(outdir[".github/workflows/release.yml"]);
-    const stagingWorkflow = YAML.parse(
-      outdir[".github/workflows/release-staging.yml"],
-    );
+    const outdir = Testing.snapshot(project).files;
+    const mainWorkflow = outdir[".github/workflows/release.yml"];
+    const stagingWorkflow = outdir[".github/workflows/release-staging.yml"];
 
     // The release job should NOT get environment - only publish jobs should
     expect(mainWorkflow.jobs.release.environment).toBeUndefined();
@@ -81,10 +79,10 @@ describe("Release Environment Support", () => {
     release.publisher.publishToNpm();
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const mainWorkflow = YAML.parse(outdir[".github/workflows/release.yml"]);
-    const v2Workflow = YAML.parse(outdir[".github/workflows/release-v2.yml"]);
-    const v3Workflow = YAML.parse(outdir[".github/workflows/release-v3.yml"]);
+    const outdir = Testing.snapshot(project).files;
+    const mainWorkflow = outdir[".github/workflows/release.yml"];
+    const v2Workflow = outdir[".github/workflows/release-v2.yml"];
+    const v3Workflow = outdir[".github/workflows/release-v3.yml"];
 
     // The release job should NOT get environment - only publish jobs should
     expect(mainWorkflow.jobs.release.environment).toBeUndefined();
@@ -109,8 +107,8 @@ describe("Release Environment Support", () => {
     release.publisher.publishToNpm();
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const workflow = YAML.parse(outdir[".github/workflows/release.yml"]);
+    const outdir = Testing.snapshot(project).files;
+    const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release.environment).toBeUndefined();
     expect(workflow.jobs.release_npm.environment).toBeUndefined();
   });
@@ -135,8 +133,8 @@ describe("Release Environment Support", () => {
     });
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const workflow = YAML.parse(outdir[".github/workflows/release.yml"]);
+    const outdir = Testing.snapshot(project).files;
+    const workflow = outdir[".github/workflows/release.yml"];
     // The release job should NOT get environment - only publish jobs should
     expect(workflow.jobs.release.environment).toBeUndefined();
     expect(workflow.jobs.release_npm.environment).toBe("shared-env");
@@ -165,8 +163,8 @@ describe("Release Environment Support", () => {
     });
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const workflow = YAML.parse(outdir[".github/workflows/release.yml"]);
+    const outdir = Testing.snapshot(project).files;
+    const workflow = outdir[".github/workflows/release.yml"];
     // The release job should NOT get environment - only publish jobs should
     expect(workflow.jobs.release.environment).toBeUndefined();
     expect(workflow.jobs.release_npm.environment).toBe("npm-specific-env");

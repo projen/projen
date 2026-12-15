@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync } from "fs";
 import { join } from "path";
-import { directorySnapshot, execProjenCLI, mkdtemp } from "./util";
+import { execProjenCLI, mkdtemp } from "./util";
 import { Project } from "../src/project";
 
 test('running "projen" for projects with a "default" task will execute it', async () => {
@@ -11,7 +11,9 @@ test('running "projen" for projects with a "default" task will execute it', asyn
   project.synth();
 
   await execProjenCLI(project.outdir);
-  expect(directorySnapshot(project.outdir)["bar.txt"]).toStrictEqual("foo\n");
+  expect(readFileSync(join(project.outdir, "bar.txt"), "utf-8")).toStrictEqual(
+    "foo\n",
+  );
 });
 
 test('running "projen" with task in root of a project will execute task of the project', async () => {
@@ -22,7 +24,9 @@ test('running "projen" with task in root of a project will execute task of the p
   project.synth();
 
   await execProjenCLI(project.outdir, ["test"]);
-  expect(directorySnapshot(project.outdir)["bar.txt"]).toStrictEqual("foo\n");
+  expect(readFileSync(join(project.outdir, "bar.txt"), "utf-8")).toStrictEqual(
+    "foo\n",
+  );
 });
 
 test('running "projen task --inspect" displays fixed step args unambiguously', async () => {
@@ -86,7 +90,7 @@ test('running "projen" with task in root of a project that receives args will pa
   project.synth();
 
   await execProjenCLI(project.outdir, ["test", "something", "--help"]);
-  expect(directorySnapshot(project.outdir)["bar.txt"]).toStrictEqual(
+  expect(readFileSync(join(project.outdir, "bar.txt"), "utf-8")).toStrictEqual(
     "something --help\n",
   );
 });
@@ -100,7 +104,9 @@ test('running "projen" with task in subdirectory of a project will execute task 
   const subdirectory = mkdtemp({ dir: project.outdir });
 
   await execProjenCLI(subdirectory, ["test"]);
-  expect(directorySnapshot(project.outdir)["bar.txt"]).toStrictEqual("foo\n");
+  expect(readFileSync(join(project.outdir, "bar.txt"), "utf-8")).toStrictEqual(
+    "foo\n",
+  );
 });
 
 test('running "projen" without specifying a task it in subdirectory of a project will execute default task of the project', async () => {
@@ -124,9 +130,9 @@ test('running "projen" with task in root of a subproject will execute task of th
   project.synth();
 
   await execProjenCLI(subProject.outdir, ["test"]);
-  expect(directorySnapshot(subProject.outdir)["bar.txt"]).toStrictEqual(
-    "foo\n",
-  );
+  expect(
+    readFileSync(join(subProject.outdir, "bar.txt"), "utf-8"),
+  ).toStrictEqual("foo\n");
 });
 
 test('running "projen" with task in subdirectory of a subproject will execute task of the subproject', async () => {
@@ -143,9 +149,9 @@ test('running "projen" with task in subdirectory of a subproject will execute ta
   const subdirectory = mkdtemp({ dir: subProject.outdir });
 
   await execProjenCLI(subdirectory, ["test"]);
-  expect(directorySnapshot(subProject.outdir)["bar.txt"]).toStrictEqual(
-    "foo\n",
-  );
+  expect(
+    readFileSync(join(subProject.outdir, "bar.txt"), "utf-8"),
+  ).toStrictEqual("foo\n");
 });
 
 test('running "projen" with task if there is no tasks.json', async () => {
@@ -165,6 +171,6 @@ test('running "projen" with task in root of a project that receives args will re
   project.synth();
 
   await execProjenCLI(project.outdir, ["test", "a b", "c d"]);
-  expect(directorySnapshot(project.outdir)["a b"]).toStrictEqual("");
-  expect(directorySnapshot(project.outdir)["c d"]).toStrictEqual("");
+  expect(readFileSync(join(project.outdir, "a b"), "utf-8")).toStrictEqual("");
+  expect(readFileSync(join(project.outdir, "c d"), "utf-8")).toStrictEqual("");
 });

@@ -1,7 +1,7 @@
-import * as yaml from "yaml";
+import { Testing } from "../../src";
 import { BuildWorkflow } from "../../src/build";
 import type { Project } from "../../src/project";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 describe("name", () => {
   test("defaults to build", () => {
@@ -13,9 +13,10 @@ describe("name", () => {
     });
 
     // THEN
-    const workflows = synthWorkflows(p);
+    const snapshot = Testing.snapshot(p);
+    const workflows = filterWorkflows(snapshot.files);
     expect(workflows[".github/workflows/build.yml"]).toBeDefined();
-    expect(workflows[".github/workflows/build.yml"]).toMatchSnapshot();
+    expect(snapshot.text[".github/workflows/build.yml"]).toMatchSnapshot();
   });
 
   test("uses custom", () => {
@@ -28,9 +29,12 @@ describe("name", () => {
     });
 
     // THEN
-    const workflows = synthWorkflows(p);
+    const snapshot = Testing.snapshot(p);
+    const workflows = filterWorkflows(snapshot.files);
     expect(workflows[".github/workflows/custom-name.yml"]).toBeDefined();
-    expect(workflows[".github/workflows/custom-name.yml"]).toMatchSnapshot();
+    expect(
+      snapshot.text[".github/workflows/custom-name.yml"],
+    ).toMatchSnapshot();
   });
 
   describe("with parent project", () => {
@@ -44,11 +48,12 @@ describe("name", () => {
       });
 
       // THEN
-      const workflows = synthWorkflows(parent);
+      const snapshot = Testing.snapshot(parent);
+      const workflows = filterWorkflows(snapshot.files);
       console.log(workflows);
       expect(workflows[".github/workflows/build_my-project.yml"]).toBeDefined();
       expect(
-        workflows[".github/workflows/build_my-project.yml"],
+        snapshot.text[".github/workflows/build_my-project.yml"],
       ).toMatchSnapshot();
     });
   });
@@ -64,7 +69,7 @@ describe("buildRunsOn", () => {
     });
 
     const workflows = synthWorkflows(p);
-    const build = yaml.parse(workflows[".github/workflows/build.yml"]);
+    const build = workflows[".github/workflows/build.yml"];
     expect(build.jobs.build["runs-on"]).toEqual("self-hosted");
   });
 
@@ -78,7 +83,7 @@ describe("buildRunsOn", () => {
     });
 
     const workflows = synthWorkflows(p);
-    const build = yaml.parse(workflows[".github/workflows/build.yml"]);
+    const build = workflows[".github/workflows/build.yml"];
     expect(build.jobs.build["runs-on"]).toEqual(["self-hosted", "linux"]);
   });
 });
@@ -98,7 +103,7 @@ describe("addPostBuildJob", () => {
     });
 
     const workflows = synthWorkflows(p);
-    const build = yaml.parse(workflows[".github/workflows/build.yml"]);
+    const build = workflows[".github/workflows/build.yml"];
     const postJob = build.jobs["post-job"];
     const downloadStep = postJob.steps[0];
     expect(downloadStep.name).toBe("Download build artifacts");
@@ -116,7 +121,7 @@ describe("addPostBuildJob", () => {
     });
 
     const workflows = synthWorkflows(p);
-    const build = yaml.parse(workflows[".github/workflows/build.yml"]);
+    const build = workflows[".github/workflows/build.yml"];
     expect(build.jobs.build.outputs.artifact_id).toBeUndefined();
   });
 
@@ -134,7 +139,7 @@ describe("addPostBuildJob", () => {
     });
 
     const workflows = synthWorkflows(p);
-    const build = yaml.parse(workflows[".github/workflows/build.yml"]);
+    const build = workflows[".github/workflows/build.yml"];
     expect(build.jobs.build.outputs.artifact_id).toBe(
       "${{ steps.upload_artifact.outputs.artifact-id }}",
     );
@@ -154,7 +159,7 @@ describe("checkout ref", () => {
     });
 
     const workflows = synthWorkflows(p);
-    const build = yaml.parse(workflows[".github/workflows/build.yml"]);
+    const build = workflows[".github/workflows/build.yml"];
     const checkoutStep = build.jobs["post-job"].steps.find((s: any) =>
       s.uses?.startsWith("actions/checkout"),
     );
@@ -177,10 +182,8 @@ describe("self-mutation", () => {
     });
 
     const workflows = synthWorkflows(p);
-    const build = yaml.parse(workflows[".github/workflows/build.yml"]);
-    const selfMutation = yaml.parse(
-      workflows[".github/workflows/self-mutation.yml"],
-    );
+    const build = workflows[".github/workflows/build.yml"];
+    const selfMutation = workflows[".github/workflows/self-mutation.yml"];
     expect(build.jobs["self-mutation"]).toBeUndefined();
     expect(selfMutation.on.workflow_run.workflows).toEqual([build.name]);
     expect(selfMutation.jobs.check.if).toContain(
@@ -197,9 +200,7 @@ describe("self-mutation", () => {
     });
 
     const workflows = synthWorkflows(p);
-    const selfMutation = yaml.parse(
-      workflows[".github/workflows/self-mutation.yml"],
-    );
+    const selfMutation = workflows[".github/workflows/self-mutation.yml"];
     const job = selfMutation.jobs["self-mutation"];
     expect(job.needs).toEqual("check");
     expect(job.if).toBe("needs.check.outputs.has_patch == 'true'");
@@ -215,9 +216,9 @@ describe("self-mutation", () => {
     });
 
     const workflows = synthWorkflows(p);
-    const push = yaml
-      .parse(workflows[".github/workflows/self-mutation.yml"])
-      .jobs["self-mutation"].steps.find((s: any) => s.name === "Push changes");
+    const push = workflows[".github/workflows/self-mutation.yml"].jobs[
+      "self-mutation"
+    ].steps.find((s: any) => s.name === "Push changes");
     expect(push.env.HEAD_SHA).toBe("${{ github.event.workflow_run.head_sha }}");
     expect(push.run).toContain(
       '--force-with-lease="refs/heads/$HEAD_BRANCH:$HEAD_SHA"',
@@ -245,9 +246,7 @@ describe("self-mutation", () => {
     });
 
     const workflows = synthWorkflows(p);
-    const selfMutation = yaml.parse(
-      workflows[".github/workflows/self-mutation.yml"],
-    );
+    const selfMutation = workflows[".github/workflows/self-mutation.yml"];
     expect(selfMutation.jobs.check.if).toContain(
       "github.event.workflow_run.head_repository.full_name == github.repository",
     );
@@ -262,9 +261,7 @@ describe("self-mutation", () => {
     });
 
     const workflows = synthWorkflows(p);
-    const selfMutation = yaml.parse(
-      workflows[".github/workflows/self-mutation.yml"],
-    );
+    const selfMutation = workflows[".github/workflows/self-mutation.yml"];
     expect(selfMutation.jobs.check.if).toContain(
       "github.event.workflow_run.head_branch != github.event.repository.default_branch",
     );
@@ -279,9 +276,7 @@ describe("self-mutation", () => {
     });
 
     const workflows = synthWorkflows(p);
-    const selfMutation = yaml.parse(
-      workflows[".github/workflows/self-mutation.yml"],
-    );
+    const selfMutation = workflows[".github/workflows/self-mutation.yml"];
     expect(selfMutation.jobs.check.if).toContain(
       "!startsWith(github.event.workflow_run.head_commit.message, 'chore: self mutation')",
     );
@@ -297,9 +292,7 @@ describe("self-mutation", () => {
     });
 
     const workflows = synthWorkflows(p);
-    const { jobs } = yaml.parse(
-      workflows[".github/workflows/self-mutation.yml"],
-    );
+    const { jobs } = workflows[".github/workflows/self-mutation.yml"];
     const checkoutStep = jobs["self-mutation"].steps.find((s: any) =>
       s.uses?.startsWith("actions/checkout"),
     );
@@ -320,9 +313,7 @@ describe("self-mutation", () => {
       mutableBuild: true,
     });
 
-    const { jobs } = yaml.parse(
-      synthWorkflows(p)[".github/workflows/self-mutation.yml"],
-    );
+    const { jobs } = synthWorkflows(p)[".github/workflows/self-mutation.yml"];
     const checkoutStep = jobs["self-mutation"].steps.find((s: any) =>
       s.uses?.startsWith("actions/checkout"),
     );
@@ -331,7 +322,10 @@ describe("self-mutation", () => {
 });
 
 function synthWorkflows(p: Project): any {
-  const snapshot = synthSnapshot(p);
+  return filterWorkflows(Testing.snapshot(p).files);
+}
+
+function filterWorkflows(snapshot: Record<string, any>): any {
   const filtered = Object.keys(snapshot)
     .filter((path) => path.startsWith(".github/workflows/"))
     .reduce((obj, key) => {

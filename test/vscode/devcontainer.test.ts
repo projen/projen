@@ -1,4 +1,5 @@
-import { synthSnapshot, TestProject } from "../util";
+import { Testing } from "../../src";
+import { TestProject } from "../util";
 
 const DEVCONTAINER_FILE = ".devcontainer.json";
 
@@ -8,7 +9,7 @@ test("no devcontainer configured", () => {
 
   // THEN
   expect(project.devContainer).toBe(undefined);
-  expect(synthSnapshot(project)).not.toHaveProperty(DEVCONTAINER_FILE);
+  expect(Testing.snapshot(project).files).not.toHaveProperty(DEVCONTAINER_FILE);
 });
 
 test("add docker image", () => {
@@ -24,7 +25,7 @@ test("add docker image", () => {
   });
 
   // THEN
-  const devcontainer = synthSnapshot(project)[DEVCONTAINER_FILE];
+  const devcontainer = Testing.snapshot(project).files[DEVCONTAINER_FILE];
 
   expect(devcontainer).toStrictEqual({
     "//": expect.anything(),
@@ -43,7 +44,7 @@ test("add port", () => {
   project.devContainer?.addPorts("80", "443");
 
   // THEN
-  const devcontainer = synthSnapshot(project)[DEVCONTAINER_FILE];
+  const devcontainer = Testing.snapshot(project).files[DEVCONTAINER_FILE];
 
   expect(devcontainer).toStrictEqual({
     "//": expect.anything(),
@@ -64,7 +65,7 @@ test("add extensions", () => {
   );
 
   // THEN
-  const devcontainer = synthSnapshot(project)[DEVCONTAINER_FILE];
+  const devcontainer = Testing.snapshot(project).files[DEVCONTAINER_FILE];
 
   expect(devcontainer).toStrictEqual({
     "//": expect.anything(),
@@ -88,7 +89,7 @@ test("add postCreateCommands", () => {
   );
 
   // THEN
-  const devcontainer = synthSnapshot(project)[DEVCONTAINER_FILE];
+  const devcontainer = Testing.snapshot(project).files[DEVCONTAINER_FILE];
 
   expect(devcontainer).toStrictEqual({
     "//": expect.anything(),
@@ -117,7 +118,7 @@ test.each([
   );
 
   // THEN
-  const devcontainer = synthSnapshot(project)[DEVCONTAINER_FILE];
+  const devcontainer = Testing.snapshot(project).files[DEVCONTAINER_FILE];
   expect(devcontainer.postCreateCommand).toBe(
     `( ${projenCommand} task1 ) && ( ${projenCommand} task2 )`,
   );
@@ -136,7 +137,7 @@ test("add features", () => {
   );
 
   // THEN
-  const devcontainer = synthSnapshot(project)[DEVCONTAINER_FILE];
+  const devcontainer = Testing.snapshot(project).files[DEVCONTAINER_FILE];
 
   expect(devcontainer).toStrictEqual({
     "//": expect.anything(),

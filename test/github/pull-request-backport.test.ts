@@ -1,8 +1,8 @@
 // import * as yaml from "yaml";
+import { Testing } from "../../src";
 import { GithubCredentials, PullRequestBackport } from "../../src/github";
 import type { NodeProjectOptions } from "../../src/javascript";
 import { NodeProject } from "../../src/javascript";
-import { synthSnapshot } from "../util";
 
 test("default", () => {
   // GIVEN
@@ -12,16 +12,20 @@ test("default", () => {
   new PullRequestBackport(project);
 
   // THEN
-  const snapshot = synthSnapshot(project);
+  const snapshot = Testing.snapshot(project);
 
-  const workflow = snapshot[".github/workflows/backport.yml"];
+  const workflow = snapshot.files[".github/workflows/backport.yml"];
   expect(workflow).toBeDefined();
-  expect(workflow).toMatchSnapshot("workflow");
-  expect(workflow).toContain("Backport PR");
-  expect(workflow).toContain("auto_backport_label_prefix: backport-to-");
+  expect(snapshot.text[".github/workflows/backport.yml"]).toMatchSnapshot(
+    "workflow",
+  );
+  expect(workflow.jobs.backport.name).toEqual("Backport PR");
+  expect(backportStep(workflow).with.auto_backport_label_prefix).toEqual(
+    "backport-to-",
+  );
 
-  const settings = snapshot[".backportrc.json"];
-  expect(settings).toMatchSnapshot("settings");
+  const settings = snapshot.files[".backportrc.json"];
+  expect(snapshot.text[".backportrc.json"]).toMatchSnapshot("settings");
   expect(settings.backportBranchName).toMatch("backport/");
   expect(settings.commitConflicts).toBe(true);
   expect(settings.targetPRLabels).toEqual(["backport", "auto-approve"]);
@@ -44,15 +48,19 @@ test("non-default settings", () => {
   });
 
   // THEN
-  const snapshot = synthSnapshot(project);
+  const snapshot = Testing.snapshot(project);
 
-  const workflow = snapshot[".github/workflows/other-backport.yml"];
+  const workflow = snapshot.files[".github/workflows/other-backport.yml"];
   expect(workflow).toBeDefined();
-  expect(workflow).toMatchSnapshot("workflow");
-  expect(workflow).toContain("auto_backport_label_prefix: copy-to-");
+  expect(snapshot.text[".github/workflows/other-backport.yml"]).toMatchSnapshot(
+    "workflow",
+  );
+  expect(backportStep(workflow).with.auto_backport_label_prefix).toEqual(
+    "copy-to-",
+  );
 
-  const settings = snapshot[".backportrc.json"];
-  expect(settings).toMatchSnapshot("settings");
+  const settings = snapshot.files[".backportrc.json"];
+  expect(snapshot.text[".backportrc.json"]).toMatchSnapshot("settings");
   expect(settings.commitConflicts).toBe(false);
   expect(settings.backportBranchName).toMatch("auto-backport/");
   expect(settings.targetPRLabels).toEqual(["magic"]);
@@ -77,8 +85,8 @@ test("all release branches are automatically added", () => {
   new PullRequestBackport(project);
 
   // THEN
-  const snapshot = synthSnapshot(project);
-  const settings = snapshot[".backportrc.json"];
+  const snapshot = Testing.snapshot(project);
+  const settings = snapshot.files[".backportrc.json"];
   expect(settings.targetBranchChoices).toEqual(["main", "v1", "v2"]);
 });
 
@@ -93,11 +101,15 @@ describe("no labels on backport PRs", () => {
     });
 
     // THEN
-    const snapshot = synthSnapshot(project);
-    const workflow = snapshot[".github/workflows/backport.yml"];
+    const snapshot = Testing.snapshot(project);
+    const workflow = snapshot.files[".github/workflows/backport.yml"];
     expect(workflow).toBeDefined();
-    expect(workflow).toMatchSnapshot("workflow");
-    expect(workflow).toContain("!startsWith(github.head_ref, 'backport/')");
+    expect(snapshot.text[".github/workflows/backport.yml"]).toMatchSnapshot(
+      "workflow",
+    );
+    expect(workflow.jobs.backport.if).toContain(
+      "!startsWith(github.head_ref, 'backport/')",
+    );
   });
 });
 
@@ -112,13 +124,13 @@ test("can be added via githubOptions", () => {
     },
   });
   // THEN
-  const snapshot = synthSnapshot(project);
+  const snapshot = Testing.snapshot(project);
 
-  const workflow = snapshot[".github/workflows/backport.yml"];
+  const workflow = snapshot.files[".github/workflows/backport.yml"];
   expect(workflow).toBeDefined();
-  expect(workflow).toContain("Backport PR");
+  expect(workflow.jobs.backport.name).toEqual("Backport PR");
 
-  const settings = snapshot[".backportrc.json"];
+  const settings = snapshot.files[".backportrc.json"];
   expect(settings.targetPRLabels).toEqual(["magic"]);
 });
 
@@ -134,10 +146,16 @@ test("uses environment from projenCredentials", () => {
   });
 
   // THEN
-  const snapshot = synthSnapshot(project);
-  const workflow = snapshot[".github/workflows/backport.yml"];
-  expect(workflow).toContain("environment: backport-env");
+  const snapshot = Testing.snapshot(project);
+  const workflow = snapshot.files[".github/workflows/backport.yml"];
+  expect(workflow.jobs.backport.environment).toEqual("backport-env");
 });
+
+function backportStep(workflow: any): any {
+  return workflow.jobs.backport.steps.find(
+    (s: any) => s.id === "backport_action",
+  );
+}
 
 type ProjectOptions = Omit<
   NodeProjectOptions,

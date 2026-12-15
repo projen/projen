@@ -1,5 +1,6 @@
+import { Testing } from "../../src";
 import { NodeConfigFile } from "../../src/javascript/node-config-file";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 test("renders options into the generated node.config.json", () => {
   const project = new TestProject();
@@ -9,7 +10,7 @@ test("renders options into the generated node.config.json", () => {
     nodeOptions: { enableSourceMaps: true },
   });
 
-  const files = synthSnapshot(project);
+  const files = Testing.snapshot(project).files;
   expect(files["node.config.json"]).toStrictEqual({
     test: { test: true },
     nodeOptions: { "enable-source-maps": true },
@@ -34,7 +35,7 @@ test("supports a custom filePath", () => {
     test: { test: true },
   });
 
-  const files = synthSnapshot(project);
+  const files = Testing.snapshot(project).files;
   expect(nodeConfigFile.file.path).toBe("custom.node.config.json");
   expect(files["custom.node.config.json"]).toBeDefined();
   expect(files["node.config.json"]).toBeUndefined();
@@ -45,7 +46,7 @@ test("omits empty file when no options are provided", () => {
 
   new NodeConfigFile(project);
 
-  const files = synthSnapshot(project);
+  const files = Testing.snapshot(project).files;
   expect(files["node.config.json"]).toBeUndefined();
 });
 

@@ -1,5 +1,4 @@
-import { cdk8s } from "../../src";
-import { synthSnapshot } from "../util";
+import { cdk8s, Testing } from "../../src";
 
 describe("IntegrationTest", () => {
   test("adding an integration test", () => {
@@ -17,7 +16,7 @@ describe("IntegrationTest", () => {
     });
 
     // THEN
-    const output = synthSnapshot(project);
+    const output = Testing.snapshot(project).files;
     const tasks = output[".projen/tasks.json"].tasks;
     expect(tasks["integ:my-test-name:snapshot"]).toMatchSnapshot();
     expect(tasks["integ:my-test-name:deploy"]).toMatchSnapshot();
@@ -42,7 +41,7 @@ describe("IntegrationTest", () => {
     });
 
     // THEN
-    const output = synthSnapshot(project);
+    const output = Testing.snapshot(project).files;
     const tasks = output[".projen/tasks.json"].tasks;
     expect(tasks["integ:foobar:snapshot"]).toBeDefined();
     expect(tasks["integ:foobar:deploy"]).toBeDefined();

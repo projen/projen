@@ -1,11 +1,11 @@
+import { Testing } from "../../src";
 import type { JavaProjectOptions } from "../../src/java/java-project";
 import { JavaProject } from "../../src/java/java-project";
 import { renderProjenInitOptions } from "../../src/javascript/render-options";
-import { synthSnapshot } from "../util";
 
 test("defaults", () => {
   const p = new TestJavaProject();
-  expect(synthSnapshot(p)).toMatchSnapshot();
+  expect(Testing.snapshot(p).text).toMatchSnapshot();
 });
 
 test("pom options", () => {
@@ -46,12 +46,14 @@ test("no junit", () => {
     junit: false,
   });
 
-  expect(synthSnapshot(p)).toMatchSnapshot();
+  expect(Testing.snapshot(p).text).toMatchSnapshot();
 });
 
 test("projenrc in java", () => {
   const p = new TestJavaProject();
-  expect(synthSnapshot(p)["src/test/java/projenrc.java"]).toMatchSnapshot();
+  expect(
+    Testing.snapshot(p).text["src/test/java/projenrc.java"],
+  ).toMatchSnapshot();
 });
 
 test("disable projenrc in java", () => {
@@ -59,11 +61,13 @@ test("disable projenrc in java", () => {
     projenrcJava: false,
   });
 
-  expect(synthSnapshot(p)["src/test/java/projenrc.java"]).toBeUndefined();
+  expect(
+    Testing.snapshot(p).text["src/test/java/projenrc.java"],
+  ).toBeUndefined();
 });
 
 function snapPom(p: JavaProject) {
-  expect(synthSnapshot(p)["pom.xml"]).toMatchSnapshot();
+  expect(Testing.snapshot(p).text["pom.xml"]).toMatchSnapshot();
 }
 
 class TestJavaProject extends JavaProject {

@@ -1,5 +1,5 @@
+import { Testing } from "../../src";
 import { AwsCdkTypeScriptApp } from "../../src/awscdk";
-import { synthSnapshot } from "../util";
 
 describe("AwsCdkTypeScriptApp", () => {
   test("synthesizes with updated tsconfig defaults", () => {
@@ -9,7 +9,7 @@ describe("AwsCdkTypeScriptApp", () => {
       cdkVersion: "2.1.0",
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project).text;
     const tsconfig = snapshot["tsconfig.json"];
 
     expect(tsconfig).toMatchSnapshot();
@@ -30,7 +30,7 @@ describe("AwsCdkTypeScriptApp", () => {
       },
     });
 
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project).files;
     const tsconfig = snapshot["tsconfig.json"];
 
     expect(tsconfig.compilerOptions.target).toBe("ESNext");

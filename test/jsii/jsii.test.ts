@@ -1,10 +1,11 @@
 import * as fs from "fs";
 import * as path from "path";
 import { NodeRelease } from "@jsii/check-node";
+import { Testing } from "../../src";
 import type { JsiiProjectOptions } from "../../src/cdk";
 import { JsiiProject } from "../../src/cdk";
 import { NodePackageManager } from "../../src/javascript";
-import { execProjenCLI, synthSnapshot } from "../util";
+import { execProjenCLI } from "../util";
 
 /**
  * Returns a list of supported jsii versions
@@ -39,12 +40,11 @@ describe("JsiiProject with default settings", () => {
   it("synthesizes", () => {
     const project = new TestJsiiProject();
 
-    const output = synthSnapshot(project);
-    expect(output).toMatchSnapshot({
-      "package.json": {
-        devDependencies: {
-          jsii: expect.any(String),
-        },
+    const { text: output, files } = Testing.snapshot(project);
+    expect(output).toMatchSnapshot();
+    expect(files["package.json"]).toMatchObject({
+      devDependencies: {
+        jsii: expect.any(String),
       },
     });
   });
@@ -79,13 +79,12 @@ describe("JsiiProject with modern jsiiVersion", () => {
       jsiiVersion: "~5.9.0",
     });
 
-    const output = synthSnapshot(project);
-    expect(output).toMatchSnapshot({
-      "package.json": {
-        devDependencies: {
-          jest: "*",
-          jsii: "~5.9.0",
-        },
+    const { text, files: output } = Testing.snapshot(project);
+    expect(text).toMatchSnapshot();
+    expect(output["package.json"]).toMatchObject({
+      devDependencies: {
+        jest: "*",
+        jsii: "~5.9.0",
       },
     });
     expect(output["package.json"].resolutions).toBeUndefined();
@@ -109,13 +108,12 @@ describe("JsiiProject with jsiiVersion: '*'", () => {
       jsiiVersion: "*",
     });
 
-    const output = synthSnapshot(project);
-    expect(output).toMatchSnapshot({
-      "package.json": {
-        devDependencies: {
-          jest: "*",
-          jsii: "*",
-        },
+    const { text, files: output } = Testing.snapshot(project);
+    expect(text).toMatchSnapshot();
+    expect(output["package.json"]).toMatchObject({
+      devDependencies: {
+        jest: "*",
+        jsii: "*",
       },
     });
     expect(output["package.json"].resolutions).toBeUndefined();

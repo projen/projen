@@ -1,11 +1,12 @@
 import { readFileSync } from "fs";
 import { join } from "path";
 import { convert } from "xmlbuilder2";
+import { Testing } from "../../src";
 import type { ICompareString } from "../../src/compare";
 import { DependencyType } from "../../src/dependencies";
 import type { PluginOptions, PomOptions } from "../../src/java";
 import { ChecksumPolicy, JavaProject, Pom, UpdatePolicy } from "../../src/java";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 test("group/artifact/version", () => {
   const pom = new TestPom({
@@ -409,8 +410,7 @@ describe("plugin ordering", () => {
 });
 
 function actualPom(p: Pom) {
-  const snap = synthSnapshot(p.project);
-  return snap[p.fileName];
+  return Testing.snapshot(p.project).text[p.fileName];
 }
 
 class TestPom extends Pom {

@@ -1,7 +1,6 @@
-import * as yaml from "yaml";
+import { Testing } from "../../src";
 import type { NodeProjectOptions } from "../../src/javascript";
 import { NodeProject } from "../../src/javascript";
-import { synthSnapshot } from "../util";
 
 function createProject(opts: Partial<NodeProjectOptions> = {}) {
   const { githubOptions, ...rest } = opts;
@@ -17,8 +16,8 @@ function createProject(opts: Partial<NodeProjectOptions> = {}) {
 }
 
 function dependencyReviewWorkflow(project: NodeProject) {
-  const snap = synthSnapshot(project);
-  return yaml.parse(snap[".github/workflows/dependency-review.yml"]);
+  const snap = Testing.snapshot(project).files;
+  return snap[".github/workflows/dependency-review.yml"];
 }
 
 describe("DependencyReview", () => {
@@ -27,7 +26,7 @@ describe("DependencyReview", () => {
       name: "test",
       defaultReleaseBranch: "main",
     });
-    const snap = synthSnapshot(project);
+    const snap = Testing.snapshot(project).text;
     expect(snap[".github/workflows/dependency-review.yml"]).toBeUndefined();
   });
 

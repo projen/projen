@@ -1,6 +1,6 @@
-import * as YAML from "yaml";
+import { Testing } from "../../src";
 import { Release } from "../../src/release";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 describe("Publisher Environment Support", () => {
   test("publishToNpm with githubEnvironment", () => {
@@ -19,8 +19,8 @@ describe("Publisher Environment Support", () => {
     });
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const workflow = YAML.parse(outdir[".github/workflows/release.yml"]);
+    const outdir = Testing.snapshot(project).files;
+    const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_npm.environment).toBe("production");
   });
 
@@ -40,8 +40,8 @@ describe("Publisher Environment Support", () => {
     });
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const workflow = YAML.parse(outdir[".github/workflows/release.yml"]);
+    const outdir = Testing.snapshot(project).files;
+    const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_maven.environment).toBe("staging");
   });
 
@@ -61,8 +61,8 @@ describe("Publisher Environment Support", () => {
     });
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const workflow = YAML.parse(outdir[".github/workflows/release.yml"]);
+    const outdir = Testing.snapshot(project).files;
+    const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_pypi.environment).toBe("pypi-prod");
   });
 
@@ -82,8 +82,8 @@ describe("Publisher Environment Support", () => {
     });
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const workflow = YAML.parse(outdir[".github/workflows/release.yml"]);
+    const outdir = Testing.snapshot(project).files;
+    const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_nuget.environment).toBe("nuget-env");
   });
 
@@ -103,8 +103,8 @@ describe("Publisher Environment Support", () => {
     });
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const workflow = YAML.parse(outdir[".github/workflows/release.yml"]);
+    const outdir = Testing.snapshot(project).files;
+    const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_golang.environment).toBe("go-registry");
   });
 
@@ -127,8 +127,8 @@ describe("Publisher Environment Support", () => {
     });
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const workflow = YAML.parse(outdir[".github/workflows/release.yml"]);
+    const outdir = Testing.snapshot(project).files;
+    const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_github.environment).toBe("github-releases");
   });
 
@@ -149,8 +149,8 @@ describe("Publisher Environment Support", () => {
     });
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const workflow = YAML.parse(outdir[".github/workflows/release.yml"]);
+    const outdir = Testing.snapshot(project).files;
+    const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_npm.environment).toBe("npm-env");
   });
 
@@ -169,8 +169,8 @@ describe("Publisher Environment Support", () => {
     release.publisher.publishToNpm();
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const workflow = YAML.parse(outdir[".github/workflows/release.yml"]);
+    const outdir = Testing.snapshot(project).files;
+    const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_npm.environment).toBe("branch-env");
   });
 
@@ -188,8 +188,8 @@ describe("Publisher Environment Support", () => {
     release.publisher.publishToNpm();
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const workflow = YAML.parse(outdir[".github/workflows/release.yml"]);
+    const outdir = Testing.snapshot(project).files;
+    const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_npm.environment).toBeUndefined();
   });
 
@@ -215,8 +215,8 @@ describe("Publisher Environment Support", () => {
     });
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const workflow = YAML.parse(outdir[".github/workflows/release.yml"]);
+    const outdir = Testing.snapshot(project).files;
+    const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_npm.environment).toBe("npm-prod");
     expect(workflow.jobs.release_maven.environment).toBe("maven-staging");
     expect(workflow.jobs.release_pypi.environment).toBe("pypi-test");
@@ -242,11 +242,9 @@ describe("Publisher Environment Support", () => {
     release.publisher.publishToNpm();
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const mainWorkflow = YAML.parse(outdir[".github/workflows/release.yml"]);
-    const branchWorkflow = YAML.parse(
-      outdir[".github/workflows/release-2.x.yml"],
-    );
+    const outdir = Testing.snapshot(project).files;
+    const mainWorkflow = outdir[".github/workflows/release.yml"];
+    const branchWorkflow = outdir[".github/workflows/release-2.x.yml"];
 
     expect(mainWorkflow.jobs.release_npm.environment).toBe("default-env");
     expect(branchWorkflow.jobs.release_npm.environment).toBe("branch-2-env");
@@ -279,14 +277,10 @@ describe("Publisher Environment Support", () => {
     release.publisher.publishToNpm();
 
     // THEN
-    const outdir = synthSnapshot(project);
-    const mainWorkflow = YAML.parse(outdir[".github/workflows/release.yml"]);
-    const betaWorkflow = YAML.parse(
-      outdir[".github/workflows/release-beta.yml"],
-    );
-    const alphaWorkflow = YAML.parse(
-      outdir[".github/workflows/release-alpha.yml"],
-    );
+    const outdir = Testing.snapshot(project).files;
+    const mainWorkflow = outdir[".github/workflows/release.yml"];
+    const betaWorkflow = outdir[".github/workflows/release-beta.yml"];
+    const alphaWorkflow = outdir[".github/workflows/release-alpha.yml"];
 
     // The release job should NOT get environment - only publish jobs should
     // This is because the release job just builds artifacts and doesn't need approval

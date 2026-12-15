@@ -1,8 +1,8 @@
 import * as fs from "fs";
 import * as path from "path";
-import { javascript } from "../../src";
+import { javascript, Testing } from "../../src";
 import { NodeProject } from "../../src/javascript";
-import { execProjenCLI, synthSnapshot } from "../util";
+import { execProjenCLI } from "../util";
 
 describe("license checker", () => {
   describe("validations", () => {
@@ -58,8 +58,9 @@ describe("license checker", () => {
 
   describe("excludePrivatePackages", () => {
     const checkLicensesArgs = (project: NodeProject) =>
-      synthSnapshot(project)[".projen/tasks.json"].tasks["check-licenses"]
-        .steps[0].execArgs;
+      Testing.snapshot(project).files[".projen/tasks.json"].tasks[
+        "check-licenses"
+      ].steps[0].execArgs;
 
     test("is passed by default", () => {
       const project = new NodeProject({

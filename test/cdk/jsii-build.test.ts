@@ -1,12 +1,15 @@
 import * as fs from "fs";
 import * as path from "path";
-import * as YAML from "yaml";
-import { javascript, Project } from "../../src";
+import { javascript, Project, Testing } from "../../src";
 import type { JsiiGoTarget } from "../../src/cdk";
 import { JsiiBuild, JsiiProject, ValidateTsconfig } from "../../src/cdk";
 import { TypeScriptProject } from "../../src/typescript";
 import { git } from "../../src/util/exec";
-import { directorySnapshot, mkdtemp, synthSnapshot } from "../util";
+import { directorySnapshot, mkdtemp } from "../util";
+
+function allSteps(workflow: any): any[] {
+  return Object.values(workflow.jobs).flatMap((job: any) => job.steps ?? []);
+}
 
 function createTypeScriptProject(
   options: Partial<javascript.NodeProjectOptions> = {},
@@ -40,7 +43,7 @@ describe("JsiiBuild", () => {
       const project = createTypeScriptProject();
       project.with(new JsiiBuild());
 
-      const output = synthSnapshot(project);
+      const output = Testing.snapshot(project).files;
       const pkgjson = output["package.json"];
       expect(pkgjson.jsii).toBeDefined();
       expect(pkgjson.jsii.tsc.outDir).toBe("lib");
@@ -51,7 +54,7 @@ describe("JsiiBuild", () => {
       const project = createTypeScriptProject();
       project.with(new JsiiBuild({ stability: "deprecated" }));
 
-      const output = synthSnapshot(project);
+      const output = Testing.snapshot(project).files;
       const pkgjson = output["package.json"];
       expect(pkgjson.stability).toBe("deprecated");
       expect(pkgjson.deprecated).toBe(true);
@@ -61,7 +64,7 @@ describe("JsiiBuild", () => {
       const project = createTypeScriptProject();
       project.with(new JsiiBuild({ compat: true }));
 
-      const output = synthSnapshot(project);
+      const output = Testing.snapshot(project).files;
       const tasks = output[".projen/tasks.json"].tasks;
       expect(tasks.compat).toBeDefined();
       // compat should be spawned by compile
@@ -74,9 +77,9 @@ describe("JsiiBuild", () => {
       const project = createTypeScriptProject();
       project.with(new JsiiBuild({ releaseToNpm: false }));
 
-      const output = synthSnapshot(project);
+      const output = Testing.snapshot(project).files;
       const buildWorkflow = output[".github/workflows/build.yml"];
-      expect(buildWorkflow).not.toContain("package-js");
+      expect(buildWorkflow.jobs).not.toHaveProperty("package-js");
     });
 
     it("works without release component", () => {
@@ -92,7 +95,7 @@ describe("JsiiBuild", () => {
       );
 
       // Should not throw
-      const output = synthSnapshot(project);
+      const output = Testing.snapshot(project).files;
       expect(output["package.json"].jsii.targets.java).toBeDefined();
     });
 
@@ -109,7 +112,7 @@ describe("JsiiBuild", () => {
       );
 
       // Should not throw
-      const output = synthSnapshot(project);
+      const output = Testing.snapshot(project).files;
       expect(output["package.json"].jsii.targets.java).toBeDefined();
     });
 
@@ -127,9 +130,11 @@ describe("JsiiBuild", () => {
         }),
       );
 
-      const output = synthSnapshot(project);
+      const output = Testing.snapshot(project).files;
       const buildWorkflow = output[".github/workflows/build.yml"];
-      expect(buildWorkflow).toContain("setup-bun");
+      expect(allSteps(buildWorkflow)).toContainEqual(
+        expect.objectContaining({ uses: expect.stringContaining("setup-bun") }),
+      );
     });
 
     it("uses workspaceDirectory in packaging steps", () => {
@@ -147,10 +152,8 @@ describe("JsiiBuild", () => {
         }),
       );
 
-      const output = synthSnapshot(project);
-      const releaseWorkflow = YAML.parse(
-        output[".github/workflows/release.yml"],
-      );
+      const output = Testing.snapshot(project).files;
+      const releaseWorkflow = output[".github/workflows/release.yml"];
       const steps = releaseWorkflow.jobs.release_npm.steps;
       const commands = {
         "Install Dependencies": "cd .repo && npm ci",
@@ -180,8 +183,8 @@ describe("JsiiBuild", () => {
         }),
       );
 
-      const output = synthSnapshot(project);
-      const buildWorkflow = YAML.parse(output[".github/workflows/build.yml"]);
+      const output = Testing.snapshot(project).files;
+      const buildWorkflow = output[".github/workflows/build.yml"];
       for (const jobName of ["package-js", "package-java"]) {
         const checkoutStep = buildWorkflow.jobs[jobName].steps.find((s: any) =>
           s.uses?.startsWith("actions/checkout"),
@@ -209,7 +212,7 @@ describe("JsiiBuild tsconfig option", () => {
     });
     project.with(new JsiiBuild({ tsconfig }));
 
-    const output = synthSnapshot(project);
+    const output = Testing.snapshot(project).files;
     const pkgjson = output["package.json"];
 
     expect(pkgjson.jsii.tsconfig).toBe("tsconfig.jsii.json");
@@ -225,7 +228,7 @@ describe("JsiiBuild tsconfig option", () => {
     });
     project.with(new JsiiBuild());
 
-    const output = synthSnapshot(project);
+    const output = Testing.snapshot(project).files;
     const pkgjson = output["package.json"];
 
     expect(pkgjson.jsii.tsconfig).toBe("tsconfig.json");
@@ -236,7 +239,7 @@ describe("JsiiBuild tsconfig option", () => {
     const project = createTypeScriptProject();
     project.with(new JsiiBuild());
 
-    const output = synthSnapshot(project);
+    const output = Testing.snapshot(project).files;
     const pkgjson = output["package.json"];
 
     expect(pkgjson.jsii.tsc).toStrictEqual({ outDir: "lib", rootDir: "src" });
@@ -256,7 +259,7 @@ describe("JsiiBuild tsconfig option", () => {
       new JsiiBuild({ tsconfig, excludeTypescript: ["src/**/test/*.ts"] }),
     );
 
-    const output = synthSnapshot(project);
+    const output = Testing.snapshot(project).files;
 
     expect(output["tsconfig.jsii.json"].exclude).toContain("src/**/test/*.ts");
     expect(output["package.json"].jsii.excludeTypescript).toBeUndefined();
@@ -269,7 +272,7 @@ describe("JsiiBuild tsconfig option", () => {
     });
     project.with(new JsiiBuild({ validateTsconfig: ValidateTsconfig.MINIMAL }));
 
-    const output = synthSnapshot(project);
+    const output = Testing.snapshot(project).files;
     const pkgjson = output["package.json"];
 
     expect(pkgjson.jsii.validateTsconfig).toBe("minimal");
@@ -282,7 +285,7 @@ describe("JsiiBuild fallback behaviors", () => {
       const project = createTypeScriptProject({ stability: "experimental" });
       project.with(new JsiiBuild());
 
-      const output = synthSnapshot(project);
+      const output = Testing.snapshot(project).files;
       expect(output["package.json"].stability).toBe("experimental");
     });
 
@@ -290,7 +293,7 @@ describe("JsiiBuild fallback behaviors", () => {
       const project = createTypeScriptProject({ stability: "experimental" });
       project.with(new JsiiBuild({ stability: "stable" }));
 
-      const output = synthSnapshot(project);
+      const output = Testing.snapshot(project).files;
       expect(output["package.json"].stability).toBe("stable");
     });
 
@@ -298,7 +301,7 @@ describe("JsiiBuild fallback behaviors", () => {
       const project = createTypeScriptProject();
       project.with(new JsiiBuild());
 
-      const output = synthSnapshot(project);
+      const output = Testing.snapshot(project).files;
       expect(output["package.json"].stability).toBe("stable");
     });
   });
@@ -310,10 +313,18 @@ describe("JsiiBuild fallback behaviors", () => {
       });
       project.with(new JsiiBuild());
 
-      const output = synthSnapshot(project);
+      const output = Testing.snapshot(project).files;
       const releaseWorkflow = output[".github/workflows/release.yml"];
-      expect(releaseWorkflow).toContain("NPM_TRUSTED_PUBLISHER");
-      expect(releaseWorkflow).not.toContain("NPM_TOKEN");
+      expect(allSteps(releaseWorkflow)).toContainEqual(
+        expect.objectContaining({
+          env: expect.objectContaining({ NPM_TRUSTED_PUBLISHER: "true" }),
+        }),
+      );
+      expect(allSteps(releaseWorkflow)).not.toContainEqual(
+        expect.objectContaining({
+          env: expect.objectContaining({ NPM_TOKEN: expect.anything() }),
+        }),
+      );
     });
 
     it("JsiiBuild npmTrustedPublishing takes precedence over project-level", () => {
@@ -322,20 +333,32 @@ describe("JsiiBuild fallback behaviors", () => {
       });
       project.with(new JsiiBuild({ npmTrustedPublishing: false }));
 
-      const output = synthSnapshot(project);
+      const output = Testing.snapshot(project).files;
       const releaseWorkflow = output[".github/workflows/release.yml"];
       // not trusted publishing means NPM_TOKEN secret is required
-      expect(releaseWorkflow).toContain("NPM_TOKEN");
+      expect(allSteps(releaseWorkflow)).toContainEqual(
+        expect.objectContaining({
+          env: expect.objectContaining({
+            NPM_TOKEN: "${{ secrets.NPM_TOKEN }}",
+          }),
+        }),
+      );
     });
 
     it("defaults to false when neither JsiiBuild nor project-level is set", () => {
       const project = createTypeScriptProject();
       project.with(new JsiiBuild());
 
-      const output = synthSnapshot(project);
+      const output = Testing.snapshot(project).files;
       const releaseWorkflow = output[".github/workflows/release.yml"];
       // not trusted publishing means NPM_TOKEN secret is required
-      expect(releaseWorkflow).toContain("NPM_TOKEN");
+      expect(allSteps(releaseWorkflow)).toContainEqual(
+        expect.objectContaining({
+          env: expect.objectContaining({
+            NPM_TOKEN: "${{ secrets.NPM_TOKEN }}",
+          }),
+        }),
+      );
     });
   });
 
@@ -354,9 +377,13 @@ describe("JsiiBuild fallback behaviors", () => {
         }),
       );
 
-      const output = synthSnapshot(project);
+      const output = Testing.snapshot(project).files;
       const buildWorkflow = output[".github/workflows/build.yml"];
-      expect(buildWorkflow).toContain("node-version: 18.x");
+      expect(allSteps(buildWorkflow)).toContainEqual(
+        expect.objectContaining({
+          with: expect.objectContaining({ "node-version": "18.x" }),
+        }),
+      );
     });
 
     it("JsiiBuild workflowNodeVersion takes precedence over project-level", () => {
@@ -374,10 +401,14 @@ describe("JsiiBuild fallback behaviors", () => {
         }),
       );
 
-      const output = synthSnapshot(project);
+      const output = Testing.snapshot(project).files;
       const buildWorkflow = output[".github/workflows/build.yml"];
       // The package-java job should use 20.x from JsiiBuild, not 18.x from project
-      expect(buildWorkflow).toContain("node-version: 20.x");
+      expect(allSteps(buildWorkflow)).toContainEqual(
+        expect.objectContaining({
+          with: expect.objectContaining({ "node-version": "20.x" }),
+        }),
+      );
     });
 
     it("defaults to lts/* when neither JsiiBuild nor project-level is set", () => {
@@ -392,9 +423,13 @@ describe("JsiiBuild fallback behaviors", () => {
         }),
       );
 
-      const output = synthSnapshot(project);
+      const output = Testing.snapshot(project).files;
       const buildWorkflow = output[".github/workflows/build.yml"];
-      expect(buildWorkflow).toContain("node-version: lts/*");
+      expect(allSteps(buildWorkflow)).toContainEqual(
+        expect.objectContaining({
+          with: expect.objectContaining({ "node-version": "lts/*" }),
+        }),
+      );
     });
   });
 });
@@ -438,7 +473,7 @@ describe.each(["jsii", "mixin"])("Go tarball gitignore: %s", (entrypoint) => {
   }
 
   test("does not add an exception without Go publishing", () => {
-    const output = synthSnapshot(createProject());
+    const output = Testing.snapshot(createProject()).files;
     expect(output[".gitignore"]).not.toMatch(/!.*\.tgz/);
     expect(output[".gitignore"]).toContain("*.tgz");
     expect(output[".gitignore"]).toContain("/dist/");
@@ -452,13 +487,13 @@ describe.each(["jsii", "mixin"])("Go tarball gitignore: %s", (entrypoint) => {
   ])(
     "does not opt in implicitly: module=%s option=%s",
     (moduleName, option) => {
-      const output = synthSnapshot(
+      const output = Testing.snapshot(
         createProject({
           ...goTarget,
           moduleName,
           publishToSourceRepository: option,
         }),
-      );
+      ).text;
       expect(output[".gitignore"]).not.toMatch(/!.*\.tgz/);
       expect(output[".gitignore"]).toContain("*.tgz");
       expect(output[".gitignore"]).toContain("/dist/");
@@ -469,10 +504,10 @@ describe.each(["jsii", "mixin"])("Go tarball gitignore: %s", (entrypoint) => {
     "explicit opt-in changes only gitignore: module=%s",
     (moduleName) => {
       const target = { ...goTarget, moduleName };
-      const original = synthSnapshot(createProject(target));
-      const enabled = synthSnapshot(
+      const original = Testing.snapshot(createProject(target)).files;
+      const enabled = Testing.snapshot(
         createProject({ ...target, publishToSourceRepository: true }),
-      );
+      ).files;
       expect(enabled[".gitignore"].split("\n")).toContain(exception);
       expect(enabled["package.json"].jsii.targets.go).toEqual(target);
       expect(enabled[".github/workflows/release.yml"]).toBeDefined();
@@ -602,7 +637,7 @@ describe("JsiiBuild declaration entrypoints", () => {
     });
     project.with(new JsiiBuild());
 
-    const pkgjson = synthSnapshot(project)["package.json"];
+    const pkgjson = Testing.snapshot(project).files["package.json"];
     expect(pkgjson.main).toBe("lib/index.js");
     expect(pkgjson.types).toBe("declarations/public.d.ts");
   });
@@ -617,7 +652,7 @@ describe("JsiiBuild declaration entrypoints", () => {
     });
     project.with(new JsiiBuild());
 
-    const pkgjson = synthSnapshot(project)["package.json"];
+    const pkgjson = Testing.snapshot(project).files["package.json"];
     expect(pkgjson.main).toBeUndefined();
     expect(pkgjson.types).toBe("declarations/public.d.ts");
   });
@@ -631,7 +666,7 @@ describe("JsiiBuild declaration entrypoints", () => {
     });
     project.with(new JsiiBuild());
 
-    const pkgjson = synthSnapshot(project)["package.json"];
+    const pkgjson = Testing.snapshot(project).files["package.json"];
     expect(pkgjson.main).toBeUndefined();
     expect(pkgjson).not.toHaveProperty("types");
   });
@@ -646,7 +681,7 @@ describe("JsiiBuild declaration entrypoints", () => {
     });
     project.with(new JsiiBuild());
 
-    const pkgjson = synthSnapshot(project)["package.json"];
+    const pkgjson = Testing.snapshot(project).files["package.json"];
     expect(pkgjson.main).toBe("lib/index.js");
     expect(pkgjson.types).toBe("lib/index.d.ts");
     expect(pkgjson.jsii.tsc.outDir).toBe("dist");

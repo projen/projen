@@ -1,7 +1,8 @@
+import { Testing } from "../../src";
 import { GithubWorkflow } from "../../src/github/workflows";
 import type { Job } from "../../src/github/workflows-model";
 import { JobPermission } from "../../src/github/workflows-model";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 /**
  * These tests cover the ID assignment logic in ensureStepsHaveIds().
@@ -156,7 +157,7 @@ describe("duplicate step id disambiguation", () => {
     expect(workflow.getStep("build", "checkout").run).toBe("git checkout main");
 
     // Synth succeeds without error (no collision)
-    expect(() => synthSnapshot(project)).not.toThrow();
+    expect(() => Testing.snapshot(project)).not.toThrow();
   });
 
   test("explicit id is preserved even when it appears after the colliding name", () => {
@@ -178,7 +179,7 @@ describe("duplicate step id disambiguation", () => {
     expect(workflow.getStep("build", "checkout").run).toBe("git checkout main");
 
     // Synth succeeds without error (no collision)
-    expect(() => synthSnapshot(project)).not.toThrow();
+    expect(() => Testing.snapshot(project)).not.toThrow();
   });
 });
 
@@ -226,7 +227,7 @@ describe("step id reference integrity", () => {
     // Synthesis succeeds — the explicit id is preserved through rendering,
     // so the output expression ${{ steps.check_result.outputs.status }}
     // resolves to the correct step.
-    expect(() => synthSnapshot(project)).not.toThrow();
+    expect(() => Testing.snapshot(project)).not.toThrow();
   });
 
   test("inline if expressions can reference explicit step ids even when names collide", () => {
@@ -269,6 +270,6 @@ describe("step id reference integrity", () => {
 
     // Synthesis succeeds — the explicit id is preserved, so the `if`
     // expression resolves to the correct step.
-    expect(() => synthSnapshot(project)).not.toThrow();
+    expect(() => Testing.snapshot(project)).not.toThrow();
   });
 });

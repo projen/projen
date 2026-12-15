@@ -259,4 +259,4 @@ export function sanitizeOutput(dir: string) {
 }
 
 export type { DirectorySnapshotOptions, SynthOutput } from "../src/util/synth";
-export { directorySnapshot, synthSnapshot } from "../src/util/synth";
+export { directorySnapshot } from "../src/util/synth";

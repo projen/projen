@@ -1,11 +1,11 @@
 import { existsSync, writeFileSync } from "fs";
 import { join } from "path";
-import { Project } from "../../src";
+import { Project, Testing } from "../../src";
 import {
   NodePackage,
   NodePackageManager,
 } from "../../src/javascript/node-package";
-import { mkdtemp, synthSnapshot } from "../util";
+import { mkdtemp } from "../util";
 
 // Suppress install
 jest
@@ -207,7 +207,7 @@ describe("devEngines rendering", () => {
     new NodePackage(project, {
       packageManager: NodePackageManager.NPM,
     });
-    const snap = synthSnapshot(project);
+    const snap = Testing.snapshot(project).files;
     expect(snap["package.json"].devEngines).toEqual({
       packageManager: { name: "npm", onFail: "ignore" },
     });
@@ -218,7 +218,7 @@ describe("devEngines rendering", () => {
     (pm, expectedName) => {
       const project = new Project({ name: "test" });
       new NodePackage(project, { packageManager: pm });
-      const snap = synthSnapshot(project);
+      const snap = Testing.snapshot(project).files;
       expect(snap["package.json"].devEngines).toEqual({
         packageManager: { name: expectedName, onFail: "ignore" },
       });
@@ -228,7 +228,7 @@ describe("devEngines rendering", () => {
   test("writes devEngines with version constraint for pnpm", () => {
     const project = new Project({ name: "test" });
     new NodePackage(project, { packageManager: NodePackageManager.PNPM });
-    const snap = synthSnapshot(project);
+    const snap = Testing.snapshot(project).files;
     expect(snap["package.json"].devEngines).toEqual({
       packageManager: { name: "pnpm", version: ">=10", onFail: "ignore" },
     });
@@ -240,7 +240,7 @@ describe("devEngines rendering", () => {
       packageManager: NodePackageManager.PNPM,
       pnpmVersion: "9.15.4",
     });
-    const snap = synthSnapshot(project);
+    const snap = Testing.snapshot(project).files;
     expect(snap["package.json"].devEngines).toEqual({
       packageManager: {
         name: "pnpm",
@@ -256,7 +256,7 @@ describe("devEngines rendering", () => {
   ])("writes devEngines with version constraint for %s", (pm, version) => {
     const project = new Project({ name: "test" });
     new NodePackage(project, { packageManager: pm });
-    const snap = synthSnapshot(project);
+    const snap = Testing.snapshot(project).files;
     expect(snap["package.json"].devEngines).toEqual({
       packageManager: { name: "yarn", version, onFail: "ignore" },
     });
@@ -268,7 +268,7 @@ describe("devEngines rendering", () => {
   ])("writes devEngines with version constraint for %s", (pm, version) => {
     const project = new Project({ name: "test" });
     new NodePackage(project, { packageManager: pm });
-    const snap = synthSnapshot(project);
+    const snap = Testing.snapshot(project).files;
     expect(snap["package.json"].devEngines).toEqual({
       packageManager: { name: "yarn", version, onFail: "ignore" },
     });
@@ -280,7 +280,7 @@ describe("devEngines rendering", () => {
       packageManager: NodePackageManager.YARN_BERRY,
       yarnBerryOptions: { version: "3.5.0" },
     });
-    const snap = synthSnapshot(project);
+    const snap = Testing.snapshot(project).files;
     expect(snap["package.json"].devEngines).toEqual({
       packageManager: { name: "yarn", version: "3.5.0", onFail: "ignore" },
     });
@@ -289,7 +289,7 @@ describe("devEngines rendering", () => {
   test("does not write devEngines.packageManager for fallback default", () => {
     const project = createProjectWithPackageJson({});
     new NodePackage(project);
-    const snap = synthSnapshot(project);
+    const snap = Testing.snapshot(project).files;
     expect(snap["package.json"].devEngines).toBeUndefined();
   });
 
@@ -298,7 +298,7 @@ describe("devEngines rendering", () => {
       packageManager: "pnpm@8.0.0",
     });
     new NodePackage(project);
-    const snap = synthSnapshot(project);
+    const snap = Testing.snapshot(project).files;
     expect(snap["package.json"].devEngines).toBeUndefined();
   });
 
@@ -310,7 +310,7 @@ describe("devEngines rendering", () => {
         runtime: { name: "node", version: ">=20" },
       },
     });
-    const snap = synthSnapshot(project);
+    const snap = Testing.snapshot(project).files;
     expect(snap["package.json"].devEngines).toEqual({
       packageManager: { name: "npm", onFail: "ignore" },
       runtime: { name: "node", version: ">=20" },
@@ -325,7 +325,7 @@ describe("devEngines rendering", () => {
         packageManager: { name: "npm", version: ">=10", onFail: "error" },
       },
     });
-    const snap = synthSnapshot(project);
+    const snap = Testing.snapshot(project).files;
     expect(snap["package.json"].devEngines).toEqual({
       packageManager: { name: "npm", version: ">=10", onFail: "error" },
     });
@@ -337,7 +337,7 @@ describe("devEngines rendering", () => {
       packageManager: NodePackageManager.NPM,
       addPackageManagerToDevEngines: false,
     });
-    const snap = synthSnapshot(project);
+    const snap = Testing.snapshot(project).files;
     expect(snap["package.json"].devEngines).toBeUndefined();
   });
 
@@ -348,7 +348,7 @@ describe("devEngines rendering", () => {
       addPackageManagerToDevEngines: false,
       devEngines: { runtime: { name: "node", version: ">=20" } },
     });
-    const snap = synthSnapshot(project);
+    const snap = Testing.snapshot(project).files;
     expect(snap["package.json"].devEngines).toEqual({
       runtime: { name: "node", version: ">=20" },
     });

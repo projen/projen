@@ -1,8 +1,9 @@
+import * as fs from "fs";
+import * as path from "path";
 import { Construct } from "constructs";
-import { Project } from "../../src";
+import { Project, Testing } from "../../src";
 import type { JsiiProjectOptions } from "../../src/cdk";
 import { JsiiDocgen, JsiiProject } from "../../src/cdk";
-import { directorySnapshot, synthSnapshot } from "../util";
 
 function createJsiiProject(options: Partial<JsiiProjectOptions> = {}) {
   return new JsiiProject({
@@ -60,7 +61,7 @@ test("extends the automatic JsiiProject docgen task", () => {
 
   docgen!.task.exec("jsii-docgen -f json -o API.json");
 
-  const output = synthSnapshot(project);
+  const output = Testing.snapshot(project).files;
   const tasks = output[".projen/tasks.json"].tasks;
   expect(tasks.docgen).toEqual({
     name: "docgen",
@@ -89,7 +90,7 @@ test.each([
     const project = createJsiiProject({ docgen: false });
     const docgen = new JsiiDocgen(project, options);
 
-    const output = synthSnapshot(project);
+    const output = Testing.snapshot(project).files;
     expect(JsiiDocgen.of(project)).toBe(docgen);
     expect(output[".projen/tasks.json"].tasks.docgen.steps).toEqual([
       { execArgs: ["jsii-docgen", "-o", filePath] },
@@ -124,8 +125,10 @@ test("repeated synthesis preserves the extended task and its single spawn", () =
   JsiiDocgen.of(project)!.task.exec("jsii-docgen -f json -o API.json");
 
   project.synth();
-  const first = directorySnapshot(project.outdir)[".projen/tasks.json"];
-  const second = synthSnapshot(project)[".projen/tasks.json"];
+  const first = JSON.parse(
+    fs.readFileSync(path.join(project.outdir, ".projen/tasks.json"), "utf-8"),
+  );
+  const second = Testing.snapshot(project).files[".projen/tasks.json"];
 
   expect(second).toEqual(first);
   expect(second.tasks.docgen.steps).toEqual([

@@ -1,4 +1,5 @@
 import { readFileSync } from "fs";
+import { Testing } from "../../src";
 import type { CdkConfigCommonOptions } from "../../src/awscdk";
 import {
   ApprovalLevel,
@@ -9,7 +10,7 @@ import {
   CdkFeatureFlags,
 } from "../../src/awscdk";
 import { FEATURE_FLAGS_V2 } from "../../src/awscdk/internal";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 describe("version reporting", () => {
   test.each<[CdkConfigCommonOptions, boolean | undefined]>([
@@ -32,7 +33,7 @@ describe("version reporting", () => {
 
     project.synth();
     const first = readFileSync(config.json.absolutePath, "utf8");
-    const second = synthSnapshot(project, { parseJson: false })["cdk.json"];
+    const second = Testing.snapshot(project).text["cdk.json"];
 
     expect(second).toBe(first);
     expect(JSON.parse(second)).toStrictEqual({
@@ -85,11 +86,11 @@ describe("version reporting", () => {
         }),
     },
   ])("forwards the option from the $language app", ({ createApp }) => {
-    const defaults = synthSnapshot(createApp({}))["cdk.json"];
+    const defaults = Testing.snapshot(createApp({})).files["cdk.json"];
     expect(defaults).not.toHaveProperty("versionReporting");
 
     for (const versionReporting of [true, false]) {
-      const output = synthSnapshot(createApp({ versionReporting }));
+      const output = Testing.snapshot(createApp({ versionReporting })).files;
       expect(output["cdk.json"]).toStrictEqual({
         ...defaults,
         versionReporting,

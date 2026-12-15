@@ -1,16 +1,17 @@
+import { Testing } from "../../src";
 import { NodePackageManager } from "../../src/javascript";
 import type { NextJsTypeScriptProjectOptions } from "../../src/web";
 import { NextJsTypeScriptProject } from "../../src/web";
-import { execProjenCLI, synthSnapshot } from "../util";
+import { execProjenCLI } from "../util";
 
 test("defaults", () => {
   const p = new TestNextJsTypeScriptProject();
-  expect(synthSnapshot(p)).toMatchSnapshot();
+  expect(Testing.snapshot(p).text).toMatchSnapshot();
 });
 
 test("tailwind enabled", () => {
   const p = new TestNextJsTypeScriptProject();
-  const out = synthSnapshot(p);
+  const out = Testing.snapshot(p).files;
   expect(out["postcss.config.json"].plugins).toStrictEqual({
     "@tailwindcss/postcss": {},
   });
@@ -20,7 +21,7 @@ test("tailwind enabled", () => {
 
 test("CommonJS not ESnext", () => {
   const p = new TestNextJsTypeScriptProject();
-  const out = synthSnapshot(p);
+  const out = Testing.snapshot(p).files;
   expect(out["tsconfig.json"]).toBeDefined();
   expect(out["tsconfig.json"].compilerOptions).toBeDefined();
   expect(out["tsconfig.json"].compilerOptions.module).toEqual("esnext");

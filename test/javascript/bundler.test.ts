@@ -50,7 +50,7 @@ test("bundler.addBundle() defines a bundle", () => {
   });
 
   // THEN
-  const snapshot = Testing.synth(p);
+  const snapshot = Testing.snapshot(p).files;
   const tasks = snapshot[".projen/tasks.json"].tasks;
 
   expect(hello.outfile).toStrictEqual("assets/hello/index.js");
@@ -122,7 +122,7 @@ test("no specific esbuild version by default", () => {
     target: "node12",
   });
 
-  const snapshot = Testing.synth(p);
+  const snapshot = Testing.snapshot(p).files;
   const deps = snapshot[".projen/deps.json"].dependencies;
 
   expect(deps.find((d: any) => d.name === "esbuild")).toStrictEqual({
@@ -145,7 +145,7 @@ test('esbuildVersion can be used to specify version requirement for "esbuild"', 
     target: "node12",
   });
 
-  const snapshot = Testing.synth(p);
+  const snapshot = Testing.snapshot(p).files;
   const deps = snapshot[".projen/deps.json"].dependencies;
 
   expect(deps.find((d: any) => d.name === "esbuild")).toStrictEqual({
@@ -167,7 +167,7 @@ test("sourcemaps can be disabled", () => {
     sourcemap: false,
   });
 
-  const snapshot = Testing.synth(p);
+  const snapshot = Testing.snapshot(p).files;
   const tasks = snapshot[".projen/tasks.json"].tasks;
 
   expect(tasks["bundle:hello"]).toStrictEqual({
@@ -201,7 +201,7 @@ test("sourcemaps can be set to EXTERNAL", () => {
     sourceMapMode: SourceMapMode.EXTERNAL,
   });
 
-  const snapshot = Testing.synth(p);
+  const snapshot = Testing.snapshot(p).files;
   const tasks = snapshot[".projen/tasks.json"].tasks;
 
   expect(tasks["bundle:hello"]).toStrictEqual({
@@ -236,7 +236,7 @@ describe("bundle:watch", () => {
       target: "node12",
     });
 
-    const snapshot = Testing.synth(p);
+    const snapshot = Testing.snapshot(p).files;
     const tasks = snapshot[".projen/tasks.json"].tasks;
 
     expect(tasks["bundle:hello:watch"]).toStrictEqual({
@@ -272,7 +272,7 @@ describe("bundle:watch", () => {
       watchTask: false,
     });
 
-    const snapshot = Testing.synth(p);
+    const snapshot = Testing.snapshot(p).files;
     const tasks = snapshot[".projen/tasks.json"].tasks;
 
     expect(tasks["bundle:hello:watch"]).toBeUndefined();
@@ -321,7 +321,7 @@ test("loaders can be configured via bundlerOptions", () => {
     sourcemap: false,
   });
 
-  const snapshot = Testing.synth(p);
+  const snapshot = Testing.snapshot(p).files;
   const tasks = snapshot[".projen/tasks.json"].tasks;
 
   const bundleCommand = tasks["bundle:hello"].steps[0].execArgs;
@@ -348,7 +348,7 @@ test("loaders can be configured via addBundle", () => {
     },
   });
 
-  const snapshot = Testing.synth(p);
+  const snapshot = Testing.snapshot(p).files;
   const tasks = snapshot[".projen/tasks.json"].tasks;
 
   const bundleCommand = tasks["bundle:hello"].steps[0].execArgs;
@@ -378,7 +378,7 @@ test("loaders configured via addBundle overwrite bundlerOptions", () => {
     },
   });
 
-  const snapshot = Testing.synth(p);
+  const snapshot = Testing.snapshot(p).files;
   const tasks = snapshot[".projen/tasks.json"].tasks;
 
   const bundleCommand = tasks["bundle:hello"].steps[0].execArgs;
@@ -402,7 +402,7 @@ test("format can be set to esm", () => {
     format: "esm",
   });
 
-  const snapshot = Testing.synth(p);
+  const snapshot = Testing.snapshot(p).files;
   const tasks = snapshot[".projen/tasks.json"].tasks;
 
   const bundleCommand = tasks["bundle:hello"].steps[0].execArgs;
@@ -442,7 +442,7 @@ test("define, minify, sourcesContent, logLevel, keepNames, metafile, banner, foo
     },
   });
 
-  const snapshot = Testing.synth(p);
+  const snapshot = Testing.snapshot(p).files;
   const tasks = snapshot[".projen/tasks.json"].tasks;
 
   const bundleCommand = tasks["bundle:hello"].steps[0].execArgs;
@@ -521,7 +521,7 @@ test.each([
       format: "esm",
     });
 
-    const snapshot = Testing.synth(p);
+    const snapshot = Testing.snapshot(p).files;
     const tasks = snapshot[".projen/tasks.json"].tasks;
 
     const preCompilationSteps = tasks["pre-compile"].steps;
@@ -558,7 +558,7 @@ test.each([true, false])(
       outfile: "hello.js",
     });
 
-    const snapshot = Testing.synth(p);
+    const snapshot = Testing.snapshot(p).files;
 
     const tasks = snapshot[".projen/tasks.json"].tasks;
 
@@ -591,7 +591,7 @@ test.each(["0.21.5", "^0.13.13", "*", "latest"])(
       target: "node18",
     });
 
-    const tasks = Testing.synth(p)[".projen/tasks.json"].tasks;
+    const tasks = Testing.snapshot(p).files[".projen/tasks.json"].tasks;
     for (const taskName of ["bundle:hello", "bundle:hello:watch"]) {
       const execArgs = tasks[taskName].steps[0].execArgs as string[];
       const outfile = execArgs.indexOf("--outfile=assets/hello/index.js");
@@ -620,7 +620,7 @@ test.each<[{ [key: string]: string | boolean }, string[]]>([
       esbuildArgs,
     });
 
-    const tasks = Testing.synth(p)[".projen/tasks.json"].tasks;
+    const tasks = Testing.snapshot(p).files[".projen/tasks.json"].tasks;
     for (const taskName of ["bundle:hello", "bundle:hello:watch"]) {
       const execArgs = tasks[taskName].steps[0].execArgs as string[];
       expect(
@@ -641,8 +641,9 @@ test("platform browser includes --packages=bundle", () => {
     target: "es2022",
   });
 
-  const execArgs = Testing.synth(p)[".projen/tasks.json"].tasks["bundle:hello"]
-    .steps[0].execArgs as string[];
+  const execArgs = Testing.snapshot(p).files[".projen/tasks.json"].tasks[
+    "bundle:hello"
+  ].steps[0].execArgs as string[];
   const outfile = execArgs.indexOf("--outfile=assets/hello/index.js");
   expect(execArgs).toContain("--platform=browser");
   expect(execArgs[outfile + 1]).toBe("--packages=bundle");

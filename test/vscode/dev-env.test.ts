@@ -1,9 +1,10 @@
 import * as fs from "fs";
 import * as path from "path";
+import { Testing } from "../../src";
 import { DevEnvironmentDockerImage } from "../../src/dev-env";
 import { Gitpod, GitpodOpenIn, GitpodOpenMode } from "../../src/gitpod";
 import * as logging from "../../src/logging";
-import { synthSnapshot, TestProject } from "../util";
+import { TestProject } from "../util";
 
 // This is duplicated vs exported
 const GITPOD_FILE = ".gitpod.yml";
@@ -34,7 +35,7 @@ describe("dev environment constructor", () => {
     project.synth();
 
     // THEN
-    const outdir = synthSnapshot(project);
+    const outdir = Testing.snapshot(project).text;
     expect(outdir[GITPOD_FILE]).toMatchSnapshot();
   });
 });
@@ -109,9 +110,9 @@ describe("dev environment docker options", () => {
     );
 
     // THEN
-    const outdir = synthSnapshot(project);
+    const outdir = Testing.snapshot(project).files;
     const gitpodSnapshot = outdir[GITPOD_FILE];
-    expect(gitpodSnapshot).toContain("image: jsii/superchain:node14");
+    expect(gitpodSnapshot.image).toEqual("jsii/superchain:node14");
 
     const devContainerSnapshot = outdir[DEVCONTAINER_FILE];
     expect(devContainerSnapshot).toStrictEqual({
@@ -136,10 +137,9 @@ describe("dev environment docker options", () => {
     );
 
     // THEN
-    const outdir = synthSnapshot(project);
+    const outdir = Testing.snapshot(project).files;
     const gitpodSnapshot = outdir[GITPOD_FILE];
-    expect(gitpodSnapshot).toContain("image:");
-    expect(gitpodSnapshot).toContain("file: .gitpod.Dockerfile");
+    expect(gitpodSnapshot.image).toEqual({ file: ".gitpod.Dockerfile" });
 
     const devContainerSnapshot = outdir[DEVCONTAINER_FILE];
     expect(devContainerSnapshot).toStrictEqual({
@@ -163,10 +163,11 @@ describe("dev environment tasks", () => {
     project.devContainer?.addTasks(task);
 
     // THEN
-    const outdir = synthSnapshot(project);
+    const outdir = Testing.snapshot(project).files;
     const gitpodSnapshot = outdir[GITPOD_FILE];
-    expect(gitpodSnapshot).toContain("command");
-    expect(gitpodSnapshot).toContain("gitpod-test");
+    expect(gitpodSnapshot.tasks).toEqual([
+      { name: "gitpod-test", command: "npx projen gitpod-test" },
+    ]);
 
     const devContainerSnapshot = outdir[DEVCONTAINER_FILE];
     expect(devContainerSnapshot.postCreateCommand).toContain("gitpod-test");
@@ -189,11 +190,15 @@ describe("dev environment tasks", () => {
     });
 
     // THEN
-    const snapshot = synthSnapshot(project)[GITPOD_FILE];
-    expect(snapshot).toContain("init: echo Initializing");
-    expect(snapshot).toContain("openIn: left");
-    expect(snapshot).toContain("openMode: split-bottom");
-    expect(snapshot).toContain("command: npx projen gitpod-test");
+    const snapshot = Testing.snapshot(project).files[GITPOD_FILE];
+    expect(snapshot.tasks).toEqual([
+      {
+        init: "echo Initializing",
+        openIn: "left",
+        openMode: "split-bottom",
+        command: "npx projen gitpod-test",
+      },
+    ]);
   });
 });
 
@@ -209,10 +214,12 @@ test("dev environment ports", () => {
   project.devContainer?.addPorts("8080", "3000");
 
   // THEN
-  const outdir = synthSnapshot(project);
+  const outdir = Testing.snapshot(project).files;
   const gitpodSnapshot = outdir[GITPOD_FILE];
-  expect(gitpodSnapshot).toContain('port: "8080"');
-  expect(gitpodSnapshot).toContain("port: 3000-3999");
+  expect(gitpodSnapshot.ports).toEqual([
+    { port: "8080" },
+    { port: "3000-3999" },
+  ]);
 
   const devContainerSnapshot = outdir[DEVCONTAINER_FILE];
   expect(devContainerSnapshot).toStrictEqual({
@@ -237,13 +244,13 @@ test("gitpod prebuilds config", () => {
   });
 
   // THEN
-  const gitpodSnapshot = synthSnapshot(project)[GITPOD_FILE];
-  expect(gitpodSnapshot).toContain("github");
-  expect(gitpodSnapshot).toContain("prebuilds");
-  expect(gitpodSnapshot).toContain("master");
-  expect(gitpodSnapshot).toContain("branches");
-  expect(gitpodSnapshot).toContain("pullRequestsFromForks");
-  expect(gitpodSnapshot).toContain("addBadge");
+  const gitpodSnapshot = Testing.snapshot(project).files[GITPOD_FILE];
+  expect(gitpodSnapshot.github.prebuilds).toEqual({
+    master: true,
+    branches: true,
+    pullRequestsFromForks: true,
+    addBadge: false,
+  });
 });
 
 test("dev environment vscode extensions", () => {
@@ -260,12 +267,11 @@ test("dev environment vscode extensions", () => {
   project.devContainer?.addVscodeExtensions("dbaeumer.vscode-eslint");
 
   // THEN
-  const outdir = synthSnapshot(project);
+  const outdir = Testing.snapshot(project).files;
   const gitpodSnapshot = outdir[GITPOD_FILE];
-  expect(gitpodSnapshot).toContain("extensions:");
-  expect(gitpodSnapshot).toContain(
+  expect(gitpodSnapshot.vscode.extensions).toEqual([
     "dbaeumer.vscode-eslint@2.1.13:5sYlSD6wJi5s3xqD8hupUw==",
-  );
+  ]);
 
   const devContainerSnapshot = outdir[DEVCONTAINER_FILE];
   expect(devContainerSnapshot).toStrictEqual({

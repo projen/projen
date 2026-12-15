@@ -2,235 +2,237 @@
 
 exports[`defaults 1`] = `
 {
-  ".eslintrc.json": {
-    "env": {
-      "jest": true,
-      "node": true,
-    },
-    "extends": [
-      "plugin:import/typescript",
-    ],
-    "ignorePatterns": [
-      "*.js",
-      "*.d.ts",
-      "node_modules/",
-      "*.generated.ts",
-      "coverage",
-      "!.projenrc.js",
-    ],
-    "overrides": [
-      {
-        "files": [
-          ".projenrc.js",
-        ],
-        "rules": {
-          "@typescript-eslint/no-require-imports": "off",
-          "import/no-extraneous-dependencies": "off",
-        },
-      },
-    ],
-    "parser": "@typescript-eslint/parser",
-    "parserOptions": {
-      "ecmaVersion": 2018,
-      "projectService": {
-        "allowDefaultProject": [
-          ".projenrc.js",
-        ],
-        "defaultProject": "./tsconfig.json",
-      },
-      "sourceType": "module",
-    },
-    "plugins": [
-      "@typescript-eslint",
-      "import",
-      "@stylistic",
-    ],
-    "root": true,
-    "rules": {
-      "@stylistic/array-bracket-newline": [
-        "error",
-        "consistent",
-      ],
-      "@stylistic/array-bracket-spacing": [
-        "error",
-        "never",
-      ],
-      "@stylistic/brace-style": [
-        "error",
-        "1tbs",
-        {
-          "allowSingleLine": true,
-        },
-      ],
-      "@stylistic/comma-dangle": [
-        "error",
-        "always-multiline",
-      ],
-      "@stylistic/comma-spacing": [
-        "error",
-        {
-          "after": true,
-          "before": false,
-        },
-      ],
-      "@stylistic/indent": [
-        "error",
-        2,
-      ],
-      "@stylistic/key-spacing": [
-        "error",
-      ],
-      "@stylistic/keyword-spacing": [
-        "error",
-      ],
-      "@stylistic/max-len": [
-        "error",
-        {
-          "code": 150,
-          "ignoreComments": true,
-          "ignoreRegExpLiterals": true,
-          "ignoreStrings": true,
-          "ignoreTemplateLiterals": true,
-          "ignoreUrls": true,
-        },
-      ],
-      "@stylistic/member-delimiter-style": [
-        "error",
-      ],
-      "@stylistic/no-multi-spaces": [
-        "error",
-        {
-          "ignoreEOLComments": false,
-        },
-      ],
-      "@stylistic/no-multiple-empty-lines": [
-        "error",
-      ],
-      "@stylistic/no-trailing-spaces": [
-        "error",
-      ],
-      "@stylistic/object-curly-newline": [
-        "error",
-        {
-          "consistent": true,
-          "multiline": true,
-        },
-      ],
-      "@stylistic/object-curly-spacing": [
-        "error",
-        "always",
-      ],
-      "@stylistic/object-property-newline": [
-        "error",
-        {
-          "allowAllPropertiesOnSameLine": true,
-        },
-      ],
-      "@stylistic/quote-props": [
-        "error",
-        "consistent-as-needed",
-      ],
-      "@stylistic/quotes": [
-        "error",
-        "single",
-        {
-          "avoidEscape": true,
-        },
-      ],
-      "@stylistic/semi": [
-        "error",
-        "always",
-      ],
-      "@stylistic/space-before-blocks": [
-        "error",
-      ],
-      "@typescript-eslint/member-ordering": [
-        "error",
-        {
-          "default": [
-            "public-static-field",
-            "public-static-method",
-            "protected-static-field",
-            "protected-static-method",
-            "private-static-field",
-            "private-static-method",
-            "field",
-            "constructor",
-            "method",
-          ],
-        },
-      ],
-      "@typescript-eslint/no-floating-promises": "error",
-      "@typescript-eslint/no-require-imports": "error",
-      "@typescript-eslint/no-shadow": "error",
-      "@typescript-eslint/return-await": "error",
-      "curly": [
-        "error",
-        "multi-line",
-        "consistent",
-      ],
-      "dot-notation": [
-        "error",
-      ],
-      "import/no-duplicates": [
-        "error",
-      ],
-      "import/no-extraneous-dependencies": [
-        "error",
-        {
-          "devDependencies": [
-            "**/test/**",
-            "**/build-tools/**",
-            "**/src/**/*.test.tsx",
-            "**/src/setupTests.ts",
-            ".projenrc.js",
-          ],
-          "optionalDependencies": false,
-          "peerDependencies": true,
-        },
-      ],
-      "import/no-unresolved": [
-        "error",
-      ],
-      "import/order": [
-        "warn",
-        {
-          "alphabetize": {
-            "caseInsensitive": true,
-            "order": "asc",
-          },
-          "groups": [
-            "builtin",
-            "external",
-          ],
-        },
-      ],
-      "no-bitwise": [
-        "error",
-      ],
-      "no-return-await": [
-        "off",
-      ],
-      "no-shadow": [
-        "off",
-      ],
-    },
-    "settings": {
-      "import/parsers": {
-        "@typescript-eslint/parser": [
-          ".ts",
-          ".tsx",
-        ],
-      },
-      "import/resolver": {
-        "node": {},
-        "typescript": {
-          "alwaysTryTypes": true,
-          "project": "./tsconfig.json",
-        },
-      },
-    },
+  ".eslintrc.json": "// ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
+{
+  "env": {
+    "jest": true,
+    "node": true
   },
+  "root": true,
+  "plugins": [
+    "@typescript-eslint",
+    "import",
+    "@stylistic"
+  ],
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": 2018,
+    "sourceType": "module",
+    "projectService": {
+      "allowDefaultProject": [
+        ".projenrc.js"
+      ],
+      "defaultProject": "./tsconfig.json"
+    }
+  },
+  "extends": [
+    "plugin:import/typescript"
+  ],
+  "settings": {
+    "import/parsers": {
+      "@typescript-eslint/parser": [
+        ".ts",
+        ".tsx"
+      ]
+    },
+    "import/resolver": {
+      "node": {},
+      "typescript": {
+        "project": "./tsconfig.json",
+        "alwaysTryTypes": true
+      }
+    }
+  },
+  "ignorePatterns": [
+    "*.js",
+    "*.d.ts",
+    "node_modules/",
+    "*.generated.ts",
+    "coverage",
+    "!.projenrc.js"
+  ],
+  "rules": {
+    "@stylistic/indent": [
+      "error",
+      2
+    ],
+    "@stylistic/quotes": [
+      "error",
+      "single",
+      {
+        "avoidEscape": true
+      }
+    ],
+    "@stylistic/comma-dangle": [
+      "error",
+      "always-multiline"
+    ],
+    "@stylistic/comma-spacing": [
+      "error",
+      {
+        "before": false,
+        "after": true
+      }
+    ],
+    "@stylistic/no-multi-spaces": [
+      "error",
+      {
+        "ignoreEOLComments": false
+      }
+    ],
+    "@stylistic/array-bracket-spacing": [
+      "error",
+      "never"
+    ],
+    "@stylistic/array-bracket-newline": [
+      "error",
+      "consistent"
+    ],
+    "@stylistic/object-curly-spacing": [
+      "error",
+      "always"
+    ],
+    "@stylistic/object-curly-newline": [
+      "error",
+      {
+        "multiline": true,
+        "consistent": true
+      }
+    ],
+    "@stylistic/object-property-newline": [
+      "error",
+      {
+        "allowAllPropertiesOnSameLine": true
+      }
+    ],
+    "@stylistic/keyword-spacing": [
+      "error"
+    ],
+    "@stylistic/brace-style": [
+      "error",
+      "1tbs",
+      {
+        "allowSingleLine": true
+      }
+    ],
+    "@stylistic/space-before-blocks": [
+      "error"
+    ],
+    "@stylistic/member-delimiter-style": [
+      "error"
+    ],
+    "@stylistic/semi": [
+      "error",
+      "always"
+    ],
+    "@stylistic/max-len": [
+      "error",
+      {
+        "code": 150,
+        "ignoreUrls": true,
+        "ignoreStrings": true,
+        "ignoreTemplateLiterals": true,
+        "ignoreComments": true,
+        "ignoreRegExpLiterals": true
+      }
+    ],
+    "@stylistic/quote-props": [
+      "error",
+      "consistent-as-needed"
+    ],
+    "@stylistic/key-spacing": [
+      "error"
+    ],
+    "@stylistic/no-multiple-empty-lines": [
+      "error"
+    ],
+    "@stylistic/no-trailing-spaces": [
+      "error"
+    ],
+    "curly": [
+      "error",
+      "multi-line",
+      "consistent"
+    ],
+    "@typescript-eslint/no-require-imports": "error",
+    "import/no-extraneous-dependencies": [
+      "error",
+      {
+        "devDependencies": [
+          "**/test/**",
+          "**/build-tools/**",
+          "**/src/**/*.test.tsx",
+          "**/src/setupTests.ts",
+          ".projenrc.js"
+        ],
+        "optionalDependencies": false,
+        "peerDependencies": true
+      }
+    ],
+    "import/no-unresolved": [
+      "error"
+    ],
+    "import/order": [
+      "warn",
+      {
+        "groups": [
+          "builtin",
+          "external"
+        ],
+        "alphabetize": {
+          "order": "asc",
+          "caseInsensitive": true
+        }
+      }
+    ],
+    "import/no-duplicates": [
+      "error"
+    ],
+    "no-shadow": [
+      "off"
+    ],
+    "@typescript-eslint/no-shadow": "error",
+    "@typescript-eslint/no-floating-promises": "error",
+    "no-return-await": [
+      "off"
+    ],
+    "@typescript-eslint/return-await": "error",
+    "dot-notation": [
+      "error"
+    ],
+    "no-bitwise": [
+      "error"
+    ],
+    "@typescript-eslint/member-ordering": [
+      "error",
+      {
+        "default": [
+          "public-static-field",
+          "public-static-method",
+          "protected-static-field",
+          "protected-static-method",
+          "private-static-field",
+          "private-static-method",
+          "field",
+          "constructor",
+          "method"
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        ".projenrc.js"
+      ],
+      "rules": {
+        "@typescript-eslint/no-require-imports": "off",
+        "import/no-extraneous-dependencies": "off"
+      }
+    }
+  ]
+}
+",
   ".gitattributes": "# ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
 
 * text=auto eol=lf
@@ -596,360 +598,363 @@ tsconfig.tsbuildinfo
 /.gitattributes
 /.projenrc.js
 ",
-  ".projen/deps.json": {
-    "//": "~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".",
-    "dependencies": [
-      {
-        "name": "@stylistic/eslint-plugin",
-        "type": "build",
-        "version": "^2",
-      },
-      {
-        "name": "@testing-library/dom",
-        "type": "build",
-      },
-      {
-        "name": "@testing-library/jest-dom",
-        "type": "build",
-      },
-      {
-        "name": "@testing-library/react",
-        "type": "build",
-      },
-      {
-        "name": "@testing-library/user-event",
-        "type": "build",
-      },
-      {
-        "name": "@types/jest",
-        "type": "build",
-      },
-      {
-        "name": "@types/node",
-        "type": "build",
-        "version": "ts4.0",
-      },
-      {
-        "name": "@types/react",
-        "type": "build",
-      },
-      {
-        "name": "@types/react-dom",
-        "type": "build",
-      },
-      {
-        "name": "@typescript-eslint/eslint-plugin",
-        "type": "build",
-        "version": "^8",
-      },
-      {
-        "name": "@typescript-eslint/parser",
-        "type": "build",
-        "version": "^8",
-      },
-      {
-        "name": "constructs",
-        "type": "build",
-        "version": "^10.0.0",
-      },
-      {
-        "name": "eslint-import-resolver-typescript",
-        "type": "build",
-      },
-      {
-        "name": "eslint-plugin-import",
-        "type": "build",
-      },
-      {
-        "name": "eslint",
-        "type": "build",
-        "version": "^9",
-      },
-      {
-        "name": "projen",
-        "type": "build",
-      },
-      {
-        "name": "react-scripts",
-        "type": "build",
-        "version": "^5",
-      },
-      {
-        "name": "typescript",
-        "type": "build",
-        "version": "^4.0.3",
-      },
-      {
-        "name": "@types/express-serve-static-core",
-        "type": "override",
-        "version": "4.17.30",
-      },
-      {
-        "name": "@types/express",
-        "type": "override",
-        "version": "4.17.13",
-      },
-      {
-        "name": "react",
-        "type": "runtime",
-      },
-      {
-        "name": "react-dom",
-        "type": "runtime",
-      },
-      {
-        "name": "web-vitals",
-        "type": "runtime",
-      },
-    ],
-  },
-  ".projen/files.json": {
-    "//": "~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".",
-    "files": [
-      ".eslintrc.json",
-      ".gitattributes",
-      ".github/pull_request_template.md",
-      ".github/workflows/build.yml",
-      ".github/workflows/pull-request-lint.yml",
-      ".github/workflows/self-mutation.yml",
-      ".github/workflows/upgrade.yml",
-      ".gitignore",
-      ".mergify.yml",
-      ".npmignore",
-      ".projen/deps.json",
-      ".projen/files.json",
-      ".projen/tasks.json",
-      "LICENSE",
-      "test/tsconfig.json",
-      "tsconfig.json",
-    ],
-  },
-  ".projen/tasks.json": {
-    "//": "~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".",
-    "env": {
-      "PATH": "$(npx -c "node --print process.env.PATH")",
+  ".projen/deps.json": "{
+  "dependencies": [
+    {
+      "name": "@stylistic/eslint-plugin",
+      "version": "^2",
+      "type": "build"
     },
-    "manifestVersion": 3,
-    "tasks": {
-      "build": {
-        "description": "Full release build",
-        "name": "build",
-        "steps": [
-          {
-            "spawn": "default",
-          },
-          {
-            "spawn": "pre-compile",
-          },
-          {
-            "spawn": "compile",
-          },
-          {
-            "spawn": "post-compile",
-          },
-          {
-            "spawn": "test",
-          },
-          {
-            "spawn": "package",
-          },
-        ],
-      },
-      "compile": {
-        "description": "Only compile",
-        "name": "compile",
-        "steps": [
-          {
-            "execArgs": [
-              "react-scripts",
-              "build",
-            ],
-          },
-        ],
-      },
-      "default": {
-        "description": "Synthesize project files",
-        "name": "default",
-        "steps": [
-          {
-            "execArgs": [
-              "node",
-              ".projenrc.js",
-            ],
-          },
-        ],
-      },
-      "dev": {
-        "description": "Starts the react application",
-        "name": "dev",
-        "steps": [
-          {
-            "execArgs": [
-              "react-scripts",
-              "start",
-            ],
-          },
-        ],
-      },
-      "eject": {
-        "description": "Remove projen from the project",
-        "env": {
-          "PROJEN_EJECTING": "true",
-        },
-        "name": "eject",
-        "steps": [
-          {
-            "spawn": "default",
-          },
-        ],
-      },
-      "eslint": {
-        "description": "Runs eslint against the codebase",
-        "env": {
-          "ESLINT_USE_FLAT_CONFIG": "false",
-          "NODE_NO_WARNINGS": "1",
-        },
-        "name": "eslint",
-        "steps": [
-          {
-            "execArgs": [
-              "eslint",
-              "--ext",
-              ".ts,.tsx",
-              "--fix",
-              "--no-error-on-unmatched-pattern",
-              "$@",
-              "src",
-              "test",
-              "build-tools",
-              ".projenrc.js",
-            ],
-            "receiveArgs": true,
-          },
-        ],
-      },
-      "install": {
-        "description": "Install project dependencies and update lockfile (non-frozen)",
-        "name": "install",
-        "steps": [
-          {
-            "exec": "yarn install --check-files",
-          },
-        ],
-      },
-      "install:ci": {
-        "description": "Install project dependencies using frozen lockfile",
-        "name": "install:ci",
-        "steps": [
-          {
-            "exec": "yarn install --check-files --frozen-lockfile",
-          },
-        ],
-      },
-      "package": {
-        "description": "Creates the distribution package",
-        "name": "package",
-      },
-      "post-compile": {
-        "description": "Runs after successful compilation",
-        "name": "post-compile",
-      },
-      "post-upgrade": {
-        "description": "Runs after upgrading dependencies",
-        "name": "post-upgrade",
-      },
-      "pre-compile": {
-        "description": "Prepare the project for compilation",
-        "name": "pre-compile",
-      },
-      "test": {
-        "description": "Run tests",
-        "name": "test",
-        "steps": [
-          {
-            "spawn": "eslint",
-          },
-          {
-            "execArgs": [
-              "react-scripts",
-              "test",
-              "--watchAll=false",
-            ],
-          },
-        ],
-      },
-      "upgrade": {
-        "description": "upgrade dependencies",
-        "env": {
-          "CI": "0",
-        },
-        "name": "upgrade",
-        "steps": [
-          {
-            "execArgs": [
-              "npx",
-              "npm-check-updates@22",
-              "--upgrade",
-              "--target=minor",
-              "--peer",
-              "--no-deprecated",
-              "--dep=dev,prod,peer,optional",
-              "--filter=@testing-library/dom,@testing-library/jest-dom,@testing-library/react,@testing-library/user-event,@types/jest,@types/react,@types/react-dom,eslint-import-resolver-typescript,eslint-plugin-import,projen,react,react-dom,web-vitals",
-            ],
-          },
-          {
-            "exec": "yarn install --check-files",
-          },
-          {
-            "execArgs": [
-              "yarn",
-              "upgrade",
-              "@stylistic/eslint-plugin",
-              "@testing-library/dom",
-              "@testing-library/jest-dom",
-              "@testing-library/react",
-              "@testing-library/user-event",
-              "@types/jest",
-              "@types/node",
-              "@types/react",
-              "@types/react-dom",
-              "@typescript-eslint/eslint-plugin",
-              "@typescript-eslint/parser",
-              "constructs",
-              "eslint-import-resolver-typescript",
-              "eslint-plugin-import",
-              "eslint",
-              "projen",
-              "react-scripts",
-              "typescript",
-              "react",
-              "react-dom",
-              "web-vitals",
-            ],
-          },
-          {
-            "exec": "npx projen",
-          },
-          {
-            "spawn": "post-upgrade",
-          },
-        ],
-      },
-      "watch": {
-        "description": "Watch & compile in the background",
-        "name": "watch",
-        "steps": [
-          {
-            "execArgs": [
-              "tsc",
-              "--build",
-              "-w",
-            ],
-          },
-        ],
-      },
+    {
+      "name": "@testing-library/dom",
+      "type": "build"
     },
+    {
+      "name": "@testing-library/jest-dom",
+      "type": "build"
+    },
+    {
+      "name": "@testing-library/react",
+      "type": "build"
+    },
+    {
+      "name": "@testing-library/user-event",
+      "type": "build"
+    },
+    {
+      "name": "@types/jest",
+      "type": "build"
+    },
+    {
+      "name": "@types/node",
+      "version": "ts4.0",
+      "type": "build"
+    },
+    {
+      "name": "@types/react",
+      "type": "build"
+    },
+    {
+      "name": "@types/react-dom",
+      "type": "build"
+    },
+    {
+      "name": "@typescript-eslint/eslint-plugin",
+      "version": "^8",
+      "type": "build"
+    },
+    {
+      "name": "@typescript-eslint/parser",
+      "version": "^8",
+      "type": "build"
+    },
+    {
+      "name": "constructs",
+      "version": "^10.0.0",
+      "type": "build"
+    },
+    {
+      "name": "eslint-import-resolver-typescript",
+      "type": "build"
+    },
+    {
+      "name": "eslint-plugin-import",
+      "type": "build"
+    },
+    {
+      "name": "eslint",
+      "version": "^9",
+      "type": "build"
+    },
+    {
+      "name": "projen",
+      "type": "build"
+    },
+    {
+      "name": "react-scripts",
+      "version": "^5",
+      "type": "build"
+    },
+    {
+      "name": "typescript",
+      "version": "^4.0.3",
+      "type": "build"
+    },
+    {
+      "name": "@types/express-serve-static-core",
+      "version": "4.17.30",
+      "type": "override"
+    },
+    {
+      "name": "@types/express",
+      "version": "4.17.13",
+      "type": "override"
+    },
+    {
+      "name": "react",
+      "type": "runtime"
+    },
+    {
+      "name": "react-dom",
+      "type": "runtime"
+    },
+    {
+      "name": "web-vitals",
+      "type": "runtime"
+    }
+  ],
+  "//": "~~ Generated by projen. To modify, edit .projenrc.js and run \\"npx projen\\"."
+}
+",
+  ".projen/files.json": "{
+  "files": [
+    ".eslintrc.json",
+    ".gitattributes",
+    ".github/pull_request_template.md",
+    ".github/workflows/build.yml",
+    ".github/workflows/pull-request-lint.yml",
+    ".github/workflows/self-mutation.yml",
+    ".github/workflows/upgrade.yml",
+    ".gitignore",
+    ".mergify.yml",
+    ".npmignore",
+    ".projen/deps.json",
+    ".projen/files.json",
+    ".projen/tasks.json",
+    "LICENSE",
+    "test/tsconfig.json",
+    "tsconfig.json"
+  ],
+  "//": "~~ Generated by projen. To modify, edit .projenrc.js and run \\"npx projen\\"."
+}
+",
+  ".projen/tasks.json": "{
+  "manifestVersion": 3,
+  "env": {
+    "PATH": "$(npx -c \\"node --print process.env.PATH\\")"
   },
+  "tasks": {
+    "build": {
+      "name": "build",
+      "description": "Full release build",
+      "steps": [
+        {
+          "spawn": "default"
+        },
+        {
+          "spawn": "pre-compile"
+        },
+        {
+          "spawn": "compile"
+        },
+        {
+          "spawn": "post-compile"
+        },
+        {
+          "spawn": "test"
+        },
+        {
+          "spawn": "package"
+        }
+      ]
+    },
+    "compile": {
+      "name": "compile",
+      "description": "Only compile",
+      "steps": [
+        {
+          "execArgs": [
+            "react-scripts",
+            "build"
+          ]
+        }
+      ]
+    },
+    "default": {
+      "name": "default",
+      "description": "Synthesize project files",
+      "steps": [
+        {
+          "execArgs": [
+            "node",
+            ".projenrc.js"
+          ]
+        }
+      ]
+    },
+    "dev": {
+      "name": "dev",
+      "description": "Starts the react application",
+      "steps": [
+        {
+          "execArgs": [
+            "react-scripts",
+            "start"
+          ]
+        }
+      ]
+    },
+    "eject": {
+      "name": "eject",
+      "description": "Remove projen from the project",
+      "env": {
+        "PROJEN_EJECTING": "true"
+      },
+      "steps": [
+        {
+          "spawn": "default"
+        }
+      ]
+    },
+    "eslint": {
+      "name": "eslint",
+      "description": "Runs eslint against the codebase",
+      "env": {
+        "ESLINT_USE_FLAT_CONFIG": "false",
+        "NODE_NO_WARNINGS": "1"
+      },
+      "steps": [
+        {
+          "execArgs": [
+            "eslint",
+            "--ext",
+            ".ts,.tsx",
+            "--fix",
+            "--no-error-on-unmatched-pattern",
+            "$@",
+            "src",
+            "test",
+            "build-tools",
+            ".projenrc.js"
+          ],
+          "receiveArgs": true
+        }
+      ]
+    },
+    "install": {
+      "name": "install",
+      "description": "Install project dependencies and update lockfile (non-frozen)",
+      "steps": [
+        {
+          "exec": "yarn install --check-files"
+        }
+      ]
+    },
+    "install:ci": {
+      "name": "install:ci",
+      "description": "Install project dependencies using frozen lockfile",
+      "steps": [
+        {
+          "exec": "yarn install --check-files --frozen-lockfile"
+        }
+      ]
+    },
+    "package": {
+      "name": "package",
+      "description": "Creates the distribution package"
+    },
+    "post-compile": {
+      "name": "post-compile",
+      "description": "Runs after successful compilation"
+    },
+    "post-upgrade": {
+      "name": "post-upgrade",
+      "description": "Runs after upgrading dependencies"
+    },
+    "pre-compile": {
+      "name": "pre-compile",
+      "description": "Prepare the project for compilation"
+    },
+    "test": {
+      "name": "test",
+      "description": "Run tests",
+      "steps": [
+        {
+          "spawn": "eslint"
+        },
+        {
+          "execArgs": [
+            "react-scripts",
+            "test",
+            "--watchAll=false"
+          ]
+        }
+      ]
+    },
+    "upgrade": {
+      "name": "upgrade",
+      "description": "upgrade dependencies",
+      "env": {
+        "CI": "0"
+      },
+      "steps": [
+        {
+          "execArgs": [
+            "npx",
+            "npm-check-updates@22",
+            "--upgrade",
+            "--target=minor",
+            "--peer",
+            "--no-deprecated",
+            "--dep=dev,prod,peer,optional",
+            "--filter=@testing-library/dom,@testing-library/jest-dom,@testing-library/react,@testing-library/user-event,@types/jest,@types/react,@types/react-dom,eslint-import-resolver-typescript,eslint-plugin-import,projen,react,react-dom,web-vitals"
+          ]
+        },
+        {
+          "exec": "yarn install --check-files"
+        },
+        {
+          "execArgs": [
+            "yarn",
+            "upgrade",
+            "@stylistic/eslint-plugin",
+            "@testing-library/dom",
+            "@testing-library/jest-dom",
+            "@testing-library/react",
+            "@testing-library/user-event",
+            "@types/jest",
+            "@types/node",
+            "@types/react",
+            "@types/react-dom",
+            "@typescript-eslint/eslint-plugin",
+            "@typescript-eslint/parser",
+            "constructs",
+            "eslint-import-resolver-typescript",
+            "eslint-plugin-import",
+            "eslint",
+            "projen",
+            "react-scripts",
+            "typescript",
+            "react",
+            "react-dom",
+            "web-vitals"
+          ]
+        },
+        {
+          "exec": "npx projen"
+        },
+        {
+          "spawn": "post-upgrade"
+        }
+      ]
+    },
+    "watch": {
+      "name": "watch",
+      "description": "Watch & compile in the background",
+      "steps": [
+        {
+          "execArgs": [
+            "tsc",
+            "--build",
+            "-w"
+          ]
+        }
+      ]
+    }
+  },
+  "//": "~~ Generated by projen. To modify, edit .projenrc.js and run \\"npx projen\\"."
+}
+",
   "LICENSE": "
                                  Apache License
                            Version 2.0, January 2004
@@ -1154,78 +1159,79 @@ tsconfig.tsbuildinfo
    limitations under the License.
 ",
   "README.md": "# replace this",
-  "package.json": {
-    "//": "~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".",
-    "browserslist": {
-      "development": [
-        "last 1 chrome version",
-        "last 1 firefox version",
-        "last 1 safari version",
-      ],
-      "production": [
-        ">0.2%",
-        "not dead",
-        "not op_mini all",
-      ],
-    },
-    "dependencies": {
-      "react": "*",
-      "react-dom": "*",
-      "web-vitals": "*",
-    },
-    "devDependencies": {
-      "@stylistic/eslint-plugin": "^2",
-      "@testing-library/dom": "*",
-      "@testing-library/jest-dom": "*",
-      "@testing-library/react": "*",
-      "@testing-library/user-event": "*",
-      "@types/jest": "*",
-      "@types/node": "ts4.0",
-      "@types/react": "*",
-      "@types/react-dom": "*",
-      "@typescript-eslint/eslint-plugin": "^8",
-      "@typescript-eslint/parser": "^8",
-      "constructs": "^10.0.0",
-      "eslint": "^9",
-      "eslint-import-resolver-typescript": "*",
-      "eslint-plugin-import": "*",
-      "projen": "*",
-      "react-scripts": "^5",
-      "typescript": "^4.0.3",
-    },
-    "eslintConfig": {
-      "extends": [
-        "react-app",
-        "react-app/jest",
-      ],
-    },
-    "license": "Apache-2.0",
-    "name": "test-nextjs-project",
-    "publishConfig": {
-      "access": "public",
-    },
-    "resolutions": {
-      "@types/express": "4.17.13",
-      "@types/express-serve-static-core": "4.17.30",
-    },
-    "scripts": {
-      "build": "projen build",
-      "compile": "projen compile",
-      "default": "projen default",
-      "dev": "projen dev",
-      "eject": "projen eject",
-      "eslint": "projen eslint",
-      "package": "projen package",
-      "post-compile": "projen post-compile",
-      "post-upgrade": "projen post-upgrade",
-      "pre-compile": "projen pre-compile",
-      "projen": "projen",
-      "test": "projen test",
-      "upgrade": "projen upgrade",
-      "watch": "projen watch",
-    },
-    "version": "0.0.0",
+  "package.json": "{
+  "name": "test-nextjs-project",
+  "scripts": {
+    "build": "projen build",
+    "compile": "projen compile",
+    "default": "projen default",
+    "dev": "projen dev",
+    "eject": "projen eject",
+    "eslint": "projen eslint",
+    "package": "projen package",
+    "post-compile": "projen post-compile",
+    "post-upgrade": "projen post-upgrade",
+    "pre-compile": "projen pre-compile",
+    "test": "projen test",
+    "upgrade": "projen upgrade",
+    "watch": "projen watch",
+    "projen": "projen"
   },
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "^2",
+    "@testing-library/dom": "*",
+    "@testing-library/jest-dom": "*",
+    "@testing-library/react": "*",
+    "@testing-library/user-event": "*",
+    "@types/jest": "*",
+    "@types/node": "ts4.0",
+    "@types/react": "*",
+    "@types/react-dom": "*",
+    "@typescript-eslint/eslint-plugin": "^8",
+    "@typescript-eslint/parser": "^8",
+    "constructs": "^10.0.0",
+    "eslint": "^9",
+    "eslint-import-resolver-typescript": "*",
+    "eslint-plugin-import": "*",
+    "projen": "*",
+    "react-scripts": "^5",
+    "typescript": "^4.0.3"
+  },
+  "dependencies": {
+    "react": "*",
+    "react-dom": "*",
+    "web-vitals": "*"
+  },
+  "resolutions": {
+    "@types/express-serve-static-core": "4.17.30",
+    "@types/express": "4.17.13"
+  },
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "version": "0.0.0",
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "//": "~~ Generated by projen. To modify, edit .projenrc.js and run \\"npx projen\\"."
+}
+",
   "public/index.html": "<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -1270,31 +1276,32 @@ tsconfig.tsbuildinfo
   </body>
 </html>
 ",
-  "public/manifest.json": {
-    "background_color": "#ffffff",
-    "display": "standalone",
-    "icons": [
-      {
-        "sizes": "64x64 32x32 24x24 16x16",
-        "src": "favicon.ico",
-        "type": "image/x-icon",
-      },
-      {
-        "sizes": "192x192",
-        "src": "logo192.png",
-        "type": "image/png",
-      },
-      {
-        "sizes": "512x512",
-        "src": "logo512.png",
-        "type": "image/png",
-      },
-    ],
-    "name": "Create React App Sample",
-    "short_name": "React App",
-    "start_url": ".",
-    "theme_color": "#000000",
-  },
+  "public/manifest.json": "{
+  "short_name": "React App",
+  "name": "Create React App Sample",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#ffffff"
+}
+",
   "public/robots.txt": "# https://www.robotstxt.org/robotstxt.html
 User-agent: *
 Disallow:
@@ -1437,70 +1444,74 @@ export default reportWebVitals;",
 // learn more: https://github.com/testing-library/jest-dom
 import '@testing-library/jest-dom';
 ",
-  "test/tsconfig.json": {
-    "compilerOptions": {
-      "noEmit": true,
-      "rootDir": "..",
-    },
-    "exclude": [
-      "node_modules",
-    ],
-    "extends": "../tsconfig.json",
-    "include": [
-      "**/*.ts",
-    ],
+  "test/tsconfig.json": "// ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".."
   },
-  "tsconfig.json": {
-    "compilerOptions": {
-      "allowJs": true,
-      "allowSyntheticDefaultImports": true,
-      "alwaysStrict": true,
-      "declaration": true,
-      "esModuleInterop": true,
-      "experimentalDecorators": true,
-      "forceConsistentCasingInFileNames": true,
-      "inlineSourceMap": true,
-      "inlineSources": true,
-      "isolatedModules": true,
-      "jsx": "react-jsx",
-      "lib": [
-        "dom",
-        "dom.iterable",
-        "esnext",
-      ],
-      "module": "commonjs",
-      "moduleResolution": "node",
-      "noEmit": true,
-      "noEmitOnError": false,
-      "noFallthroughCasesInSwitch": true,
-      "noImplicitAny": true,
-      "noImplicitReturns": true,
-      "noImplicitThis": true,
-      "noUnusedLocals": true,
-      "noUnusedParameters": true,
-      "outDir": "lib",
-      "resolveJsonModule": true,
-      "rootDir": "src",
-      "skipLibCheck": true,
-      "strict": true,
-      "strictNullChecks": true,
-      "strictPropertyInitialization": true,
-      "stripInternal": true,
-      "target": "es5",
-      "types": [
-        "jest",
-        "node",
-        "react",
-        "react-dom",
-      ],
-    },
-    "exclude": [
-      "node_modules",
+  "include": [
+    "**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
+",
+  "tsconfig.json": "// ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
+{
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "lib",
+    "alwaysStrict": true,
+    "declaration": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "inlineSourceMap": true,
+    "inlineSources": true,
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
     ],
-    "include": [
-      "src/**/*.ts",
-      "src",
+    "module": "commonjs",
+    "noEmitOnError": false,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitAny": true,
+    "noImplicitReturns": true,
+    "noImplicitThis": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "resolveJsonModule": true,
+    "strict": true,
+    "strictNullChecks": true,
+    "strictPropertyInitialization": true,
+    "stripInternal": true,
+    "target": "es5",
+    "types": [
+      "jest",
+      "node",
+      "react",
+      "react-dom"
     ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "moduleResolution": "node",
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx"
   },
+  "include": [
+    "src/**/*.ts",
+    "src"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
+",
 }
 `;

@@ -1,11 +1,10 @@
-import * as yaml from "yaml";
+import { Testing } from "../../src";
 import {
   PullRequestLint,
   PullRequestLintTrigger,
 } from "../../src/github/pull-request-lint";
 import type { NodeProjectOptions } from "../../src/javascript";
 import { NodeProject } from "../../src/javascript";
-import { synthSnapshot } from "../util";
 
 test("default", () => {
   // GIVEN
@@ -15,13 +14,17 @@ test("default", () => {
   new PullRequestLint(project.github!);
 
   // THEN
-  const snapshot = synthSnapshot(project);
-  expect(snapshot[".github/workflows/pull-request-lint.yml"]).toBeDefined();
+  const snapshot = Testing.snapshot(project);
+  expect(
+    snapshot.files[".github/workflows/pull-request-lint.yml"],
+  ).toBeDefined();
 
-  const workflow = snapshot[".github/workflows/pull-request-lint.yml"];
-  expect(workflow).toMatchSnapshot();
-  expect(workflow).toContain("Validate PR title");
-  expect(workflow).not.toContain("Require Contributor Statement");
+  const workflow = snapshot.files[".github/workflows/pull-request-lint.yml"];
+  expect(
+    snapshot.text[".github/workflows/pull-request-lint.yml"],
+  ).toMatchSnapshot();
+  expect(workflow.jobs.validate.name).toEqual("Validate PR title");
+  expect(workflow.jobs.contributorStatement).toBeUndefined();
 });
 
 describe("semantic titles", () => {
@@ -38,7 +41,7 @@ describe("semantic titles", () => {
     });
 
     // THEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project).text;
     expect(
       snapshot[".github/workflows/pull-request-lint.yml"],
     ).toMatchSnapshot();
@@ -57,7 +60,7 @@ describe("semantic titles", () => {
     });
 
     // THEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project).text;
     expect(
       snapshot[".github/workflows/pull-request-lint.yml"],
     ).toMatchSnapshot();
@@ -76,7 +79,7 @@ describe("semantic titles", () => {
     });
 
     // THEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project).text;
     expect(
       snapshot[".github/workflows/pull-request-lint.yml"],
     ).toMatchSnapshot();
@@ -94,7 +97,7 @@ describe("contributor statement", () => {
     });
 
     // THEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project).text;
     expect(
       snapshot[".github/workflows/pull-request-lint.yml"],
     ).toMatchSnapshot();
@@ -113,7 +116,7 @@ describe("contributor statement", () => {
     });
 
     // THEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project).text;
     expect(snapshot[".github/pull_request_template.md"]).toMatchSnapshot();
     expect(snapshot[".github/pull_request_template.md"]).toContain(
       contributorStatement,
@@ -134,7 +137,7 @@ describe("contributor statement", () => {
     });
 
     // THEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project).text;
     expect(snapshot[".github/pull_request_template.md"]).toMatchSnapshot();
     expect(snapshot[".github/pull_request_template.md"]).toContain("Foobar #");
     expect(snapshot[".github/pull_request_template.md"]).toContain(
@@ -157,14 +160,17 @@ describe("contributor statement", () => {
     });
 
     // THEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project);
     expect(
-      snapshot[".github/workflows/pull-request-lint.yml"],
+      snapshot.text[".github/workflows/pull-request-lint.yml"],
     ).toMatchSnapshot();
-    expect(snapshot[".github/workflows/pull-request-lint.yml"]).toContain(
+    const contributorStatementIf =
+      snapshot.files[".github/workflows/pull-request-lint.yml"].jobs
+        .contributorStatement.if;
+    expect(contributorStatementIf).toContain(
       "github.event.pull_request.user.login == 'github-bot[bot]'",
     );
-    expect(snapshot[".github/workflows/pull-request-lint.yml"]).toContain(
+    expect(contributorStatementIf).toContain(
       "contains(github.event.pull_request.labels.*.name, 'automation')",
     );
   });
@@ -181,10 +187,8 @@ describe("consolidated status check", () => {
     });
 
     // THEN
-    const snapshot = synthSnapshot(project);
-    const workflow = yaml.parse(
-      snapshot[".github/workflows/pull-request-lint.yml"],
-    );
+    const snapshot = Testing.snapshot(project).files;
+    const workflow = snapshot[".github/workflows/pull-request-lint.yml"];
     expect(workflow.jobs["pull-request-lint"]).toMatchSnapshot();
     expect(workflow.jobs["pull-request-lint"].needs).toEqual([
       "validate",
@@ -202,10 +206,8 @@ describe("consolidated status check", () => {
     });
 
     // THEN
-    const snapshot = synthSnapshot(project);
-    const workflow = yaml.parse(
-      snapshot[".github/workflows/pull-request-lint.yml"],
-    );
+    const snapshot = Testing.snapshot(project).files;
+    const workflow = snapshot[".github/workflows/pull-request-lint.yml"];
     expect(Object.keys(workflow.jobs)).toEqual(["validate"]);
   });
 });
@@ -224,10 +226,8 @@ describe("addCheck", () => {
     });
 
     // THEN
-    const snapshot = synthSnapshot(project);
-    const workflow = yaml.parse(
-      snapshot[".github/workflows/pull-request-lint.yml"],
-    );
+    const snapshot = Testing.snapshot(project).files;
+    const workflow = snapshot[".github/workflows/pull-request-lint.yml"];
     expect(workflow.jobs).toHaveProperty("custom.steps.0.run", "echo ok");
     expect(workflow.jobs["pull-request-lint"].needs).toEqual([
       "validate",
@@ -248,10 +248,8 @@ describe("addCheck", () => {
     });
 
     // THEN
-    const snapshot = synthSnapshot(project);
-    const workflow = yaml.parse(
-      snapshot[".github/workflows/pull-request-lint.yml"],
-    );
+    const snapshot = Testing.snapshot(project).files;
+    const workflow = snapshot[".github/workflows/pull-request-lint.yml"];
     expect(Object.keys(workflow.jobs)).toEqual(["custom", "pull-request-lint"]);
     expect(workflow.on).toHaveProperty("pull_request_target");
   });
@@ -264,7 +262,7 @@ describe("addCheck", () => {
     new PullRequestLint(project.github!, { semanticTitle: false });
 
     // THEN
-    const snapshot = synthSnapshot(project);
+    const snapshot = Testing.snapshot(project).text;
     expect(snapshot[".github/workflows/pull-request-lint.yml"]).toBeUndefined();
   });
 
@@ -293,10 +291,8 @@ describe("trigger", () => {
     new PullRequestLint(project.github!);
 
     // THEN
-    const snapshot = synthSnapshot(project);
-    const workflow = yaml.parse(
-      snapshot[".github/workflows/pull-request-lint.yml"],
-    );
+    const snapshot = Testing.snapshot(project).files;
+    const workflow = snapshot[".github/workflows/pull-request-lint.yml"];
     expect(workflow.on).toHaveProperty("pull_request_target");
     expect(workflow.on).not.toHaveProperty("pull_request");
   });
@@ -311,10 +307,8 @@ describe("trigger", () => {
     });
 
     // THEN
-    const snapshot = synthSnapshot(project);
-    const workflow = yaml.parse(
-      snapshot[".github/workflows/pull-request-lint.yml"],
-    );
+    const snapshot = Testing.snapshot(project).files;
+    const workflow = snapshot[".github/workflows/pull-request-lint.yml"];
     expect(workflow.on).toHaveProperty("pull_request.types");
     expect(workflow.on).not.toHaveProperty("pull_request_target");
     expect(workflow.on).toHaveProperty("merge_group");
@@ -331,9 +325,10 @@ test("with custom runner", () => {
   });
 
   // THEN
-  const snapshot = synthSnapshot(project);
-  expect(snapshot[".github/workflows/pull-request-lint.yml"]).toContain(
-    "runs-on: self-hosted",
+  const snapshot = Testing.snapshot(project).files;
+  expect(snapshot[".github/workflows/pull-request-lint.yml"]).toHaveProperty(
+    "jobs.validate.runs-on",
+    "self-hosted",
   );
 });
 
@@ -350,8 +345,8 @@ test("with custom runner group", () => {
   });
 
   // THEN
-  const snapshot = synthSnapshot(project);
-  const build = yaml.parse(snapshot[".github/workflows/pull-request-lint.yml"]);
+  const snapshot = Testing.snapshot(project).files;
+  const build = snapshot[".github/workflows/pull-request-lint.yml"];
 
   expect(build).toHaveProperty("jobs.validate.runs-on.group", "Default");
   expect(build).toHaveProperty("jobs.validate.runs-on.labels", [
