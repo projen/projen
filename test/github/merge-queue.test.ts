@@ -1,5 +1,5 @@
 import { GithubCredentials } from "../../src/github";
-import { MergeMethod } from "../../src/github/auto-queue";
+import { AutoQueueTrigger, MergeMethod } from "../../src/github/auto-queue";
 import { NodeProject } from "../../src/javascript";
 import { synthSnapshot, TestProject } from "../util";
 
@@ -241,5 +241,34 @@ describe("merge-queue", () => {
           },
         }),
     ).toThrow(/must be a subset/);
+  });
+
+  test("auto queue with workflow_run trigger uses head SHA and skips forks", () => {
+    const project = new TestProject({
+      githubOptions: {
+        mergeQueue: true,
+        mergeQueueOptions: {
+          autoQueueOptions: {
+            trigger: AutoQueueTrigger.WORKFLOW_RUN,
+            workflowRunWorkflows: ["build"],
+          },
+        },
+      },
+    });
+
+    const workflow = require("yaml").parse(
+      synthSnapshot(project)[".github/workflows/auto-queue.yml"],
+    );
+
+    expect(workflow.on).toHaveProperty("workflow_run.workflows", ["build"]);
+    expect(workflow.on).toHaveProperty("workflow_run.types", ["completed"]);
+    expect(workflow.on).not.toHaveProperty("pull_request_target");
+    expect(workflow.jobs.enableAutoQueue.if).toBe(
+      "github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request'",
+    );
+    const step = workflow.jobs.enableAutoQueue.steps.at(-1);
+    expect(step.env.HEAD_SHA).toBe("${{ github.event.workflow_run.head_sha }}");
+    expect(step.run).toContain('--match-head-commit "$HEAD_SHA"');
+    expect(step.run).toContain("!p.isCrossRepository");
   });
 });

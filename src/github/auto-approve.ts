@@ -11,9 +11,38 @@ const DEFAULT_USERNAMES = ["github-actions[bot]"];
 const JOB_ID = "approve";
 
 /**
+ * The event that triggers the auto-approve workflow.
+ */
+export enum AutoApproveTrigger {
+  /**
+   * Trigger on `pull_request_target` events.
+   */
+  PULL_REQUEST_TARGET = "pull_request_target",
+
+  /**
+   * Trigger on `workflow_run` completed events, looking up the PR by head SHA and skipping fork PRs.
+   */
+  WORKFLOW_RUN = "workflow_run",
+}
+
+/**
  * Options for 'AutoApprove'
  */
 export interface AutoApproveOptions extends RunsOnOptions {
+  /**
+   * The event that triggers the auto-approve workflow.
+   *
+   * @default AutoApproveTrigger.PULL_REQUEST_TARGET
+   */
+  readonly trigger?: AutoApproveTrigger;
+
+  /**
+   * Workflow names to trigger on when `trigger` is `AutoApproveTrigger.WORKFLOW_RUN`.
+   *
+   * @default - any workflow
+   */
+  readonly workflowRunWorkflows?: string[];
+
   /**
    * Only pull requests from one of these sources will be auto-approved.
    *
@@ -102,11 +131,66 @@ export class AutoApprove extends Component {
     this.sourcesProvided = options.sources !== undefined;
     this.sources = [...(options.sources ?? [])];
 
+    const trigger = options.trigger ?? AutoApproveTrigger.PULL_REQUEST_TARGET;
     const credentials =
       options.credentials ??
       GithubCredentials.fromPersonalAccessToken({
         secret: options.secret ?? "GITHUB_TOKEN",
       });
+
+    this.workflow = github.addWorkflow("auto-approve");
+
+    if (trigger === AutoApproveTrigger.WORKFLOW_RUN) {
+      const approveWorkflowRunScript = [
+        "set -euo pipefail",
+        'PR_JSON="$(gh pr list --repo "$GH_REPO" --state open --search "$HEAD_SHA" --json number,isCrossRepository,headRefOid,labels,author)"',
+        'PR_NUMBER="$(node -e \'',
+        "const prs = JSON.parse(process.argv[1]);",
+        "const sha = process.env.HEAD_SHA;",
+        "const label = process.env.APPROVE_LABEL;",
+        "const users = process.env.ALLOWED_USERS ? process.env.ALLOWED_USERS.split(\",\") : [];",
+        "const pr = prs.find((p) => p.headRefOid === sha && !p.isCrossRepository && p.labels.some((l) => l.name === label) && (users.length === 0 || users.includes(p.author?.login)));",
+        "if (pr) console.log(pr.number);",
+        '\' "$PR_JSON")"',
+        'if [ -n "$PR_NUMBER" ]; then',
+        '  gh pr review --approve "$PR_NUMBER" --repo "$GH_REPO"',
+        "fi",
+      ].join("\n");
+
+      const allowedUsersList = this.allowedUsernames ?? DEFAULT_USERNAMES;
+      const approveJob: Job = {
+        ...github.runsOnConfig(options),
+        permissions: {
+          pullRequests: JobPermission.WRITE,
+        },
+        if: "github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request'",
+        environment: credentials.environment,
+        steps: [
+          ...credentials.setupSteps,
+          {
+            run: approveWorkflowRunScript,
+            env: {
+              GH_TOKEN: credentials.tokenRef,
+              GH_REPO: "${{ github.repository }}",
+              HEAD_SHA: "${{ github.event.workflow_run.head_sha }}",
+              APPROVE_LABEL: this.label,
+              ALLOWED_USERS: allowedUsersList.join(","),
+            },
+          },
+        ],
+      };
+
+      this.workflow.on({
+        workflowRun: {
+          types: ["completed"],
+          ...(options.workflowRunWorkflows
+            ? { workflows: options.workflowRunWorkflows }
+            : {}),
+        },
+      });
+      this.workflow.addJobs({ [JOB_ID]: approveJob });
+      return;
+    }
 
     const approveJob: Job = {
       ...github.runsOnConfig(options),
@@ -128,7 +212,6 @@ export class AutoApprove extends Component {
       ],
     };
 
-    this.workflow = github.addWorkflow("auto-approve");
     this.workflow.on({
       // The 'pull request' event gives the workflow 'read-only' permissions on some
       // pull requests (such as the ones from dependabot) when using the `GITHUB_TOKEN`

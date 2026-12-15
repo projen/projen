@@ -1,5 +1,5 @@
 import * as YAML from "yaml";
-import { AutoApprove } from "../../src/github/auto-approve";
+import { AutoApprove, AutoApproveTrigger } from "../../src/github/auto-approve";
 import { GithubCredentials } from "../../src/github/github-credentials";
 import { PullRequestSource } from "../../src/github/pull-request-source";
 import type { NodeProjectOptions } from "../../src/javascript";
@@ -294,6 +294,30 @@ describe("auto-approve", () => {
       "x64",
       "linux",
     ]);
+  });
+
+  test("with workflow_run trigger", () => {
+    const project = createProject();
+
+    new AutoApprove(project.github!, {
+      trigger: AutoApproveTrigger.WORKFLOW_RUN,
+      workflowRunWorkflows: ["build"],
+    });
+
+    const workflow = YAML.parse(
+      synthSnapshot(project)[".github/workflows/auto-approve.yml"],
+    );
+
+    expect(workflow.on).toHaveProperty("workflow_run.workflows", ["build"]);
+    expect(workflow.on).toHaveProperty("workflow_run.types", ["completed"]);
+    expect(workflow.on).not.toHaveProperty("pull_request_target");
+    expect(workflow.jobs.approve.if).toBe(
+      "github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request'",
+    );
+    expect(workflow.jobs.approve.steps[0].env.HEAD_SHA).toBe(
+      "${{ github.event.workflow_run.head_sha }}",
+    );
+    expect(workflow.jobs.approve.steps[0].run).toContain("!p.isCrossRepository");
   });
 });
 

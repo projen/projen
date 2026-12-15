@@ -253,7 +253,7 @@ describe("addCheck", () => {
       snapshot[".github/workflows/pull-request-lint.yml"],
     );
     expect(Object.keys(workflow.jobs)).toEqual(["custom", "pull-request-lint"]);
-    expect(workflow.on).toHaveProperty("pull_request_target");
+    expect(workflow.on).toHaveProperty("pull_request");
   });
 
   test("does not create a workflow without checks", () => {
@@ -285,7 +285,7 @@ describe("addCheck", () => {
 });
 
 describe("trigger", () => {
-  test("defaults to pull_request_target", () => {
+  test("defaults to pull_request", () => {
     // GIVEN
     const project = createProject();
 
@@ -297,17 +297,18 @@ describe("trigger", () => {
     const workflow = yaml.parse(
       snapshot[".github/workflows/pull-request-lint.yml"],
     );
-    expect(workflow.on).toHaveProperty("pull_request_target");
-    expect(workflow.on).not.toHaveProperty("pull_request");
+    expect(workflow.on).toHaveProperty("pull_request.types");
+    expect(workflow.on).not.toHaveProperty("pull_request_target");
+    expect(workflow.on).toHaveProperty("merge_group");
   });
 
-  test("can use pull_request", () => {
+  test("can use pull_request_target", () => {
     // GIVEN
     const project = createProject();
 
     // WHEN
     new PullRequestLint(project.github!, {
-      trigger: PullRequestLintTrigger.PULL_REQUEST,
+      trigger: PullRequestLintTrigger.PULL_REQUEST_TARGET,
     });
 
     // THEN
@@ -315,8 +316,8 @@ describe("trigger", () => {
     const workflow = yaml.parse(
       snapshot[".github/workflows/pull-request-lint.yml"],
     );
-    expect(workflow.on).toHaveProperty("pull_request.types");
-    expect(workflow.on).not.toHaveProperty("pull_request_target");
+    expect(workflow.on).toHaveProperty("pull_request_target.types");
+    expect(workflow.on).not.toHaveProperty("pull_request");
     expect(workflow.on).toHaveProperty("merge_group");
   });
 });
