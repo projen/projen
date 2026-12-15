@@ -1,10 +1,10 @@
 import type { IConstruct } from "constructs";
 import { GitHub } from "./github";
 import type { GithubCredentials } from "./github-credentials";
+import { DEFAULT_BRANCH_NAME } from "./github-project";
 import * as workflows from "./workflows-model";
 import { Component } from "../component";
 import type { RunsOnOptions } from "../runner-options";
-import { DEFAULT_BRANCH_NAME } from "./github-project";
 
 /**
  * The merge method used to add the PR to the merge queue
