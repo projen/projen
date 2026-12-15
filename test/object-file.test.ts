@@ -1,5 +1,5 @@
 import { TestProject } from "./util";
-import { ObjectFile, SnapshotParser, Testing } from "../src";
+import { ObjectFile, TestingFileParser, Testing } from "../src";
 import { JsonFile } from "../src/json";
 import { JsonPatch, TestFailureBehavior } from "../src/json-patch";
 
@@ -21,7 +21,7 @@ test("json object can be mutated before synthesis", () => {
 
   expect(
     Testing.files(prj, {
-      parsers: { "my/object/file.json": SnapshotParser.JSON },
+      parsers: { "my/object/file.json": TestingFileParser.JSON },
     })["my/object/file.json"],
   ).toStrictEqual({
     hello: "world",

@@ -2,7 +2,7 @@ import * as fs from "fs";
 import * as path from "path";
 import { mkdtemp } from "./util";
 import type { ProjectOptions } from "../src";
-import { Project, SnapshotParser, Testing } from "../src";
+import { Project, TestingFileParser, Testing } from "../src";
 import { SampleDir, SampleFile } from "../src/sample-file";
 
 test("sample file from text contents", () => {
@@ -76,7 +76,7 @@ test("sample directory from source", () => {
 
   // THEN
   const snapshot = Testing.files(project, {
-    parsers: { "public/manifest.json": SnapshotParser.JSON },
+    parsers: { "public/manifest.json": TestingFileParser.JSON },
   });
   expect(snapshot["public/robots.txt"].length).toBeGreaterThan(0);
   expect(snapshot["public/index.html"].length).toBeGreaterThan(0);
@@ -99,7 +99,7 @@ test("sample directory from source with overwritten files", () => {
 
   // THEN
   const snapshot = Testing.files(project, {
-    parsers: { "public/manifest.json": SnapshotParser.JSON },
+    parsers: { "public/manifest.json": TestingFileParser.JSON },
   });
   expect(snapshot["public/index.html"]).toMatch(
     "<!doctype html><body>Hello world!</body>",
