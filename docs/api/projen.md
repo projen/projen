@@ -17398,7 +17398,7 @@ const snapshotOptions: SnapshotOptions = { ... }
 
 ##### ~~`parseJson`~~<sup>Optional</sup> <a name="parseJson" id="projen.SnapshotOptions.property.parseJson"></a>
 
-- *Deprecated:* use `TestingSnapshotOptions` with `Testing.snapshot()`
+- *Deprecated:* use `TestingSnapshotOptions` with `Testing.snapshot()` or `TestingFilesOptions` with `Testing.files()`
 
 ```typescript
 public readonly parseJson: boolean;
@@ -18423,29 +18423,58 @@ The shell used to run this step, overriding the task/project shell.
 
 ---
 
-### TestingSnapshotOptions <a name="TestingSnapshotOptions" id="projen.TestingSnapshotOptions"></a>
+### TestingFilesOptions <a name="TestingFilesOptions" id="projen.TestingFilesOptions"></a>
 
-Options for `Testing.snapshot()`.
+Options for `Testing.files()`.
 
-#### Initializer <a name="Initializer" id="projen.TestingSnapshotOptions.Initializer"></a>
+#### Initializer <a name="Initializer" id="projen.TestingFilesOptions.Initializer"></a>
 
 ```typescript
-import { TestingSnapshotOptions } from 'projen'
+import { TestingFilesOptions } from 'projen'
 
-const testingSnapshotOptions: TestingSnapshotOptions = { ... }
+const testingFilesOptions: TestingFilesOptions = { ... }
 ```
 
 #### Properties <a name="Properties" id="Properties"></a>
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| <code><a href="#projen.TestingSnapshotOptions.property.parseFiles">parseFiles</a></code> | <code>boolean</code> | Parse files created by object file components into JS objects. |
-| <code><a href="#projen.TestingSnapshotOptions.property.parsers">parsers</a></code> | <code>{[ key: string ]: <a href="#projen.SnapshotParser">SnapshotParser</a>}</code> | Parsers for specific files, keyed by file path relative to the project's outdir. |
-| <code><a href="#projen.TestingSnapshotOptions.property.post">post</a></code> | <code>boolean</code> | Run post-synthesis steps, such as installing dependencies and `postSynthesize()` of components. |
+| <code><a href="#projen.TestingFilesOptions.property.post">post</a></code> | <code>boolean</code> | Run post-synthesis steps, such as installing dependencies and `postSynthesize()` of components. |
+| <code><a href="#projen.TestingFilesOptions.property.resynth">resynth</a></code> | <code>boolean</code> | Synthesize the project again instead of returning the output of an earlier call. |
+| <code><a href="#projen.TestingFilesOptions.property.parseFiles">parseFiles</a></code> | <code>boolean</code> | Parse files created by object file components into JS objects. |
+| <code><a href="#projen.TestingFilesOptions.property.parsers">parsers</a></code> | <code>{[ key: string ]: <a href="#projen.SnapshotParser">SnapshotParser</a>}</code> | Parsers for specific files, keyed by file path relative to the project's outdir. |
 
 ---
 
-##### `parseFiles`<sup>Optional</sup> <a name="parseFiles" id="projen.TestingSnapshotOptions.property.parseFiles"></a>
+##### `post`<sup>Optional</sup> <a name="post" id="projen.TestingFilesOptions.property.post"></a>
+
+```typescript
+public readonly post: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Run post-synthesis steps, such as installing dependencies and `postSynthesize()` of components.
+
+---
+
+##### `resynth`<sup>Optional</sup> <a name="resynth" id="projen.TestingFilesOptions.property.resynth"></a>
+
+```typescript
+public readonly resynth: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Synthesize the project again instead of returning the output of an earlier call.
+
+Use this after changing a project that was already synthesized by `Testing.snapshot()` or `Testing.files()`.
+
+---
+
+##### `parseFiles`<sup>Optional</sup> <a name="parseFiles" id="projen.TestingFilesOptions.property.parseFiles"></a>
 
 ```typescript
 public readonly parseFiles: boolean;
@@ -18465,7 +18494,7 @@ and properties keys stay flattened (e.g. `{ "a.b": "1" }`).
 
 ---
 
-##### `parsers`<sup>Optional</sup> <a name="parsers" id="projen.TestingSnapshotOptions.property.parsers"></a>
+##### `parsers`<sup>Optional</sup> <a name="parsers" id="projen.TestingFilesOptions.property.parsers"></a>
 
 ```typescript
 public readonly parsers: {[ key: string ]: SnapshotParser};
@@ -18481,6 +18510,27 @@ Takes precedence over `parseFiles`.
 
 ---
 
+### TestingSnapshotOptions <a name="TestingSnapshotOptions" id="projen.TestingSnapshotOptions"></a>
+
+Options for `Testing.snapshot()`.
+
+#### Initializer <a name="Initializer" id="projen.TestingSnapshotOptions.Initializer"></a>
+
+```typescript
+import { TestingSnapshotOptions } from 'projen'
+
+const testingSnapshotOptions: TestingSnapshotOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.TestingSnapshotOptions.property.post">post</a></code> | <code>boolean</code> | Run post-synthesis steps, such as installing dependencies and `postSynthesize()` of components. |
+| <code><a href="#projen.TestingSnapshotOptions.property.resynth">resynth</a></code> | <code>boolean</code> | Synthesize the project again instead of returning the output of an earlier call. |
+
+---
+
 ##### `post`<sup>Optional</sup> <a name="post" id="projen.TestingSnapshotOptions.property.post"></a>
 
 ```typescript
@@ -18491,6 +18541,21 @@ public readonly post: boolean;
 - *Default:* false
 
 Run post-synthesis steps, such as installing dependencies and `postSynthesize()` of components.
+
+---
+
+##### `resynth`<sup>Optional</sup> <a name="resynth" id="projen.TestingSnapshotOptions.property.resynth"></a>
+
+```typescript
+public readonly resynth: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Synthesize the project again instead of returning the output of an earlier call.
+
+Use this after changing a project that was already synthesized by `Testing.snapshot()` or `Testing.files()`.
 
 ---
 
@@ -20808,9 +20873,10 @@ Windows they cannot run `.cmd`/`.bat` shims such as npm-installed CLIs.
 
 ### Testing <a name="Testing" id="projen.Testing"></a>
 
-A Testing static class with helpers for getting snapshots of construct outputs.
+A Testing static class with helpers for testing the files a project generates.
 
-Useful for snapshot testing with Jest.
+A project is synthesized once per value of `post`. Later calls for the same project return the output of that
+synthesis, unless `resynth` is set.
 
 *Example*
 
@@ -20824,8 +20890,36 @@ Useful for snapshot testing with Jest.
 
 | **Name** | **Description** |
 | --- | --- |
-| <code><a href="#projen.Testing.snapshot">snapshot</a></code> | Synthesizes the project and returns the contents of all generated files, keyed by file path. |
+| <code><a href="#projen.Testing.files">files</a></code> | Synthesizes the project and returns the contents of all generated files, keyed by file path. |
+| <code><a href="#projen.Testing.snapshot">snapshot</a></code> | Synthesizes the project and returns the text of all generated files, keyed by file path. |
 | <code><a href="#projen.Testing.synth">synth</a></code> | Produces a simple JS object that represents the contents of the projects with field names being file paths. |
+
+---
+
+##### `files` <a name="files" id="projen.Testing.files"></a>
+
+```typescript
+import { Testing } from 'projen'
+
+Testing.files(project: Project, options?: TestingFilesOptions)
+```
+
+Synthesizes the project and returns the contents of all generated files, keyed by file path.
+
+Files created by object file components (e.g. `JsonFile`, `YamlFile`) are returned as JS objects,
+all other files as strings. Use this to assert on individual values.
+
+###### `project`<sup>Required</sup> <a name="project" id="projen.Testing.files.parameter.project"></a>
+
+- *Type:* <a href="#projen.Project">Project</a>
+
+the project to synthesize.
+
+---
+
+###### `options`<sup>Optional</sup> <a name="options" id="projen.Testing.files.parameter.options"></a>
+
+- *Type:* <a href="#projen.TestingFilesOptions">TestingFilesOptions</a>
 
 ---
 
@@ -20837,10 +20931,9 @@ import { Testing } from 'projen'
 Testing.snapshot(project: Project, options?: TestingSnapshotOptions)
 ```
 
-Synthesizes the project and returns the contents of all generated files, keyed by file path.
+Synthesizes the project and returns the text of all generated files, keyed by file path.
 
-Files created by object file components (e.g. `JsonFile`, `YamlFile`) are returned as JS objects,
-all other files as strings.
+The content is exactly what is written to disk. Use this for snapshot tests.
 
 ###### `project`<sup>Required</sup> <a name="project" id="projen.Testing.snapshot.parameter.project"></a>
 
@@ -21813,7 +21906,7 @@ Schedule for weekdays.
 
 ### SnapshotParser <a name="SnapshotParser" id="projen.SnapshotParser"></a>
 
-A parser used by `Testing.snapshot()` to turn the content of a file into a JS value.
+A parser used by `Testing.files()` to turn the content of a file into a JS value.
 
 #### Members <a name="Members" id="Members"></a>
 
