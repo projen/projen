@@ -12,7 +12,7 @@ test("projenrc.json default project", () => {
   new ProjenrcJson(project);
 
   // THEN
-  expect(Testing.snapshot(project)).toMatchSnapshot();
+  expect(Testing.snapshot(project).text).toMatchSnapshot();
 });
 
 test("projenrc.json with typed options", () => {
@@ -36,7 +36,7 @@ test("projenrc.json with typed options", () => {
   new ProjenrcJson(project);
 
   // THEN
-  expect(Testing.snapshot(project)).toMatchSnapshot();
+  expect(Testing.snapshot(project).text).toMatchSnapshot();
 });
 
 test("projenrc.json new project in outdir", async () => {

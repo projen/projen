@@ -17,7 +17,7 @@ test("compat runs jsii-diff as a shell-free argv, carrying values verbatim", () 
     compatIgnore: ".my compatignore",
   });
 
-  const tasks = Testing.files(project)[".projen/tasks.json"].tasks;
+  const tasks = Testing.snapshot(project).files[".projen/tasks.json"].tasks;
 
   expect(tasks.compat.steps).toStrictEqual([
     {

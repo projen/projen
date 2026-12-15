@@ -15,7 +15,9 @@ import { TestProject } from "../util";
 
 test("default tasks", () => {
   const p = new TestProject();
-  expect(Testing.snapshot(p)[ProjenTaskRunner.MANIFEST_FILE]).toMatchSnapshot();
+  expect(
+    Testing.snapshot(p).text[ProjenTaskRunner.MANIFEST_FILE],
+  ).toMatchSnapshot();
 });
 
 describe("runTask", () => {
@@ -668,7 +670,7 @@ test("it is possible to edit the description", () => {
   t2.description = "world";
 
   // THEN
-  const files = Testing.files(p);
+  const files = Testing.snapshot(p).files;
   expect(files[".projen/tasks.json"].tasks.t1.description).toBe("hello");
   expect(files[".projen/tasks.json"].tasks.t2.description).toBe("world");
 });
@@ -983,7 +985,7 @@ describe("shell", () => {
 });
 
 function synthTasksManifest(p: Project) {
-  return Testing.files(p)[ProjenTaskRunner.MANIFEST_FILE];
+  return Testing.snapshot(p).files[ProjenTaskRunner.MANIFEST_FILE];
 }
 
 describe("TaskShell", () => {

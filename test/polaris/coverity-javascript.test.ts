@@ -9,7 +9,7 @@ test("javascript preset excludes common JS/TS build artifacts and includes javas
     commit: {},
   });
 
-  const yaml = Testing.files(project)["coverity.yml"];
+  const yaml = Testing.snapshot(project).files["coverity.yml"];
   expect(yaml).toStrictEqual({
     version: 1,
     capture: {
@@ -37,7 +37,7 @@ test("javascript preset allows overriding defaults", () => {
     },
   });
 
-  const yaml = Testing.files(project)["coverity.yml"];
+  const yaml = Testing.snapshot(project).files["coverity.yml"];
   expect(yaml.capture.files["exclude-regex"]).toEqual("custom-regex");
   // Language default still applies
   expect(yaml.capture.languages.include).toEqual(["javascript"]);
@@ -54,7 +54,7 @@ test("javascript preset deep-merges partial nested overrides with defaults", () 
     },
   });
 
-  const yaml = Testing.files(project)["coverity.yml"];
+  const yaml = Testing.snapshot(project).files["coverity.yml"];
   expect(yaml.capture.encoding).toEqual("US-ASCII");
   expect(yaml.capture.files["exclude-regex"]).toEqual(
     "(node_modules/.*|lib/.*|dist/.*|coverage/.*|.*\\.d\\.ts|.*\\.js\\.map)",

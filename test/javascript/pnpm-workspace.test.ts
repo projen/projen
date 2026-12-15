@@ -9,7 +9,7 @@ test("renders onlyBuiltDependencies", () => {
     onlyBuiltDependencies: ["esbuild", "@biomejs/biome"],
   });
 
-  const files = Testing.files(project);
+  const files = Testing.snapshot(project).files;
   const workspaceYaml = files["pnpm-workspace.yaml"];
   expect(workspaceYaml.onlyBuiltDependencies).toStrictEqual([
     "esbuild",
@@ -27,7 +27,7 @@ test("supports arbitrary pnpm-workspace.yaml settings from the generated schema"
     dangerouslyAllowAllBuilds: false,
   });
 
-  const files = Testing.files(project);
+  const files = Testing.snapshot(project).files;
   const workspaceYaml = files["pnpm-workspace.yaml"];
   expect(workspaceYaml).toStrictEqual({
     packages: ["packages/*"],
@@ -42,7 +42,7 @@ test("omits empty file when no options are provided", () => {
 
   new PnpmWorkspaceYaml(project);
 
-  const files = Testing.files(project);
+  const files = Testing.snapshot(project).files;
   expect(files["pnpm-workspace.yaml"]).toBeUndefined();
 });
 
@@ -77,7 +77,7 @@ test("file can be customized after construction", () => {
 
   PnpmWorkspaceYaml.of(project)?.file.addOverride("packages", ["packages/*"]);
 
-  const files = Testing.files(project);
+  const files = Testing.snapshot(project).files;
   const workspaceYaml = files["pnpm-workspace.yaml"];
   expect(workspaceYaml).toStrictEqual({
     onlyBuiltDependencies: ["esbuild"],

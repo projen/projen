@@ -18,7 +18,7 @@ test("with a GitHub app for authentication with limited permissions", () => {
     },
   });
 
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
   const selfMutation = output[".github/workflows/self-mutation.yml"];
   expect(selfMutation.jobs["self-mutation"].steps[2]).toMatchObject({
     name: "Generate token",
@@ -42,7 +42,7 @@ test("by default, the token step prefers the Client ID and falls back to the App
     },
   });
 
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
   const selfMutation = output[".github/workflows/self-mutation.yml"];
   const steps = selfMutation.jobs["self-mutation"].steps;
   expect(steps[1]).toMatchObject({
@@ -133,7 +133,7 @@ test("with environment for PAT credentials", () => {
     },
   });
 
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
   const selfMutation = output[".github/workflows/self-mutation.yml"];
   expect(selfMutation.jobs["self-mutation"].environment).toBe("protected-env");
 });
@@ -149,7 +149,7 @@ test("with environment for GitHub App credentials", () => {
     },
   });
 
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
   const selfMutation = output[".github/workflows/self-mutation.yml"];
   expect(selfMutation.jobs["self-mutation"].environment).toBe("app-env");
 });
@@ -160,7 +160,7 @@ test("no environment by default", () => {
     name: "node-project",
   });
 
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
   const selfMutation = output[".github/workflows/self-mutation.yml"];
   expect(selfMutation.jobs["self-mutation"].environment).toBeUndefined();
 });

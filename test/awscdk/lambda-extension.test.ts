@@ -16,7 +16,7 @@ test("simplest LambdaExtension cdk v2", () => {
   });
 
   // THEN
-  const snapshot = Testing.files(project);
+  const snapshot = Testing.snapshot(project).files;
 
   const tasks = snapshot[".projen/tasks.json"].tasks;
   const bundleTaskExec =
@@ -76,7 +76,7 @@ test("changing compatible runtimes", () => {
   });
 
   // THEN
-  const snapshot = Testing.files(project);
+  const snapshot = Testing.snapshot(project).files;
 
   const bundleTaskExec =
     snapshot[".projen/tasks.json"].tasks["bundle:example.lambda-extension"]
@@ -115,7 +115,7 @@ test("bundler options", () => {
   });
 
   // THEN
-  const snapshot = Testing.files(project);
+  const snapshot = Testing.snapshot(project).files;
 
   const bundleTaskExec =
     snapshot[".projen/tasks.json"].tasks["bundle:example.lambda-extension"]
@@ -141,7 +141,7 @@ test("changing the extension name", () => {
   });
 
   // THEN
-  const snapshot = Testing.files(project);
+  const snapshot = Testing.snapshot(project).files;
 
   const bundleTaskExec =
     snapshot[".projen/tasks.json"].tasks["bundle:example.lambda-extension"]
@@ -168,7 +168,7 @@ test("changing construct name and path", () => {
   });
 
   // THEN
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.snapshot(project).text;
   const generatedSource = snapshot["src/example-extension.ts"];
   expect(generatedSource).toContain("export interface CustomProps");
   expect(generatedSource).toContain("export class Custom");
@@ -187,7 +187,7 @@ test("eslint ignores the generated construct file", () => {
   });
 
   // THEN
-  const snapshot = Testing.files(project);
+  const snapshot = Testing.snapshot(project).files;
   expect(snapshot[".eslintrc.json"].ignorePatterns).toContain(
     "src/example-layer-version.ts",
   );

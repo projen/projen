@@ -6,12 +6,12 @@ import { execProjenCLI } from "../util";
 
 test("defaults", () => {
   const p = new TestNextJsTypeScriptProject();
-  expect(Testing.snapshot(p)).toMatchSnapshot();
+  expect(Testing.snapshot(p).text).toMatchSnapshot();
 });
 
 test("tailwind enabled", () => {
   const p = new TestNextJsTypeScriptProject();
-  const out = Testing.files(p);
+  const out = Testing.snapshot(p).files;
   expect(out["postcss.config.json"].plugins).toStrictEqual({
     "@tailwindcss/postcss": {},
   });
@@ -21,7 +21,7 @@ test("tailwind enabled", () => {
 
 test("CommonJS not ESnext", () => {
   const p = new TestNextJsTypeScriptProject();
-  const out = Testing.files(p);
+  const out = Testing.snapshot(p).files;
   expect(out["tsconfig.json"]).toBeDefined();
   expect(out["tsconfig.json"].compilerOptions).toBeDefined();
   expect(out["tsconfig.json"].compilerOptions.module).toEqual("esnext");

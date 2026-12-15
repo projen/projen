@@ -10,7 +10,7 @@ test("emits a marker only when the caller adds it", () => {
   source.line(`// ${source.marker}`);
 
   expect(source.marker).toContain(PROJEN_MARKER);
-  expect(Testing.snapshot(project)[source.filePath]).toBe(
+  expect(Testing.snapshot(project).text[source.filePath]).toBe(
     `// ${source.marker}`,
   );
 });
@@ -32,7 +32,7 @@ test("lines", () => {
   hello.line(); // empty line
   hello.line("last line");
 
-  expect(Testing.snapshot(project)["test.txt"]).toStrictEqual(
+  expect(Testing.snapshot(project).text["test.txt"]).toStrictEqual(
     ["this is my first source file", "", "last line"].join("\n"),
   );
 });
@@ -49,7 +49,7 @@ test("open/close", () => {
   hello.line("level1");
   hello.close();
   hello.line("level0");
-  expect(Testing.snapshot(project)["test.txt"]).toStrictEqual(
+  expect(Testing.snapshot(project).text["test.txt"]).toStrictEqual(
     ["level0", "  level1", "    level2", "  level1", "level0"].join("\n"),
   );
 });
@@ -62,7 +62,7 @@ test("indent", () => {
   hello.line("level1");
   hello.close();
   hello.line("level0");
-  expect(Testing.snapshot(project)["test.txt"]).toStrictEqual(
+  expect(Testing.snapshot(project).text["test.txt"]).toStrictEqual(
     ["level0", "    level1", "level0"].join("\n"),
   );
 });
@@ -77,7 +77,7 @@ test("trailing whitespace is trimmed", () => {
   hello.close();
   hello.close();
 
-  expect(Testing.snapshot(project)["test.txt"]).toStrictEqual(
+  expect(Testing.snapshot(project).text["test.txt"]).toStrictEqual(
     ["", "        hello, world."].join("\n"),
   );
 });

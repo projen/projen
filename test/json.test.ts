@@ -18,7 +18,7 @@ test("json object can be mutated before synthesis", () => {
     foo: 1234,
   };
 
-  expect(Testing.files(prj)["my/json/file.json"]).toStrictEqual({
+  expect(Testing.snapshot(prj).files["my/json/file.json"]).toStrictEqual({
     hello: "world",
     anotherField: { foo: 1234 },
   });
@@ -59,7 +59,7 @@ test("omitEmpty", () => {
   });
 
   // THEN
-  expect(Testing.files(p)["file.json"]).toStrictEqual({
+  expect(Testing.snapshot(p).files["file.json"]).toStrictEqual({
     hello: 1234,
     array_with_undefined: [123, 456], // undefined is skipped
     child: {
@@ -89,7 +89,7 @@ test("json file can contain projen marker", () => {
     marker: true,
   });
 
-  const output = Testing.files(prj)["my/json/file-marker.json"];
+  const output = Testing.snapshot(prj).files["my/json/file-marker.json"];
 
   expect(output["//"]).toBe(file.marker);
 });
@@ -104,7 +104,7 @@ test("json5 file can contain projen marker as comment", () => {
     marker: true,
   });
 
-  const output = Testing.snapshot(prj)["my/json/file-marker.json5"];
+  const output = Testing.snapshot(prj).text["my/json/file-marker.json5"];
 
   expect(output.split("\n")[0]).toBe(`// ${file.marker}`);
 });
@@ -119,7 +119,7 @@ test("jsonc file can contain projen marker as comment", () => {
     marker: true,
   });
 
-  const output = Testing.snapshot(prj)["my/json/file-marker.jsonc"];
+  const output = Testing.snapshot(prj).text["my/json/file-marker.jsonc"];
 
   expect(output.split("\n")[0]).toBe(`// ${file.marker}`);
 });
@@ -135,7 +135,7 @@ test("json file with allowComments can contain projen marker as comment", () => 
     allowComments: true,
   });
 
-  const output = Testing.snapshot(prj)["my/json/file-marker.json"];
+  const output = Testing.snapshot(prj).text["my/json/file-marker.json"];
 
   expect(output.split("\n")[0]).toBe(`// ${file.marker}`);
 });
@@ -172,7 +172,7 @@ describe("gitattributes linguist-language", () => {
 
     new JsonFile(prj, "config.json5", { obj: { hello: "world" } });
 
-    const snapshot = Testing.snapshot(prj);
+    const snapshot = Testing.snapshot(prj).text;
     expect(snapshot[".gitattributes"]).toContain(
       "/config.json5 linguist-generated linguist-language=JSON-with-Comments",
     );
@@ -183,7 +183,7 @@ describe("gitattributes linguist-language", () => {
 
     new JsonFile(prj, "config.jsonc", { obj: { hello: "world" } });
 
-    const snapshot = Testing.snapshot(prj);
+    const snapshot = Testing.snapshot(prj).text;
     expect(snapshot[".gitattributes"]).toContain(
       "/config.jsonc linguist-generated linguist-language=JSON-with-Comments",
     );
@@ -197,7 +197,7 @@ describe("gitattributes linguist-language", () => {
       allowComments: true,
     });
 
-    const snapshot = Testing.snapshot(prj);
+    const snapshot = Testing.snapshot(prj).text;
     expect(snapshot[".gitattributes"]).toContain(
       "/config.json linguist-generated linguist-language=JSON-with-Comments",
     );
@@ -208,7 +208,7 @@ describe("gitattributes linguist-language", () => {
 
     new JsonFile(prj, "config.json", { obj: { hello: "world" } });
 
-    const snapshot = Testing.snapshot(prj);
+    const snapshot = Testing.snapshot(prj).text;
     expect(snapshot[".gitattributes"]).toContain(
       "/config.json linguist-generated",
     );
@@ -225,7 +225,7 @@ describe("gitattributes linguist-language", () => {
       committed: false,
     });
 
-    const snapshot = Testing.snapshot(prj);
+    const snapshot = Testing.snapshot(prj).text;
     expect(snapshot[".gitattributes"]).not.toContain("/config.json5");
   });
 });

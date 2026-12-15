@@ -24,7 +24,7 @@ test("adding empty workflow", () => {
   p.github?.addWorkflow("my-workflow");
 
   // THEN
-  const workflows = Testing.snapshot(p);
+  const workflows = Testing.snapshot(p).text;
   expect(workflows[".github/workflows/my-workflow.yml"]).toMatchSnapshot();
 });
 
@@ -37,7 +37,7 @@ test("setting runName", () => {
   wf.runName = "This is a custom run-name";
 
   // THEN
-  const workflows = Testing.snapshot(p);
+  const workflows = Testing.snapshot(p).text;
   expect(workflows[".github/workflows/run-name.yml"]).toMatchSnapshot();
 });
 
@@ -101,7 +101,7 @@ test("workflow triggers", () => {
   });
 
   // THEN
-  const workflows = Testing.snapshot(p);
+  const workflows = Testing.snapshot(p).text;
   expect(workflows[".github/workflows/triggers.yml"]).toMatchSnapshot();
 });
 
@@ -151,7 +151,7 @@ test("tryFind unknown workflow", () => {
 });
 
 function synthWorkflows(p: Project): any {
-  const snapshot = Testing.files(p);
+  const snapshot = Testing.snapshot(p).files;
   const filtered = Object.keys(snapshot)
     .filter((path) => path.startsWith(".github/workflows/"))
     .reduce((obj, key) => {
@@ -179,7 +179,7 @@ function createWorkflowWithSteps(steps: JobStep[]) {
 }
 
 function synthSteps(p: Project): any[] {
-  const snapshot = Testing.files(p);
+  const snapshot = Testing.snapshot(p).files;
   const wf = snapshot[".github/workflows/test-wf.yml"];
   return wf.jobs.build.steps;
 }
@@ -541,7 +541,7 @@ describe("setupTools", () => {
       steps: [{ run: "echo hello" }],
     });
 
-    const workflows = Testing.snapshot(p);
+    const workflows = Testing.snapshot(p).text;
     const content = workflows[".github/workflows/test-tools.yml"];
     expect(content).toMatchSnapshot();
   });
@@ -561,7 +561,7 @@ describe("setupTools", () => {
       steps: [{ run: "echo hello" }],
     });
 
-    const workflows = Testing.snapshot(p);
+    const workflows = Testing.snapshot(p).text;
     const content = workflows[".github/workflows/test-tools.yml"];
     expect(content).toMatchSnapshot();
   });
@@ -595,7 +595,7 @@ describe("setupTools", () => {
       steps: [{ run: "echo hello" }],
     });
 
-    const workflows = Testing.snapshot(p);
+    const workflows = Testing.snapshot(p).text;
     const content = workflows[".github/workflows/test-tools.yml"];
     expect(content).toMatchSnapshot();
   });
@@ -629,7 +629,7 @@ describe("setupTools", () => {
       steps: [{ run: "echo hello" }],
     });
 
-    const workflows = Testing.snapshot(p);
+    const workflows = Testing.snapshot(p).text;
     const content = workflows[".github/workflows/test-tools.yml"];
     expect(content).toMatchSnapshot();
   });

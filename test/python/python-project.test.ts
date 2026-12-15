@@ -9,7 +9,7 @@ import { mkdtemp } from "../util";
 
 test("defaults", () => {
   const p = new TestPythonProject();
-  expect(Testing.snapshot(p)).toMatchSnapshot();
+  expect(Testing.snapshot(p).text).toMatchSnapshot();
 });
 
 test("dependencies", () => {
@@ -17,7 +17,7 @@ test("dependencies", () => {
   p.addDependency("Django@3.1.5");
   p.addDependency("aws-cdk.core@*");
   p.addDevDependency("hypothesis@^6.0.3");
-  expect(Testing.snapshot(p)).toMatchSnapshot();
+  expect(Testing.snapshot(p).text).toMatchSnapshot();
 });
 
 test("dependencies via ctor", () => {
@@ -25,7 +25,7 @@ test("dependencies via ctor", () => {
     deps: ["Django@3.1.5", "aws-cdk.core"],
     devDeps: ["hypothesis@^6.0.3"],
   });
-  expect(Testing.snapshot(p)).toMatchSnapshot();
+  expect(Testing.snapshot(p).text).toMatchSnapshot();
 });
 
 test("no pytest", () => {
@@ -33,7 +33,7 @@ test("no pytest", () => {
     pytest: false,
   });
 
-  expect(Testing.snapshot(p)).toMatchSnapshot();
+  expect(Testing.snapshot(p).text).toMatchSnapshot();
 });
 
 test("pytest maxfailures", () => {
@@ -44,7 +44,8 @@ test("pytest maxfailures", () => {
   });
 
   expect(
-    Testing.files(p)[".projen/tasks.json"].tasks.test.steps[0].execArgs,
+    Testing.snapshot(p).files[".projen/tasks.json"].tasks.test.steps[0]
+      .execArgs,
   ).toContain("--maxfail=3");
 });
 
@@ -53,7 +54,7 @@ test("pytest without sample code", () => {
     pytest: true,
     sample: false,
   });
-  const synth = Testing.files(p);
+  const synth = Testing.snapshot(p).files;
   expect(synth).not.toHaveProperty("tests/__init__.py");
   expect(synth[".projen/tasks.json"].tasks.test.steps[0].execArgs).toEqual([
     "pytest",
@@ -67,7 +68,8 @@ test("pytest with custom testPaths", () => {
     },
   });
   expect(
-    Testing.files(p)[".projen/tasks.json"].tasks.test.steps[0].execArgs,
+    Testing.snapshot(p).files[".projen/tasks.json"].tasks.test.steps[0]
+      .execArgs,
   ).toEqual(["pytest", "-o", "testpaths=tests/foo tests/bar"]);
 });
 
@@ -87,7 +89,7 @@ test("extras render properly", () => {
   const p = new TestPythonProject({
     deps: ["aws-lambda-powertools[tracer]"],
   });
-  expect(Testing.snapshot(p)["requirements.txt"]).toContain(
+  expect(Testing.snapshot(p).text["requirements.txt"]).toContain(
     "aws-lambda-powertools[tracer]",
   );
 });
@@ -96,7 +98,7 @@ test("extras render properly with explicit version", () => {
   const p = new TestPythonProject({
     deps: ["aws-lambda-powertools[tracer]@1.0.0"],
   });
-  expect(Testing.snapshot(p)["requirements.txt"]).toContain(
+  expect(Testing.snapshot(p).text["requirements.txt"]).toContain(
     "aws-lambda-powertools[tracer]==1.0.0",
   );
 });

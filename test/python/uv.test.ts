@@ -11,7 +11,7 @@ test("uv enabled", () => {
     license: "Apache-2.0",
     classifiers: ["Development Status :: 4 - Beta"],
   });
-  const snapshot = Testing.files(p);
+  const snapshot = Testing.snapshot(p).files;
   const project = snapshot["pyproject.toml"].project;
   expect(project.authors).toEqual([
     { name: "First Last", email: "email@example.com" },
@@ -67,7 +67,7 @@ test("uv add dependency", () => {
   });
   p.addDependency("ruff");
 
-  const snapshot = Testing.files(p);
+  const snapshot = Testing.snapshot(p).files;
   expect(snapshot["pyproject.toml"].project.dependencies).toContainEqual(
     expect.stringMatching(/^ruff/),
   );
@@ -83,7 +83,7 @@ test("uv add dev dependency", () => {
   });
   p.addDevDependency("ruff");
 
-  const snapshot = Testing.files(p);
+  const snapshot = Testing.snapshot(p).files;
   expect(snapshot["pyproject.toml"]["dependency-groups"].dev).toContainEqual(
     expect.stringMatching(/^ruff/),
   );
@@ -149,7 +149,7 @@ test("uv enabled with uv-specific options", () => {
       },
     },
   });
-  const snapshot = Testing.snapshot(p);
+  const snapshot = Testing.snapshot(p).text;
   expect(snapshot).toMatchSnapshot();
 });
 
@@ -191,7 +191,7 @@ test("generates correct pyproject.toml content", () => {
     },
   });
 
-  const snapshot = Testing.files(project);
+  const snapshot = Testing.snapshot(project).files;
   const actualContentObject = snapshot["pyproject.toml"];
 
   const expectedContentObject = {

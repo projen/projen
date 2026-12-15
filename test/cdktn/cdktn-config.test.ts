@@ -11,7 +11,7 @@ describe("app", () => {
       app: "npx ts-node main.ts",
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot["cdktf.json"].app).toStrictEqual("npx ts-node main.ts");
   });
 });
@@ -36,7 +36,7 @@ describe("output", () => {
 
     expect(config.cdktnOut).toStrictEqual("cdktf.out");
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot["cdktf.json"].output).toStrictEqual("cdktf.out");
   });
 
@@ -49,7 +49,7 @@ describe("output", () => {
 
     expect(config.cdktnOut).toStrictEqual("custom.out");
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot["cdktf.json"].output).toStrictEqual("custom.out");
   });
 });
@@ -63,7 +63,7 @@ describe("terraform providers", () => {
       terraformProviders: defaultProviders,
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot["cdktf.json"].terraformProviders).toEqual(defaultProviders);
   });
 
@@ -78,7 +78,7 @@ describe("terraform providers", () => {
 
     config.addTerraformProviders(newProvider);
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot["cdktf.json"].terraformProviders).toContain(newProvider);
     expect(snapshot["cdktf.json"].terraformProviders).toContain(
       defaultProviders[0],
@@ -94,7 +94,7 @@ describe("terraform providers", () => {
 
     config.addTerraformProviders(...newProviders);
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot["cdktf.json"].terraformProviders).toEqual(newProviders);
   });
 });
@@ -108,7 +108,7 @@ describe("terraform modules", () => {
       terraformModules: defaultModules,
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot["cdktf.json"].terraformModules).toEqual(defaultModules);
   });
 
@@ -123,7 +123,7 @@ describe("terraform modules", () => {
 
     config.addTerraformModules(newModule);
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot["cdktf.json"].terraformModules).toContain(newModule);
     expect(snapshot["cdktf.json"].terraformModules).toContain(
       defaultModules[0],
@@ -142,7 +142,7 @@ describe("terraform modules", () => {
 
     config.addTerraformModules(...newModules);
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot["cdktf.json"].terraformModules).toEqual(newModules);
   });
 });
@@ -157,7 +157,7 @@ describe("context", () => {
       },
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot["cdktf.json"].context).toEqual({
       "some-key": "some-value",
     });
@@ -171,7 +171,7 @@ describe("projectId", () => {
       app: "foo",
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot["cdktf.json"].projectId).toBeUndefined();
   });
 
@@ -182,7 +182,7 @@ describe("projectId", () => {
       projectId: "my-project-id",
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot["cdktf.json"].projectId).toStrictEqual("my-project-id");
   });
 });
@@ -194,7 +194,7 @@ describe("sendCrashReports", () => {
       app: "foo",
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot["cdktf.json"].sendCrashReports).toBeUndefined();
   });
 
@@ -205,7 +205,7 @@ describe("sendCrashReports", () => {
       sendCrashReports: true,
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot["cdktf.json"].sendCrashReports).toStrictEqual(true);
   });
 
@@ -216,7 +216,7 @@ describe("sendCrashReports", () => {
       sendCrashReports: false,
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot["cdktf.json"].sendCrashReports).toStrictEqual(false);
   });
 });
@@ -242,7 +242,7 @@ describe("merging with an existing cdktf.json on disk", () => {
       ],
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot["cdktf.json"].terraformProviders).toEqual([
       "aws@~>5.0",
       "google@~>5.0",
@@ -263,7 +263,7 @@ describe("merging with an existing cdktf.json on disk", () => {
       terraformProviders: ["aws@~>5.0"],
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot["cdktf.json"].terraformProviders).toEqual(["aws@~>5.0"]);
   });
 
@@ -276,7 +276,7 @@ describe("merging with an existing cdktf.json on disk", () => {
       terraformProviders: ["aws@~>5.0"],
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot["cdktf.json"].terraformProviders).toEqual(["aws@~>5.0"]);
   });
 });
@@ -288,7 +288,7 @@ describe("gitignore", () => {
       app: "foo",
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.snapshot(project).text;
     expect(snapshot[".gitignore"]).toContain("/cdktf.out/");
     expect(snapshot[".gitignore"]).toContain(".gen/");
   });
@@ -300,7 +300,7 @@ describe("gitignore", () => {
       cdktnOut: "custom.out",
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.snapshot(project).text;
     expect(snapshot[".gitignore"]).toContain("/custom.out/");
   });
 });

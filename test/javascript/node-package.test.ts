@@ -138,7 +138,9 @@ test("all bugs field present", () => {
     bugsUrl: "bugs.foobar.local",
   });
 
-  expect(Testing.files(project)["package.json"].bugs).toMatchSnapshot();
+  expect(
+    Testing.snapshot(project).files["package.json"].bugs,
+  ).toMatchSnapshot();
 });
 
 test("no bugs field present", () => {
@@ -146,7 +148,7 @@ test("no bugs field present", () => {
 
   new NodePackage(project, {});
 
-  const snps = Testing.files(project);
+  const snps = Testing.snapshot(project).files;
 
   expect(snps["package.json"].bugs).toMatchSnapshot();
 
@@ -162,7 +164,7 @@ test("single bugs field present", () => {
     bugsEmail: _email,
   });
 
-  const snps = Testing.files(project);
+  const snps = Testing.snapshot(project).files;
 
   expect(snps["package.json"].bugs).toMatchSnapshot();
 
@@ -184,19 +186,22 @@ test("package.json config preserves JSON-compatible values", () => {
 
   new NodePackage(project, { config });
 
-  expect(Testing.files(project)["package.json"].config).toStrictEqual(config);
+  expect(Testing.snapshot(project).files["package.json"].config).toStrictEqual(
+    config,
+  );
 });
 
 test("package.json config is omitted by default and preserves an empty object", () => {
   const defaultProject = new TestProject();
   new NodePackage(defaultProject, {});
-  const defaultManifest = Testing.files(defaultProject)["package.json"];
+  const defaultManifest =
+    Testing.snapshot(defaultProject).files["package.json"];
   expect(defaultManifest).not.toHaveProperty("config");
 
   const emptyConfigProject = new TestProject();
   new NodePackage(emptyConfigProject, { config: {} });
   const { config, ...unchangedManifest } =
-    Testing.files(emptyConfigProject)["package.json"];
+    Testing.snapshot(emptyConfigProject).files["package.json"];
   expect(config).toStrictEqual({});
   expect(unchangedManifest).toStrictEqual(defaultManifest);
 });
@@ -208,7 +213,7 @@ test("NodeProject inherits the package.json config option", () => {
     config: { port: 3000 },
   });
 
-  expect(Testing.files(project)["package.json"].config).toStrictEqual({
+  expect(Testing.snapshot(project).files["package.json"].config).toStrictEqual({
     port: 3000,
   });
 });
@@ -631,7 +636,7 @@ describe("peerDependenciesMeta", () => {
     const project = new Project({ name: "test" });
     new NodePackage(project, { peerDeps: ["ms@^1"] });
 
-    const pkgFile = Testing.files(project)["package.json"];
+    const pkgFile = Testing.snapshot(project).files["package.json"];
     expect(pkgFile.peerDependenciesMeta).toBeUndefined();
   });
 
@@ -643,7 +648,7 @@ describe("peerDependenciesMeta", () => {
     });
     pkg.addPeerDependencyMeta("ms", { optional: true });
 
-    const pkgFile = Testing.files(project)["package.json"];
+    const pkgFile = Testing.snapshot(project).files["package.json"];
     expect(pkgFile.peerDependenciesMeta).toStrictEqual({
       ms: { optional: true },
       semver: { optional: true },
@@ -658,7 +663,7 @@ describe("peerDependenciesMeta", () => {
       peerDependenciesMeta: { ms: { optional: true } },
     });
 
-    expect(() => Testing.files(project)).toThrow(
+    expect(() => Testing.snapshot(project).files).toThrow(
       /"peerDependenciesMeta" contains packages that are not peer dependencies: ms/,
     );
   });
@@ -773,10 +778,10 @@ test("local dependencies can be specified using 'file:' prefix", () => {
       { name: "other-dep", type: "override" },
       { name: "some-dep", type: "override", version: "1.0.0" },
     ]);
-    const snps = Testing.files(project);
+    const { text, files: snps } = Testing.snapshot(project);
 
     expect(snps["package.json"].resolutions).toBeDefined();
-    expect(Testing.snapshot(project)["package.json"]).toMatchSnapshot();
+    expect(text["package.json"]).toMatchSnapshot();
   });
 });
 
@@ -795,10 +800,10 @@ test("npm overrides", () => {
     { name: "other-dep", type: "override" },
     { name: "some-dep", type: "override", version: "1.0.0" },
   ]);
-  const snps = Testing.files(project);
+  const { text, files: snps } = Testing.snapshot(project);
 
   expect(snps["package.json"].overrides).toBeDefined();
-  expect(Testing.snapshot(project)["package.json"]).toMatchSnapshot();
+  expect(text["package.json"]).toMatchSnapshot();
 });
 
 test("bun overrides", () => {
@@ -816,11 +821,11 @@ test("bun overrides", () => {
     { name: "other-dep", type: "override" },
     { name: "some-dep", type: "override", version: "1.0.0" },
   ]);
-  const snps = Testing.files(project);
+  const { text, files: snps } = Testing.snapshot(project);
 
   expect(snps["package.json"].overrides).toBeDefined();
   expect(snps["package.json"].resolutions).toBeUndefined();
-  expect(Testing.snapshot(project)["package.json"]).toMatchSnapshot();
+  expect(text["package.json"]).toMatchSnapshot();
 });
 
 test("removed override dependency will not be rendered in overrides", () => {
@@ -834,7 +839,7 @@ test("removed override dependency will not be rendered in overrides", () => {
   pkg.addPackageResolutions("some-dep@1.0.0", "other-dep@another-dep@1.2.3");
   project.deps.removeDependency("some-dep", DependencyType.OVERRIDE);
 
-  const snps = Testing.files(project);
+  const snps = Testing.snapshot(project).files;
   const pkgJson = snps["package.json"];
 
   expect(pkgJson).toHaveProperty("dependencies.some-dep", "1.0.0");
@@ -856,10 +861,10 @@ test("pnpm overrides", () => {
     { name: "other-dep", type: "override" },
     { name: "some-dep", type: "override", version: "1.0.0" },
   ]);
-  const snps = Testing.files(project);
+  const { text, files: snps } = Testing.snapshot(project);
 
   expect(snps["package.json"].pnpm.overrides).toBeDefined();
-  expect(Testing.snapshot(project)["package.json"]).toMatchSnapshot();
+  expect(text["package.json"]).toMatchSnapshot();
 });
 
 test("pnpm overrides in root project only, not subprojects", () => {
@@ -877,15 +882,13 @@ test("pnpm overrides in root project only, not subprojects", () => {
     packageManager: NodePackageManager.PNPM,
   });
 
-  const snps = Testing.files(project);
+  const { text, files: snps } = Testing.snapshot(project);
 
   expect(snps["package.json"].pnpm).toBeDefined();
-  expect(Testing.snapshot(project)["package.json"]).toMatchSnapshot();
+  expect(text["package.json"]).toMatchSnapshot();
 
   expect(snps["packages/sub-project/package.json"].pnpm).not.toBeDefined();
-  expect(
-    Testing.snapshot(project)["packages/sub-project/package.json"],
-  ).toMatchSnapshot();
+  expect(text["packages/sub-project/package.json"]).toMatchSnapshot();
 });
 
 describe("yarnVersion", () => {
@@ -921,7 +924,7 @@ test("pnpm adds packageManager field to package.json with default version", () =
     packageManager: NodePackageManager.PNPM,
   });
 
-  const snps = Testing.files(project);
+  const snps = Testing.snapshot(project).files;
 
   expect(snps["package.json"]).toHaveProperty("packageManager", "pnpm@10.33.0");
 });
@@ -933,7 +936,7 @@ test("pnpm adds packageManager field to package.json with custom version", () =>
     pnpmVersion: "9.15.4",
   });
 
-  const snps = Testing.files(project);
+  const snps = Testing.snapshot(project).files;
 
   expect(snps["package.json"]).toHaveProperty("packageManager", "pnpm@9.15.4");
 });
@@ -965,7 +968,7 @@ test("typesVersions is not managed by projen, but can be manipulated", () => {
   pkg.file.addOverride("typesVersions.>=4\\.0", { "*": ["ts4.0/*"] });
 
   // ASSERT
-  const pkgFile = Testing.files(project)["package.json"];
+  const pkgFile = Testing.snapshot(project).files["package.json"];
   expect(pkgFile.typesVersions).toStrictEqual({
     "<=3.9": { "*": ["ts3.9/*"] },
     ">=4.0": { "*": ["ts4.0/*"] },
@@ -1083,7 +1086,7 @@ test("project components should be able to change dependencies during preSynthes
     }
   })(project);
 
-  const snps = Testing.files(project);
+  const snps = Testing.snapshot(project).files;
 
   expect(snps["package.json"].devDependencies).toBeUndefined();
   expect(snps["package.json"].dependencies).toHaveProperty(
@@ -1102,7 +1105,7 @@ describe("yarn berry", () => {
       },
     });
 
-    const snps = Testing.files(project);
+    const snps = Testing.snapshot(project).files;
 
     expect(snps["package.json"]).toHaveProperty("packageManager", "yarn@3.6.4");
   });
@@ -1118,7 +1121,7 @@ describe("yarn berry", () => {
       },
     });
 
-    const snps = Testing.files(project);
+    const snps = Testing.snapshot(project).files;
     expect(snps[".yarnrc.yml"].nodeLinker).toBe("node-modules");
   });
 
@@ -1138,7 +1141,7 @@ describe("yarn berry", () => {
     });
     pkg.addBin({ "my-project": "bin/my-project" });
 
-    const snps = Testing.files(project);
+    const snps = Testing.snapshot(project).files;
 
     expect(snps["package.json"].bin).toBe("bin/my-project");
   });
@@ -1151,7 +1154,7 @@ describe("yarn berry", () => {
     });
     pkg.addBin({ "integ-runner": "bin/integ-runner" });
 
-    const snps = Testing.files(project);
+    const snps = Testing.snapshot(project).files;
 
     expect(snps["package.json"].bin).toBe("bin/integ-runner");
   });
@@ -1163,7 +1166,7 @@ describe("yarn berry", () => {
     });
     pkg.addBin({ "other-cmd": "bin/other-cmd" });
 
-    const snps = Testing.files(project);
+    const snps = Testing.snapshot(project).files;
 
     expect(snps["package.json"].bin).toEqual({ "other-cmd": "bin/other-cmd" });
   });
@@ -1178,7 +1181,7 @@ describe("yarn berry", () => {
       "other-cmd": "bin/other-cmd",
     });
 
-    const snps = Testing.files(project);
+    const snps = Testing.snapshot(project).files;
 
     expect(snps["package.json"].bin).toEqual({
       "my-project": "bin/my-project",
@@ -1196,7 +1199,7 @@ describe("yarn berry", () => {
         },
       });
 
-      const snps = Testing.files(project);
+      const snps = Testing.snapshot(project).files;
       const gitignoreLines = snps[".gitignore"].split("\n");
       expect(gitignoreLines).toEqual(
         expect.arrayContaining([
@@ -1220,7 +1223,7 @@ describe("yarn berry", () => {
         },
       });
 
-      const snps = Testing.files(project);
+      const snps = Testing.snapshot(project).files;
       const gitignoreLines = snps[".gitignore"].split("\n");
       expect(gitignoreLines).toEqual(
         expect.arrayContaining([
@@ -1281,7 +1284,7 @@ describe("yarn berry", () => {
         packageManager: NodePackageManager.NPM,
       });
 
-      const snps = Testing.files(project);
+      const snps = Testing.snapshot(project).files;
 
       expect(snps[".projen/tasks.json"].tasks.dedupe).toBeUndefined();
     });
@@ -1293,7 +1296,7 @@ describe("yarn berry", () => {
         dedupeDeps: true,
       });
 
-      const snps = Testing.files(project);
+      const snps = Testing.snapshot(project).files;
 
       expect(snps[".projen/tasks.json"].tasks.dedupe.steps).toEqual([
         { execArgs: ["npm", "dedupe"] },
@@ -1310,7 +1313,7 @@ describe("yarn berry", () => {
         dedupeDeps: true,
       });
 
-      const snps = Testing.files(project);
+      const snps = Testing.snapshot(project).files;
 
       expect(snps[".projen/tasks.json"].tasks.dedupe.steps).toEqual([
         { execArgs: ["pnpm", "dedupe"] },
@@ -1327,7 +1330,7 @@ describe("yarn berry", () => {
         dedupeDeps: true,
       });
 
-      const snps = Testing.files(project);
+      const snps = Testing.snapshot(project).files;
 
       expect(snps[".projen/tasks.json"].tasks.dedupe.steps).toEqual([
         { execArgs: ["yarn", "dedupe"] },
@@ -1346,7 +1349,7 @@ describe("yarn berry", () => {
         },
       });
 
-      const snps = Testing.files(project);
+      const snps = Testing.snapshot(project).files;
 
       expect(snps[".projen/tasks.json"].tasks.dedupe.steps).toEqual([
         { execArgs: ["yarn", "dedupe", "@aws-sdk/*", "some-package"] },
@@ -1366,7 +1369,7 @@ describe("yarn berry", () => {
         },
       });
 
-      const snps = Testing.files(project);
+      const snps = Testing.snapshot(project).files;
 
       expect(snps[".projen/tasks.json"].tasks.dedupe).toBeUndefined();
     });
@@ -1378,7 +1381,7 @@ describe("yarn berry", () => {
         dedupeDeps: true,
       });
 
-      const snps = Testing.files(project);
+      const snps = Testing.snapshot(project).files;
 
       expect(snps[".projen/tasks.json"].tasks.dedupe.steps).toEqual([
         {
@@ -1416,7 +1419,7 @@ describe("yarn berry", () => {
         depsUpgrade: true,
       });
 
-      const snps = Testing.files(project);
+      const snps = Testing.snapshot(project).files;
 
       expect(snps[".projen/tasks.json"]).toEqual(
         expect.objectContaining({
@@ -1457,7 +1460,7 @@ describe("npm provenance", () => {
       npmProvenance: true,
     });
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     expect(files["package.json"].publishConfig).toHaveProperty(
       "access",
       "public",
@@ -1487,7 +1490,7 @@ describe("allowScripts", () => {
       allowScripts: ["esbuild", "@biomejs/biome"],
     });
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     expect(files["package.json"].allowScripts).toStrictEqual({
       "@biomejs/biome": true,
       esbuild: true,
@@ -1501,7 +1504,7 @@ describe("allowScripts", () => {
       packageManager: NodePackageManager.NPM,
     });
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     expect(files["package.json"].allowScripts).toBeUndefined();
   });
 
@@ -1513,7 +1516,7 @@ describe("allowScripts", () => {
       allowScripts: [],
     });
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     expect(files["package.json"].allowScripts).toBeUndefined();
   });
 
@@ -1525,7 +1528,7 @@ describe("allowScripts", () => {
       allowScripts: ["esbuild", "@biomejs/biome"],
     });
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     expect(files["package.json"].trustedDependencies).toStrictEqual([
       "@biomejs/biome",
       "esbuild",
@@ -1539,7 +1542,7 @@ describe("allowScripts", () => {
       packageManager: NodePackageManager.BUN,
     });
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     expect(files["package.json"].trustedDependencies).toBeUndefined();
   });
 
@@ -1551,7 +1554,7 @@ describe("allowScripts", () => {
       allowScripts: ["esbuild", "@biomejs/biome"],
     });
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     expect(files["pnpm-workspace.yaml"]).toBeDefined();
     const workspaceYaml = files["pnpm-workspace.yaml"];
     expect(workspaceYaml.onlyBuiltDependencies).toStrictEqual([
@@ -1567,7 +1570,7 @@ describe("allowScripts", () => {
       packageManager: NodePackageManager.PNPM,
     });
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     expect(files["pnpm-workspace.yaml"]).toBeUndefined();
   });
 
@@ -1585,7 +1588,7 @@ describe("allowScripts", () => {
       },
     });
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     const workspaceYaml = files["pnpm-workspace.yaml"];
     expect(workspaceYaml).toStrictEqual({
       packages: ["packages/*"],
@@ -1607,7 +1610,7 @@ describe("allowScripts", () => {
       },
     });
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     const workspaceYaml = files["pnpm-workspace.yaml"];
     expect(workspaceYaml.onlyBuiltDependencies).toStrictEqual([
       "@biomejs/biome",
@@ -1627,7 +1630,7 @@ describe("allowScripts", () => {
       },
     });
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     const workspaceYaml = files["pnpm-workspace.yaml"];
     expect(workspaceYaml).toStrictEqual({ packages: ["packages/*"] });
   });
@@ -1642,7 +1645,7 @@ describe("allowScripts", () => {
         allowScripts: ["esbuild", "@biomejs/biome"],
       });
 
-      const files = Testing.files(project);
+      const files = Testing.snapshot(project).files;
       expect(files["package.json"].dependenciesMeta).toStrictEqual({
         "@biomejs/biome": { built: true },
         esbuild: { built: true },
@@ -1658,7 +1661,7 @@ describe("allowScripts", () => {
       packageManager: NodePackageManager.YARN_BERRY,
     });
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     expect(files["package.json"].dependenciesMeta).toBeUndefined();
     expect(files[".yarnrc.yml"].enableScripts).toBeUndefined();
   });
@@ -1676,7 +1679,7 @@ describe("allowScripts", () => {
       },
     });
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     expect(files[".yarnrc.yml"].enableScripts).toBe(true);
     expect(files["package.json"].dependenciesMeta).toStrictEqual({
       esbuild: { built: true },
@@ -1691,7 +1694,7 @@ describe("allowScripts", () => {
       allowScripts: ["esbuild@0.25.1"],
     });
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     expect(files["package.json"].dependenciesMeta).toStrictEqual({
       "esbuild@0.25.1": { built: true },
     });
@@ -1735,7 +1738,7 @@ describe("allowScripts", () => {
     });
     pkg.addAllowedScripts("@biomejs/biome");
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     expect(files["package.json"].allowScripts).toStrictEqual({
       "@biomejs/biome": true,
       esbuild: true,
@@ -1750,7 +1753,7 @@ describe("allowScripts", () => {
     });
     pkg.addAllowedScripts("esbuild");
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     expect(files["package.json"].allowScripts).toStrictEqual({
       esbuild: true,
     });
@@ -1765,7 +1768,7 @@ describe("allowScripts", () => {
     });
     pkg.removeAllowedScripts("esbuild");
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     expect(files["package.json"].allowScripts).toStrictEqual({
       "@biomejs/biome": true,
     });
@@ -1780,7 +1783,7 @@ describe("allowScripts", () => {
     pkg.addAllowedScripts("esbuild", "@biomejs/biome");
     pkg.removeAllowedScripts("esbuild");
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     expect(files["package.json"].allowScripts).toStrictEqual({
       "@biomejs/biome": true,
     });
@@ -1795,7 +1798,7 @@ describe("allowScripts", () => {
     });
     pkg.removeAllowedScripts("esbuild");
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     expect(files["package.json"].allowScripts).toBeUndefined();
   });
 
@@ -1808,7 +1811,7 @@ describe("allowScripts", () => {
     });
     pkg.removeAllowedScripts("not-in-the-list");
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     expect(files["package.json"].allowScripts).toStrictEqual({
       esbuild: true,
     });
@@ -1822,7 +1825,7 @@ describe("allowScripts", () => {
     });
     pkg.addAllowedScripts("esbuild");
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     const workspaceYaml = files["pnpm-workspace.yaml"];
     expect(workspaceYaml.onlyBuiltDependencies).toStrictEqual(["esbuild"]);
   });
@@ -1836,7 +1839,7 @@ describe("allowScripts", () => {
     });
     pkg.removeAllowedScripts("esbuild");
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     const workspaceYaml = files["pnpm-workspace.yaml"];
     expect(workspaceYaml.onlyBuiltDependencies).toStrictEqual([
       "@biomejs/biome",
@@ -1851,7 +1854,7 @@ describe("allowScripts", () => {
     });
     pkg.addAllowedScripts("esbuild");
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     expect(files["package.json"].dependenciesMeta).toStrictEqual({
       esbuild: { built: true },
     });
@@ -1867,7 +1870,7 @@ describe("allowScripts", () => {
     });
     pkg.removeAllowedScripts("esbuild");
 
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     expect(files["package.json"].dependenciesMeta).toBeUndefined();
     expect(files[".yarnrc.yml"].enableScripts).toBeUndefined();
   });

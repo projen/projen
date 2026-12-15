@@ -10,7 +10,7 @@ describe("SampleReadProps", () => {
     const project = new TestProject();
 
     // WHEN
-    const output = Testing.snapshot(project);
+    const output = Testing.snapshot(project).text;
 
     // THEN
     const upper = output["README.md"];
@@ -28,7 +28,7 @@ describe("SampleReadProps", () => {
     });
 
     // WHEN
-    const output = Testing.snapshot(project);
+    const output = Testing.snapshot(project).text;
 
     // THEN
     const upper = output["README.md"];
@@ -46,7 +46,7 @@ describe("SampleReadProps", () => {
     });
 
     // WHEN
-    const output = Testing.snapshot(project);
+    const output = Testing.snapshot(project).text;
 
     // THEN
     const upper = output["README.md"];
@@ -64,7 +64,7 @@ describe("SampleReadProps", () => {
     });
 
     // WHEN
-    const output = Testing.snapshot(project);
+    const output = Testing.snapshot(project).text;
 
     // THEN
     const readme = output["README.md"];

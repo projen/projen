@@ -9,7 +9,7 @@ describe("mergify", () => {
 
     // WHEN
     // THEN
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.snapshot(project).text;
     expect(snapshot[".mergify.yml"]).toBeDefined();
     expect(snapshot[".mergify.yml"]).toMatchSnapshot();
   });
@@ -25,12 +25,13 @@ describe("mergify", () => {
     });
 
     // THEN
-    const snapshot = Testing.files(project);
-    expect(snapshot[".mergify.yml"]).toBeDefined();
-    const conditions = snapshot[".mergify.yml"].queue_rules[0].queue_conditions;
+    const snapshot = Testing.snapshot(project);
+    expect(snapshot.files[".mergify.yml"]).toBeDefined();
+    const conditions =
+      snapshot.files[".mergify.yml"].queue_rules[0].queue_conditions;
     expect(conditions).toContain("-label~=(do-not-merge|missing-tests)");
     expect(conditions).toContain("#approved-reviews-by>=3");
-    expect(Testing.snapshot(project)[".mergify.yml"]).toMatchSnapshot();
+    expect(snapshot.text[".mergify.yml"]).toMatchSnapshot();
   });
 
   test("without automerge", () => {
@@ -40,7 +41,7 @@ describe("mergify", () => {
     });
 
     // THEN
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.snapshot(project).text;
     expect(snapshot[".mergify.yml"]).toBeUndefined();
   });
 
@@ -62,7 +63,7 @@ describe("mergify", () => {
     });
 
     // THEN
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.snapshot(project).text;
     expect(snapshot[".mergify.yml"]).toBeDefined();
     expect(snapshot[".mergify.yml"]).toMatchSnapshot();
   });
@@ -77,7 +78,7 @@ describe("mergify", () => {
       },
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot[".mergify.yml"]).toBeDefined();
     const queue = snapshot[".mergify.yml"].queue_rules[0];
     expect(queue).not.toHaveProperty("commit_message_format");
@@ -123,7 +124,7 @@ describe("mergify", () => {
       },
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     expect(snapshot[".mergify.yml"]).toBeDefined();
     expect(snapshot[".mergify.yml"].queue_rules[0]).toHaveProperty(
       "commit_message_template",

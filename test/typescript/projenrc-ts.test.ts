@@ -15,7 +15,7 @@ describe("Creating rc file within a non-TypeScript project", () => {
     const rc = new ProjenrcTs(p, {});
 
     // THEN
-    const snapshot = Testing.files(p);
+    const { text, files: snapshot } = Testing.snapshot(p);
     expect(rc.tsconfig).not.toBeUndefined();
     expect(snapshot[".projen/tasks.json"].tasks.default).toStrictEqual({
       description: "Synthesize project files",
@@ -32,7 +32,7 @@ describe("Creating rc file within a non-TypeScript project", () => {
         },
       ],
     });
-    expect(Testing.snapshot(p)[rc.tsconfig!.fileName]).toMatchSnapshot();
+    expect(text[rc.tsconfig!.fileName]).toMatchSnapshot();
     expect(snapshot[rc.tsconfig!.fileName]).toMatchObject({
       include: expect.arrayContaining([".projenrc.ts", "projenrc/**/*.ts"]),
     });
@@ -50,7 +50,7 @@ describe("Creating rc file within a non-TypeScript project", () => {
     });
 
     // THEN
-    const snapshot = Testing.files(p);
+    const snapshot = Testing.snapshot(p).files;
     expect(snapshot[".projen/tasks.json"].tasks.default).toStrictEqual({
       description: "Synthesize project files",
       name: "default",
@@ -76,7 +76,7 @@ describe("Creating rc file within a non-TypeScript project", () => {
     new ProjenrcTs(p, { runner: TypeScriptRunner.nodejs() });
 
     // THEN
-    const snapshot = Testing.files(p);
+    const snapshot = Testing.snapshot(p).files;
     expect(snapshot[".projen/tasks.json"].tasks.default).toStrictEqual({
       description: "Synthesize project files",
       name: "default",
@@ -96,7 +96,7 @@ describe("Creating rc file within a non-TypeScript project", () => {
     new ProjenrcTs(p, { runner: TypeScriptRunner.nodejs() });
 
     // THEN
-    const snapshot = Testing.files(p);
+    const snapshot = Testing.snapshot(p).files;
     const step = snapshot[".projen/tasks.json"].tasks.default.steps[0];
     expect(step.execArgs).not.toContain("npx");
     expect(step.shell).toBeUndefined();
@@ -115,7 +115,7 @@ describe("Creating rc file within a non-TypeScript project", () => {
     });
 
     // THEN
-    const snapshot = Testing.files(p);
+    const snapshot = Testing.snapshot(p).files;
     expect(snapshot[".projen/tasks.json"].tasks.default).toStrictEqual({
       description: "Synthesize project files",
       name: "default",
@@ -149,7 +149,7 @@ describe("Creating rc file within a non-TypeScript project", () => {
     });
 
     // THEN
-    const snapshot = Testing.files(p);
+    const snapshot = Testing.snapshot(p).files;
     expect(rc.tsconfig).not.toBeUndefined();
     expect(snapshot[".projen/tasks.json"].tasks.default).toStrictEqual({
       description: "Synthesize project files",
@@ -186,7 +186,7 @@ describe("Creating rc file within a non-TypeScript project", () => {
     });
 
     // THEN
-    const snapshot = Testing.files(p);
+    const snapshot = Testing.snapshot(p).files;
     const steps = snapshot[".projen/tasks.json"].tasks.default.steps;
     expect(steps).toHaveLength(1);
     expect(steps[0].execArgs).toEqual([
@@ -211,7 +211,7 @@ describe("Creating rc file within a non-TypeScript project", () => {
     });
 
     // THEN
-    const snapshot = Testing.files(p);
+    const snapshot = Testing.snapshot(p).files;
     const steps = snapshot[".projen/tasks.json"].tasks.default.steps;
     expect(steps).toHaveLength(2);
     expect(steps[0].execArgs).toEqual([
@@ -239,7 +239,7 @@ describe("Creating rc file within a non-TypeScript project", () => {
     new ProjenrcTs(p, {});
 
     // THEN
-    const snapshot = Testing.snapshot(p);
+    const snapshot = Testing.snapshot(p).text;
     expect(snapshot[".gitignore"]).toContain("To modify, edit .projenrc.ts");
   });
 
@@ -254,7 +254,7 @@ describe("Creating rc file within a non-TypeScript project", () => {
     new ProjenrcTs(p, {});
 
     // THEN
-    const snapshot = Testing.snapshot(p);
+    const snapshot = Testing.snapshot(p).text;
     expect(snapshot[".gitignore"]).toContain("!/.projenrc.ts"); // Don't ignore here
     expect(snapshot[".npmignore"]).toContain("/.projenrc.ts"); // Ignore here
   });
@@ -270,7 +270,7 @@ describe("Creating rc file within a non-TypeScript project", () => {
     new ProjenrcTs(p, {});
 
     // THEN
-    const snapshot = Testing.snapshot(p);
+    const snapshot = Testing.snapshot(p).text;
     expect(snapshot[".projenrc.ts"]).toContain("project.synth();");
     expect(snapshot[".projenrc.ts"]).toContain(fqn.split(".").pop());
   });

@@ -16,7 +16,7 @@ describe("IntegrationTest", () => {
     });
 
     // THEN
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     const tasks = output[".projen/tasks.json"].tasks;
     expect(tasks["integ:my-test-name:snapshot"]).toMatchSnapshot();
     expect(tasks["integ:my-test-name:deploy"]).toMatchSnapshot();
@@ -41,7 +41,7 @@ describe("IntegrationTest", () => {
     });
 
     // THEN
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     const tasks = output[".projen/tasks.json"].tasks;
     expect(tasks["integ:foobar:snapshot"]).toBeDefined();
     expect(tasks["integ:foobar:deploy"]).toBeDefined();

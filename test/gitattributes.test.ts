@@ -17,7 +17,7 @@ describe("GitAttributesFile", () => {
         outdir,
       });
 
-      const snap = Testing.snapshot(project);
+      const snap = Testing.snapshot(project).text;
       const lines = retrieveLines(snap);
 
       expect(lines).toContain("* text=auto eol=lf");
@@ -34,7 +34,7 @@ describe("GitAttributesFile", () => {
         },
       });
 
-      const snap = Testing.snapshot(project);
+      const snap = Testing.snapshot(project).text;
       const lines = retrieveLines(snap);
 
       expect(lines).not.toContain("* text=auto eol=lf");
@@ -51,7 +51,7 @@ describe("GitAttributesFile", () => {
         },
       });
 
-      const snap = Testing.snapshot(project);
+      const snap = Testing.snapshot(project).text;
       const lines = retrieveLines(snap);
 
       expect(lines).toContain("* text=auto eol=crlf");
@@ -68,7 +68,7 @@ describe("GitAttributesFile", () => {
       project.gitattributes.addAttributes("*.txt", "text");
       project.gitattributes.addAttributes("*.md", "text", "markdown");
 
-      const snap = Testing.snapshot(project);
+      const snap = Testing.snapshot(project).text;
       const lines = retrieveLines(snap);
 
       expect(lines).toContain("*.md text markdown");
@@ -86,7 +86,7 @@ describe("GitAttributesFile", () => {
       project.gitattributes.addAttributes("*.md", "text", "markdown");
       project.gitattributes.removeAttributes("*.txt");
 
-      const snap = Testing.snapshot(project);
+      const snap = Testing.snapshot(project).text;
       const lines = retrieveLines(snap);
 
       expect(lines).toContain("*.md text markdown");
@@ -104,7 +104,7 @@ describe("GitAttributesFile", () => {
       project.gitattributes.addAttributes("*.txt", "text", attributeToRemove);
       project.gitattributes.removeAttributes("*.txt", attributeToRemove);
 
-      const snap = Testing.snapshot(project);
+      const snap = Testing.snapshot(project).text;
       const lines = retrieveLines(snap);
 
       expect(lines).toContain("*.txt text");
@@ -121,7 +121,7 @@ describe("GitAttributesFile", () => {
       project.gitattributes.addAttributes("*.txt", ...attributesToRemove);
       project.gitattributes.removeAttributes("*.txt", ...attributesToRemove);
 
-      const snap = Testing.snapshot(project);
+      const snap = Testing.snapshot(project).text;
       const lines = retrieveLines(snap);
 
       expect(lines).not.toContain("*.txt");
@@ -145,7 +145,7 @@ describe("GitAttributesFile", () => {
         "some-attribute-2",
       );
 
-      const snap = Testing.snapshot(project);
+      const snap = Testing.snapshot(project).text;
       const lines = retrieveLines(snap);
 
       expect(lines).toContain("*.txt text linguist-generated");
@@ -160,7 +160,7 @@ describe("GitAttributesFile", () => {
 
       project.gitattributes.removeAttributes("foobar", "linguist-generated");
 
-      const snap = Testing.snapshot(project);
+      const snap = Testing.snapshot(project).text;
       const lines = retrieveLines(snap);
 
       expect(lines).not.toContain("foobar");
@@ -176,7 +176,7 @@ describe("GitAttributesFile", () => {
 
       project.gitattributes.addLfsPattern("*.bin");
 
-      const snap = Testing.snapshot(project);
+      const snap = Testing.snapshot(project).text;
       const lines = retrieveLines(snap);
 
       expect(lines).toContain("*.bin filter=lfs diff=lfs merge=lfs -text");
@@ -203,7 +203,7 @@ describe("annotateGenerated", () => {
     const project = new TestProject();
     project.annotateGenerated("\\some\\windows\\like\\path");
 
-    const lines = Testing.snapshot(project)[".gitattributes"].split("\n");
+    const lines = Testing.snapshot(project).text[".gitattributes"].split("\n");
 
     expect(lines).toContain("/some/windows/like/path linguist-generated");
   });
@@ -219,7 +219,7 @@ test("the * line comes first, so a pattern that sorts before it can override it"
 
   // THEN
   const lines = Testing.snapshot(project)
-    [".gitattributes"].split("\n")
+    .text[".gitattributes"].split("\n")
     .filter((line: string) => line && !line.startsWith("#"));
   expect(lines[0]).toEqual("* text=auto eol=lf");
   expect(lines).toContain("_assets/** filter=lfs diff=lfs merge=lfs -text");

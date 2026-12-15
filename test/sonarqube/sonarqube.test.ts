@@ -18,7 +18,7 @@ test("generates sonar-project.properties with mandatory projectKey", () => {
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(out["sonar.projectKey"]).toEqual("my-org_my-project");
 });
 
@@ -31,7 +31,7 @@ test("includes organization when specified", () => {
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(out["sonar.organization"]).toEqual("my-org");
 });
 
@@ -61,7 +61,7 @@ test("generates full configuration with nested options", () => {
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
 
   expect(out).toMatchObject({
     "sonar.projectKey": "example-project",
@@ -89,7 +89,7 @@ test("does not include region when not set", () => {
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(Object.keys(out)).not.toContainEqual(
     expect.stringMatching(/^sonar\.region/),
   );
@@ -104,7 +104,7 @@ test("includes region when explicitly set, even to the EU default value", () => 
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(out["sonar.region"]).toEqual("eu");
 });
 
@@ -117,7 +117,7 @@ test("includes region for US", () => {
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(out["sonar.region"]).toEqual("us");
 });
 
@@ -129,7 +129,7 @@ test("does not include log level when not set", () => {
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(Object.keys(out)).not.toContainEqual(
     expect.stringMatching(/^sonar\.log\.level/),
   );
@@ -144,7 +144,7 @@ test("includes log level when explicitly set, even to the INFO default value", (
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(out["sonar.log.level"]).toEqual("INFO");
 });
 
@@ -157,7 +157,7 @@ test("includes quality gate wait when enabled", () => {
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(out["sonar.qualitygate.wait"]).toEqual("true");
 });
 
@@ -169,7 +169,7 @@ test("does not include quality gate when not configured", () => {
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(Object.keys(out)).not.toContainEqual(
     expect.stringMatching(/^sonar\.qualitygate/),
   );
@@ -184,7 +184,7 @@ test("includes quality gate timeout when explicitly set, even to the 300 default
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(out["sonar.qualitygate.wait"]).toEqual("false");
   expect(out["sonar.qualitygate.timeout"]).toEqual("300");
 });
@@ -201,7 +201,7 @@ test("supports extra arbitrary properties, sonar- and non-sonar-prefixed alike",
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(out["sonar.java.binaries"]).toEqual("target/classes");
   expect(out["custom.non.sonar.key"]).toEqual("custom-value");
 });
@@ -218,7 +218,7 @@ test("extraProperties replaces the whole subtree of a typed option prefix", () =
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(out["sonar.coverage.exclusions"]).toEqual("**/generated/**");
   expect(Object.values(out)).not.toContainEqual(
     expect.stringContaining("**/test/**"),
@@ -235,7 +235,7 @@ test("file.addOverride can add properties after construction", () => {
 
   sonar.file.addOverride("sonar.custom.property", "custom-value");
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(out["sonar.custom.property"]).toEqual("custom-value");
 });
 
@@ -248,7 +248,7 @@ test("includes scm.exclusions.disabled when set", () => {
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(out["sonar.scm.exclusions.disabled"]).toEqual("true");
 });
 
@@ -261,7 +261,7 @@ test("includes scm.exclusions.disabled when explicitly set to false", () => {
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(out["sonar.scm.exclusions.disabled"]).toEqual("false");
 });
 
@@ -274,7 +274,7 @@ test("includes projectName when specified", () => {
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(out["sonar.projectName"]).toEqual("My Project");
 });
 
@@ -287,7 +287,7 @@ test("includes projectBaseDir when specified", () => {
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(out["sonar.projectBaseDir"]).toEqual("../other-dir");
 });
 

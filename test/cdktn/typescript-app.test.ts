@@ -9,7 +9,7 @@ describe("CdktnTypeScriptApp", () => {
       cdktnVersion: "0.24.0",
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.snapshot(project).text;
     const tsconfig = snapshot["tsconfig.json"];
 
     expect(tsconfig).toMatchSnapshot();
@@ -22,7 +22,7 @@ describe("CdktnTypeScriptApp", () => {
       cdktnVersion: "0.24.0",
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     const tsconfig = snapshot["tsconfig.json"];
 
     expect(tsconfig.exclude).toEqual(expect.arrayContaining(["cdktf.out"]));
@@ -36,7 +36,7 @@ describe("CdktnTypeScriptApp", () => {
       cdktnOut: "custom.out",
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     const tsconfig = snapshot["tsconfig.json"];
 
     expect(tsconfig.exclude).toEqual(expect.arrayContaining(["custom.out"]));
@@ -57,7 +57,7 @@ describe("CdktnTypeScriptApp", () => {
       },
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     const tsconfig = snapshot["tsconfig.json"];
 
     expect(tsconfig.compilerOptions.target).toBe("ESNext");
@@ -81,7 +81,7 @@ describe("CdktnTypeScriptApp", () => {
       sendCrashReports: false,
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
 
     expect(snapshot["cdktf.json"].projectId).toStrictEqual("my-project-id");
     expect(snapshot["cdktf.json"].sendCrashReports).toStrictEqual(false);

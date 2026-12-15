@@ -13,7 +13,7 @@ test("sample file from text contents", () => {
   new SampleFile(project, "welcome.txt", { contents: "hello\nworld" });
 
   // THEN
-  expect(Testing.snapshot(project)["welcome.txt"]).toMatch("hello\nworld");
+  expect(Testing.snapshot(project).text["welcome.txt"]).toMatch("hello\nworld");
 });
 
 test("sample file from source", () => {
@@ -26,7 +26,7 @@ test("sample file from source", () => {
   });
 
   // THEN
-  expect(Testing.snapshot(project)["logo.svg"]).toMatch(
+  expect(Testing.snapshot(project).text["logo.svg"]).toMatch(
     '<?xml version="1.0" encoding="UTF-8" standalone="no"?>',
   );
 });
@@ -60,7 +60,7 @@ test("sample directory from files", () => {
   });
 
   // THEN
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.snapshot(project).text;
   expect(snapshot["public/foo.txt"]).toMatch("Hello world!");
   expect(snapshot["public/bar.txt"]).toMatch("Test test test");
 });
@@ -75,9 +75,9 @@ test("sample directory from source", () => {
   });
 
   // THEN
-  const snapshot = Testing.files(project, {
+  const snapshot = Testing.snapshot(project, {
     parsers: { "public/manifest.json": TestingFileParser.JSON },
-  });
+  }).files;
   expect(snapshot["public/robots.txt"].length).toBeGreaterThan(0);
   expect(snapshot["public/index.html"].length).toBeGreaterThan(0);
   expect(Object.keys(snapshot["public/manifest.json"]).length).toBeGreaterThan(
@@ -98,9 +98,9 @@ test("sample directory from source with overwritten files", () => {
   });
 
   // THEN
-  const snapshot = Testing.files(project, {
+  const snapshot = Testing.snapshot(project, {
     parsers: { "public/manifest.json": TestingFileParser.JSON },
-  });
+  }).files;
   expect(snapshot["public/index.html"]).toMatch(
     "<!doctype html><body>Hello world!</body>",
   );

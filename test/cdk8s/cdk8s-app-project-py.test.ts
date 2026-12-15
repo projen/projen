@@ -13,7 +13,7 @@ test("basic options", () => {
   });
 
   // WHEN
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
 
   // THEN
   // expect a synth task
@@ -51,7 +51,7 @@ test("CDK8s version pinning", () => {
   });
 
   // WHEN
-  const output = Testing.snapshot(project);
+  const output = Testing.snapshot(project).text;
 
   // THEN
   expect(output["requirements.txt"]).toContain("cdk8s==1.1.0");
@@ -69,7 +69,7 @@ test("CDK8s V1 and constructs version undefined", () => {
   });
 
   // WHEN
-  const output = Testing.snapshot(project);
+  const output = Testing.snapshot(project).text;
 
   // THEN
   expect(output["requirements.txt"]).toContain("cdk8s>=1.5.53, <2.0.0");
@@ -89,7 +89,7 @@ test("CDK8s V1 and constructs version defined", () => {
   });
 
   // WHEN
-  const output = Testing.snapshot(project);
+  const output = Testing.snapshot(project).text;
 
   // THEN
   expect(output["requirements.txt"]).toContain("cdk8s>=1.1.0, <2.0.0");
@@ -108,7 +108,7 @@ test("CDK8s V2 and constructs version undefined", () => {
   });
 
   // WHEN
-  const output = Testing.snapshot(project);
+  const output = Testing.snapshot(project).text;
 
   // THEN
   expect(output["requirements.txt"]).toContain("cdk8s>=2.3.33, <3.0.0");
@@ -128,7 +128,7 @@ test("CDK8s V2 and constructs version defined", () => {
   });
 
   // WHEN
-  const output = Testing.snapshot(project);
+  const output = Testing.snapshot(project).text;
 
   // THEN
   expect(output["requirements.txt"]).toContain("cdk8s>=2.3.33, <3.0.0");
@@ -149,7 +149,7 @@ test("CDK8s V2 and constructs version pinning", () => {
   });
 
   // WHEN
-  const output = Testing.snapshot(project);
+  const output = Testing.snapshot(project).text;
 
   // THEN
   expect(output["requirements.txt"]).toContain("cdk8s>=2.3.33, <3.0.0");
@@ -168,7 +168,7 @@ test("cdk8s-plus-22 undefined", () => {
   });
 
   // WHEN
-  const output = Testing.snapshot(project);
+  const output = Testing.snapshot(project).text;
 
   // THEN
   expect(output["requirements.txt"]).toContain(
@@ -189,7 +189,7 @@ test("cdk8s-plus-22 defined", () => {
   });
 
   // WHEN
-  const output = Testing.snapshot(project);
+  const output = Testing.snapshot(project).text;
 
   // THEN
   expect(output["requirements.txt"]).toContain(
@@ -211,7 +211,7 @@ test("cdk8s-plus-22 pinning", () => {
   });
 
   // WHEN
-  const output = Testing.snapshot(project);
+  const output = Testing.snapshot(project).text;
 
   // THEN
   expect(output["requirements.txt"]).toContain("cdk8s-plus-22==2.0.0.rc26");

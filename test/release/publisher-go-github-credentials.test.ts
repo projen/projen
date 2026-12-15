@@ -25,7 +25,7 @@ describe("publishToGo with githubCredentials", () => {
     });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const workflow = outdir[".github/workflows/release.yml"];
     const job = workflow.jobs.release_golang;
     const releaseStep = job.steps.find((s: any) => s.name === "Release");
@@ -74,7 +74,7 @@ describe("publishToGo with githubCredentials", () => {
     });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_golang.environment).toBe("go-app-env");
   });
@@ -98,7 +98,7 @@ describe("publishToGo with githubCredentials", () => {
     });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_golang.environment).toBe("explicit-env");
   });

@@ -95,10 +95,10 @@ test("full spec of api should be provided", () => {
     ],
   };
   new Circleci(p, options);
-  const snapshot = Testing.files(p);
-  const yaml = snapshot[".circleci/config.yml"];
+  const snapshot = Testing.snapshot(p);
+  const yaml = snapshot.files[".circleci/config.yml"];
 
-  expect(Testing.snapshot(p)[".circleci/config.yml"]).toMatchSnapshot();
+  expect(snapshot.text[".circleci/config.yml"]).toMatchSnapshot();
   const wJob = yaml.workflows.workflow1.jobs[0].job1;
   expect(wJob.name).toEqual("renamedJob2");
   expect(wJob.matrix.parameters.platform).toContain("windows");
@@ -166,7 +166,7 @@ test.each([
     workflows: [{ identifier: "workflow", jobs: [job] }],
   });
 
-  const yaml = Testing.files(p)[".circleci/config.yml"];
+  const yaml = Testing.snapshot(p).files[".circleci/config.yml"];
   expect(yaml.workflows.workflow.jobs).toEqual([{ build: { filters } }]);
 });
 
@@ -185,7 +185,7 @@ test("workflow job branch and tag filters are preserved", () => {
     ],
   });
 
-  const yaml = Testing.files(p)[".circleci/config.yml"];
+  const yaml = Testing.snapshot(p).files[".circleci/config.yml"];
   expect(yaml.workflows.workflow.jobs).toEqual([{ build: { filters } }]);
 });
 
@@ -229,9 +229,9 @@ test("additional workflow can be added", () => {
     identifier: "workflow3",
     jobs: [{ identifier: "job3", context: ["context3"] }],
   });
-  const snapshot = Testing.files(p);
-  const circleci = snapshot[".circleci/config.yml"];
-  expect(Testing.snapshot(p)[".circleci/config.yml"]).toMatchSnapshot();
+  const snapshot = Testing.snapshot(p);
+  const circleci = snapshot.files[".circleci/config.yml"];
+  expect(snapshot.text[".circleci/config.yml"]).toMatchSnapshot();
   expect(circleci.workflows.workflow1.jobs[1].job2.name).toEqual("customName2");
   expect(circleci.workflows.workflow3.jobs[0].job3.context).toEqual([
     "context3",
@@ -262,9 +262,9 @@ test("orb with the same id can not be added", () => {
     "Circleci Config already contains an orb named hello.",
   );
 
-  const snapshot = Testing.files(p);
-  const circleci = snapshot[".circleci/config.yml"];
-  expect(Testing.snapshot(p)[".circleci/config.yml"]).toMatchSnapshot();
+  const snapshot = Testing.snapshot(p);
+  const circleci = snapshot.files[".circleci/config.yml"];
+  expect(snapshot.text[".circleci/config.yml"]).toMatchSnapshot();
   expect(circleci.workflows.workflow1).toBeDefined();
   expect(circleci.orbs).toEqual({ hello: "world:2.0" });
 });

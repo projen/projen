@@ -21,5 +21,5 @@ test("simple use", () => {
   });
 
   // THEN
-  expect(Testing.snapshot(project)["pom.xml"]).toMatchSnapshot();
+  expect(Testing.snapshot(project).text["pom.xml"]).toMatchSnapshot();
 });

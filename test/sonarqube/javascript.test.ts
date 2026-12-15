@@ -10,7 +10,7 @@ test("javascript preset generates correct defaults", () => {
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(out).toMatchObject({
     "sonar.projectKey": "my-js-project",
     "sonar.language": "js",
@@ -36,7 +36,7 @@ test("javascript preset allows overriding defaults", () => {
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(out).toMatchObject({
     "sonar.sources": "lib",
     "sonar.tests": "spec",
@@ -55,7 +55,7 @@ test("javascript preset deep-merges partial nested overrides with defaults", () 
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(out).toMatchObject({
     "sonar.coverage.exclusions": "**/fixtures/**",
     "sonar.javascript.lcov.reportPaths": "coverage/lcov.info",

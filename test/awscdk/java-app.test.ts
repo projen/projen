@@ -11,7 +11,7 @@ test("happy flow", () => {
     version: "0.1.0",
   });
 
-  const snapshot = Testing.files(p);
+  const { text, files: snapshot } = Testing.snapshot(p);
   expect(Object.keys(snapshot).sort()).toStrictEqual([
     ".gitattributes",
     ".github/workflows/pull-request-lint.yml",
@@ -25,7 +25,6 @@ test("happy flow", () => {
     "src/main/java/org/bacme/BoomApp.java",
     "src/test/java/org/bacme/MyTest.java",
   ]);
-  const text = Testing.snapshot(p);
   expect(text["cdk.json"]).toMatchSnapshot();
   expect(text["pom.xml"]).toMatchSnapshot();
   expect(text["src/test/java/org/bacme/MyTest.java"]).toMatchSnapshot();
@@ -44,7 +43,7 @@ test("mainClass", () => {
     version: "0.1.0",
   });
 
-  const snapshot = Testing.files(p);
+  const snapshot = Testing.snapshot(p).files;
   expect(snapshot["cdk.json"].app).toStrictEqual(
     "mvn exec:java --quiet -Dexec.mainClass=org.acme.jojo.MyApp",
   );
@@ -60,7 +59,7 @@ test("deps cdkv2", () => {
     version: "0.1.0",
   });
 
-  const snapshot = Testing.files(p);
+  const snapshot = Testing.snapshot(p).files;
   const pom = snapshot["pom.xml"];
 
   expect(
@@ -100,7 +99,7 @@ test("can disable sample code", () => {
     version: "0.1.0",
   });
 
-  const snapshot = Testing.snapshot(p);
+  const snapshot = Testing.snapshot(p).text;
 
   expect(Object.keys(snapshot)).not.toContain(
     "src/main/java/org/acme/jojo/MyApp.java",

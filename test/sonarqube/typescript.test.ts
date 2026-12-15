@@ -10,7 +10,7 @@ test("typescript preset generates correct defaults", () => {
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(out).toMatchObject({
     "sonar.projectKey": "my-ts-project",
     "sonar.language": "ts",
@@ -36,7 +36,7 @@ test("typescript preset allows overriding defaults", () => {
     fileOptions: { marker: false },
   });
 
-  const out = Testing.files(prj)["sonar-project.properties"];
+  const out = Testing.snapshot(prj).files["sonar-project.properties"];
   expect(out).toMatchObject({
     "sonar.typescript.tsconfigPath": "tsconfig.build.json",
     "sonar.tests": "spec",

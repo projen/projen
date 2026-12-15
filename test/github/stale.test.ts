@@ -8,7 +8,7 @@ const defaults = { stale: 10, close: 11, type: "issue" };
 test("default project behavior", () => {
   const project = new TestProject();
   expect(
-    Testing.snapshot(project)[".github/workflows/stale.yml"],
+    Testing.snapshot(project).text[".github/workflows/stale.yml"],
   ).toBeUndefined();
 });
 
@@ -18,7 +18,7 @@ test("stale enabled", () => {
   });
 
   expect(
-    Testing.snapshot(project)[".github/workflows/stale.yml"],
+    Testing.snapshot(project).text[".github/workflows/stale.yml"],
   ).toMatchSnapshot();
 });
 
@@ -36,7 +36,7 @@ test("customizations", () => {
   });
 
   expect(
-    Testing.snapshot(project)[".github/workflows/stale.yml"],
+    Testing.snapshot(project).text[".github/workflows/stale.yml"],
   ).toMatchSnapshot();
 });
 
@@ -48,10 +48,9 @@ test("with custom runner", () => {
     },
   });
 
-  expect(Testing.files(project)[".github/workflows/stale.yml"]).toHaveProperty(
-    "jobs.stale.runs-on",
-    "self-hosted",
-  );
+  expect(
+    Testing.snapshot(project).files[".github/workflows/stale.yml"],
+  ).toHaveProperty("jobs.stale.runs-on", "self-hosted");
 });
 
 test("with custom runner group", () => {
@@ -65,7 +64,7 @@ test("with custom runner group", () => {
     },
   });
 
-  const snapshot = Testing.files(project);
+  const snapshot = Testing.snapshot(project).files;
   const build = snapshot[".github/workflows/stale.yml"];
 
   expect(build).toHaveProperty("jobs.stale.runs-on.group", "Default");
@@ -155,7 +154,8 @@ test("exempt labels in workflow output", () => {
     },
   });
 
-  const workflow = Testing.files(project)[".github/workflows/stale.yml"];
+  const workflow =
+    Testing.snapshot(project).files[".github/workflows/stale.yml"];
 
   expect(workflow.jobs.stale.steps[0]).toStrictEqual({
     id: "run-actions-stale",

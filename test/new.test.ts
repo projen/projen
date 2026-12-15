@@ -279,7 +279,7 @@ describe("projen new --from", () => {
 
       test("is disabled", () => {
         const project = new TestProject();
-        expect(Testing.snapshot(project)[".postsynth"]).toBeUndefined();
+        expect(Testing.snapshot(project).text[".postsynth"]).toBeUndefined();
       });
     });
 

@@ -11,7 +11,7 @@ describe("github-workflow", () => {
 
     new GithubWorkflow(project.github!, workflowName);
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
 
     const workflow = snapshot[`.github/workflows/${workflowName}.yml`];
 
@@ -23,7 +23,7 @@ describe("github-workflow", () => {
 
     new GithubWorkflow(project.github!, workflowName, { env: { FOO: "bar" } });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
 
     const workflow = snapshot[`.github/workflows/${workflowName}.yml`];
 
@@ -37,7 +37,7 @@ describe("github-workflow", () => {
 
     new GithubWorkflow(project.github!, workflowName);
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
 
     const workflow = snapshot[`.github/workflows/${workflowName}.yml`];
 
@@ -51,7 +51,7 @@ describe("github-workflow", () => {
       limitConcurrency: true,
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
 
     const workflow = snapshot[`.github/workflows/${workflowName}.yml`];
 
@@ -72,7 +72,7 @@ describe("github-workflow", () => {
       },
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
 
     const workflow = snapshot[`.github/workflows/${workflowName}.yml`];
 
@@ -90,7 +90,7 @@ describe("github-workflow", () => {
       fileName,
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.snapshot(project).text;
     expect(snapshot[`.github/workflows/${fileName}`]).not.toBeUndefined();
   });
 
@@ -127,7 +127,7 @@ describe("github-workflow", () => {
       },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.snapshot(project).text;
 
     expect(snapshot[`.github/workflows/${workflowName}.yml`]).toMatchSnapshot();
   });
@@ -146,7 +146,7 @@ describe("github-workflow", () => {
       secrets: "inherit",
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.snapshot(project).text;
 
     expect(snapshot[`.github/workflows/${workflowName}.yml`]).toMatchSnapshot();
   });
@@ -161,7 +161,7 @@ describe("github-workflow", () => {
       steps: [{ run: "ls", workingDirectory: ".github/workflows" }],
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.snapshot(project).text;
 
     expect(snapshot[`.github/workflows/${workflowName}.yml`]).toMatchSnapshot();
   });
@@ -207,7 +207,7 @@ describe("github-workflow", () => {
       },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.snapshot(project).text;
 
     expect(snapshot[`.github/workflows/${workflowName}.yml`]).toMatchSnapshot();
   });
@@ -236,7 +236,7 @@ describe("github-workflow", () => {
       },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.snapshot(project).text;
 
     expect(snapshot[`.github/workflows/${workflowName}.yml`]).toMatchSnapshot();
   });
@@ -254,10 +254,12 @@ describe("github-workflow", () => {
 
     const snapshot = Testing.snapshot(project);
 
-    expect(snapshot[`.github/workflows/${workflowName}.yml`]).toMatchSnapshot();
+    expect(
+      snapshot.text[`.github/workflows/${workflowName}.yml`],
+    ).toMatchSnapshot();
 
     const workflowYAML =
-      Testing.files(project)[`.github/workflows/${workflowName}.yml`];
+      snapshot.files[`.github/workflows/${workflowName}.yml`];
     expect(workflowYAML.jobs["working-dir"]).toBeUndefined();
   });
 
@@ -278,9 +280,11 @@ describe("github-workflow", () => {
 
     const snapshot = Testing.snapshot(project);
 
-    expect(snapshot[`.github/workflows/${workflowName}.yml`]).toMatchSnapshot();
+    expect(
+      snapshot.text[`.github/workflows/${workflowName}.yml`],
+    ).toMatchSnapshot();
     const workflowYAML =
-      Testing.files(project)[`.github/workflows/${workflowName}.yml`];
+      snapshot.files[`.github/workflows/${workflowName}.yml`];
     expect(workflowYAML.jobs["working-dir"].steps[0].uses).toEqual(
       "actions/checkout@v2",
     );
@@ -297,7 +301,7 @@ describe("github-workflow", () => {
         steps: [{ uses: "actions/checkout@v4" }],
       });
 
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.snapshot(project).text;
 
       expect(
         snapshot[`.github/workflows/${workflowName}.yml`],
@@ -319,7 +323,7 @@ describe("github-workflow", () => {
         "replacement/checkout",
       );
 
-      const snapshot = Testing.files(project);
+      const snapshot = Testing.snapshot(project).files;
       const wf = snapshot[`.github/workflows/${workflowName}.yml`];
 
       expect(wf.jobs["working-dir"].steps.map((s: any) => s.uses)).toEqual([
@@ -339,7 +343,7 @@ describe("github-workflow", () => {
 
       project.github?.actions.set("actions/checkout", "replacement/checkout");
 
-      const snapshot = Testing.files(project);
+      const snapshot = Testing.snapshot(project).files;
       const wf = snapshot[`.github/workflows/${workflowName}.yml`];
 
       expect(wf.jobs["working-dir"].steps.map((s: any) => s.uses)).toEqual([
@@ -370,11 +374,11 @@ describe("github-workflow", () => {
         "actions/checkout@generic-override",
       );
 
-      const snapshot = Testing.files(project);
-      const wf = snapshot[`.github/workflows/${workflowName}.yml`];
+      const snapshot = Testing.snapshot(project);
+      const wf = snapshot.files[`.github/workflows/${workflowName}.yml`];
 
       expect(
-        Testing.snapshot(project)[`.github/workflows/${workflowName}.yml`],
+        snapshot.text[`.github/workflows/${workflowName}.yml`],
       ).toMatchSnapshot();
       expect(wf.jobs["working-dir"].steps.map((s: any) => s.uses)).toEqual([
         "actions/checkout@generic-override",
@@ -398,7 +402,7 @@ describe("github-workflow", () => {
         steps: [WorkflowSteps.downloadArtifact()],
       });
 
-      const snapshot = Testing.snapshot(project)[workflow.file?.path!];
+      const snapshot = Testing.snapshot(project).text[workflow.file?.path!];
 
       expect(snapshot).toMatchInlineSnapshot(`
        "# ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
@@ -434,7 +438,7 @@ describe("github-workflow", () => {
         ],
       });
 
-      const snapshot = Testing.snapshot(project)[workflow.file?.path!];
+      const snapshot = Testing.snapshot(project).text[workflow.file?.path!];
       expect(snapshot).toMatchInlineSnapshot(`
        "# ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
 
@@ -471,7 +475,7 @@ describe("github-workflow", () => {
         ],
       });
 
-      const snapshot = Testing.snapshot(project)[workflow.file?.path!];
+      const snapshot = Testing.snapshot(project).text[workflow.file?.path!];
       expect(snapshot).toMatchInlineSnapshot(`
        "# ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
 
@@ -508,7 +512,7 @@ describe("github-workflow", () => {
         ],
       });
 
-      const snapshot = Testing.snapshot(project)[workflow.file?.path!];
+      const snapshot = Testing.snapshot(project).text[workflow.file?.path!];
       expect(snapshot).toMatchInlineSnapshot(`
        "# ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
 

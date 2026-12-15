@@ -13,7 +13,7 @@ test("adds a single // marker before the content lines by default", () => {
   const file = new JavaScriptFile(project, "example.js", { lines });
 
   expect(file.marker).toContain(PROJEN_MARKER);
-  const content = Testing.snapshot(project)["example.js"];
+  const content = Testing.snapshot(project).text["example.js"];
   expect(content.split("\n")).toEqual([
     `// ${PROJEN_MARKER}. To modify, edit .projenrc.js and run "npx projen".`,
     ...lines,
@@ -29,7 +29,9 @@ test("omits the marker when explicitly disabled", () => {
   });
 
   expect(file.marker).toBeUndefined();
-  expect(Testing.snapshot(project)["example.js"]).toBe("module.exports = 42;");
+  expect(Testing.snapshot(project).text["example.js"]).toBe(
+    "module.exports = 42;",
+  );
 });
 
 test("omits the marker when ejecting", () => {
@@ -43,7 +45,9 @@ test("omits the marker when ejecting", () => {
   });
 
   expect(file.marker).toBeUndefined();
-  expect(Testing.snapshot(project)["example.js"]).toBe("module.exports = 42;");
+  expect(Testing.snapshot(project).text["example.js"]).toBe(
+    "module.exports = 42;",
+  );
 });
 
 test("resolves late-registered ProjenrcTs and custom projenCommand at synthesis", () => {
@@ -53,7 +57,7 @@ test("resolves late-registered ProjenrcTs and custom projenCommand at synthesis"
   });
   new ProjenrcTs(project);
 
-  expect(Testing.snapshot(project)["example.js"]).toBe(
+  expect(Testing.snapshot(project).text["example.js"]).toBe(
     `// ${PROJEN_MARKER}. To modify, edit .projenrc.ts and run "node gen.js".\nmodule.exports = 42;`,
   );
 });

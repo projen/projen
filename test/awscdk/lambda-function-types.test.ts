@@ -135,7 +135,7 @@ test.each(cases)("generated construct source: $name", ({ options }) => {
     ...options,
   });
   const generatedSource: string =
-    Testing.snapshot(project)["src/hello-function.ts"];
+    Testing.snapshot(project).text["src/hello-function.ts"];
 
   if (options.edgeLambda) {
     expect(generatedSource).toContain(

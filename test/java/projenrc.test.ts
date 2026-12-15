@@ -21,7 +21,7 @@ test("projenrc.java support", () => {
   });
 
   // THEN
-  expect(Testing.snapshot(project)).toMatchSnapshot();
+  expect(Testing.snapshot(project).text).toMatchSnapshot();
 });
 
 test("use a non-test scope", () => {
@@ -40,7 +40,7 @@ test("use a non-test scope", () => {
   });
 
   // THEN
-  expect(Testing.snapshot(project)).toMatchSnapshot();
+  expect(Testing.snapshot(project).text).toMatchSnapshot();
 });
 
 test("set the class name", () => {
@@ -59,7 +59,7 @@ test("set the class name", () => {
   });
 
   // THEN
-  expect(Testing.snapshot(project)).toMatchSnapshot();
+  expect(Testing.snapshot(project).text).toMatchSnapshot();
 });
 
 test("generate projenrc in java", () => {
@@ -78,7 +78,7 @@ test("generate projenrc in java", () => {
 
   // THEN
   expect(
-    Testing.snapshot(project)["src/test/java/projenrc.java"],
+    Testing.snapshot(project).text["src/test/java/projenrc.java"],
   ).toMatchSnapshot();
 });
 

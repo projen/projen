@@ -90,7 +90,7 @@ test("files created during init are synthesized", () => {
   const p = new TestProject();
   new MyFuture({ content: "hello future" }).attach(p);
 
-  const snapshot = Testing.snapshot(p);
+  const snapshot = Testing.snapshot(p).text;
   expect(snapshot["future.txt"]).toContain("hello future");
 });
 
@@ -127,8 +127,8 @@ test("copy produces an independent detached variant", () => {
   const realB = b.attach(p2) as MyFuture;
 
   expect(realB).not.toBe(realA);
-  expect(Testing.snapshot(p1)["future.txt"]).toContain("a");
-  expect(Testing.snapshot(p2)["future.txt"]).toContain("b");
+  expect(Testing.snapshot(p1).text["future.txt"]).toContain("a");
+  expect(Testing.snapshot(p2).text["future.txt"]).toContain("b");
 });
 
 test("uses the provided construct id, else an auto id", () => {

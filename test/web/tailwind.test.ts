@@ -9,7 +9,7 @@ test("defaults", () => {
   });
   new TailwindConfig(project);
 
-  const out = Testing.files(project);
+  const out = Testing.snapshot(project).files;
   expect(out["tailwind.config.json"]).toMatchObject({
     content: [],
     media: false,
@@ -30,7 +30,7 @@ test("custom file name", () => {
   });
   new TailwindConfig(project, { fileName: "custom-tailwind.config.json" });
 
-  const out = Testing.files(project);
+  const out = Testing.snapshot(project).files;
   expect(out["custom-tailwind.config.json"]).toBeDefined();
   expect(out["tailwind.config.json"]).toBeUndefined();
 });

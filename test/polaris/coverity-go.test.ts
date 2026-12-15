@@ -9,7 +9,7 @@ test("go preset excludes common Go build artifacts, sets a build command and inc
     commit: {},
   });
 
-  const yaml = Testing.files(project)["coverity.yml"];
+  const yaml = Testing.snapshot(project).files["coverity.yml"];
   expect(yaml).toStrictEqual({
     version: 1,
     capture: {
@@ -42,7 +42,7 @@ test("go preset allows overriding defaults", () => {
     },
   });
 
-  const yaml = Testing.files(project)["coverity.yml"];
+  const yaml = Testing.snapshot(project).files["coverity.yml"];
   expect(yaml.capture["build-capture"]["build-command"]).toEqual(
     "go build ./...",
   );
@@ -61,7 +61,7 @@ test("go preset deep-merges partial nested overrides with defaults", () => {
     },
   });
 
-  const yaml = Testing.files(project)["coverity.yml"];
+  const yaml = Testing.snapshot(project).files["coverity.yml"];
   expect(yaml.capture.encoding).toEqual("US-ASCII");
   expect(yaml.capture.files["exclude-regex"]).toEqual(
     "(vendor/.*|bin/.*|dist/.*)",

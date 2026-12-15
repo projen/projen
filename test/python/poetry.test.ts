@@ -11,7 +11,7 @@ test("poetry enabled", () => {
     classifiers: ["Development Status :: 4 - Beta"],
   });
 
-  const snapshot = Testing.files(p);
+  const snapshot = Testing.snapshot(p).files;
   const poetry = snapshot["pyproject.toml"].tool.poetry;
   expect(poetry.authors).toEqual(["First Last <email@example.com>"]);
   expect(poetry.homepage).toEqual("http://www.example.com");
@@ -72,7 +72,7 @@ test("poetry enabled", () => {
     classifiers: ["Development Status :: 4 - Beta"],
   });
 
-  const snapshot = Testing.files(p);
+  const snapshot = Testing.snapshot(p).files;
   const poetry = snapshot["pyproject.toml"].tool.poetry;
   expect(poetry.authors).toEqual(["First Last <email@example.com>"]);
   expect(poetry.homepage).toEqual("http://www.example.com");
@@ -92,7 +92,7 @@ test("poetry enabled with specified python version", () => {
   });
   p.addDependency("python@^3.8,<=3.11");
 
-  const snapshot = Testing.files(p);
+  const snapshot = Testing.snapshot(p).files;
   expect(snapshot["pyproject.toml"].tool.poetry.dependencies.python).toEqual(
     "^3.8,<=3.11",
   );
@@ -143,9 +143,9 @@ describe("poetry enabled with poetry-specific options", () => {
     },
   });
   const snapshot = Testing.snapshot(p);
-  const actualObjectContent = Testing.files(p)["pyproject.toml"];
+  const actualObjectContent = snapshot.files["pyproject.toml"];
   it("should match the snapshot", () => {
-    expect(snapshot).toMatchSnapshot();
+    expect(snapshot.text).toMatchSnapshot();
   });
   it("should set package-mode correctly", () => {
     expect(actualObjectContent.tool.poetry["package-mode"]).toBe(false);
@@ -168,7 +168,8 @@ describe("poetry correctly handles dependencies with toml inline tables", () => 
     ],
   });
 
-  const actualObjectContent = Testing.files(p)["pyproject.toml"];
+  const snapshot = Testing.snapshot(p);
+  const actualObjectContent = snapshot.files["pyproject.toml"];
   it("should not have a value for package-mode", () => {
     expect(actualObjectContent.tool.poetry["package-mode"]).toBeUndefined();
   });
@@ -210,7 +211,7 @@ describe("poetry correctly handles dependencies with toml inline tables", () => 
     ]);
   });
   it("should match the snapshot for the pyproject.toml file", () => {
-    expect(Testing.snapshot(p)["pyproject.toml"]).toMatchSnapshot();
+    expect(snapshot.text["pyproject.toml"]).toMatchSnapshot();
   });
 });
 
@@ -249,7 +250,7 @@ test("generates correct pyproject.toml content", () => {
     devDeps: ["black@^24.2.0", "flake8@^7.0.0"],
   });
 
-  const snapshot = Testing.files(project);
+  const snapshot = Testing.snapshot(project).files;
   const actualContentObject = snapshot["pyproject.toml"];
 
   const expectedContentObject = {

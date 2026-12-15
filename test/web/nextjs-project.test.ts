@@ -4,12 +4,12 @@ import { NextJsProject } from "../../src/web";
 
 test("defaults", () => {
   const p = new TestNextJsProject();
-  expect(Testing.snapshot(p)).toMatchSnapshot();
+  expect(Testing.snapshot(p).text).toMatchSnapshot();
 });
 
 test("tailwind enabled", () => {
   const p = new TestNextJsProject();
-  const pkg = Testing.files(p);
+  const pkg = Testing.snapshot(p).files;
   expect(pkg["postcss.config.json"].plugins).toStrictEqual({
     "@tailwindcss/postcss": {},
   });

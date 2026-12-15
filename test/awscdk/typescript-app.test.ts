@@ -9,7 +9,7 @@ describe("AwsCdkTypeScriptApp", () => {
       cdkVersion: "2.1.0",
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.snapshot(project).text;
     const tsconfig = snapshot["tsconfig.json"];
 
     expect(tsconfig).toMatchSnapshot();
@@ -30,7 +30,7 @@ describe("AwsCdkTypeScriptApp", () => {
       },
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     const tsconfig = snapshot["tsconfig.json"];
 
     expect(tsconfig.compilerOptions.target).toBe("ESNext");

@@ -13,9 +13,9 @@ test("default", () => {
   github.addPullRequestTemplate();
 
   // THEN
-  expect(Testing.snapshot(project)[PULL_REQUEST_TEMPLATE_FILE]).toStrictEqual(
-    "Fixes #",
-  );
+  expect(
+    Testing.snapshot(project).text[PULL_REQUEST_TEMPLATE_FILE],
+  ).toStrictEqual("Fixes #");
 });
 
 test("custom content", () => {
@@ -27,7 +27,7 @@ test("custom content", () => {
   github.addPullRequestTemplate("hello", "world", "", "foobar");
 
   // THEN
-  expect(Testing.snapshot(project)[PULL_REQUEST_TEMPLATE_FILE]).toStrictEqual(
-    ["hello", "world", "", "foobar"].join("\n"),
-  );
+  expect(
+    Testing.snapshot(project).text[PULL_REQUEST_TEMPLATE_FILE],
+  ).toStrictEqual(["hello", "world", "", "foobar"].join("\n"));
 });

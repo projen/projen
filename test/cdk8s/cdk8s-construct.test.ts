@@ -12,7 +12,7 @@ test("constructs version defined", () => {
     authorAddress: "test@test.com",
   });
 
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
 
   expect(output["package.json"].peerDependencies).toStrictEqual({
     cdk8s: "^1.4.9",
@@ -31,7 +31,7 @@ test("constructs version undefined", () => {
     authorAddress: "test@test.com",
   });
 
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
 
   expect(output["package.json"].peerDependencies).toStrictEqual({
     cdk8s: "^1.4.9",
@@ -52,7 +52,7 @@ test("constructs version pinning", () => {
     authorAddress: "test@test.com",
   });
 
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
 
   expect(output["package.json"].peerDependencies).toStrictEqual({
     cdk8s: "^1.4.9",
@@ -72,7 +72,7 @@ test("cdk8sPlusVersion undefined", () => {
     constructsVersion: "3.3.75",
   });
 
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
 
   expect(output["package.json"].peerDependencies).toStrictEqual({
     cdk8s: "^1.4.9",
@@ -120,7 +120,7 @@ describe("cdk8s and consructs version", () => {
       author: "test",
       authorAddress: "test@test.com",
     });
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
 
     // Then
     expect(output["package.json"].peerDependencies).toStrictEqual({
@@ -143,7 +143,7 @@ describe("cdk8s and consructs version", () => {
       author: "test",
       authorAddress: "test@test.com",
     });
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
 
     // Then
     expect(output["package.json"].peerDependencies).toStrictEqual({

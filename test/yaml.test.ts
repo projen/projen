@@ -15,7 +15,7 @@ test("yaml object can be mutated before synthesis", () => {
     foo: 1234,
   };
 
-  expect(Testing.files(prj)["my/yaml/file.yaml"]).toStrictEqual({
+  expect(Testing.snapshot(prj).files["my/yaml/file.yaml"]).toStrictEqual({
     hello: "world",
     anotherField: { foo: 1234 },
   });
@@ -31,7 +31,7 @@ test("yaml file can contain projen marker", () => {
     marker: true,
   });
 
-  const output = Testing.snapshot(prj)["my/yaml/file-marker.yaml"];
+  const output = Testing.snapshot(prj).text["my/yaml/file-marker.yaml"];
 
   const firstLine = output.split("\n")[0];
 

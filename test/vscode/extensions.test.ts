@@ -6,7 +6,7 @@ import { TestProject } from "../util";
 const VSCODE_EXTENSIONS_FILE = ".vscode/extensions.json";
 
 function synthExtensions(project: Project) {
-  const text: string = Testing.snapshot(project)[VSCODE_EXTENSIONS_FILE];
+  const text: string = Testing.snapshot(project).text[VSCODE_EXTENSIONS_FILE];
   const [firstLine, ...rest] = text.split("\n");
   return { firstLine, object: JSON.parse(rest.join("\n")) };
 }
@@ -19,7 +19,9 @@ test("no extensions configured", () => {
   project.vscode?.extensions;
 
   // THEN
-  expect(Testing.files(project)).not.toHaveProperty(VSCODE_EXTENSIONS_FILE);
+  expect(Testing.snapshot(project).files).not.toHaveProperty(
+    VSCODE_EXTENSIONS_FILE,
+  );
 });
 
 test("recommend extensions", () => {

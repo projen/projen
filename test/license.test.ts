@@ -9,7 +9,7 @@ test("apache with defaults", () => {
     spdx: "Apache-2.0",
   });
 
-  expect(Testing.snapshot(project).LICENSE).toMatchSnapshot();
+  expect(Testing.snapshot(project).text.LICENSE).toMatchSnapshot();
 });
 
 test("fails for MIT with no owner because substitution is required", () => {
@@ -31,7 +31,7 @@ test("MIT with owner", () => {
     copyrightOwner: "John Doe",
   });
 
-  expect(Testing.snapshot(project).LICENSE).toMatchSnapshot();
+  expect(Testing.snapshot(project).text.LICENSE).toMatchSnapshot();
 });
 
 test("MIT with owner and period", () => {
@@ -43,7 +43,7 @@ test("MIT with owner and period", () => {
     copyrightPeriod: "1900-1920",
   });
 
-  expect(Testing.snapshot(project).LICENSE).toMatchSnapshot();
+  expect(Testing.snapshot(project).text.LICENSE).toMatchSnapshot();
 });
 
 test("fails for MIT-0 with no owner because substitution is required", () => {
@@ -65,7 +65,7 @@ test("MIT-0 with owner", () => {
     copyrightOwner: "John Doe",
   });
 
-  expect(Testing.snapshot(project).LICENSE).toMatchSnapshot();
+  expect(Testing.snapshot(project).text.LICENSE).toMatchSnapshot();
 });
 
 test("MIT-0 with owner and period", () => {
@@ -77,5 +77,5 @@ test("MIT-0 with owner and period", () => {
     copyrightPeriod: "1900-1920",
   });
 
-  expect(Testing.snapshot(project).LICENSE).toMatchSnapshot();
+  expect(Testing.snapshot(project).text.LICENSE).toMatchSnapshot();
 });

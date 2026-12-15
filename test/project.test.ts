@@ -47,7 +47,7 @@ test("generated files are committed if commitGenerated is undefined", () => {
   new TextFile(p, "my.txt");
 
   // WHEN
-  const gitIgnoreContents = Testing.snapshot(p)[".gitignore"];
+  const gitIgnoreContents = Testing.snapshot(p).text[".gitignore"];
 
   // THEN
   expect(gitIgnoreContents).toMatchSnapshot();
@@ -59,7 +59,7 @@ test("generated files are committed if commitGenerated is true", () => {
   new TextFile(p, "my.txt");
 
   // WHEN
-  const gitIgnoreContents = Testing.snapshot(p)[".gitignore"];
+  const gitIgnoreContents = Testing.snapshot(p).text[".gitignore"];
 
   // THEN
   expect(gitIgnoreContents).toMatchSnapshot();
@@ -71,7 +71,7 @@ test("generated files are ignored from git if commitGenerated is false", () => {
   new TextFile(p, "my.txt");
 
   // WHEN
-  const gitIgnoreContents = Testing.snapshot(p)[".gitignore"];
+  const gitIgnoreContents = Testing.snapshot(p).text[".gitignore"];
 
   // THEN
   expect(gitIgnoreContents).toMatchSnapshot();
@@ -86,7 +86,7 @@ test("specified gitIgnore patterns are ignored (via gitIgnoreOptions)", () => {
   });
 
   // WHEN
-  const gitIgnoreContents = Testing.snapshot(p)[".gitignore"];
+  const gitIgnoreContents = Testing.snapshot(p).text[".gitignore"];
 
   // THEN
   expect(gitIgnoreContents).toMatchSnapshot();
@@ -137,7 +137,7 @@ test("tryRemoveFile() can be used to remove a file with a relative path", () => 
   const result2 = p.tryRemoveFile("your/file/me.json");
 
   // THEN
-  const outdir = Testing.snapshot(p);
+  const outdir = Testing.snapshot(p).text;
   expect(outdir["your/file/me.json"]).toBeUndefined();
   expect(result1 === file).toBeTruthy();
   expect(result2).toBeUndefined();
@@ -153,7 +153,7 @@ test("tryRemoveFile() can be used to remove a file with an absolute path", () =>
   const result2 = p.tryRemoveFile(path.resolve(p.outdir, "your/file/me.json"));
 
   // THEN
-  const outdir = Testing.snapshot(p);
+  const outdir = Testing.snapshot(p).text;
   expect(outdir["your/file/me.json"]).toBeUndefined();
   expect(result1 === file).toBeTruthy();
   expect(result2).toBeUndefined();
@@ -174,7 +174,7 @@ test("tryRemoveFile() will also remove a file in a subproject", () => {
   const result2 = p.tryRemoveFile("subproject/foo/bar/fchild.txt");
 
   // THEN
-  const outdir = Testing.snapshot(p);
+  const outdir = Testing.snapshot(p).text;
   expect(outdir["subproject/foo/bar/fchild.txt"]).toBeUndefined();
   expect(result1 === fchild).toBeTruthy();
   expect(result2).toBeUndefined();
@@ -191,7 +191,7 @@ test("tryRemoveFile() can be used to override an existing file", () => {
   const result = p.tryFindFile("your/file/me.txt");
 
   // THEN
-  const outdir = Testing.snapshot(p);
+  const outdir = Testing.snapshot(p).text;
   expect(outdir["your/file/me.txt"]).toContain("better");
   expect(result === newFile).toBeTruthy();
 });
@@ -224,7 +224,7 @@ test("projectTree: false (default) does not generate tree.json", () => {
   const p = new TestProject();
 
   // WHEN
-  const snapshot = Testing.snapshot(p);
+  const snapshot = Testing.snapshot(p).text;
 
   // THEN
   expect(snapshot[".projen/tree.json"]).toBeUndefined();
@@ -235,7 +235,7 @@ test("projectTree: true generates tree.json with project hierarchy", () => {
   const p = new TestProject({ projectTree: true });
 
   // WHEN
-  const snapshot = Testing.files(p);
+  const snapshot = Testing.snapshot(p).files;
 
   // THEN
   expect(snapshot[".projen/tree.json"]).toBeDefined();
@@ -261,7 +261,7 @@ test("projectTree includes subprojects in hierarchy", () => {
   });
 
   // WHEN
-  const snapshot = Testing.files(p);
+  const snapshot = Testing.snapshot(p).files;
 
   // THEN
   const tree = snapshot[".projen/tree.json"];

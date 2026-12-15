@@ -193,7 +193,7 @@ test("respected the original format when variables are added to jobs", () => {
   });
   // THEN
   expect(
-    Testing.files(p)[".gitlab/ci-templates/foo.yml"].build.variables,
+    Testing.snapshot(p).files[".gitlab/ci-templates/foo.yml"].build.variables,
   ).toStrictEqual({ AWS_REGION: "eu-central-1" });
 });
 
@@ -210,7 +210,7 @@ test("respect the original format when adding global variables", () => {
   });
   // THEN
   expect(
-    Testing.files(p)[".gitlab/ci-templates/foo.yml"].variables,
+    Testing.snapshot(p).files[".gitlab/ci-templates/foo.yml"].variables,
   ).toStrictEqual({
     AWS_DEFAULT_OUTPUT: "json",
     AWS_REGION: "eu-central-1",
@@ -231,7 +231,7 @@ test("respect the original format when variables are added to jobs", () => {
   });
   // THEN
   expect(
-    Testing.files(p)[".gitlab/ci-templates/foo.yml"].build.id_tokens,
+    Testing.snapshot(p).files[".gitlab/ci-templates/foo.yml"].build.id_tokens,
   ).toStrictEqual({ TEST_ID_TOKEN: { aud: "https://test.service.com" } });
 });
 
@@ -250,7 +250,7 @@ test("adds correct entries for path-based caching", () => {
       ],
     },
   });
-  const snapshot = Testing.snapshot(p);
+  const snapshot = Testing.snapshot(p).text;
   // THEN
   expect(snapshot[".gitlab/ci-templates/foo.yml"]).toMatchSnapshot();
 });
@@ -278,7 +278,7 @@ test("adds correct entries for multiple caches", () => {
       ],
     },
   });
-  const snapshot = Testing.snapshot(p);
+  const snapshot = Testing.snapshot(p).text;
   // THEN
   expect(snapshot[".gitlab/ci-templates/foo.yml"]).toMatchSnapshot();
 });
@@ -300,7 +300,7 @@ test("adds correct entries for file-based caching", () => {
       ],
     },
   });
-  const snapshot = Testing.snapshot(p);
+  const snapshot = Testing.snapshot(p).text;
   // THEN
   expect(snapshot[".gitlab/ci-templates/foo.yml"]).toMatchSnapshot();
 });
@@ -319,7 +319,7 @@ test("adds correct entries for fallback-keys caching", () => {
       ],
     },
   });
-  const snapshot = Testing.snapshot(p);
+  const snapshot = Testing.snapshot(p).text;
   // THEN
   expect(snapshot[".gitlab/ci-templates/foo.yml"]).toMatchSnapshot();
 });
@@ -337,7 +337,7 @@ test("add default tokens to all jobs", () => {
   });
   // THEN
   expect(
-    Testing.files(p)[".gitlab/ci-templates/foo.yml"].default.id_tokens,
+    Testing.snapshot(p).files[".gitlab/ci-templates/foo.yml"].default.id_tokens,
   ).toStrictEqual({ TEST_ID_TOKEN: { aud: "https://test.service.com" } });
 });
 
@@ -364,7 +364,7 @@ test("does not snake job names", () => {
       },
     },
   });
-  const snapshot = Testing.files(p);
+  const snapshot = Testing.snapshot(p).files;
   // THEN
   expect(snapshot[".gitlab/ci-templates/job-names.yml"]).toStrictEqual({
     ".my-cache": {
@@ -405,7 +405,8 @@ test("test code coverage report", () => {
   });
   // THEN
   expect(
-    Testing.files(p)[".gitlab/ci-templates/foo.yml"].build.artifacts.reports,
+    Testing.snapshot(p).files[".gitlab/ci-templates/foo.yml"].build.artifacts
+      .reports,
   ).toStrictEqual({
     coverage_report: {
       coverage_format: "cobertura",
@@ -421,7 +422,7 @@ test("adds default hooks", () => {
   c.addDefaultHooks({ preGetSourcesScript: ["echo test"] });
   // THEN
   expect(
-    Testing.files(p)[".gitlab/ci-templates/foo.yml"].default.hooks,
+    Testing.snapshot(p).files[".gitlab/ci-templates/foo.yml"].default.hooks,
   ).toStrictEqual({ pre_get_sources_script: ["echo test"] });
 });
 
@@ -446,7 +447,7 @@ test("supports trigger with inputs and mirror strategy", () => {
     },
   });
   // THEN
-  const parsed = Testing.files(p)[".gitlab/ci-templates/foo.yml"];
+  const parsed = Testing.snapshot(p).files[".gitlab/ci-templates/foo.yml"];
   expect(parsed["trigger-job"].trigger).toStrictEqual({
     project: "group/project",
     strategy: "mirror",
@@ -479,7 +480,7 @@ test("supports trigger with UPPER CASE input keys", () => {
     },
   });
   // THEN
-  const parsed = Testing.files(p)[".gitlab/ci-templates/foo.yml"];
+  const parsed = Testing.snapshot(p).files[".gitlab/ci-templates/foo.yml"];
   expect(parsed["trigger-uppercase-job"].trigger).toStrictEqual({
     project: "group/project",
     strategy: "mirror",
@@ -515,7 +516,7 @@ test("supports trigger with mixed case input keys (no snake case conversion)", (
     },
   });
   // THEN
-  const parsed = Testing.files(p)[".gitlab/ci-templates/foo.yml"];
+  const parsed = Testing.snapshot(p).files[".gitlab/ci-templates/foo.yml"];
   expect(parsed["trigger-mixed-case-job"].trigger).toStrictEqual({
     project: "group/project",
     strategy: "mirror",
@@ -549,7 +550,7 @@ test("supports trigger with forward", () => {
     },
   });
   // THEN
-  const parsed = Testing.files(p)[".gitlab/ci-templates/foo.yml"];
+  const parsed = Testing.snapshot(p).files[".gitlab/ci-templates/foo.yml"];
   expect(parsed["trigger-forward-job"].trigger).toStrictEqual({
     project: "group/project",
     forward: {
@@ -565,7 +566,7 @@ test("renders services only under the default section", () => {
     default: { services: [{ name: "postgres" }] },
   });
 
-  const config = Testing.files(p)[".gitlab/ci-templates/foo.yml"];
+  const config = Testing.snapshot(p).files[".gitlab/ci-templates/foo.yml"];
   expect(config.default.services).toStrictEqual([{ name: "postgres" }]);
   expect(config).not.toHaveProperty("services");
 });

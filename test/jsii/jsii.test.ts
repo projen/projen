@@ -40,9 +40,9 @@ describe("JsiiProject with default settings", () => {
   it("synthesizes", () => {
     const project = new TestJsiiProject();
 
-    const output = Testing.snapshot(project);
+    const { text: output, files } = Testing.snapshot(project);
     expect(output).toMatchSnapshot();
-    expect(Testing.files(project)["package.json"]).toMatchObject({
+    expect(files["package.json"]).toMatchObject({
       devDependencies: {
         jsii: expect.any(String),
       },
@@ -79,8 +79,8 @@ describe("JsiiProject with modern jsiiVersion", () => {
       jsiiVersion: "~5.9.0",
     });
 
-    expect(Testing.snapshot(project)).toMatchSnapshot();
-    const output = Testing.files(project);
+    const { text, files: output } = Testing.snapshot(project);
+    expect(text).toMatchSnapshot();
     expect(output["package.json"]).toMatchObject({
       devDependencies: {
         jest: "*",
@@ -108,8 +108,8 @@ describe("JsiiProject with jsiiVersion: '*'", () => {
       jsiiVersion: "*",
     });
 
-    expect(Testing.snapshot(project)).toMatchSnapshot();
-    const output = Testing.files(project);
+    const { text, files: output } = Testing.snapshot(project);
+    expect(text).toMatchSnapshot();
     expect(output["package.json"]).toMatchObject({
       devDependencies: {
         jest: "*",

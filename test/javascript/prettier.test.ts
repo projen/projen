@@ -13,7 +13,9 @@ describe("prettier", () => {
     });
 
     // THEN
-    expect(Testing.snapshot(project)[".prettierrc.json"]).toMatchSnapshot();
+    expect(
+      Testing.snapshot(project).text[".prettierrc.json"],
+    ).toMatchSnapshot();
   });
 
   test("snapshot with ignore", () => {
@@ -28,7 +30,7 @@ describe("prettier", () => {
     project.prettier?.ignoreFile?.addPatterns("build");
 
     // THEN
-    expect(Testing.snapshot(project)[".prettierignore"]).toMatchSnapshot();
+    expect(Testing.snapshot(project).text[".prettierignore"]).toMatchSnapshot();
   });
 
   test("snapshot with ignore pattern (via prettierOptions)", () => {
@@ -44,7 +46,7 @@ describe("prettier", () => {
     });
 
     // THEN
-    expect(Testing.snapshot(project)[".prettierignore"]).toMatchSnapshot();
+    expect(Testing.snapshot(project).text[".prettierignore"]).toMatchSnapshot();
   });
 
   test("sample config is created", () => {
@@ -92,7 +94,7 @@ describe("prettier", () => {
     new SourceCode(project, "src/example.ts");
 
     // THEN
-    expect(Testing.snapshot(project)[".prettierignore"]).toMatchSnapshot();
+    expect(Testing.snapshot(project).text[".prettierignore"]).toMatchSnapshot();
   });
 
   test("add ignore file to packageIgnore", () => {
@@ -105,7 +107,7 @@ describe("prettier", () => {
     new SourceCode(project, "src/example.ts");
 
     // THEN
-    expect(Testing.snapshot(project)[".npmignore"]).toContain(
+    expect(Testing.snapshot(project).text[".npmignore"]).toContain(
       ".prettierignore",
     );
   });
@@ -124,7 +126,7 @@ describe("prettier", () => {
     project.prettier?.addOverride(override);
 
     // THEN
-    expect(Testing.files(project)[".prettierrc.json"]).toHaveProperty(
+    expect(Testing.snapshot(project).files[".prettierrc.json"]).toHaveProperty(
       "overrides",
       [override],
     );
@@ -142,7 +144,7 @@ describe("prettier", () => {
     });
 
     // THEN
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     expect(output[".prettierrc.yml"]).toBeDefined();
     expect(output[".prettierrc.json"]).toBeUndefined();
   });
@@ -156,7 +158,7 @@ describe("prettier", () => {
     });
 
     // THEN
-    expect(Testing.snapshot(project)[".npmignore"]).toContain(
+    expect(Testing.snapshot(project).text[".npmignore"]).toContain(
       "/.prettierrc.json",
     );
   });
@@ -173,7 +175,7 @@ describe("prettier", () => {
     });
 
     // THEN
-    expect(Testing.snapshot(project)[".npmignore"]).toContain(
+    expect(Testing.snapshot(project).text[".npmignore"]).toContain(
       "/.prettierrc.yml",
     );
   });

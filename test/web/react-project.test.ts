@@ -7,7 +7,7 @@ import { execProjenCLI } from "../util";
 
 test("defaults", () => {
   const p = new TestReactProject();
-  expect(Testing.snapshot(p)).toMatchSnapshot();
+  expect(Testing.snapshot(p).text).toMatchSnapshot();
 });
 
 test("rewire creates config-overrides.js", () => {
@@ -20,7 +20,8 @@ test("rewire creates config-overrides.js", () => {
       "module.prop5": "one",
     },
   });
-  const snapshot = Testing.snapshot(p)[".projen/react-config-overrides.js"];
+  const snapshot =
+    Testing.snapshot(p).text[".projen/react-config-overrides.js"];
   expect(snapshot.startsWith(`// ${PROJEN_MARKER}`)).toBe(true);
   expect(snapshot).toMatchSnapshot();
 });
@@ -33,7 +34,8 @@ test("rewire marker uses the projenrc registered after project construction", ()
   });
   new Projenrc(p, { filename: "project.js" });
 
-  const overrides = Testing.snapshot(p)[".projen/react-config-overrides.js"];
+  const overrides =
+    Testing.snapshot(p).text[".projen/react-config-overrides.js"];
   expect(overrides.split("\n")[0]).toBe(
     `// ${PROJEN_MARKER}. To modify, edit project.js and run "node ./projen.js".`,
   );
@@ -44,7 +46,8 @@ test("rewire omits the config-overrides.js marker when ejecting", () => {
   try {
     process.env.PROJEN_EJECTING = "true";
     const p = new TestReactProject({ rewire: { "module.prop1": false } });
-    const overrides = Testing.snapshot(p)[".projen/react-config-overrides.js"];
+    const overrides =
+      Testing.snapshot(p).text[".projen/react-config-overrides.js"];
     expect(overrides.startsWith("/**")).toBe(true);
     expect(overrides).not.toContain(PROJEN_MARKER);
     expect(overrides).not.toContain("// undefined");
@@ -87,7 +90,7 @@ test("rewire add a dependency on react-app-rewired", () => {
 
 test("sample code mounts the app with createRoot", () => {
   const p = new TestReactProject();
-  const index = Testing.snapshot(p)["src/index.jsx"];
+  const index = Testing.snapshot(p).text["src/index.jsx"];
   expect(index).toContain("import ReactDOM from 'react-dom/client';");
   expect(index).toContain(
     "const root = ReactDOM.createRoot(document.getElementById('root'));",

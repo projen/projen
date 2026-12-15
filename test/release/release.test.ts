@@ -22,7 +22,8 @@ describe("Single Project", () => {
     });
 
     expect(
-      Testing.files(project)[".projen/tasks.json"].tasks.release.condition,
+      Testing.snapshot(project).files[".projen/tasks.json"].tasks.release
+        .condition,
     ).toBe(CHANGES_SINCE_LAST_RELEASE);
   });
 
@@ -39,7 +40,7 @@ describe("Single Project", () => {
       artifactsDirectory: "dist",
     });
 
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.snapshot(project).text;
     expect(outdir).toMatchSnapshot();
   });
 
@@ -57,7 +58,7 @@ describe("Single Project", () => {
       artifactsDirectory: "dist",
     });
 
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const tasks = outdir[".projen/tasks.json"];
     expect(tasks.tasks.release.steps).toContainEqual({ spawn: "task1" });
     expect(tasks.tasks.release.steps).toContainEqual({ spawn: "task2" });
@@ -111,7 +112,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.snapshot(project).text;
     expect(outdir[".github/workflows/release.yml"]).toBeDefined();
     expect(outdir).toMatchSnapshot();
   });
@@ -133,7 +134,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.snapshot(project).text;
     expect(outdir[".github/workflows/release.yml"]).toBeDefined();
     expect(outdir).toMatchSnapshot();
   });
@@ -152,7 +153,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     expect(outdir[".projen/tasks.json"].tasks.bump.env.BUMP_PACKAGE).toEqual(
       "MY-BUMP",
     );
@@ -172,7 +173,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     expect(
       outdir[".projen/tasks.json"].tasks["bump:next-version"].steps[0].exec,
     ).toEqual("NEXT-VERSION-COMMAND");
@@ -221,7 +222,7 @@ describe("Single Project", () => {
     release.addBranch("10.x", { majorVersion: 10 });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.snapshot(project).text;
     expect(outdir[".github/workflows/release.yml"]).toBeDefined();
     expect(outdir[".github/workflows/release-2.x.yml"]).toBeDefined();
     expect(outdir[".github/workflows/release-10.x.yml"]).toBeDefined();
@@ -269,7 +270,7 @@ describe("Single Project", () => {
     release.publisher.publishToPyPi();
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.snapshot(project).text;
     expect(outdir[".github/workflows/release.yml"]).toMatchSnapshot();
     expect(outdir[".projen/tasks.json"]).toMatchSnapshot();
   });
@@ -292,7 +293,7 @@ describe("Single Project", () => {
     release.publisher.publishToNpm();
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const wf1 = outdir[".github/workflows/release.yml"];
     expect(wf1).toMatchObject({
       on: { push: { branches: ["main"] } },
@@ -332,7 +333,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.snapshot(project).text;
     expect(outdir[".github/workflows/release.yml"]).toBeUndefined();
   });
 
@@ -352,7 +353,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const wf1 = outdir[".github/workflows/release.yml"];
     expect(wf1).toMatchObject({
       on: {
@@ -378,7 +379,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.on.push).toEqual({
       branches: ["main"],
@@ -400,7 +401,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.on.push).toEqual({
       branches: ["main"],
@@ -423,7 +424,7 @@ describe("Single Project", () => {
       artifactsDirectory: "dist",
     });
 
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.on).toEqual({
       push: { tags },
@@ -451,7 +452,7 @@ describe("Single Project", () => {
     });
     release.addBranch("2.x", { majorVersion: 2 });
 
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     for (const file of ["release.yml", "release-2.x.yml"]) {
       const workflow = outdir[`.github/workflows/${file}`];
       expect(workflow.on.push).toEqual({ tags: ["v*"] });
@@ -473,7 +474,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow).toMatchObject({
       on: {
@@ -498,7 +499,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const steps: Object[] = outdir[".projen/tasks.json"].tasks.release.steps;
     const antiTamperStepIndex = steps.findIndex(
       (obj: any) => obj.exec === Release.ANTI_TAMPER_CMD,
@@ -522,7 +523,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const steps =
       outdir[".projen/tasks.json"].tasks[Publisher.PUBLISH_GIT_TASK_NAME].steps;
     expect(JSON.stringify(steps)).not.toContain("push");
@@ -541,7 +542,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const steps =
       outdir[".projen/tasks.json"].tasks[Publisher.PUBLISH_GIT_TASK_NAME].steps;
     expect(steps).toEqual(
@@ -568,7 +569,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const steps =
       outdir[".projen/tasks.json"].tasks[Publisher.PUBLISH_GIT_TASK_NAME].steps;
     expect(steps).toEqual(
@@ -595,7 +596,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const task =
       outdir[".projen/tasks.json"].tasks[Publisher.PUBLISH_GIT_TASK_NAME];
     expect(task.env.RELEASE_COMMIT_MESSAGE_FORMAT).toEqual(
@@ -615,7 +616,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const task =
       outdir[".projen/tasks.json"].tasks[Publisher.PUBLISH_GIT_TASK_NAME];
     expect(task.env).not.toHaveProperty("RELEASE_COMMIT_MESSAGE_FORMAT");
@@ -649,7 +650,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.snapshot(project).text;
     expect(outdir).toMatchSnapshot();
   });
 
@@ -668,7 +669,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.snapshot(project).text;
     expect(outdir[".github/workflows/release.yml"]).toMatchSnapshot();
     expect(outdir[".projen/tasks.json"]).toMatchSnapshot();
   });
@@ -688,7 +689,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.snapshot(project).text;
     expect(outdir[".projen/tasks.json"]).toMatchSnapshot();
   });
 
@@ -709,7 +710,7 @@ describe("Single Project", () => {
     release.addBranch("10.x", { majorVersion: 10, prerelease: "pre" });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.snapshot(project).text;
     expect(outdir[".github/workflows/release.yml"]).toMatchSnapshot();
     expect(outdir[".github/workflows/release-10.x.yml"]).toMatchSnapshot();
     expect(outdir[".projen/tasks.json"]).toMatchSnapshot();
@@ -730,7 +731,7 @@ describe("Single Project", () => {
     release.addBranch("10.x", { majorVersion: 10, prerelease: "pre" });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const mainRun = githubReleaseStepRun(
       outdir[".github/workflows/release.yml"],
     );
@@ -770,7 +771,7 @@ describe("Single Project", () => {
       });
 
       // THEN
-      const outdir = Testing.files(project);
+      const outdir = Testing.snapshot(project).files;
       const releaseSteps = [
         outdir[".github/workflows/release.yml"],
         outdir[".github/workflows/release-2.x.yml"],
@@ -829,7 +830,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const workflow = outdir[".github/workflows/release.yml"];
     const releaseStep = workflow.jobs.release_github.steps.find(
       (step: JobStep) => step.name === "Release",
@@ -857,7 +858,7 @@ describe("Single Project", () => {
     release.addBranch("1.x", { majorVersion: 1, githubReleaseLatest: false });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     expect(
       githubReleaseStepRun(outdir[".github/workflows/release.yml"]),
     ).toContain("--latest=true");
@@ -884,7 +885,7 @@ describe("Single Project", () => {
       artifactsDirectory: "dist",
     });
 
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.snapshot(project).text;
     expect(outdir).toMatchSnapshot();
   });
 
@@ -907,7 +908,7 @@ describe("Single Project", () => {
       artifactsDirectory: "dist",
     });
 
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.snapshot(project).text;
     expect(outdir).toMatchSnapshot();
   });
 
@@ -955,7 +956,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.snapshot(project).text;
     expect(outdir).toMatchSnapshot();
   });
 
@@ -977,7 +978,7 @@ describe("Single Project", () => {
       registry: "npm.pkg.github.com",
     });
 
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.snapshot(project).text;
     expect(outdir[".github/workflows/release.yml"]).toMatchSnapshot();
   });
 
@@ -1004,7 +1005,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.snapshot(project).text;
     expect(outdir).toMatchSnapshot();
   });
 
@@ -1039,7 +1040,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.snapshot(project).text;
     expect(outdir).toMatchSnapshot();
   });
 
@@ -1066,7 +1067,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.snapshot(project).text;
     expect(outdir).toMatchSnapshot();
   });
 
@@ -1102,7 +1103,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.snapshot(project).text;
     expect(outdir).toMatchSnapshot();
   });
 
@@ -1126,11 +1127,11 @@ describe("Single Project", () => {
       .file!.addOverride("jobs.release_github.env.BAR", "VALUE2");
 
     // THEN
-    const outdir = Testing.files(project);
-    const workflow = outdir[".github/workflows/release.yml"];
+    const snapshot = Testing.snapshot(project);
+    const workflow = snapshot.files[".github/workflows/release.yml"];
     expect(workflow.jobs.release.env.FOO).toEqual("VALUE1");
     expect(workflow.jobs.release_github.env.BAR).toEqual("VALUE2");
-    expect(Testing.snapshot(project)).toMatchSnapshot();
+    expect(snapshot.text).toMatchSnapshot();
   });
 
   test("publisher can use custom github runner", () => {
@@ -1157,7 +1158,7 @@ describe("Single Project", () => {
     release.publisher.publishToPyPi();
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const workflow = outdir[".github/workflows/release.yml"];
     for (let job of Object.keys(workflow.jobs)) {
       expect(workflow.jobs[job]["runs-on"]).toEqual("self-hosted");
@@ -1185,7 +1186,7 @@ describe("Single Project", () => {
     release.publisher.publishToNpm();
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const workflow = outdir[".github/workflows/release.yml"];
     for (let job of Object.keys(workflow.jobs)) {
       expect(workflow.jobs[job]["runs-on"]).toEqual("custom-runner");
@@ -1218,7 +1219,7 @@ describe("Single Project", () => {
     release.publisher.publishToNpm();
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const workflow = outdir[".github/workflows/release.yml"];
     for (let job of Object.keys(workflow.jobs)) {
       expect(workflow.jobs[job]["runs-on"]).toEqual({
@@ -1244,7 +1245,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release["runs-on"]).toEqual("self-hosted");
   });
@@ -1262,7 +1263,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release["runs-on"]).toEqual("self-hosted");
   });
@@ -1281,7 +1282,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release["runs-on"]).toEqual("custom-runner");
   });
@@ -1309,7 +1310,7 @@ describe("Single Project", () => {
       versionFile: "version.txt",
     });
 
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const workflow = outdir[".github/workflows/release.yml"];
 
     // Expect the last element to be the post step added
@@ -1338,7 +1339,7 @@ describe("Single Project", () => {
       run: `gh release upload $(cat dist/releasetag.txt) 'dist/js/example-*.tgz'`,
     });
 
-    const outdir = Testing.files(project);
+    const outdir = Testing.snapshot(project).files;
     const workflow = outdir[".github/workflows/release.yml"];
 
     // Expect the last element to be the post step added
@@ -1372,7 +1373,7 @@ describe("Single Project", () => {
       release.publisher.publishToNpm();
 
       // THEN
-      const files = Testing.files(project);
+      const files = Testing.snapshot(project).files;
       const main = files[".github/workflows/release.yml"];
       const main3 = files[".github/workflows/release-main-3.yml"];
       expect(main.jobs.release_npm.steps[3].env).toStrictEqual({
@@ -1408,7 +1409,7 @@ describe("Single Project", () => {
       release.publisher.publishToNpm();
 
       // THEN
-      const files = Testing.files(project);
+      const files = Testing.snapshot(project).files;
       const main = files[".github/workflows/release.yml"];
       const main3 = files[".github/workflows/release-main-3.yml"];
       expect(main.jobs.release_npm.steps[3].env).toStrictEqual({
@@ -1443,7 +1444,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     const releaseWorkflow = files[".github/workflows/release.yml"];
 
     expect(releaseWorkflow.jobs.release_npm.steps[3].env).toStrictEqual({
@@ -1478,7 +1479,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     const releaseWorkflow = files[".github/workflows/release.yml"];
 
     expect(releaseWorkflow.jobs.release_npm.steps[3].env).toStrictEqual({
@@ -1548,7 +1549,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     const releaseWorkflow = files[".github/workflows/release.yml"];
 
     expect(releaseWorkflow.jobs.release_npm.steps[3].env).toStrictEqual({
@@ -1586,7 +1587,7 @@ describe("Single Project", () => {
     release.publisher.publishToPyPi();
 
     // THEN
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     const tasks = files[".projen/tasks.json"].tasks;
     expect(
       Object.keys(tasks).filter((t) => t.startsWith("publish:")).length,
@@ -1613,7 +1614,7 @@ describe("Single Project", () => {
     release.publisher.publishToPyPi();
 
     // THEN
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     const releaseWorkflow = files[".github/workflows/release.yml"];
     const releaseJobs = Object.keys(releaseWorkflow.jobs).filter((name) =>
       name.startsWith("release_"),
@@ -1638,7 +1639,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     const releaseWorkflow = files[".github/workflows/release.yml"];
     expect(releaseWorkflow.on.workflow_dispatch.inputs.dry_run).toEqual({
       description: "Dry run (skip actual publishing)",
@@ -1662,7 +1663,7 @@ describe("Single Project", () => {
     release.publisher.publishToNpm();
 
     // THEN
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     const releaseWorkflow = files[".github/workflows/release.yml"];
     const npmJob = releaseWorkflow.jobs.release_npm;
     const releaseStep = npmJob.steps.find((s: any) => s.name === "Release");
@@ -1681,7 +1682,7 @@ describe("Single Project", () => {
     });
 
     // THEN
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     const releaseWorkflow = files[".github/workflows/release.yml"];
     const githubJob = releaseWorkflow.jobs.release_github;
     const releaseStep = githubJob.steps.find((s: any) => s.name === "Release");
@@ -1712,7 +1713,7 @@ describe("Subproject", () => {
       releaseTagPrefix: "my-project@", // to avoid conflicts with the root project
     });
 
-    const outdir = Testing.files(rootProject);
+    const outdir = Testing.snapshot(rootProject).files;
 
     expect(outdir[".github/workflows/release_my-project.yml"]).toBeUndefined();
   });
@@ -1740,7 +1741,7 @@ describe("Subproject", () => {
       releaseTagPrefix: "my-project@", // to avoid conflicts with the root project
     });
 
-    const outdir = Testing.files(rootProject);
+    const outdir = Testing.snapshot(rootProject).files;
 
     expect(outdir[".github/workflows/release_my-project.yml"]).toBeUndefined();
   });
@@ -1769,10 +1770,10 @@ describe("Subproject", () => {
       releaseTagPrefix: "my-project@", // to avoid conflicts with the root project
     });
 
-    const outdir = Testing.files(rootProject);
+    const snapshot = Testing.snapshot(rootProject);
 
     const subprojectReleaseWorkflow =
-      outdir[".github/workflows/release_my-project.yml"];
+      snapshot.files[".github/workflows/release_my-project.yml"];
 
     expect(subprojectReleaseWorkflow).toBeDefined();
     expect(
@@ -1785,7 +1786,7 @@ describe("Subproject", () => {
     ).toEqual(`${subprojectOutdir}/${artifactsDirectory}`);
 
     expect(
-      Testing.snapshot(rootProject)[".github/workflows/release_my-project.yml"],
+      snapshot.text[".github/workflows/release_my-project.yml"],
     ).toMatchSnapshot();
   });
 
@@ -1810,7 +1811,7 @@ describe("Subproject", () => {
       releaseTagPrefix: "my-project@", // to avoid conflicts with the root project
     });
 
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.snapshot(project).text;
     expect(outdir[".github/workflows/pull-request-lint.yml"]).toBeUndefined();
     expect(outdir[".github/workflows/release_my-project.yml"]).toBeUndefined();
   });
@@ -1836,7 +1837,7 @@ describe("python", () => {
     });
 
     // THEN
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     const releaseWorkflow = files[".github/workflows/release.yml"];
 
     // Find the Release step (it should be the step with name "Release")
@@ -1878,7 +1879,7 @@ describe("nuget", () => {
     });
 
     // THEN
-    const files = Testing.files(project);
+    const files = Testing.snapshot(project).files;
     const releaseWorkflow = files[".github/workflows/release.yml"];
 
     // Find the Release step (it should be the step with name "Release")

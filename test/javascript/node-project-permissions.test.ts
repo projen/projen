@@ -48,25 +48,27 @@ function expectMainJobs(output: SynthOutput, extra: Record<string, string>) {
 }
 
 test("omitted, undefined and empty permissions preserve default synthesis", () => {
-  const defaults = Testing.files(project());
+  const defaults = Testing.snapshot(project()).files;
   expectMainJobs(defaults, {});
-  expect(Testing.files(project({ workflowPermissions: undefined }))).toEqual(
+  expect(
+    Testing.snapshot(project({ workflowPermissions: undefined })).files,
+  ).toEqual(defaults);
+  expect(Testing.snapshot(project({ workflowPermissions: {} })).files).toEqual(
     defaults,
   );
-  expect(Testing.files(project({ workflowPermissions: {} }))).toEqual(defaults);
 });
 
 test("explicit OIDC permissions reach build, release and upgrade jobs", () => {
-  const output = Testing.files(
+  const output = Testing.snapshot(
     project({ workflowPermissions: { idToken: JobPermission.WRITE } }),
-  );
+  ).files;
   expectMainJobs(output, { "id-token": "write" });
 });
 
 test.each([JobPermission.NONE, JobPermission.READ, JobPermission.WRITE])(
   "explicit %s permissions override the corresponding job defaults",
   (permission) => {
-    const output = Testing.files(
+    const output = Testing.snapshot(
       project({
         workflowPermissions: {
           contents: permission,
@@ -75,7 +77,7 @@ test.each([JobPermission.NONE, JobPermission.READ, JobPermission.WRITE])(
           idToken: JobPermission.NONE,
         },
       }),
-    );
+    ).files;
     expectMainJobs(output, {
       contents: permission,
       packages: permission,
@@ -88,10 +90,10 @@ test.each([JobPermission.NONE, JobPermission.READ, JobPermission.WRITE])(
 test.each([codeArtifact, { codeCov: true }])(
   "automatic OIDC permissions survive unrelated and undefined overrides: %j",
   (automaticOptions) => {
-    expectMainJobs(Testing.files(project(automaticOptions)), {
+    expectMainJobs(Testing.snapshot(project(automaticOptions)).files, {
       "id-token": "write",
     });
-    const output = Testing.files(
+    const output = Testing.snapshot(
       project({
         ...automaticOptions,
         workflowPermissions: {
@@ -99,18 +101,18 @@ test.each([codeArtifact, { codeCov: true }])(
           packages: JobPermission.READ,
         },
       }),
-    );
+    ).files;
     expectMainJobs(output, { "id-token": "write", packages: "read" });
   },
 );
 
 test("an explicit NONE can revoke an automatically inferred permission", () => {
-  const output = Testing.files(
+  const output = Testing.snapshot(
     project({
       ...codeArtifact,
       workflowPermissions: { idToken: JobPermission.NONE },
     }),
-  );
+  ).files;
   expectMainJobs(output, { "id-token": "none" });
 });
 
@@ -120,7 +122,7 @@ test.each([
 ])(
   "build-specific permissions remain a complete replacement: %j",
   (workflowPermissions) => {
-    const output = Testing.files(
+    const output = Testing.snapshot(
       project({
         ...codeArtifact,
         workflowPermissions,
@@ -128,7 +130,7 @@ test.each([
           permissions: { contents: JobPermission.READ },
         },
       }),
-    );
+    ).files;
     expect(permissions(output, "build", "build")).toEqual({
       contents: "read",
     });
@@ -150,14 +152,14 @@ test("upgrade-specific permissions merge by field without changing other jobs", 
     contents: JobPermission.NONE,
     checks: JobPermission.WRITE,
   });
-  const output = Testing.files(
+  const output = Testing.snapshot(
     project({
       workflowPermissions,
       depsUpgradeOptions: {
         workflowOptions: { permissions: upgradePermissions },
       },
     }),
-  );
+  ).files;
   expect(permissions(output, "upgrade-main", "upgrade")).toEqual({
     contents: "none",
     "id-token": "none",
@@ -183,13 +185,13 @@ test("upgrade-specific permissions merge by field without changing other jobs", 
 });
 
 test("permissions apply to every release and upgrade branch", () => {
-  const output = Testing.files(
+  const output = Testing.snapshot(
     project({
       majorVersion: 2,
       releaseBranches: { "1.x": { majorVersion: 1 } },
       workflowPermissions: { idToken: JobPermission.WRITE },
     }),
-  );
+  ).files;
   expectMainJobs(output, { "id-token": "write" });
   expect(permissions(output, "release-1.x", "release")).toEqual({
     contents: "write",
@@ -207,19 +209,19 @@ test.each([
   { depsUpgrade: false },
   { github: false },
 ])("permissions do not enable disabled workflows: %j", (disabled) => {
-  const defaults = Testing.files(project(disabled));
-  const output = Testing.files(
+  const defaults = Testing.snapshot(project(disabled)).files;
+  const output = Testing.snapshot(
     project({
       ...disabled,
       workflowPermissions: { idToken: JobPermission.WRITE },
     }),
-  );
+  ).files;
   expect(Object.keys(output)).toEqual(Object.keys(defaults));
 });
 
 test("only the main jobs change in jsii projects; package and publish jobs stay unchanged", () => {
   const synth = (workflowPermissions?: JobPermissions) =>
-    Testing.files(
+    Testing.snapshot(
       new JsiiProject({
         name: "permissions-test",
         defaultReleaseBranch: "main",
@@ -229,7 +231,7 @@ test("only the main jobs change in jsii projects; package and publish jobs stay 
         publishToPypi: { distName: "example", module: "example" },
         workflowPermissions,
       }),
-    );
+    ).files;
   const defaults = synth();
   const output = synth({ idToken: JobPermission.WRITE });
   expectMainJobs(output, { "id-token": "write" });

@@ -14,7 +14,7 @@ test("projenrc.py support", () => {
   });
 
   // THEN
-  expect(Testing.snapshot(project)).toMatchSnapshot();
+  expect(Testing.snapshot(project).text).toMatchSnapshot();
 });
 
 test("generate projenrc in python", () => {
@@ -27,7 +27,7 @@ test("generate projenrc in python", () => {
   new Projenrc(project);
 
   // THEN
-  expect(Testing.snapshot(project)[".projenrc.py"]).toMatchSnapshot();
+  expect(Testing.snapshot(project).text[".projenrc.py"]).toMatchSnapshot();
 });
 
 test("javascript values are translated to python", () => {
@@ -48,7 +48,7 @@ test("javascript values are translated to python", () => {
   new Projenrc(project);
 
   // THEN
-  expect(Testing.snapshot(project)[".projenrc.py"]).toMatchSnapshot();
+  expect(Testing.snapshot(project).text[".projenrc.py"]).toMatchSnapshot();
 });
 
 test("ensure python import is correctly resolved when python module exists", () => {

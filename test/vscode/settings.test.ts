@@ -11,7 +11,9 @@ test("no settings configured", () => {
   project.vscode?.settings;
 
   // THEN
-  expect(Testing.files(project)).not.toHaveProperty(VSCODE_SETTINGS_FILE);
+  expect(Testing.snapshot(project).files).not.toHaveProperty(
+    VSCODE_SETTINGS_FILE,
+  );
 });
 
 test("add single settings", () => {
@@ -39,7 +41,7 @@ test("add single settings", () => {
   );
 
   // THEN
-  const settings = Testing.files(project)[VSCODE_SETTINGS_FILE];
+  const settings = Testing.snapshot(project).files[VSCODE_SETTINGS_FILE];
 
   expect(settings).toStrictEqual({
     "//": expect.anything(),
@@ -84,7 +86,7 @@ test("batch add settings", () => {
   );
 
   // THEN
-  const settings = Testing.files(project)[VSCODE_SETTINGS_FILE];
+  const settings = Testing.snapshot(project).files[VSCODE_SETTINGS_FILE];
 
   expect(settings).toStrictEqual({
     "//": expect.anything(),

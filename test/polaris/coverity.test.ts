@@ -18,7 +18,7 @@ test("defaults version to 1 and capture.encoding to UTF-8", () => {
     },
   });
 
-  const yaml = Testing.files(project)["coverity.yml"];
+  const yaml = Testing.snapshot(project).files["coverity.yml"];
   expect(yaml).toStrictEqual({
     version: 1,
     capture: {
@@ -43,7 +43,7 @@ test("allows overriding the default version and capture.encoding", () => {
     },
   });
 
-  const yaml = Testing.files(project)["coverity.yml"];
+  const yaml = Testing.snapshot(project).files["coverity.yml"];
   expect(yaml).toStrictEqual({
     version: 2,
     capture: {
@@ -68,7 +68,7 @@ test("renders capture files and languages filters", () => {
     },
   });
 
-  const yaml = Testing.files(project)["coverity.yml"];
+  const yaml = Testing.snapshot(project).files["coverity.yml"];
   expect(yaml).toStrictEqual({
     version: 1,
     capture: {
@@ -113,7 +113,7 @@ test("renders build capture, encoding and compiler configuration", () => {
     },
   });
 
-  const yaml = Testing.files(project)["coverity.yml"];
+  const yaml = Testing.snapshot(project).files["coverity.yml"];
   expect(yaml).toStrictEqual({
     version: 1,
     capture: {
@@ -159,7 +159,7 @@ test("renders analyze section", () => {
     },
   });
 
-  const yaml = Testing.files(project)["coverity.yml"];
+  const yaml = Testing.snapshot(project).files["coverity.yml"];
   expect(yaml).toStrictEqual({
     version: 1,
     capture: {

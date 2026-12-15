@@ -16,7 +16,7 @@ function createProject(opts: Partial<NodeProjectOptions> = {}) {
 }
 
 function dependencyReviewWorkflow(project: NodeProject) {
-  const snap = Testing.files(project);
+  const snap = Testing.snapshot(project).files;
   return snap[".github/workflows/dependency-review.yml"];
 }
 
@@ -26,7 +26,7 @@ describe("DependencyReview", () => {
       name: "test",
       defaultReleaseBranch: "main",
     });
-    const snap = Testing.snapshot(project);
+    const snap = Testing.snapshot(project).text;
     expect(snap[".github/workflows/dependency-review.yml"]).toBeUndefined();
   });
 

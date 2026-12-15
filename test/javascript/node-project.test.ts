@@ -26,7 +26,7 @@ test("license file is added by default", () => {
   const project = new TestNodeProject();
 
   // THEN
-  expect(Testing.snapshot(project).LICENSE).toContain("Apache License");
+  expect(Testing.snapshot(project).text.LICENSE).toContain("Apache License");
 });
 
 test("license file is not added if licensed is false", () => {
@@ -36,7 +36,7 @@ test("license file is not added if licensed is false", () => {
   });
 
   // THEN
-  const snapshot = Testing.files(project);
+  const snapshot = Testing.snapshot(project).files;
   expect(snapshot.LICENSE).toBeUndefined();
   expect(snapshot[".gitignore"]).not.toContain("LICENSE");
   expect(snapshot["package.json"].license).toEqual("UNLICENSED");
@@ -47,7 +47,7 @@ test("only the top-level logs directory is ignored by default", () => {
   const project = new TestNodeProject();
 
   // THEN
-  const lines = Testing.snapshot(project)[".gitignore"].split("\n");
+  const lines = Testing.snapshot(project).text[".gitignore"].split("\n");
   expect(lines).toContain("/logs");
   expect(lines).not.toContain("logs");
 });
@@ -238,7 +238,7 @@ describe("deps upgrade", () => {
     });
 
     const snapshot =
-      Testing.files(project)[".github/workflows/upgrade-main.yml"];
+      Testing.snapshot(project).files[".github/workflows/upgrade-main.yml"];
     expect(snapshot.jobs.pr.steps[4].with.labels).toStrictEqual(
       project.autoApprove?.label,
     );
@@ -252,7 +252,7 @@ describe("deps upgrade", () => {
     });
 
     const snapshot =
-      Testing.files(project)[".github/workflows/upgrade-main.yml"];
+      Testing.snapshot(project).files[".github/workflows/upgrade-main.yml"];
     expect(snapshot.jobs.pr).toMatchSnapshot();
   });
 
@@ -266,7 +266,7 @@ describe("deps upgrade", () => {
       autoApproveUpgrades: true,
     });
 
-    const snapshot = Testing.files(project)[".github/dependabot.yml"];
+    const snapshot = Testing.snapshot(project).files[".github/dependabot.yml"];
     expect(snapshot.updates[0].labels).toStrictEqual(["auto-approve"]);
   });
 
@@ -291,7 +291,7 @@ describe("deps upgrade", () => {
         },
       },
     });
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     const upgrade = snapshot[".github/workflows/upgrade-main.yml"];
 
     // we expect the default auto-approve label to be applied
@@ -306,7 +306,7 @@ describe("deps upgrade", () => {
       },
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     const upgrade = snapshot[".github/workflows/upgrade-main.yml"];
 
     // we expect the default auto-approve label to be applied
@@ -341,7 +341,7 @@ describe("npm publishing options", () => {
 
       // npmProvenance requires publish config to be present
       expect(
-        Testing.files(project)["package.json"].publishConfig,
+        Testing.snapshot(project).files["package.json"].publishConfig,
       ).toHaveProperty("access", "public");
     });
 
@@ -363,7 +363,7 @@ describe("npm publishing options", () => {
 
       // without npmProvenance we don't need to render publishConfig
       expect(
-        Testing.files(project)["package.json"].publishConfig,
+        Testing.snapshot(project).files["package.json"].publishConfig,
       ).toBeUndefined();
     });
 
@@ -439,7 +439,7 @@ describe("npm publishing options", () => {
 
         // Since public is not the standard access, we always expect access to be rendered
         expect(
-          Testing.files(project)["package.json"].publishConfig,
+          Testing.snapshot(project).files["package.json"].publishConfig,
         ).toHaveProperty("access", "public");
       },
     );
@@ -794,7 +794,8 @@ test("extend github release workflow", () => {
     },
   });
 
-  const workflow = Testing.files(project)[".github/workflows/release.yml"];
+  const workflow =
+    Testing.snapshot(project).files[".github/workflows/release.yml"];
   expect(workflow.jobs.publish_docker_hub["runs-on"]).toBe("ubuntu-latest");
   expect(workflow.jobs.publish_docker_hub.steps[1].with).toMatchObject({
     username: "${{ secrets.DOCKER_USERNAME }}",
@@ -807,7 +808,8 @@ test("codecov upload added to github release workflow", () => {
     codeCov: true,
   });
 
-  const workflow = Testing.files(project)[".github/workflows/release.yml"];
+  const workflow =
+    Testing.snapshot(project).files[".github/workflows/release.yml"];
   expect(allStepUses(workflow)).toContainEqual(
     expect.stringMatching(/^codecov\/codecov-action@/),
   );
@@ -818,7 +820,8 @@ test("codecov upload not added to github release workflow", () => {
     codeCov: false,
   });
 
-  const workflow = Testing.files(project)[".github/workflows/release.yml"];
+  const workflow =
+    Testing.snapshot(project).files[".github/workflows/release.yml"];
   expect(allStepUses(workflow)).not.toContainEqual(
     expect.stringMatching(/^codecov\/codecov-action@/),
   );
@@ -872,7 +875,7 @@ test("mutableBuild will push changes to PR branches", () => {
   });
 
   // THEN
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
   const workflow = output[".github/workflows/build.yml"];
   const selfMutation = output[".github/workflows/self-mutation.yml"];
   expect(workflow.jobs.build.steps).toMatchSnapshot();
@@ -886,7 +889,7 @@ test("disabling mutableBuild will skip pushing changes to PR branches", () => {
   });
 
   // THEN
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
   const workflow = output[".github/workflows/build.yml"];
   expect(workflow.jobs.build.steps).toMatchSnapshot();
   expect(output[".github/workflows/self-mutation.yml"]).toBeUndefined();
@@ -897,7 +900,8 @@ test("mutableInstall defaults to mutableBuild value", () => {
     buildWorkflowOptions: { mutableBuild: true },
   });
 
-  const workflow = Testing.files(project)[".github/workflows/build.yml"];
+  const workflow =
+    Testing.snapshot(project).files[".github/workflows/build.yml"];
   const installStep = workflow.jobs.build.steps.find(
     (s: any) => s.name === "Install dependencies",
   );
@@ -909,7 +913,7 @@ test("mutableInstall can be disabled independently of mutableBuild", () => {
     buildWorkflowOptions: { mutableBuild: true, mutableInstall: false },
   });
 
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
   const workflow = output[".github/workflows/build.yml"];
   const installStep = workflow.jobs.build.steps.find(
     (s: any) => s.name === "Install dependencies",
@@ -929,7 +933,8 @@ test("provided preBuildSteps for build workflow get combined with setup steps", 
   });
 
   // THEN
-  const workflow = Testing.files(project)[".github/workflows/build.yml"];
+  const workflow =
+    Testing.snapshot(project).files[".github/workflows/build.yml"];
   expect(workflow.jobs.build.steps).toMatchSnapshot();
   expect(workflow.jobs.build.steps[0]?.name).toEqual("Checkout");
   expect(workflow.jobs.build.steps[1]?.name).toEqual("Install dependencies");
@@ -944,7 +949,7 @@ test("projen synth is only executed for subprojects", () => {
   new TestNodeProject({ parent: root, outdir: "child" });
 
   // THEN
-  const snapshot = Testing.files(root);
+  const snapshot = Testing.snapshot(root).files;
   const rootBuildTask = snapshot[".projen/tasks.json"].tasks.build;
   const childBuildTask = snapshot["child/.projen/tasks.json"].tasks.build;
   expect(rootBuildTask).toStrictEqual({
@@ -994,7 +999,7 @@ test("enabling dependabot does not overturn mergify: false", () => {
   });
 
   // THEN
-  const snapshot = Testing.files(project);
+  const snapshot = Testing.snapshot(project).files;
   // Note: brackets important, they prevent "." in filenames to be interpreted
   //       as JSON object path delimiters.
   expect(snapshot).not.toHaveProperty([".mergify.yml"]);
@@ -1009,7 +1014,7 @@ test("enabling renovatebot does not overturn mergify: false", () => {
   });
 
   // THEN
-  const snapshot = Testing.files(project);
+  const { text, files: snapshot } = Testing.snapshot(project);
   // Note: brackets important, they prevent "." in filenames to be interpreted
   //       as JSON object path delimiters.
   expect(snapshot).not.toHaveProperty([".mergify.yml"]);
@@ -1025,7 +1030,7 @@ test("enabling renovatebot does not overturn mergify: false", () => {
     "actions/download-artifact",
     "peter-evans/create-pull-request",
   ]);
-  expect(Testing.snapshot(project)["renovate.json5"]).toMatchSnapshot();
+  expect(text["renovate.json5"]).toMatchSnapshot();
 });
 
 test("renovatebot ignored dependency overrides", () => {
@@ -1041,7 +1046,7 @@ test("renovatebot ignored dependency overrides", () => {
   );
 
   // THEN
-  const snapshot = Testing.files(project);
+  const { text, files: snapshot } = Testing.snapshot(project);
   // Note: brackets important, they prevent "." in filenames to be interpreted
   //       as JSON object path delimiters.
   expect(snapshot).toHaveProperty(["renovate.json5"]);
@@ -1058,7 +1063,7 @@ test("renovatebot ignored dependency overrides", () => {
     "actions/download-artifact",
     "peter-evans/create-pull-request",
   ]);
-  expect(Testing.snapshot(project)["renovate.json5"]).toMatchSnapshot();
+  expect(text["renovate.json5"]).toMatchSnapshot();
 });
 
 test("github: false disables github integration", () => {
@@ -1070,7 +1075,7 @@ test("github: false disables github integration", () => {
   });
 
   // THEN
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
   expect(
     Object.keys(output).filter((p) => p.startsWith(".github/")),
   ).toStrictEqual([]);
@@ -1085,7 +1090,7 @@ test("githubOptions.workflows:false disables github workflows but not github int
   });
 
   // THEN
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
   expect(
     Object.keys(output).filter((p) => p.startsWith(".github/")),
   ).toStrictEqual([".github/pull_request_template.md"]);
@@ -1098,14 +1103,14 @@ test("using GitHub npm registry will default npm secret to GITHUB_TOKEN", () => 
   });
 
   // THEN
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
   expect(JSON.stringify(output[".github/workflows/release.yml"])).not.toMatch(
     "NPM_TOKEN",
   );
 });
 
 function packageJson(project: Project) {
-  return Testing.files(project)["package.json"];
+  return Testing.snapshot(project).files["package.json"];
 }
 
 test("buildWorkflow can use GitHub App for API access", () => {
@@ -1122,7 +1127,7 @@ test("buildWorkflow can use GitHub App for API access", () => {
   });
 
   // THEN
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
   const selfMutation = output[".github/workflows/self-mutation.yml"];
   expect(selfMutation.jobs["self-mutation"].steps[2]).toMatchObject({
     name: "Generate token",
@@ -1149,7 +1154,7 @@ test("workflowGitIdentity can be used to customize the git identity used in buil
   });
 
   // THEN
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
   const selfMutation = output[".github/workflows/self-mutation.yml"];
   expect(selfMutation.jobs["self-mutation"].steps[3]).toStrictEqual({
     id: "set_git_identity",
@@ -1174,7 +1179,7 @@ describe("Setup bun", () => {
     const project = new TestNodeProject(options);
 
     // THEN
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     const buildWorkflow = output[".github/workflows/build.yml"];
     expect(setupBunIndex(buildWorkflow.jobs.build)).toEqual(-1);
     const releaseWorkflow = output[".github/workflows/release.yml"];
@@ -1193,7 +1198,7 @@ describe("Setup bun", () => {
     const project = new TestNodeProject(options);
 
     // THEN
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     const buildWorkflow = output[".github/workflows/build.yml"];
     expect(setupBunIndex(buildWorkflow.jobs.build)).toBeGreaterThanOrEqual(0);
     expect(setupNodeIndex(buildWorkflow.jobs.build)).toEqual(-1);
@@ -1224,7 +1229,7 @@ describe("Setup pnpm", () => {
     const project = new TestNodeProject(options);
 
     // THEN
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     const buildWorkflow = output[".github/workflows/build.yml"];
     expect(setupPnpmIndex(buildWorkflow.jobs.build)).toEqual(-1);
     const releaseWorkflow = output[".github/workflows/release.yml"];
@@ -1242,7 +1247,7 @@ describe("Setup pnpm", () => {
     const project = new TestNodeProject(options);
 
     // THEN
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     const buildJob = output[".github/workflows/build.yml"].jobs.build;
     expect(setupPnpmIndex(buildJob)).toBeGreaterThanOrEqual(0);
     expect(setupPnpmIndex(buildJob)).toBeLessThan(setupNodeIndex(buildJob));
@@ -1265,7 +1270,7 @@ describe("Setup corepack for Yarn Berry", () => {
   test("Enable corepack should not run without yarn berry", () => {
     const project = new TestNodeProject({});
 
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     const buildWorkflow = output[".github/workflows/build.yml"];
     expect(enableCorepackIndex(buildWorkflow.jobs.build)).toEqual(-1);
   });
@@ -1276,7 +1281,7 @@ describe("Setup corepack for Yarn Berry", () => {
       packageManager: NodePackageManager.YARN_BERRY,
     });
 
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     const buildJob = output[".github/workflows/build.yml"].jobs.build;
     expect(enableCorepackIndex(buildJob)).toBeGreaterThanOrEqual(0);
     expect(enableCorepackIndex(buildJob)).toBeLessThan(
@@ -1310,7 +1315,7 @@ describe("package manager build job steps", () => {
     },
   ])("$name build job steps", ({ options }) => {
     const project = new TestNodeProject(options);
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     const buildJob = output[".github/workflows/build.yml"].jobs.build;
     expect(buildJob.steps).toMatchSnapshot();
   });
@@ -1364,7 +1369,7 @@ describe("workflowPackageCache", () => {
     const project = new TestNodeProject(options);
 
     // THEN
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     const buildWorkflow = output[".github/workflows/build.yml"];
     expect(cache(buildWorkflow.jobs.build)).toEqual(expected);
     const releaseWorkflow = output[".github/workflows/release.yml"];
@@ -1380,7 +1385,7 @@ describe("workflowRunsOn", () => {
     const project = new TestNodeProject();
 
     // THEN
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     const buildWorkflow = output[".github/workflows/build.yml"];
     expect(buildWorkflow.jobs.build["runs-on"]).toEqual("ubuntu-latest");
     const selfMutation = output[".github/workflows/self-mutation.yml"];
@@ -1398,7 +1403,7 @@ describe("workflowRunsOn", () => {
     });
 
     // THEN
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     const buildWorkflow = output[".github/workflows/build.yml"];
     expect(buildWorkflow.jobs.build["runs-on"]).toEqual("self-hosted");
     const selfMutation = output[".github/workflows/self-mutation.yml"];
@@ -1419,7 +1424,7 @@ describe("workflowRunsOn", () => {
     });
 
     // THEN
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     const build = output[".github/workflows/build.yml"];
 
     expect(build).toHaveProperty("jobs.build.runs-on.group", "Default");
@@ -1452,7 +1457,7 @@ describe("buildWorkflowOptions.runsOn", () => {
       },
     });
 
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     const buildWorkflow = output[".github/workflows/build.yml"];
     expect(buildWorkflow.jobs.build["runs-on"]).toEqual("self-hosted");
   });
@@ -1473,7 +1478,7 @@ describe("buildWorkflowOptions.runsOn", () => {
       },
     });
 
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     const build = output[".github/workflows/build.yml"];
     expect(build).toHaveProperty("jobs.build.runs-on.group", "Custom");
     expect(build).toHaveProperty("jobs.build.runs-on.labels", [
@@ -1489,7 +1494,7 @@ describe("buildWorkflowTriggers", () => {
     const project = new TestNodeProject();
 
     // THEN
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     const buildWorkflow = output[".github/workflows/build.yml"];
     expect(buildWorkflow.on).toEqual({
       pull_request: {},
@@ -1510,7 +1515,7 @@ describe("buildWorkflowTriggers", () => {
     });
 
     // THEN
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     const buildWorkflow = output[".github/workflows/build.yml"];
     expect(buildWorkflow.on).toEqual({
       push: {
@@ -1525,7 +1530,7 @@ test("post-upgrade workflow", () => {
   const project = new TestNodeProject();
 
   // THEN
-  const snapshot = Testing.files(project);
+  const snapshot = Testing.snapshot(project).files;
   const tasks = snapshot[ProjenTaskRunner.MANIFEST_FILE].tasks;
   expect(tasks.upgrade.steps[tasks.upgrade.steps.length - 1]).toStrictEqual({
     spawn: "post-upgrade",
@@ -1546,7 +1551,7 @@ test("node project can be ejected", () => {
   });
 
   // THEN
-  const outdir = Testing.snapshot(p);
+  const outdir = Testing.snapshot(p).text;
   const packageJsonParsed = JSON.parse(outdir["package.json"]);
   expect(packageJsonParsed).toMatchSnapshot();
   expect(outdir["package.json"]).not.toContain(PROJEN_MARKER);
@@ -1569,7 +1574,8 @@ test("npmVerifyPublished is passed to the npm publish job", () => {
     npmVerifyPublishedTimeoutSeconds: 600,
   });
 
-  const workflow = Testing.files(project)[".github/workflows/release.yml"];
+  const workflow =
+    Testing.snapshot(project).files[".github/workflows/release.yml"];
   const publishStep = workflow.jobs.release_npm.steps.find(
     (step: any) => step.env?.NPM_DIST_TAG,
   );
@@ -1610,7 +1616,7 @@ describe("scoped private packages", () => {
         },
       ],
     });
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
 
     test("adds AWS Code Artifact Login step prior to install to build workflow", () => {
       const buildWorkflow = output[".github/workflows/build.yml"];
@@ -1693,7 +1699,7 @@ describe("scoped private packages", () => {
         roleToAssume,
       },
     });
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
 
     test("adds AWS Code Artifact Login step prior to install to build workflow", () => {
       const buildWorkflow = output[".github/workflows/build.yml"];
@@ -1800,7 +1806,7 @@ describe("scoped private packages", () => {
         },
       ],
     });
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     const releaseWorkflow = output[".github/workflows/release.yml"];
     expect(releaseWorkflow.jobs.release.steps).toEqual(
       expect.arrayContaining([
@@ -1837,7 +1843,7 @@ describe("scoped private packages", () => {
         secretAccessKeySecret,
       },
     });
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     const releaseWorkflow = output[".github/workflows/release.yml"];
     expect(releaseWorkflow.jobs.release.steps).toEqual(
       expect.arrayContaining([
@@ -1871,7 +1877,7 @@ describe("scoped private packages", () => {
         roleToAssume,
       },
     });
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
     const releaseWorkflow = output[".github/workflows/release.yml"];
     expect(releaseWorkflow.jobs.release.steps).toEqual(
       expect.arrayContaining([
@@ -1943,7 +1949,7 @@ describe("scoped private packages", () => {
         },
       ],
     });
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
 
     const tasks = output[ProjenTaskRunner.MANIFEST_FILE].tasks;
     expect(tasks["ca:login"]).toEqual({
@@ -1979,7 +1985,7 @@ describe("scoped private packages", () => {
       ],
       minNodeVersion: "18.11.0",
     });
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
 
     const tasks = output[ProjenTaskRunner.MANIFEST_FILE].tasks;
     expect(tasks["ca:login"]).toEqual({
@@ -2022,7 +2028,7 @@ describe("scoped private packages", () => {
         },
       ],
     });
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
 
     const tasks = output[ProjenTaskRunner.MANIFEST_FILE].tasks;
     expect(tasks["ca:login"]).toEqual({
@@ -2077,7 +2083,7 @@ describe("scoped private packages", () => {
       ],
       packageManager: NodePackageManager.PNPM,
     });
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
 
     const expectedStep = {
       name: "AWS CodeArtifact Login",
@@ -2106,7 +2112,7 @@ test("sets resolution-mode to highest by default for pnpm < 10", () => {
     pnpmVersion: "9",
   });
 
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
   expect(output[".npmrc"]["resolution-mode"]).toBe("highest");
 });
 
@@ -2116,7 +2122,7 @@ test("does not set resolution-mode for pnpm 10+", () => {
     pnpmVersion: "10",
   });
 
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
   expect(output[".npmrc"]?.["resolution-mode"]).toBeUndefined();
 });
 
@@ -2127,7 +2133,7 @@ test("can override resolution-mode to lowest for pnpm", () => {
   });
   project.npmrc.addConfig("resolution-mode", "lowest");
 
-  const output = Testing.files(project);
+  const output = Testing.snapshot(project).files;
   expect(output[".npmrc"]["resolution-mode"]).toBe("lowest");
 });
 
@@ -2189,7 +2195,7 @@ describe("Subproject", () => {
     });
 
     // THEN
-    const snapshot = Testing.files(root);
+    const snapshot = Testing.snapshot(root).files;
 
     expect(snapshot).toHaveProperty([
       ".github/workflows/release_test-node-project.yml",
@@ -2227,7 +2233,7 @@ describe("Subproject", () => {
     });
 
     // THEN
-    const snapshot = Testing.files(root);
+    const snapshot = Testing.snapshot(root).files;
 
     expect(snapshot).toHaveProperty([
       ".github/workflows/release_test-node-project.yml",
@@ -2254,7 +2260,7 @@ describe("Subproject", () => {
     });
 
     // THEN
-    const snapshot = Testing.files(root);
+    const snapshot = Testing.snapshot(root).files;
 
     expect(snapshot).toHaveProperty([
       ".github/workflows/build_test-node-project.yml",
@@ -2281,7 +2287,7 @@ describe("npmignore", () => {
     const project = new TestNodeProject();
 
     // WHEN
-    const output = Testing.snapshot(project);
+    const output = Testing.snapshot(project).text;
 
     // THEN
     expect(output[".npmignore"]).toMatchSnapshot();
@@ -2297,7 +2303,7 @@ describe("npmignore", () => {
     });
 
     // WHEN
-    const output = Testing.snapshot(project);
+    const output = Testing.snapshot(project).text;
 
     // THEN
     expect(output[".npmignore"]).toMatchSnapshot();
@@ -2312,7 +2318,7 @@ describe("npmignore", () => {
     });
 
     // WHEN
-    const output = Testing.files(project);
+    const output = Testing.snapshot(project).files;
 
     // THEN
     const setupBun = (workflow: any, job: string) =>
@@ -2343,7 +2349,7 @@ describe("build workflow options", () => {
         },
       },
     });
-    snapshot = Testing.files(project);
+    snapshot = Testing.snapshot(project).files;
   });
   it("should allow additional environment variables to be set in the build workflow", () => {
     const buildWorkflow = snapshot[".github/workflows/build.yml"];

@@ -25,7 +25,7 @@ test("makefile synthesizes correctly", () => {
     ],
   });
 
-  expect(Testing.snapshot(prj).Makefile).toStrictEqual(
+  expect(Testing.snapshot(prj).text.Makefile).toStrictEqual(
     [
       ".PHONY: all",
       "all: one two three",
@@ -68,7 +68,7 @@ test("makefile synthesizes correctly using imperative API", () => {
     .addAll("one")
     .addAlls("two", "three");
 
-  expect(Testing.snapshot(prj).Makefile).toStrictEqual(
+  expect(Testing.snapshot(prj).text.Makefile).toStrictEqual(
     [
       ".PHONY: all",
       "all: one two three",

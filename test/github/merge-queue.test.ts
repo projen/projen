@@ -12,22 +12,20 @@ describe("merge-queue", () => {
       },
     });
 
-    const snapshot = Testing.files(project);
-    const autoQueue = snapshot[`.github/workflows/auto-queue.yml`];
+    const snapshot = Testing.snapshot(project);
+    const autoQueue = snapshot.files[`.github/workflows/auto-queue.yml`];
 
     expect(autoQueue).toBeDefined();
     expect(autoQueue.jobs.enableAutoQueue.steps[0].run).toContain(
       "gh pr merge --auto --squash",
     );
-    expect(
-      Testing.snapshot(project)[`.github/workflows/auto-queue.yml`],
-    ).toMatchSnapshot();
+    expect(snapshot.text[`.github/workflows/auto-queue.yml`]).toMatchSnapshot();
   });
 
   test("auto queue workflow not generated with merge queue disabled", async () => {
     const project = new TestProject({});
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.snapshot(project).text;
     const autoQueue = snapshot[`.github/workflows/auto-queue.yml`];
 
     expect(autoQueue).toBeUndefined();
@@ -43,7 +41,7 @@ describe("merge-queue", () => {
       },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.snapshot(project).text;
     const autoQueue = snapshot[`.github/workflows/auto-queue.yml`];
 
     expect(autoQueue).toBeUndefined();
@@ -67,8 +65,8 @@ describe("merge-queue", () => {
       },
     });
 
-    const snapshot = Testing.files(project);
-    const autoQueue = snapshot[`.github/workflows/auto-queue.yml`];
+    const snapshot = Testing.snapshot(project);
+    const autoQueue = snapshot.files[`.github/workflows/auto-queue.yml`];
 
     const job = autoQueue.jobs.enableAutoQueue;
     expect(job.if).toContain(
@@ -77,9 +75,7 @@ describe("merge-queue", () => {
     expect(job.steps[0].run).toContain("gh pr merge --auto --merge");
     expect(job.steps[0].env.GH_TOKEN).toEqual("${{ secrets.shh }}");
     expect(job["runs-on"]).toEqual("gpu");
-    expect(
-      Testing.snapshot(project)[`.github/workflows/auto-queue.yml`],
-    ).toMatchSnapshot();
+    expect(snapshot.text[`.github/workflows/auto-queue.yml`]).toMatchSnapshot();
   });
 
   test("auto queue workflow uses environment from credentials", async () => {
@@ -97,7 +93,7 @@ describe("merge-queue", () => {
       },
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     const autoQueue = snapshot[`.github/workflows/auto-queue.yml`];
 
     expect(autoQueue.jobs.enableAutoQueue.environment).toEqual(
@@ -118,7 +114,7 @@ describe("merge-queue", () => {
       },
     });
 
-    const snapshot = Testing.files(project);
+    const snapshot = Testing.snapshot(project).files;
     const autoQueue = snapshot[`.github/workflows/auto-queue.yml`];
     const build = snapshot[`.github/workflows/build.yml`];
 
@@ -141,7 +137,7 @@ describe("merge-queue", () => {
       },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.snapshot(project).text;
     const autoQueue = snapshot[`.github/workflows/auto-queue.yml`];
 
     expect(autoQueue).toMatchSnapshot();
@@ -181,7 +177,7 @@ describe("merge-queue", () => {
     });
 
     const autoQueue =
-      Testing.files(project)[".github/workflows/auto-queue.yml"];
+      Testing.snapshot(project).files[".github/workflows/auto-queue.yml"];
 
     expect(autoQueue.jobs.enableAutoQueue.steps[0].run).toEqual(
       `gh pr merge --auto --${flag} "$PR_NUMBER" --repo "$GH_REPO"`,

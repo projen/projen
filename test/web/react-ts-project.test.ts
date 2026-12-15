@@ -7,7 +7,7 @@ import { execProjenCLI } from "../util";
 
 test("defaults", () => {
   const p = new TestReactTypeScriptProject();
-  expect(Testing.snapshot(p)).toMatchSnapshot();
+  expect(Testing.snapshot(p).text).toMatchSnapshot();
 });
 
 test("rewire marker names the TypeScript projenrc", () => {
@@ -15,7 +15,8 @@ test("rewire marker names the TypeScript projenrc", () => {
     projenrcTs: true,
     rewire: { "module.prop1": false },
   });
-  const overrides = Testing.snapshot(p)[".projen/react-config-overrides.js"];
+  const overrides =
+    Testing.snapshot(p).text[".projen/react-config-overrides.js"];
   expect(overrides.split("\n")[0]).toBe(
     `// ${PROJEN_MARKER}. To modify, edit .projenrc.ts and run "npx projen".`,
   );
@@ -36,7 +37,7 @@ test("deps can be overridden", () => {
     "web-vitals@7.2",
   );
 
-  const pkg = Testing.files(p)["package.json"];
+  const pkg = Testing.snapshot(p).files["package.json"];
 
   expect(pkg.dependencies).toBeUndefined();
   expect(pkg.devDependencies.react).toStrictEqual("^2");
@@ -48,7 +49,7 @@ test("deps can be overridden", () => {
 test("eslint configured to support test cases", () => {
   const p = new TestReactTypeScriptProject();
 
-  const rules = Testing.files(p)[".eslintrc.json"].rules;
+  const rules = Testing.snapshot(p).files[".eslintrc.json"].rules;
   expect(rules).toMatchObject({
     "import/no-extraneous-dependencies": [
       "error",
@@ -67,7 +68,7 @@ test("eslint.allowDevDeps() adds to the react test patterns", () => {
   p.eslint?.allowDevDeps("**/src/**/*.stories.tsx");
 
   const rule =
-    Testing.files(p)[".eslintrc.json"].rules[
+    Testing.snapshot(p).files[".eslintrc.json"].rules[
       "import/no-extraneous-dependencies"
     ];
   expect(rule[1].devDependencies).toEqual(
@@ -81,7 +82,7 @@ test("eslint.allowDevDeps() adds to the react test patterns", () => {
 
 test("CommonJS not ESnext", () => {
   const p = new TestReactTypeScriptProject();
-  const out = Testing.files(p);
+  const out = Testing.snapshot(p).files;
   expect(out["tsconfig.json"]).toBeDefined();
   expect(out["tsconfig.json"].compilerOptions).toBeDefined();
   expect(out["tsconfig.json"].compilerOptions.module).toEqual("commonjs");
@@ -89,7 +90,7 @@ test("CommonJS not ESnext", () => {
 
 test("sample code mounts the app with createRoot", () => {
   const p = new TestReactTypeScriptProject();
-  const index = Testing.snapshot(p)["src/index.tsx"];
+  const index = Testing.snapshot(p).text["src/index.tsx"];
   expect(index).toContain("import ReactDOM from 'react-dom/client';");
   expect(index).toContain(
     "const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);",

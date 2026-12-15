@@ -31,7 +31,7 @@ describe("biome", () => {
         projenrcTs: true,
       });
 
-      expect(Testing.snapshot(project)["biome.jsonc"]).toMatchSnapshot();
+      expect(Testing.snapshot(project).text["biome.jsonc"]).toMatchSnapshot();
     });
   });
 
@@ -171,25 +171,25 @@ describe("Configuration", () => {
       it("without options", () => {
         const project = getTestProject({ eslint: false, prettier: false });
         new Biome(project, {});
-        expect(Testing.snapshot(project)["biome.jsonc"]).toMatchSnapshot();
+        expect(Testing.snapshot(project).text["biome.jsonc"]).toMatchSnapshot();
       });
 
       it("with linter", () => {
         const project = getTestProject({ eslint: false, prettier: false });
         new Biome(project, { linter: true });
-        expect(Testing.snapshot(project)["biome.jsonc"]).toMatchSnapshot();
+        expect(Testing.snapshot(project).text["biome.jsonc"]).toMatchSnapshot();
       });
 
       it("with formatter", () => {
         const project = getTestProject({ eslint: false, prettier: false });
         new Biome(project, { formatter: true });
-        expect(Testing.snapshot(project)["biome.jsonc"]).toMatchSnapshot();
+        expect(Testing.snapshot(project).text["biome.jsonc"]).toMatchSnapshot();
       });
 
       it("with assist", () => {
         const project = getTestProject({ eslint: false, prettier: false });
         new Biome(project, { assist: true });
-        expect(Testing.snapshot(project)["biome.jsonc"]).toMatchSnapshot();
+        expect(Testing.snapshot(project).text["biome.jsonc"]).toMatchSnapshot();
       });
 
       it("with all features", () => {
@@ -199,7 +199,7 @@ describe("Configuration", () => {
           formatter: true,
           assist: true,
         });
-        expect(Testing.snapshot(project)["biome.jsonc"]).toMatchSnapshot();
+        expect(Testing.snapshot(project).text["biome.jsonc"]).toMatchSnapshot();
       });
     });
   });
@@ -434,7 +434,7 @@ describe("postProjectCreation", () => {
       });
       new Biome(project);
 
-      const config = Testing.files(project)["biome.jsonc"];
+      const config = Testing.snapshot(project).files["biome.jsonc"];
       expect(config.$schema).toBe(
         "node_modules/@biomejs/biome/configuration_schema.json",
       );
@@ -462,7 +462,7 @@ describe("postProjectCreation", () => {
         .mockReturnValue(resolvedPath);
       new Biome(project);
 
-      const config = Testing.files(project)["biome.jsonc"];
+      const config = Testing.snapshot(project).files["biome.jsonc"];
       expect(config.$schema).toBe(
         "node_modules/.pnpm/@biomejs+biome@2.6.3/node_modules/@biomejs/biome/configuration_schema.json",
       );
@@ -490,7 +490,7 @@ describe("postProjectCreation", () => {
         );
       new Biome(project);
 
-      const config = Testing.files(project)["biome.jsonc"];
+      const config = Testing.snapshot(project).files["biome.jsonc"];
       expect(config.$schema).toBe(
         "https://biomejs.dev/schemas/latest/schema.json",
       );
@@ -501,5 +501,5 @@ describe("postProjectCreation", () => {
 function snapshotBiomeConfig(
   project: Project,
 ): biome_config.BiomeConfiguration {
-  return Testing.files(project)["biome.jsonc"];
+  return Testing.snapshot(project).files["biome.jsonc"];
 }

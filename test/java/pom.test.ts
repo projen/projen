@@ -410,7 +410,7 @@ describe("plugin ordering", () => {
 });
 
 function actualPom(p: Pom) {
-  return Testing.snapshot(p.project)[p.fileName];
+  return Testing.snapshot(p.project).text[p.fileName];
 }
 
 class TestPom extends Pom {

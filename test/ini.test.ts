@@ -15,7 +15,7 @@ test("ini object can be mutated before synthesis", () => {
     foo: 1234,
   };
 
-  const out = Testing.files(prj);
+  const out = Testing.snapshot(prj).files;
   expect(out["my/ini/file.ini"]).toMatchObject({
     hello: "world",
     anotherField: { foo: "1234" },
@@ -32,7 +32,7 @@ test("ini file can contain projen marker", () => {
     marker: true,
   });
 
-  const output = Testing.snapshot(prj)["my/ini/file-marker.ini"];
+  const output = Testing.snapshot(prj).text["my/ini/file-marker.ini"];
 
   const firstLine = output.split("\n")[0];
 
