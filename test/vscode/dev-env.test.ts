@@ -110,7 +110,7 @@ describe("dev environment docker options", () => {
     );
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.files(project);
     const gitpodSnapshot = outdir[GITPOD_FILE];
     expect(gitpodSnapshot.image).toEqual("jsii/superchain:node14");
 
@@ -137,7 +137,7 @@ describe("dev environment docker options", () => {
     );
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.files(project);
     const gitpodSnapshot = outdir[GITPOD_FILE];
     expect(gitpodSnapshot.image).toEqual({ file: ".gitpod.Dockerfile" });
 
@@ -163,7 +163,7 @@ describe("dev environment tasks", () => {
     project.devContainer?.addTasks(task);
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.files(project);
     const gitpodSnapshot = outdir[GITPOD_FILE];
     expect(gitpodSnapshot.tasks).toEqual([
       { name: "gitpod-test", command: "npx projen gitpod-test" },
@@ -190,7 +190,7 @@ describe("dev environment tasks", () => {
     });
 
     // THEN
-    const snapshot = Testing.snapshot(project)[GITPOD_FILE];
+    const snapshot = Testing.files(project)[GITPOD_FILE];
     expect(snapshot.tasks).toEqual([
       {
         init: "echo Initializing",
@@ -214,7 +214,7 @@ test("dev environment ports", () => {
   project.devContainer?.addPorts("8080", "3000");
 
   // THEN
-  const outdir = Testing.snapshot(project);
+  const outdir = Testing.files(project);
   const gitpodSnapshot = outdir[GITPOD_FILE];
   expect(gitpodSnapshot.ports).toEqual([
     { port: "8080" },
@@ -244,7 +244,7 @@ test("gitpod prebuilds config", () => {
   });
 
   // THEN
-  const gitpodSnapshot = Testing.snapshot(project)[GITPOD_FILE];
+  const gitpodSnapshot = Testing.files(project)[GITPOD_FILE];
   expect(gitpodSnapshot.github.prebuilds).toEqual({
     master: true,
     branches: true,
@@ -267,7 +267,7 @@ test("dev environment vscode extensions", () => {
   project.devContainer?.addVscodeExtensions("dbaeumer.vscode-eslint");
 
   // THEN
-  const outdir = Testing.snapshot(project);
+  const outdir = Testing.files(project);
   const gitpodSnapshot = outdir[GITPOD_FILE];
   expect(gitpodSnapshot.vscode.extensions).toEqual([
     "dbaeumer.vscode-eslint@2.1.13:5sYlSD6wJi5s3xqD8hupUw==",

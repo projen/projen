@@ -12,7 +12,7 @@ describe("NodeProject audit", () => {
       defaultReleaseBranch: "main",
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     expect(
       JSON.stringify(snapshot["test-project/.projen/tasks.json"]),
     ).not.toContain("audit");
@@ -28,7 +28,7 @@ describe("NodeProject audit", () => {
       auditDeps: true,
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const tasks = snapshot["test-project/.projen/tasks.json"];
     expect(tasks.tasks.audit).toBeDefined();
     expect(tasks.tasks.audit.description).toBe("Run security audit");
@@ -45,7 +45,7 @@ describe("NodeProject audit", () => {
       packageManager: NodePackageManager.NPM,
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const tasks = snapshot["test-project/.projen/tasks.json"];
     expect(tasks.tasks.audit.steps[0].execArgs).toEqual([
       "npm",
@@ -65,7 +65,7 @@ describe("NodeProject audit", () => {
       packageManager: NodePackageManager.YARN_CLASSIC,
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const tasks = snapshot["test-project/.projen/tasks.json"];
     expect(tasks.tasks.audit.steps[0].execArgs).toEqual([
       "node",
@@ -85,7 +85,7 @@ describe("NodeProject audit", () => {
       packageManager: NodePackageManager.YARN_BERRY,
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const tasks = snapshot["test-project/.projen/tasks.json"];
     expect(tasks.tasks.audit.steps[0].execArgs).toEqual([
       "yarn",
@@ -108,7 +108,7 @@ describe("NodeProject audit", () => {
       packageManager: NodePackageManager.BUN,
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const tasks = snapshot["test-project/.projen/tasks.json"];
     expect(tasks.tasks.audit.steps[0].execArgs).toEqual([
       "bun",
@@ -129,7 +129,7 @@ describe("NodeProject audit", () => {
       packageManager: NodePackageManager.PNPM,
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const tasks = snapshot["test-project/.projen/tasks.json"];
     expect(tasks.tasks.audit.steps[0].execArgs).toEqual([
       "pnpm",
@@ -151,7 +151,7 @@ describe("NodeProject audit", () => {
       packageManager: NodePackageManager.NPM,
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const tasks = snapshot["test-project/.projen/tasks.json"];
     expect(tasks.tasks.audit.steps[0].execArgs).toEqual([
       "npm",
@@ -172,7 +172,7 @@ describe("NodeProject audit", () => {
       packageManager: NodePackageManager.NPM,
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const tasks = snapshot["test-project/.projen/tasks.json"];
     expect(tasks.tasks.audit.steps[0].execArgs).toEqual([
       "npm",
@@ -193,7 +193,7 @@ describe("NodeProject audit", () => {
       packageManager: NodePackageManager.NPM,
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const tasks = snapshot["test-project/.projen/tasks.json"];
     expect(tasks.tasks.audit.steps[0].execArgs).toEqual([
       "npm",
@@ -213,7 +213,7 @@ describe("NodeProject audit", () => {
       auditDeps: true,
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const tasks = snapshot["test-project/.projen/tasks.json"];
     expect(tasks.tasks["pre-compile"].steps).toContainEqual({
       spawn: "audit",
@@ -231,7 +231,7 @@ describe("NodeProject audit", () => {
       auditDepsOptions: { runOn: "release" },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const tasks = snapshot["test-project/.projen/tasks.json"];
     const preCompileSteps = tasks.tasks["pre-compile"]?.steps || [];
 
@@ -257,7 +257,7 @@ describe("NodeProject audit", () => {
       release: true,
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const tasks = snapshot["test-project/.projen/tasks.json"];
 
     // Release task should include audit task
@@ -277,7 +277,7 @@ describe("NodeProject audit", () => {
       auditDepsOptions: { runOn: "manual" },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const tasks = snapshot["test-project/.projen/tasks.json"];
     const preCompileSteps = tasks.tasks["pre-compile"]?.steps || [];
 
@@ -302,7 +302,7 @@ describe("NodeProject audit", () => {
       packageManager: NodePackageManager.YARN2,
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const tasks = snapshot["test-project/.projen/tasks.json"];
     expect(tasks.tasks.audit.steps[0].execArgs).toEqual([
       "yarn",
@@ -325,7 +325,7 @@ describe("NodeProject audit", () => {
       packageManager: NodePackageManager.YARN,
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const tasks = snapshot["test-project/.projen/tasks.json"];
     // yarn classic wraps the command in a node script
     expect(tasks.tasks.audit.steps[0].execArgs[2]).toContain(
@@ -364,7 +364,7 @@ describe("NodeProject audit", () => {
         packageManager: manager,
       });
 
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const tasks = snapshot["test-project/.projen/tasks.json"];
       expect(tasks.tasks.audit.steps[0].execArgs).toEqual(
         expect.arrayContaining(expected),
@@ -400,7 +400,7 @@ describe("NodeProject audit", () => {
       packageManager: NodePackageManager.YARN_CLASSIC,
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const tasks = snapshot["test-project/.projen/tasks.json"];
     const script = tasks.tasks.audit.steps[0].execArgs[2];
     expect(script).toContain("yarn audit --level critical");
@@ -422,7 +422,7 @@ describe("NodeProject audit", () => {
         packageManager: NodePackageManager.NPM,
       });
 
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const tasks = snapshot["test-project/.projen/tasks.json"];
       expect(tasks.tasks.audit.steps[0].execArgs).toContain(
         `--audit-level=${level}`,

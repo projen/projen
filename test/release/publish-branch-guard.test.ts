@@ -19,7 +19,7 @@ function publishTask(branch: string) {
   });
   release.publisher.publishToNpm();
 
-  return Testing.snapshot(project)[".projen/tasks.json"].tasks["publish:npm"];
+  return Testing.files(project)[".projen/tasks.json"].tasks["publish:npm"];
 }
 
 test("the branch guard compares dynamic env instead of an interpolated command", () => {

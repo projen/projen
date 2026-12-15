@@ -26,7 +26,7 @@ describe("IntegrationTest", () => {
   });
 
   // THEN
-  const output = Testing.snapshot(project);
+  const output = Testing.files(project);
 
   // we expect .npmignore to exclude the integration test's cdkout directory
   // and the various temporary directories created during execution.
@@ -131,7 +131,7 @@ test("synthesizing cdk v2 integration tests", () => {
   });
 
   // THEN
-  const output = Testing.snapshot(project);
+  const output = Testing.files(project);
 
   expect(
     output[".projen/tasks.json"].tasks["integ:foo:deploy"],
@@ -162,7 +162,7 @@ test("synthesizing an integration test containing a multi-stack stage", () => {
   });
 
   // THEN
-  const output = Testing.snapshot(project);
+  const output = Testing.files(project);
 
   expect(
     output[".projen/tasks.json"].tasks["integ:my-stage:deploy"],
@@ -194,7 +194,7 @@ test("enabling path metadata", () => {
   });
 
   // THEN
-  const output = Testing.snapshot(project);
+  const output = Testing.files(project);
 
   expect(
     output[".projen/tasks.json"].tasks["integ:my-stage:deploy"].steps,

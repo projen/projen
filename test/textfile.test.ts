@@ -142,5 +142,5 @@ test("JsonFile still includes its marker by default", () => {
   const project = new TestProject();
   new JsonFile(project, "file.json", { obj: { key: "value" } });
 
-  expect(Testing.snapshot(project)["file.json"]["//"]).toContain(PROJEN_MARKER);
+  expect(Testing.files(project)["file.json"]["//"]).toContain(PROJEN_MARKER);
 });

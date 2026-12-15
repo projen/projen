@@ -15,7 +15,9 @@ describe("name", () => {
     // THEN
     const workflows = synthWorkflows(p);
     expect(workflows[".github/workflows/build.yml"]).toBeDefined();
-    expect(workflows[".github/workflows/build.yml"]).toMatchSnapshot();
+    expect(
+      Testing.snapshot(p)[".github/workflows/build.yml"],
+    ).toMatchSnapshot();
   });
 
   test("uses custom", () => {
@@ -30,7 +32,9 @@ describe("name", () => {
     // THEN
     const workflows = synthWorkflows(p);
     expect(workflows[".github/workflows/custom-name.yml"]).toBeDefined();
-    expect(workflows[".github/workflows/custom-name.yml"]).toMatchSnapshot();
+    expect(
+      Testing.snapshot(p)[".github/workflows/custom-name.yml"],
+    ).toMatchSnapshot();
   });
 
   describe("with parent project", () => {
@@ -48,7 +52,7 @@ describe("name", () => {
       console.log(workflows);
       expect(workflows[".github/workflows/build_my-project.yml"]).toBeDefined();
       expect(
-        workflows[".github/workflows/build_my-project.yml"],
+        Testing.snapshot(parent)[".github/workflows/build_my-project.yml"],
       ).toMatchSnapshot();
     });
   });
@@ -317,7 +321,7 @@ describe("self-mutation", () => {
 });
 
 function synthWorkflows(p: Project): any {
-  const snapshot = Testing.snapshot(p);
+  const snapshot = Testing.files(p);
   const filtered = Object.keys(snapshot)
     .filter((path) => path.startsWith(".github/workflows/"))
     .reduce((obj, key) => {

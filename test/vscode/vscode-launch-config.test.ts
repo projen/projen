@@ -12,7 +12,7 @@ test("empty launch configuration", () => {
   project.vscode?.launchConfiguration;
 
   // THEN
-  expect(Testing.snapshot(project)[VSCODE_DEBUGGER_FILE]).toStrictEqual({
+  expect(Testing.files(project)[VSCODE_DEBUGGER_FILE]).toStrictEqual({
     "//": expect.anything(),
     version: "0.2.0",
     configurations: [],
@@ -36,7 +36,7 @@ test("adding a launch configuration entry", () => {
   });
 
   // THEN
-  expect(Testing.snapshot(project)[VSCODE_DEBUGGER_FILE]).toStrictEqual({
+  expect(Testing.files(project)[VSCODE_DEBUGGER_FILE]).toStrictEqual({
     "//": expect.anything(),
     version: "0.2.0",
     configurations: [
@@ -89,7 +89,7 @@ test("adding multiple launch configuration entries", () => {
   });
 
   // THEN
-  expect(Testing.snapshot(project)[VSCODE_DEBUGGER_FILE]).toStrictEqual({
+  expect(Testing.files(project)[VSCODE_DEBUGGER_FILE]).toStrictEqual({
     "//": expect.anything(),
     version: "0.2.0",
     configurations: [
@@ -140,7 +140,7 @@ test("check correct env output", () => {
   });
 
   // THEN
-  expect(Testing.snapshot(project)[VSCODE_DEBUGGER_FILE]).toStrictEqual({
+  expect(Testing.files(project)[VSCODE_DEBUGGER_FILE]).toStrictEqual({
     "//": expect.anything(),
     version: "0.2.0",
     configurations: [
@@ -186,7 +186,7 @@ test("adding multiple launch configuration inputs", () => {
   });
 
   // THEN
-  expect(Testing.snapshot(project)[VSCODE_DEBUGGER_FILE]).toStrictEqual({
+  expect(Testing.files(project)[VSCODE_DEBUGGER_FILE]).toStrictEqual({
     "//": expect.anything(),
     version: "0.2.0",
     configurations: [],

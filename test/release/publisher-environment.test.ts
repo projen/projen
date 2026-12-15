@@ -19,7 +19,7 @@ describe("Publisher Environment Support", () => {
     });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.files(project);
     const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_npm.environment).toBe("production");
   });
@@ -40,7 +40,7 @@ describe("Publisher Environment Support", () => {
     });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.files(project);
     const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_maven.environment).toBe("staging");
   });
@@ -61,7 +61,7 @@ describe("Publisher Environment Support", () => {
     });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.files(project);
     const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_pypi.environment).toBe("pypi-prod");
   });
@@ -82,7 +82,7 @@ describe("Publisher Environment Support", () => {
     });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.files(project);
     const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_nuget.environment).toBe("nuget-env");
   });
@@ -103,7 +103,7 @@ describe("Publisher Environment Support", () => {
     });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.files(project);
     const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_golang.environment).toBe("go-registry");
   });
@@ -127,7 +127,7 @@ describe("Publisher Environment Support", () => {
     });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.files(project);
     const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_github.environment).toBe("github-releases");
   });
@@ -149,7 +149,7 @@ describe("Publisher Environment Support", () => {
     });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.files(project);
     const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_npm.environment).toBe("npm-env");
   });
@@ -169,7 +169,7 @@ describe("Publisher Environment Support", () => {
     release.publisher.publishToNpm();
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.files(project);
     const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_npm.environment).toBe("branch-env");
   });
@@ -188,7 +188,7 @@ describe("Publisher Environment Support", () => {
     release.publisher.publishToNpm();
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.files(project);
     const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_npm.environment).toBeUndefined();
   });
@@ -215,7 +215,7 @@ describe("Publisher Environment Support", () => {
     });
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.files(project);
     const workflow = outdir[".github/workflows/release.yml"];
     expect(workflow.jobs.release_npm.environment).toBe("npm-prod");
     expect(workflow.jobs.release_maven.environment).toBe("maven-staging");
@@ -242,7 +242,7 @@ describe("Publisher Environment Support", () => {
     release.publisher.publishToNpm();
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.files(project);
     const mainWorkflow = outdir[".github/workflows/release.yml"];
     const branchWorkflow = outdir[".github/workflows/release-2.x.yml"];
 
@@ -277,7 +277,7 @@ describe("Publisher Environment Support", () => {
     release.publisher.publishToNpm();
 
     // THEN
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.files(project);
     const mainWorkflow = outdir[".github/workflows/release.yml"];
     const betaWorkflow = outdir[".github/workflows/release-beta.yml"];
     const alphaWorkflow = outdir[".github/workflows/release-alpha.yml"];

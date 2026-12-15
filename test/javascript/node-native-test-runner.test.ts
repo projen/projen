@@ -27,7 +27,7 @@ test("defaults configured", () => {
 
   expect(NodeNativeTestRunner.of(project)).toBeDefined();
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
 
   const configFile = snapshot["node.config.json"];
   expect(configFile).toBeTruthy();
@@ -67,7 +67,7 @@ test("defaults combine Node.js' own test file discovery with Jest conventions, w
   const project = newProject();
   new NodeNativeTestRunner(project);
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const testExecStep = snapshot[".projen/tasks.json"].tasks.test.steps.find(
     (step: any) => step.execArgs,
   );
@@ -104,7 +104,7 @@ test("with options", () => {
     },
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
 
   const configFile = snapshot["node.config.json"];
   expect(configFile.test["experimental-test-coverage"]).toBeUndefined();
@@ -127,7 +127,7 @@ test("test match patterns (positional args) come after every flag, in every task
     testMatch: ["foo/**/*.test.ts"],
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const tasks = snapshot[".projen/tasks.json"].tasks;
 
   for (const taskName of ["test", "test:update", "test:watch"]) {
@@ -156,7 +156,7 @@ test("creates the test-reports directory when junit reporting is enabled without
     ],
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const testTask = snapshot[".projen/tasks.json"].tasks.test;
   const mkdirSteps = testTask.steps
     .filter((step: any) => step.exec?.startsWith("mkdir -p"))
@@ -171,7 +171,7 @@ test("does not create a directory for a reporter destination with no directory c
     reporters: [{ name: "junit", destination: Destination.file("junit.xml") }],
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const testTask = snapshot[".projen/tasks.json"].tasks.test;
   const mkdirSteps = testTask.steps.filter((step: any) =>
     step.exec?.startsWith("mkdir -p"),
@@ -200,7 +200,7 @@ test("no reporters are configured when coverage, junit and text reporting are al
     collectCoverage: false,
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const configFile = snapshot["node.config.json"];
   expect(configFile.test["test-reporter"]).toBeUndefined();
   expect(configFile.test["test-reporter-destination"]).toBeUndefined();
@@ -215,7 +215,7 @@ test("an explicit testConfig.testReporter/testReporterDestination overrides the 
     },
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const configFile = snapshot["node.config.json"];
   expect(configFile.test["test-reporter"]).toEqual(["tap"]);
   expect(configFile.test["test-reporter-destination"]).toEqual(["stdout"]);
@@ -239,7 +239,7 @@ test("addTestMatch() can be used to add patterns after construction, reflected i
 
   // configuring the "test" task is deferred to synthesis, so patterns added
   // after construction are still picked up.
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const testTask = snapshot[".projen/tasks.json"].tasks.test;
   const testExecStep = testTask.steps.find((step: any) => step.execArgs);
   expect(testExecStep.execArgs).toContain("foo/**/*.test.ts");
@@ -257,7 +257,7 @@ test("removeTestMatch() removes a previously added pattern, and is a no-op if no
 
   // configuring the "test" task is deferred to synthesis, so the removal is
   // reflected in the final CLI args too.
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const testTask = snapshot[".projen/tasks.json"].tasks.test;
   const testExecStep = testTask.steps.find((step: any) => step.execArgs);
   expect(testExecStep.execArgs).not.toContain("foo/**/*.test.ts");
@@ -269,7 +269,7 @@ test("transformTypes adds the amaro dependency and configures nodeOptions", () =
     transformTypes: true,
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const configFile = snapshot["node.config.json"];
   expect(configFile.nodeOptions["enable-source-maps"]).toEqual(true);
   expect(configFile.nodeOptions.import).toContain("amaro/transform");

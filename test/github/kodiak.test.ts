@@ -19,7 +19,7 @@ describe("kodiak", () => {
       },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     expect(project.github?.kodiak).toBeDefined();
     expect(snapshot[".kodiak.toml"]).toBeDefined();
     const parsed = snapshot[".kodiak.toml"];
@@ -61,7 +61,7 @@ describe("kodiak", () => {
       },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const parsed = snapshot[".kodiak.toml"];
     expect(parsed).toBeDefined();
 

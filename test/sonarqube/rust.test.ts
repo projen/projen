@@ -10,7 +10,7 @@ test("rust preset generates correct defaults", () => {
     fileOptions: { marker: false },
   });
 
-  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  const out = Testing.files(prj)["sonar-project.properties"];
   expect(out).toMatchObject({
     "sonar.projectKey": "my-rust-project",
     "sonar.language": "rust",
@@ -41,7 +41,7 @@ test("rust preset allows overriding defaults", () => {
     fileOptions: { marker: false },
   });
 
-  const out = Testing.snapshot(prj)["sonar-project.properties"];
+  const out = Testing.files(prj)["sonar-project.properties"];
   expect(out).toMatchObject({
     "sonar.sources": "packages/",
     "sonar.rust.lcov.reportPaths": "custom/lcov.info",

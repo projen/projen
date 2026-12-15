@@ -1,7 +1,7 @@
 import { readFileSync } from "fs";
 import { join } from "path";
 import { convert } from "xmlbuilder2";
-import { SnapshotParser, Testing } from "../../src";
+import { Testing } from "../../src";
 import type { ICompareString } from "../../src/compare";
 import { DependencyType } from "../../src/dependencies";
 import type { PluginOptions, PomOptions } from "../../src/java";
@@ -410,10 +410,7 @@ describe("plugin ordering", () => {
 });
 
 function actualPom(p: Pom) {
-  const snap = Testing.snapshot(p.project, {
-    parsers: { [p.fileName]: SnapshotParser.TEXT },
-  });
-  return snap[p.fileName];
+  return Testing.snapshot(p.project)[p.fileName];
 }
 
 class TestPom extends Pom {

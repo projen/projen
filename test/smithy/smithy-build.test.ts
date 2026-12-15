@@ -6,7 +6,7 @@ test("adds default smithy-build.json file", () => {
   // WHEN
   const project = new TestProject();
   new SmithyBuild(project, {});
-  const snps = Testing.snapshot(project);
+  const snps = Testing.files(project);
 
   // THEN
   expect(snps["smithy-build.json"].version).toBe("1.0");
@@ -15,7 +15,7 @@ test("adds default smithy-build.json file", () => {
 test("does not add smithy-build.json file by default", () => {
   // WHEN
   const project = new TestProject();
-  const snps = Testing.snapshot(project);
+  const snps = Testing.files(project);
 
   // THEN
   expect(snps["smithy-build.json"]).toBeUndefined();
@@ -28,7 +28,7 @@ test("can add imports", () => {
 
   // WHEN
   smithyBuild.addImport("foo.json");
-  const snps = Testing.snapshot(project);
+  const snps = Testing.files(project);
 
   // THEN
   expect(snps["smithy-build.json"].imports).toContain("foo.json");
@@ -41,7 +41,7 @@ test("can add sources", () => {
 
   // WHEN
   smithyBuild.addSources("my-model-dir");
-  const snps = Testing.snapshot(project);
+  const snps = Testing.files(project);
 
   // THEN
   expect(snps["smithy-build.json"].sources).toContain("my-model-dir");
@@ -58,7 +58,7 @@ test("can add plugins", () => {
       service: "my-service",
     },
   });
-  const snps = Testing.snapshot(project);
+  const snps = Testing.files(project);
 
   // THEN
   expect(snps["smithy-build.json"].plugins).toStrictEqual({
@@ -85,7 +85,7 @@ test("can add projections", () => {
       ],
     },
   });
-  const snps = Testing.snapshot(project);
+  const snps = Testing.files(project);
 
   // THEN
   expect(snps["smithy-build.json"].projections).toStrictEqual({
@@ -116,7 +116,7 @@ test("can add maven dependencies and repositories", () => {
     { url: "https://repo1.maven.org/maven2/" },
     { url: "https://repo2.maven.org/maven2/" },
   );
-  const snps = Testing.snapshot(project);
+  const snps = Testing.files(project);
 
   // THEN
   expect(snps["smithy-build.json"].maven).toStrictEqual({

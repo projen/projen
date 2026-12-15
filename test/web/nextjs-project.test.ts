@@ -9,7 +9,7 @@ test("defaults", () => {
 
 test("tailwind enabled", () => {
   const p = new TestNextJsProject();
-  const pkg = Testing.snapshot(p);
+  const pkg = Testing.files(p);
   expect(pkg["postcss.config.json"].plugins).toStrictEqual({
     "@tailwindcss/postcss": {},
   });

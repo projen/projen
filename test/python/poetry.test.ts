@@ -11,7 +11,7 @@ test("poetry enabled", () => {
     classifiers: ["Development Status :: 4 - Beta"],
   });
 
-  const snapshot = Testing.snapshot(p);
+  const snapshot = Testing.files(p);
   const poetry = snapshot["pyproject.toml"].tool.poetry;
   expect(poetry.authors).toEqual(["First Last <email@example.com>"]);
   expect(poetry.homepage).toEqual("http://www.example.com");
@@ -72,7 +72,7 @@ test("poetry enabled", () => {
     classifiers: ["Development Status :: 4 - Beta"],
   });
 
-  const snapshot = Testing.snapshot(p);
+  const snapshot = Testing.files(p);
   const poetry = snapshot["pyproject.toml"].tool.poetry;
   expect(poetry.authors).toEqual(["First Last <email@example.com>"]);
   expect(poetry.homepage).toEqual("http://www.example.com");
@@ -92,7 +92,7 @@ test("poetry enabled with specified python version", () => {
   });
   p.addDependency("python@^3.8,<=3.11");
 
-  const snapshot = Testing.snapshot(p);
+  const snapshot = Testing.files(p);
   expect(snapshot["pyproject.toml"].tool.poetry.dependencies.python).toEqual(
     "^3.8,<=3.11",
   );
@@ -143,7 +143,7 @@ describe("poetry enabled with poetry-specific options", () => {
     },
   });
   const snapshot = Testing.snapshot(p);
-  const actualObjectContent = snapshot["pyproject.toml"];
+  const actualObjectContent = Testing.files(p)["pyproject.toml"];
   it("should match the snapshot", () => {
     expect(snapshot).toMatchSnapshot();
   });
@@ -168,8 +168,7 @@ describe("poetry correctly handles dependencies with toml inline tables", () => 
     ],
   });
 
-  const snapshot = Testing.snapshot(p);
-  const actualObjectContent = snapshot["pyproject.toml"];
+  const actualObjectContent = Testing.files(p)["pyproject.toml"];
   it("should not have a value for package-mode", () => {
     expect(actualObjectContent.tool.poetry["package-mode"]).toBeUndefined();
   });
@@ -211,7 +210,7 @@ describe("poetry correctly handles dependencies with toml inline tables", () => 
     ]);
   });
   it("should match the snapshot for the pyproject.toml file", () => {
-    expect(actualObjectContent).toMatchSnapshot();
+    expect(Testing.snapshot(p)["pyproject.toml"]).toMatchSnapshot();
   });
 });
 
@@ -250,7 +249,7 @@ test("generates correct pyproject.toml content", () => {
     devDeps: ["black@^24.2.0", "flake8@^7.0.0"],
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const actualContentObject = snapshot["pyproject.toml"];
 
   const expectedContentObject = {

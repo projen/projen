@@ -11,7 +11,7 @@ test("test if cdk8s synth is possible", () => {
     constructsVersion: "3.3.75",
   });
 
-  const output = Testing.snapshot(project);
+  const output = Testing.files(project);
 
   // expect a synth script
   expect(output["package.json"].scripts.synth).toContain("projen synth");
@@ -61,7 +61,7 @@ test("adding cdk8sImports", () => {
   });
 
   // WHEN
-  const output = Testing.snapshot(project);
+  const output = Testing.files(project);
 
   // THEN
   expect(output[".projen/tasks.json"].tasks.import.steps).toStrictEqual([
@@ -84,7 +84,7 @@ test("constructs version undefined", () => {
     release: true,
   });
 
-  const output = Testing.snapshot(project);
+  const output = Testing.files(project);
 
   expect(output["package.json"].dependencies).toStrictEqual({
     cdk8s: "^1.0.0-beta.11",
@@ -103,7 +103,7 @@ test("constructs version pinning", () => {
     constructsVersionPinning: true,
   });
 
-  const output = Testing.snapshot(project);
+  const output = Testing.files(project);
 
   expect(output["package.json"].dependencies).toStrictEqual({
     cdk8s: "^1.0.0-beta.18",
@@ -121,7 +121,7 @@ test("cdk8sPlusVersion undefined", () => {
     constructsVersion: "3.3.75",
   });
 
-  const output = Testing.snapshot(project);
+  const output = Testing.files(project);
 
   expect(output["package.json"].dependencies).toStrictEqual({
     cdk8s: "^1.0.0-beta.11",
@@ -140,7 +140,7 @@ test("cdk8sPlusVersion defined", () => {
     cdk8sPlusVersion: "1.0.0-beta.200",
   });
 
-  const output = Testing.snapshot(project);
+  const output = Testing.files(project);
 
   expect(output["package.json"].dependencies).toStrictEqual({
     cdk8s: "^1.0.0-beta.11",
@@ -159,7 +159,7 @@ test("cdk8sPlusVersion pinning", () => {
     constructsVersion: "3.3.75",
   });
 
-  const output = Testing.snapshot(project);
+  const output = Testing.files(project);
 
   expect(output["package.json"].dependencies).toStrictEqual({
     cdk8s: "^1.0.0-beta.11",
@@ -180,7 +180,7 @@ test("upgrade task ignores pinned versions", () => {
     release: true,
     constructsVersion: "3.3.75",
   });
-  const tasks = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
   // notice cdk8s and constructs isn't here
   expect(tasks.upgrade.steps).toMatchInlineSnapshot(`
    [

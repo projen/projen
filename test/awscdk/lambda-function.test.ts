@@ -27,7 +27,7 @@ describe("bundled function", () => {
       cdkDeps: cdkDepsForProject(project),
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
 
     generatedSource = snapshot["src/hello-function.ts"];
     tasks = snapshot[".projen/tasks.json"].tasks;
@@ -125,7 +125,7 @@ test("runtime can be used to customize the lambda runtime Node 14.x and esbuild 
     cdkDeps: cdkDepsForProject(project),
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const generatedSource = snapshot["src/hello-function.ts"];
   const tasks = snapshot[".projen/tasks.json"].tasks;
   expect(generatedSource).toContain(
@@ -165,7 +165,7 @@ test("runtime can be used to customize the lambda runtime Node 16.x and esbuild 
     cdkDeps: cdkDepsForProject(project),
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const generatedSource = snapshot["src/hello-function.ts"];
   const tasks = snapshot[".projen/tasks.json"].tasks;
   expect(generatedSource).toContain(
@@ -213,7 +213,7 @@ test.each([
       cdkDeps: cdkDepsForProject(project),
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const generatedSource = snapshot["src/hello-function.ts"];
     const tasks = snapshot[".projen/tasks.json"].tasks;
     expect(generatedSource).toContain(
@@ -254,7 +254,7 @@ test("aws sdk v3 packages are considered external with NODEJS_18_X", () => {
     cdkDeps: cdkDepsForProject(project),
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const tasks = snapshot[".projen/tasks.json"].tasks;
   expect(tasks["bundle:hello.lambda"]).toEqual({
     description: "Create a JavaScript bundle from src/hello.lambda.ts",
@@ -455,7 +455,7 @@ test("eslint allows handlers to import dev dependencies", () => {
     cdkDeps: cdkDepsForProject(project),
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   expect(
     snapshot[".eslintrc.json"].rules["import/no-extraneous-dependencies"],
   ).toStrictEqual([
@@ -489,7 +489,7 @@ test("eslint ignores the generated construct files", () => {
     cdkDeps: cdkDepsForProject(project),
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const ignorePatterns = snapshot[".eslintrc.json"].ignorePatterns;
   expect(ignorePatterns).toContain("src/hello-function.ts");
   expect(ignorePatterns).toContain("src/custom-world.ts");
@@ -510,7 +510,7 @@ test("esbuild dependency is added", () => {
     cdkDeps: cdkDepsForProject(project),
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const deps = snapshot[".projen/deps.json"].dependencies;
   expect(deps.filter((d: any) => d.name === "esbuild").length).toEqual(1);
 });
@@ -569,7 +569,7 @@ test("auto-discover", () => {
     },
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   expect(snapshot["src/hello-function.ts"]).toMatchSnapshot();
   expect(snapshot["src/subdir/world-function.ts"]).toMatchSnapshot();
   expect(snapshot["src/subdir/jangy-function.ts"]).toMatchSnapshot();
@@ -668,7 +668,7 @@ describe("NODEJS_REGIONAL_LATEST runtime", () => {
       cdkDeps: cdkDepsForProject(project, "2.3.1"),
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const tasks = snapshot[".projen/tasks.json"].tasks;
 
     expect(tasks["bundle:hello.lambda"].steps[0].execArgs).toContain(

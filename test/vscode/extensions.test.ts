@@ -1,4 +1,4 @@
-import { SnapshotParser, Testing } from "../../src";
+import { Testing } from "../../src";
 import { PROJEN_MARKER } from "../../src/common";
 import type { Project } from "../../src/project";
 import { TestProject } from "../util";
@@ -6,9 +6,7 @@ import { TestProject } from "../util";
 const VSCODE_EXTENSIONS_FILE = ".vscode/extensions.json";
 
 function synthExtensions(project: Project) {
-  const text: string = Testing.snapshot(project, {
-    parsers: { [VSCODE_EXTENSIONS_FILE]: SnapshotParser.TEXT },
-  })[VSCODE_EXTENSIONS_FILE];
+  const text: string = Testing.snapshot(project)[VSCODE_EXTENSIONS_FILE];
   const [firstLine, ...rest] = text.split("\n");
   return { firstLine, object: JSON.parse(rest.join("\n")) };
 }
@@ -21,7 +19,7 @@ test("no extensions configured", () => {
   project.vscode?.extensions;
 
   // THEN
-  expect(Testing.snapshot(project)).not.toHaveProperty(VSCODE_EXTENSIONS_FILE);
+  expect(Testing.files(project)).not.toHaveProperty(VSCODE_EXTENSIONS_FILE);
 });
 
 test("recommend extensions", () => {

@@ -124,7 +124,7 @@ describe("prettier", () => {
     project.prettier?.addOverride(override);
 
     // THEN
-    expect(Testing.snapshot(project)[".prettierrc.json"]).toHaveProperty(
+    expect(Testing.files(project)[".prettierrc.json"]).toHaveProperty(
       "overrides",
       [override],
     );
@@ -142,7 +142,7 @@ describe("prettier", () => {
     });
 
     // THEN
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     expect(output[".prettierrc.yml"]).toBeDefined();
     expect(output[".prettierrc.json"]).toBeUndefined();
   });

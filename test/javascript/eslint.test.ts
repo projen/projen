@@ -36,7 +36,7 @@ test("can acceess file", () => {
   eslint.file.addOverride("env.foo", "bar");
 
   // THEN
-  const output = Testing.snapshot(project)[".eslintrc.json"];
+  const output = Testing.files(project)[".eslintrc.json"];
   expect(output.env).toHaveProperty("foo", "bar");
 });
 
@@ -53,7 +53,7 @@ describe("project service", () => {
     });
 
     const parserOptions =
-      Testing.snapshot(project)[".eslintrc.json"].parserOptions;
+      Testing.files(project)[".eslintrc.json"].parserOptions;
     expect(parserOptions.project).toEqual("tsconfig.json");
     expect(parserOptions.projectService).toBeUndefined();
   });
@@ -70,7 +70,7 @@ describe("project service", () => {
     });
 
     const parserOptions =
-      Testing.snapshot(project)[".eslintrc.json"].parserOptions;
+      Testing.files(project)[".eslintrc.json"].parserOptions;
     expect(parserOptions.projectService).toBeDefined();
     expect(parserOptions.project).toBeUndefined();
   });
@@ -89,7 +89,7 @@ describe("project service", () => {
     eslint.allowDefaultProjectFiles(".projenrc.ts", "scripts/run.ts");
 
     const parserOptions =
-      Testing.snapshot(project)[".eslintrc.json"].parserOptions;
+      Testing.files(project)[".eslintrc.json"].parserOptions;
     expect(parserOptions.projectService).toMatchObject({
       allowDefaultProject: expect.arrayContaining([
         ".projenrc.ts",
@@ -233,7 +233,7 @@ describe("eslint settings", () => {
     eslint.addExtends("plugin:some-plugin/recommended");
 
     // THEN
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
 
     // Prettier should be last in the extends array
     const extendsArray = output[".eslintrc.json"].extends;
@@ -265,7 +265,7 @@ describe("eslint settings", () => {
     eslint.addExtends("plugin:a-second-plugin/recommended");
 
     // THEN
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     const extendsArray = output[".eslintrc.json"].extends;
 
     expect(extendsArray).toEqual([
@@ -300,7 +300,7 @@ describe("eslint settings", () => {
     eslint.addExtends("plugin:some-plugin/recommended");
 
     // THEN
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
 
     const extendsArray = output[".eslintrc.json"].extends;
 
@@ -331,7 +331,7 @@ describe("eslint settings", () => {
     eslint.addExtends("plugin:some-plugin/recommended");
 
     // THEN
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
 
     const extendsArray = output[".eslintrc.json"].extends;
 
@@ -357,7 +357,7 @@ describe("eslint settings", () => {
     });
 
     // THEN
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     expect(output[".eslintrc.yml"]).toBeDefined();
     expect(output[".eslintrc.json"]).toBeUndefined();
   });
@@ -378,7 +378,7 @@ describe("eslint settings", () => {
       files: ["*.json", "*.json5", "*.jsonc"],
       parser: "jsonc-eslint-parser",
     });
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
 
     // THEN
     expect(output[".eslintrc.json"].overrides).toContainEqual({
@@ -401,7 +401,7 @@ describe("eslint settings", () => {
     });
 
     // THEN
-    const manifest = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE];
+    const manifest = Testing.files(project)[ProjenTaskRunner.MANIFEST_FILE];
     expect(eslint.eslintTask._renderSpec()).toMatchObject(
       manifest.tasks.eslint,
     );

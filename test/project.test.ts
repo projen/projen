@@ -235,7 +235,7 @@ test("projectTree: true generates tree.json with project hierarchy", () => {
   const p = new TestProject({ projectTree: true });
 
   // WHEN
-  const snapshot = Testing.snapshot(p);
+  const snapshot = Testing.files(p);
 
   // THEN
   expect(snapshot[".projen/tree.json"]).toBeDefined();
@@ -261,7 +261,7 @@ test("projectTree includes subprojects in hierarchy", () => {
   });
 
   // WHEN
-  const snapshot = Testing.snapshot(p);
+  const snapshot = Testing.files(p);
 
   // THEN
   const tree = snapshot[".projen/tree.json"];

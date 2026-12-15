@@ -25,12 +25,12 @@ describe("mergify", () => {
     });
 
     // THEN
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     expect(snapshot[".mergify.yml"]).toBeDefined();
     const conditions = snapshot[".mergify.yml"].queue_rules[0].queue_conditions;
     expect(conditions).toContain("-label~=(do-not-merge|missing-tests)");
     expect(conditions).toContain("#approved-reviews-by>=3");
-    expect(snapshot[".mergify.yml"]).toMatchSnapshot();
+    expect(Testing.snapshot(project)[".mergify.yml"]).toMatchSnapshot();
   });
 
   test("without automerge", () => {
@@ -77,7 +77,7 @@ describe("mergify", () => {
       },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     expect(snapshot[".mergify.yml"]).toBeDefined();
     const queue = snapshot[".mergify.yml"].queue_rules[0];
     expect(queue).not.toHaveProperty("commit_message_format");
@@ -123,7 +123,7 @@ describe("mergify", () => {
       },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     expect(snapshot[".mergify.yml"]).toBeDefined();
     expect(snapshot[".mergify.yml"].queue_rules[0]).toHaveProperty(
       "commit_message_template",

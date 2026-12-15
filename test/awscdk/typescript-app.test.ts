@@ -30,7 +30,7 @@ describe("AwsCdkTypeScriptApp", () => {
       },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const tsconfig = snapshot["tsconfig.json"];
 
     expect(tsconfig.compilerOptions.target).toBe("ESNext");

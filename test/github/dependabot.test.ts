@@ -39,10 +39,12 @@ describe("dependabot", () => {
       },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const dependabot = snapshot[".github/dependabot.yml"];
     expect(dependabot).toBeDefined();
-    expect(dependabot).toMatchSnapshot();
+    expect(
+      Testing.snapshot(project)[".github/dependabot.yml"],
+    ).toMatchSnapshot();
     expect(dependabot.registries).toHaveProperty(registryName);
     expect(dependabot.updates[0].registries).toEqual([registryName]);
   });
@@ -51,9 +53,11 @@ describe("dependabot", () => {
     test("no groups", () => {
       const project = createProject();
       new Dependabot(project.github!, {});
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0].groups).toBeUndefined();
     });
 
@@ -70,9 +74,11 @@ describe("dependabot", () => {
           },
         },
       });
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       const groups = dependabot.updates[0].groups;
       expect(groups["group-one"].patterns).toEqual(["testlib-*"]);
       expect(groups["group-two"].patterns).toEqual(["*"]);
@@ -89,9 +95,11 @@ describe("dependabot", () => {
           },
         },
       });
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0].groups["group-one"]["applies-to"]).toEqual(
         "security-updates",
       );
@@ -107,9 +115,11 @@ describe("dependabot", () => {
           },
         },
       });
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(
         dependabot.updates[0].groups["group-one"]["dependency-type"],
       ).toEqual("development");
@@ -128,9 +138,11 @@ describe("dependabot", () => {
           },
         },
       });
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0].groups["group-one"]["update-types"]).toEqual(
         ["minor", "patch"],
       );
@@ -174,9 +186,11 @@ describe("dependabot", () => {
       new Dependabot(project.github!, {
         allow: [{ dependencyName: "testlib" }],
       });
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0].allow).toEqual([
         { "dependency-name": "testlib" },
       ]);
@@ -187,9 +201,11 @@ describe("dependabot", () => {
     test("ignores projen by default", () => {
       const project = createProject();
       new Dependabot(project.github!, {});
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0].ignore).toContainEqual({
         "dependency-name": "projen",
       });
@@ -198,9 +214,11 @@ describe("dependabot", () => {
     test("ignore with ignoreProjen set to false", () => {
       const project = createProject();
       new Dependabot(project.github!, { ignoreProjen: false });
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0].ignore).toBeUndefined();
     });
 
@@ -210,9 +228,11 @@ describe("dependabot", () => {
         ignore: [{ dependencyName: "testlib" }],
       });
 
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0].ignore).toContainEqual({
         "dependency-name": "testlib",
       });
@@ -224,9 +244,11 @@ describe("dependabot", () => {
         ignore: [{ dependencyName: "testlib", versions: [">10.x"] }],
       });
 
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0].ignore).toContainEqual({
         "dependency-name": "testlib",
         versions: [">10.x"],
@@ -239,9 +261,11 @@ describe("dependabot", () => {
         ignore: [{ dependencyName: "testlib", versions: ["10.x", "20.x"] }],
       });
 
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0].ignore).toContainEqual({
         "dependency-name": "testlib",
         versions: ["10.x", "20.x"],
@@ -253,9 +277,11 @@ describe("dependabot", () => {
     test("open pull requests limit set to positive integer", () => {
       const project = createProject();
       new Dependabot(project.github!, { openPullRequestsLimit: 5 });
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0]["open-pull-requests-limit"]).toEqual(5);
       expect(dependabot.updates[0].ignore).toContainEqual({
         "dependency-name": "projen",
@@ -265,9 +291,11 @@ describe("dependabot", () => {
     test("open pull requests limit set to 0", () => {
       const project = createProject();
       new Dependabot(project.github!, { openPullRequestsLimit: 0 });
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0]["open-pull-requests-limit"]).toEqual(0);
       expect(dependabot.updates[0].ignore).toContainEqual({
         "dependency-name": "projen",
@@ -277,9 +305,11 @@ describe("dependabot", () => {
     test("open pull requests limit not set", () => {
       const project = createProject();
       new Dependabot(project.github!);
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0]).not.toHaveProperty(
         "open-pull-requests-limit",
       );
@@ -293,9 +323,11 @@ describe("dependabot", () => {
     test("one assignee", () => {
       const project = createProject();
       new Dependabot(project.github!, { assignees: ["testUserOne"] });
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0].assignees).toEqual(["testUserOne"]);
       expect(dependabot.updates[0].ignore).toContainEqual({
         "dependency-name": "projen",
@@ -307,9 +339,11 @@ describe("dependabot", () => {
       new Dependabot(project.github!, {
         assignees: ["testUserOne", "testUserTwo"],
       });
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0].assignees).toEqual([
         "testUserOne",
         "testUserTwo",
@@ -322,9 +356,11 @@ describe("dependabot", () => {
     test("empty assignees", () => {
       const project = createProject();
       new Dependabot(project.github!, { assignees: [] });
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0]).not.toHaveProperty("assignees");
       expect(dependabot.updates[0].ignore).toContainEqual({
         "dependency-name": "projen",
@@ -334,9 +370,11 @@ describe("dependabot", () => {
     test("no assignees", () => {
       const project = createProject();
       new Dependabot(project.github!);
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0]).not.toHaveProperty("assignees");
       expect(dependabot.updates[0].ignore).toContainEqual({
         "dependency-name": "projen",
@@ -348,9 +386,11 @@ describe("dependabot", () => {
     test("one reviewer", () => {
       const project = createProject();
       new Dependabot(project.github!, { reviewers: ["testUserOne"] });
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0].reviewers).toEqual(["testUserOne"]);
       expect(dependabot.updates[0].ignore).toContainEqual({
         "dependency-name": "projen",
@@ -362,9 +402,11 @@ describe("dependabot", () => {
       new Dependabot(project.github!, {
         reviewers: ["testUserOne", "testUserTwo"],
       });
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0].reviewers).toEqual([
         "testUserOne",
         "testUserTwo",
@@ -377,9 +419,11 @@ describe("dependabot", () => {
     test("empty reviewers", () => {
       const project = createProject();
       new Dependabot(project.github!, { reviewers: [] });
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0]).not.toHaveProperty("reviewers");
       expect(dependabot.updates[0].ignore).toContainEqual({
         "dependency-name": "projen",
@@ -389,9 +433,11 @@ describe("dependabot", () => {
     test("no reviewers", () => {
       const project = createProject();
       new Dependabot(project.github!);
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0]).not.toHaveProperty("reviewers");
       expect(dependabot.updates[0].ignore).toContainEqual({
         "dependency-name": "projen",
@@ -403,7 +449,7 @@ describe("dependabot", () => {
     test("no cooldown by default", () => {
       const project = createProject();
       new Dependabot(project.github!);
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
       expect(dependabot.updates[0]).not.toHaveProperty("cooldown");
     });
@@ -413,7 +459,7 @@ describe("dependabot", () => {
       new Dependabot(project.github!, {
         cooldown: { defaultDays: 3 },
       });
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
       expect(dependabot.updates[0].cooldown).toEqual({ "default-days": 3 });
     });
@@ -428,7 +474,7 @@ describe("dependabot", () => {
           semverPatchDays: 1,
         },
       });
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
       expect(dependabot.updates[0].cooldown).toEqual({
         "default-days": 1,
@@ -447,7 +493,7 @@ describe("dependabot", () => {
           exclude: ["@types/node"],
         },
       });
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
       expect(dependabot.updates[0].cooldown).toEqual({
         "default-days": 5,
@@ -463,10 +509,12 @@ describe("dependabot", () => {
 
       new Dependabot(project.github!, {});
 
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
       expect(dependabot).toBeDefined();
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0]).not.toHaveProperty("target-branch");
     });
 
@@ -479,10 +527,12 @@ describe("dependabot", () => {
         targetBranch: targetBranch,
       });
 
-      const snapshot = Testing.snapshot(project);
+      const snapshot = Testing.files(project);
       const dependabot = snapshot[".github/dependabot.yml"];
       expect(dependabot).toBeDefined();
-      expect(dependabot).toMatchSnapshot();
+      expect(
+        Testing.snapshot(project)[".github/dependabot.yml"],
+      ).toMatchSnapshot();
       expect(dependabot.updates[0]["target-branch"]).toEqual(targetBranch);
     });
   });

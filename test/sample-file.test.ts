@@ -75,7 +75,7 @@ test("sample directory from source", () => {
   });
 
   // THEN
-  const snapshot = Testing.snapshot(project, {
+  const snapshot = Testing.files(project, {
     parsers: { "public/manifest.json": SnapshotParser.JSON },
   });
   expect(snapshot["public/robots.txt"].length).toBeGreaterThan(0);
@@ -98,7 +98,7 @@ test("sample directory from source with overwritten files", () => {
   });
 
   // THEN
-  const snapshot = Testing.snapshot(project, {
+  const snapshot = Testing.files(project, {
     parsers: { "public/manifest.json": SnapshotParser.JSON },
   });
   expect(snapshot["public/index.html"]).toMatch(

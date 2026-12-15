@@ -9,7 +9,7 @@ test("java preset excludes common Java build artifacts, sets build/clean command
     commit: {},
   });
 
-  const yaml = Testing.snapshot(project)["coverity.yml"];
+  const yaml = Testing.files(project)["coverity.yml"];
   expect(yaml).toStrictEqual({
     version: 1,
     capture: {
@@ -44,7 +44,7 @@ test("java preset allows overriding defaults", () => {
     },
   });
 
-  const yaml = Testing.snapshot(project)["coverity.yml"];
+  const yaml = Testing.files(project)["coverity.yml"];
   expect(yaml.capture["build-capture"]["build-command"]).toEqual(
     "gradle build",
   );
@@ -66,7 +66,7 @@ test("java preset deep-merges partial nested overrides with defaults", () => {
     },
   });
 
-  const yaml = Testing.snapshot(project)["coverity.yml"];
+  const yaml = Testing.files(project)["coverity.yml"];
   expect(yaml.capture.encoding).toEqual("US-ASCII");
   expect(yaml.capture.files["exclude-regex"]).toEqual(
     "(\\.settings/.*|dist/java/.*|target/.*)",

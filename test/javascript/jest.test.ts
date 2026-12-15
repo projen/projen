@@ -44,7 +44,7 @@ test("Node Project Jest Defaults Configured", () => {
   expect(project.jest?.config.clearMocks).toEqual(true);
   expect(project.jest?.config.collectCoverage).toEqual(true);
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   expect(snapshot["package.json"].jest).toBeTruthy();
 
   const jest = snapshot["package.json"].jest;
@@ -70,7 +70,7 @@ test("Node Project Jest With Options Configured", () => {
     },
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   expect(snapshot["package.json"].jest).toBeTruthy();
 
   const jest = snapshot["package.json"].jest;
@@ -97,7 +97,7 @@ test("Node Project Jest With Path Configured", () => {
     },
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   expect(snapshot["package.json"].jest).toBeUndefined();
 
   const jest = snapshot["jest.config.json"];
@@ -116,7 +116,7 @@ test("Typescript Project Jest Defaults Configured", () => {
     jest: true,
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const jestTypescriptConfig = snapshot["test/tsconfig.json"];
 
   // the dev/test config lives in the test dir, extends the root config, and
@@ -152,7 +152,7 @@ test("Typescript Project Jest With Compiler Options", () => {
     },
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const jestTypescriptConfig = snapshot["test/tsconfig.json"];
 
   // user-provided dev compiler options are merged on top of the noEmit
@@ -194,7 +194,7 @@ test("testdir is under src discovers compiled js tests", () => {
   });
 
   // THEN
-  const files = Testing.snapshot(project);
+  const files = Testing.files(project);
   expect(files["package.json"].jest.testMatch).toStrictEqual([
     "<rootDir>/@(lib/boom/bam/__tests)/**/*(*.)@(spec|test).js?(x)",
     "<rootDir>/@(lib/boom/bam/__tests)/**/__tests__/**/*.js?(x)",
@@ -216,9 +216,7 @@ test("default testMatch patterns are added to jest config", () => {
   new Jest(project, {});
 
   // THEN
-  expect(
-    Testing.snapshot(project)["package.json"].jest.testMatch,
-  ).toStrictEqual([
+  expect(Testing.files(project)["package.json"].jest.testMatch).toStrictEqual([
     "**/__tests__/**/*.[jt]s?(x)",
     "**/*(*.)@(spec|test).[jt]s?(x)",
   ]);
@@ -238,9 +236,10 @@ test("addTestMatch() can be used to add patterns", () => {
   jest.addTestMatch("bar/baz/**");
 
   // THEN
-  expect(
-    Testing.snapshot(project)["package.json"].jest.testMatch,
-  ).toStrictEqual(["foo/**", "bar/baz/**"]);
+  expect(Testing.files(project)["package.json"].jest.testMatch).toStrictEqual([
+    "foo/**",
+    "bar/baz/**",
+  ]);
 });
 
 test("discoverTestMatchPatternsForDirs() can be used to build test match patterns for directories", () => {
@@ -256,9 +255,7 @@ test("discoverTestMatchPatternsForDirs() can be used to build test match pattern
   jest.discoverTestMatchPatternsForDirs(["foo", "bar/baz"]);
 
   // THEN
-  expect(
-    Testing.snapshot(project)["package.json"].jest.testMatch,
-  ).toStrictEqual([
+  expect(Testing.files(project)["package.json"].jest.testMatch).toStrictEqual([
     "<rootDir>/@(foo|bar/baz)/**/*(*.)@(spec|test).[jt]s?(x)",
     "<rootDir>/@(foo|bar/baz)/**/__tests__/**/*.[jt]s?(x)",
   ]);
@@ -277,9 +274,9 @@ test("addSetupFile() can be used to add setup files", () => {
   jest.addSetupFile("./mySetupFile.ts");
 
   // THEN
-  expect(
-    Testing.snapshot(project)["package.json"].jest.setupFiles,
-  ).toStrictEqual(["./mySetupFile.ts"]);
+  expect(Testing.files(project)["package.json"].jest.setupFiles).toStrictEqual([
+    "./mySetupFile.ts",
+  ]);
 });
 
 test("addSetupFileAfterEnv() can be used to add setup files", () => {
@@ -296,7 +293,7 @@ test("addSetupFileAfterEnv() can be used to add setup files", () => {
 
   // THEN
   expect(
-    Testing.snapshot(project)["package.json"].jest.setupFilesAfterEnv,
+    Testing.files(project)["package.json"].jest.setupFilesAfterEnv,
   ).toStrictEqual(["./mySetupFileAfterEnv.ts"]);
 });
 
@@ -316,7 +313,7 @@ test("addModuleNameMappers() can be used to add module name mappers", () => {
 
   // THEN
   expect(
-    Testing.snapshot(project)["package.json"].jest.moduleNameMapper,
+    Testing.files(project)["package.json"].jest.moduleNameMapper,
   ).toStrictEqual({
     "^@/(.*)$": "<rootDir>/src/$1",
   });
@@ -335,9 +332,9 @@ test("addModulePaths() can be used to add module paths", () => {
   jest.addModulePaths("<rootDir>/src");
 
   // THEN
-  expect(
-    Testing.snapshot(project)["package.json"].jest.modulePaths,
-  ).toStrictEqual(["<rootDir>/src"]);
+  expect(Testing.files(project)["package.json"].jest.modulePaths).toStrictEqual(
+    ["<rootDir>/src"],
+  );
 });
 
 test("addRoots() can be used to add roots", () => {
@@ -353,7 +350,7 @@ test("addRoots() can be used to add roots", () => {
   jest.addRoots("foo", "bar");
 
   // THEN
-  expect(Testing.snapshot(project)["package.json"].jest.roots).toStrictEqual([
+  expect(Testing.files(project)["package.json"].jest.roots).toStrictEqual([
     "foo",
     "bar",
   ]);
@@ -475,7 +472,7 @@ test("does not modify the arrays passed in jestConfig", () => {
     watchPathIgnorePatterns: ["/node_modules/"],
     coverageReporters: ["json"],
   });
-  const config = Testing.snapshot(project)["package.json"].jest;
+  const config = Testing.files(project)["package.json"].jest;
   expect(config.testPathIgnorePatterns).toEqual([
     "/node_modules/",
     "/fixtures/",

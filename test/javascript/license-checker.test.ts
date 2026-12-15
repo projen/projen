@@ -58,7 +58,7 @@ describe("license checker", () => {
 
   describe("excludePrivatePackages", () => {
     const checkLicensesArgs = (project: NodeProject) =>
-      Testing.snapshot(project)[".projen/tasks.json"].tasks["check-licenses"]
+      Testing.files(project)[".projen/tasks.json"].tasks["check-licenses"]
         .steps[0].execArgs;
 
     test("is passed by default", () => {

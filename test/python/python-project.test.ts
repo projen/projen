@@ -44,7 +44,7 @@ test("pytest maxfailures", () => {
   });
 
   expect(
-    Testing.snapshot(p)[".projen/tasks.json"].tasks.test.steps[0].execArgs,
+    Testing.files(p)[".projen/tasks.json"].tasks.test.steps[0].execArgs,
   ).toContain("--maxfail=3");
 });
 
@@ -53,7 +53,7 @@ test("pytest without sample code", () => {
     pytest: true,
     sample: false,
   });
-  const synth = Testing.snapshot(p);
+  const synth = Testing.files(p);
   expect(synth).not.toHaveProperty("tests/__init__.py");
   expect(synth[".projen/tasks.json"].tasks.test.steps[0].execArgs).toEqual([
     "pytest",
@@ -67,7 +67,7 @@ test("pytest with custom testPaths", () => {
     },
   });
   expect(
-    Testing.snapshot(p)[".projen/tasks.json"].tasks.test.steps[0].execArgs,
+    Testing.files(p)[".projen/tasks.json"].tasks.test.steps[0].execArgs,
   ).toEqual(["pytest", "-o", "testpaths=tests/foo tests/bar"]);
 });
 

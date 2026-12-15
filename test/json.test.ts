@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from "fs";
 import { join } from "path";
 import { TestProject } from "./util";
-import { JsonFile, LogLevel, SnapshotParser, Testing } from "../src";
+import { JsonFile, LogLevel, Testing } from "../src";
 import { writeFile } from "../src/util";
 
 test("json object can be mutated before synthesis", () => {
@@ -18,7 +18,7 @@ test("json object can be mutated before synthesis", () => {
     foo: 1234,
   };
 
-  expect(Testing.snapshot(prj)["my/json/file.json"]).toStrictEqual({
+  expect(Testing.files(prj)["my/json/file.json"]).toStrictEqual({
     hello: "world",
     anotherField: { foo: 1234 },
   });
@@ -59,7 +59,7 @@ test("omitEmpty", () => {
   });
 
   // THEN
-  expect(Testing.snapshot(p)["file.json"]).toStrictEqual({
+  expect(Testing.files(p)["file.json"]).toStrictEqual({
     hello: 1234,
     array_with_undefined: [123, 456], // undefined is skipped
     child: {
@@ -89,7 +89,7 @@ test("json file can contain projen marker", () => {
     marker: true,
   });
 
-  const output = Testing.snapshot(prj)["my/json/file-marker.json"];
+  const output = Testing.files(prj)["my/json/file-marker.json"];
 
   expect(output["//"]).toBe(file.marker);
 });
@@ -104,9 +104,7 @@ test("json5 file can contain projen marker as comment", () => {
     marker: true,
   });
 
-  const output = Testing.snapshot(prj, {
-    parsers: { "my/json/file-marker.json5": SnapshotParser.TEXT },
-  })["my/json/file-marker.json5"];
+  const output = Testing.snapshot(prj)["my/json/file-marker.json5"];
 
   expect(output.split("\n")[0]).toBe(`// ${file.marker}`);
 });
@@ -121,9 +119,7 @@ test("jsonc file can contain projen marker as comment", () => {
     marker: true,
   });
 
-  const output = Testing.snapshot(prj, {
-    parsers: { "my/json/file-marker.jsonc": SnapshotParser.TEXT },
-  })["my/json/file-marker.jsonc"];
+  const output = Testing.snapshot(prj)["my/json/file-marker.jsonc"];
 
   expect(output.split("\n")[0]).toBe(`// ${file.marker}`);
 });
@@ -139,9 +135,7 @@ test("json file with allowComments can contain projen marker as comment", () => 
     allowComments: true,
   });
 
-  const output = Testing.snapshot(prj, {
-    parsers: { "my/json/file-marker.json": SnapshotParser.TEXT },
-  })["my/json/file-marker.json"];
+  const output = Testing.snapshot(prj)["my/json/file-marker.json"];
 
   expect(output.split("\n")[0]).toBe(`// ${file.marker}`);
 });

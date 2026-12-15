@@ -36,7 +36,7 @@ test("deps can be overridden", () => {
     "web-vitals@7.2",
   );
 
-  const pkg = Testing.snapshot(p)["package.json"];
+  const pkg = Testing.files(p)["package.json"];
 
   expect(pkg.dependencies).toBeUndefined();
   expect(pkg.devDependencies.react).toStrictEqual("^2");
@@ -48,7 +48,7 @@ test("deps can be overridden", () => {
 test("eslint configured to support test cases", () => {
   const p = new TestReactTypeScriptProject();
 
-  const rules = Testing.snapshot(p)[".eslintrc.json"].rules;
+  const rules = Testing.files(p)[".eslintrc.json"].rules;
   expect(rules).toMatchObject({
     "import/no-extraneous-dependencies": [
       "error",
@@ -67,7 +67,7 @@ test("eslint.allowDevDeps() adds to the react test patterns", () => {
   p.eslint?.allowDevDeps("**/src/**/*.stories.tsx");
 
   const rule =
-    Testing.snapshot(p)[".eslintrc.json"].rules[
+    Testing.files(p)[".eslintrc.json"].rules[
       "import/no-extraneous-dependencies"
     ];
   expect(rule[1].devDependencies).toEqual(
@@ -81,7 +81,7 @@ test("eslint.allowDevDeps() adds to the react test patterns", () => {
 
 test("CommonJS not ESnext", () => {
   const p = new TestReactTypeScriptProject();
-  const out = Testing.snapshot(p);
+  const out = Testing.files(p);
   expect(out["tsconfig.json"]).toBeDefined();
   expect(out["tsconfig.json"].compilerOptions).toBeDefined();
   expect(out["tsconfig.json"].compilerOptions.module).toEqual("commonjs");

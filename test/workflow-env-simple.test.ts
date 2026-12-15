@@ -15,7 +15,7 @@ describe("Workflow Environment Variables", () => {
       },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const parsedWorkflow = snapshot[".github/workflows/build.yml"];
 
     expect(parsedWorkflow.jobs.build.env).toEqual({
@@ -32,7 +32,7 @@ describe("Workflow Environment Variables", () => {
       artifactsDirectory: "./dist",
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const parsedWorkflow = snapshot[".github/workflows/build.yml"];
 
     expect(parsedWorkflow.jobs.build.env).toEqual({
@@ -52,7 +52,7 @@ describe("Workflow Environment Variables", () => {
       },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const parsedWorkflow = snapshot[".github/workflows/build.yml"];
 
     // The user's env variables are merged with defaults
@@ -76,7 +76,7 @@ describe("Workflow Environment Variables", () => {
       },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const parsedWorkflow = snapshot[".github/workflows/release.yml"];
 
     expect(parsedWorkflow.jobs.release.env).toEqual({
@@ -95,7 +95,7 @@ describe("Workflow Environment Variables", () => {
       release: true,
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const parsedWorkflow = snapshot[".github/workflows/release.yml"];
 
     expect(parsedWorkflow.jobs.release.env).toEqual({
@@ -120,7 +120,7 @@ describe("Workflow Environment Variables", () => {
       },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const parsedWorkflow = snapshot[".github/workflows/upgrade-main.yml"];
 
     expect(parsedWorkflow.jobs.upgrade.env).toEqual({
@@ -140,7 +140,7 @@ describe("Workflow Environment Variables", () => {
       },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const parsedWorkflow = snapshot[".github/workflows/upgrade-main.yml"];
 
     // When no env is specified, the env property should be undefined
@@ -168,7 +168,7 @@ describe("Workflow Environment Variables", () => {
       },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
 
     // Check release workflow
     const releaseWorkflow = snapshot[".github/workflows/release.yml"];

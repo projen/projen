@@ -38,7 +38,7 @@ describe("renovatebot", () => {
     p.deps.addDependency("test@1.0.0", DependencyType.RUNTIME);
 
     // WHEN
-    const snapshot = Testing.snapshot(p);
+    const snapshot = Testing.files(p);
 
     // THEN
     expect(snapshot["renovate.json5"]).toHaveProperty("ignoreDeps", [
@@ -62,7 +62,7 @@ describe("renovatebot", () => {
     });
 
     // WHEN
-    const snapshot = Testing.snapshot(p);
+    const snapshot = Testing.files(p);
 
     // THEN
     expect(snapshot["renovate.json5"]).toHaveProperty("ignoreDeps", [
@@ -91,7 +91,7 @@ describe("renovatebot", () => {
     });
 
     // WHEN
-    const snapshot = Testing.snapshot(p);
+    const snapshot = Testing.files(p);
 
     // THEN
     expect(snapshot["renovate.json5"]).toHaveProperty("ignoreDeps", [
@@ -129,7 +129,7 @@ describe("renovatebot", () => {
       ],
     });
     // WHEN
-    const snapshot = Testing.snapshot(p);
+    const snapshot = Testing.files(p);
 
     // THEN
     expect(snapshot["renovate.json5"]).toHaveProperty("ignoreDeps", [
@@ -255,7 +255,7 @@ describe("renovatebot", () => {
         githubOptions: { pullRequestLint: false },
         renovatebot: true,
       });
-      const snapshot = Testing.snapshot(p);
+      const snapshot = Testing.files(p);
       expect(
         Object.keys(snapshot).filter((file) =>
           file.startsWith(".github/workflows/"),
@@ -281,7 +281,7 @@ describe("renovatebot", () => {
         permissions: {},
         steps: [{ uses: "actions/checkout@v4" }],
       });
-      const snapshot = Testing.snapshot(p);
+      const snapshot = Testing.files(p);
       expect(snapshot[".github/workflows/forced.yml"]).toBeDefined();
       expect(snapshot["renovate.json5"].ignoreDeps).toEqual(
         originalConfig.ignoreDeps,
@@ -311,7 +311,7 @@ describe("renovatebot", () => {
         steps: [{ uses: `${p.name}/action@v1` }],
       });
     }
-    const snapshot = Testing.snapshot(parent);
+    const snapshot = Testing.files(parent);
     expect(snapshot[".github/workflows/manual.yml"]).toBeDefined();
     expect(snapshot["child/.github/workflows/manual.yml"]).toBeDefined();
     expect(snapshot["renovate.json5"].ignoreDeps).toEqual([
@@ -348,12 +348,12 @@ describe("renovatebot", () => {
 
     // THEN
     expect(snapshot).toMatchSnapshot();
-    expect(snapshot).toStrictEqual(overrideConfig);
+    expect(Testing.files(p)["renovate.json5"]).toStrictEqual(overrideConfig);
   });
 
   test("renovatebot: no minimumReleaseAge by default", () => {
     const p = new TestProject({ renovatebot: true });
-    const snapshot = Testing.snapshot(p);
+    const snapshot = Testing.files(p);
     expect(snapshot["renovate.json5"]).not.toHaveProperty("minimumReleaseAge");
   });
 
@@ -364,7 +364,7 @@ describe("renovatebot", () => {
         minimumReleaseAge: "3 days",
       },
     });
-    const snapshot = Testing.snapshot(p);
+    const snapshot = Testing.files(p);
     expect(snapshot["renovate.json5"]).toHaveProperty(
       "minimumReleaseAge",
       "3 days",
@@ -380,7 +380,7 @@ describe("renovatebot", () => {
           RenovatebotMinimumReleaseAgeBehaviour.TIMESTAMP_OPTIONAL,
       },
     });
-    const snapshot = Testing.snapshot(p);
+    const snapshot = Testing.files(p);
     expect(snapshot["renovate.json5"]).toHaveProperty(
       "minimumReleaseAgeBehaviour",
       "timestamp-optional",
@@ -410,7 +410,7 @@ describe("renovatebot", () => {
     });
 
     // WHEN
-    const snapshot = Testing.snapshot(p);
+    const snapshot = Testing.files(p);
 
     // THEN
     expect(snapshot["renovate.json5"].extends).toContain(
@@ -425,7 +425,7 @@ describe("renovatebot", () => {
     });
 
     // WHEN
-    const snapshot = Testing.snapshot(p);
+    const snapshot = Testing.files(p);
 
     // THEN
     expect(snapshot["renovate.json5"].extends).not.toContain(
@@ -443,7 +443,7 @@ describe("renovatebot", () => {
 
     // THEN
     expect(renovatebotOptions.ignore).toEqual(["left-pad"]);
-    const ignoreDeps = Testing.snapshot(second)["renovate.json5"].ignoreDeps;
+    const ignoreDeps = Testing.files(second)["renovate.json5"].ignoreDeps;
     expect(ignoreDeps.filter((dep: string) => dep === "projen")).toHaveLength(
       1,
     );

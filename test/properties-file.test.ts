@@ -1,7 +1,5 @@
 import { TestProject } from "./util";
-import { PropertiesFile, SnapshotParser, Testing } from "../src";
-
-const asText = { parsers: { "my.properties": SnapshotParser.TEXT } };
+import { PropertiesFile, Testing } from "../src";
 
 test("generates a properties file with flat key=value pairs", () => {
   const prj = new TestProject();
@@ -14,7 +12,7 @@ test("generates a properties file with flat key=value pairs", () => {
     marker: false,
   });
 
-  const out = Testing.snapshot(prj)["my.properties"];
+  const out = Testing.files(prj)["my.properties"];
   expect(out).toEqual({
     "my.key": "my-value",
     "another.key": "another-value",
@@ -37,7 +35,7 @@ test("flattens nested objects into dotted keys", () => {
     marker: false,
   });
 
-  const out = Testing.snapshot(prj)["my.properties"];
+  const out = Testing.files(prj)["my.properties"];
   expect(out).toEqual({
     "sonar.projectKey": "my-project",
     "sonar.sources": "src",
@@ -61,7 +59,7 @@ test("deeply nested objects produce correct dotted keys", () => {
     marker: false,
   });
 
-  const out = Testing.snapshot(prj)["my.properties"];
+  const out = Testing.files(prj)["my.properties"];
   expect(out).toEqual({ "a.b.c.d": "deep-value" });
 });
 
@@ -76,7 +74,7 @@ test("object can be mutated before synthesis", () => {
 
   obj.second = { key: "second-value" };
 
-  const out = Testing.snapshot(prj)["my.properties"];
+  const out = Testing.files(prj)["my.properties"];
   expect(out).toEqual({
     "first.key": "first-value",
     "second.key": "second-value",
@@ -91,7 +89,7 @@ test("includes projen marker as comment when enabled", () => {
     marker: true,
   });
 
-  const out = Testing.snapshot(prj, asText)["my.properties"];
+  const out = Testing.snapshot(prj)["my.properties"];
   const firstLine = out.split("\n")[0];
   expect(firstLine).toBe(`# ${file.marker}`);
 });
@@ -105,7 +103,7 @@ test("supports additional comment lines", () => {
     marker: false,
   });
 
-  const out = Testing.snapshot(prj, asText)["my.properties"];
+  const out = Testing.snapshot(prj)["my.properties"];
   expect(out).toContain("# This is a custom comment\n");
   expect(out).toContain("# Second line of comment\n");
 });
@@ -122,7 +120,7 @@ test("omits null and undefined values", () => {
     marker: false,
   });
 
-  const out = Testing.snapshot(prj)["my.properties"];
+  const out = Testing.files(prj)["my.properties"];
   expect(out).toEqual({ present: "value" });
 });
 
@@ -137,7 +135,7 @@ test("comma-joins arrays of scalars", () => {
     marker: false,
   });
 
-  const out = Testing.snapshot(prj)["my.properties"];
+  const out = Testing.files(prj)["my.properties"];
   expect(out).toEqual({
     exclusions: "**/node_modules/**,**/coverage/**",
     flags: "true,1,three",
@@ -193,7 +191,7 @@ test("supports addOverride with dot-notation paths", () => {
 
   file.addOverride("sonar.sources", "overridden-value");
 
-  const out = Testing.snapshot(prj)["my.properties"];
+  const out = Testing.files(prj)["my.properties"];
   expect(out["sonar.sources"]).toBe("overridden-value");
 });
 
@@ -211,7 +209,7 @@ test("addOverride can add new nested paths", () => {
 
   file.addOverride("sonar.java.binaries", "target/classes");
 
-  const out = Testing.snapshot(prj)["my.properties"];
+  const out = Testing.files(prj)["my.properties"];
   expect(out["sonar.projectKey"]).toBe("my-project");
   expect(out["sonar.java.binaries"]).toBe("target/classes");
 });
@@ -238,7 +236,7 @@ test("renders marker before comment", () => {
     marker: true,
   });
 
-  const out = Testing.snapshot(prj, asText)["my.properties"];
+  const out = Testing.snapshot(prj)["my.properties"];
   const lines = out.split("\n");
   expect(lines[0]).toBe(`# ${file.marker}`);
   // blank line separates marker from comment
@@ -257,7 +255,7 @@ test("escapes special characters in keys and values per Java spec", () => {
     marker: false,
   });
 
-  const out = Testing.snapshot(prj, asText)["my.properties"];
+  const out = Testing.snapshot(prj)["my.properties"];
   // Spaces in keys are escaped with backslash
   expect(out).toContain("key\\ with\\ spaces=");
   // Values with = sign are NOT escaped (= is only special in keys)

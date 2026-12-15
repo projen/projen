@@ -42,7 +42,7 @@ describe("projenCommand with an inferred package manager", () => {
     expect(project.projenCommand).toBe(command);
     expect(project.runTaskCommand(project.buildTask)).toBe(`${command} build`);
 
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     const workflow = output[".github/workflows/build.yml"];
     expect(workflow.jobs.build.steps).toContainEqual(
       expect.objectContaining({ run: `${command} build` }),
@@ -63,7 +63,7 @@ describe("projenCommand with an inferred package manager", () => {
       { packageManager: spec },
       { packageManager },
     );
-    expect(output).toEqual(Testing.snapshot(explicit));
+    expect(output).toEqual(Testing.files(explicit));
   });
 
   test.each([
@@ -90,7 +90,7 @@ describe("projenCommand with an inferred package manager", () => {
       expect(project.runTaskCommand(project.buildTask)).toBe(
         `${projenCommand} build`,
       );
-      expect(Testing.snapshot(project)["package.json"].scripts.projen).toBe(
+      expect(Testing.files(project)["package.json"].scripts.projen).toBe(
         projenCommand,
       );
     },

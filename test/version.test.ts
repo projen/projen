@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "fs";
 import { tmpdir } from "os";
 import { dirname, join } from "path";
 import { execProjenCLI, TestProject, withProjectDir } from "./util";
-import { SnapshotParser, Testing } from "../src";
+import { Testing } from "../src";
 import { JavaProject } from "../src/java";
 import { git } from "../src/util/exec";
 import { ReleasableCommits, Version } from "../src/version";
@@ -41,11 +41,8 @@ describe("with JavaProject", () => {
       bumpPackage: "foobar-bump",
     });
 
-    const snap = Testing.snapshot(p, {
-      parsers: { "pom.xml": SnapshotParser.TEXT },
-    });
-    const pom = snap["pom.xml"];
-    const tasks = snap[".projen/tasks.json"];
+    const pom = Testing.snapshot(p)["pom.xml"];
+    const tasks = Testing.files(p)[".projen/tasks.json"];
 
     // should not be in the pom file
     expect(pom).not.toContain("foobar-bump");

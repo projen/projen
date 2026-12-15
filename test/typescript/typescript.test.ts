@@ -112,7 +112,7 @@ test("tsconfig prop is propagated to eslint and jest tsconfigs", () => {
     },
   });
 
-  const out = Testing.snapshot(prj);
+  const out = Testing.files(prj);
 
   expect(out["tsconfig.json"]).toEqual(
     expect.objectContaining({
@@ -153,7 +153,7 @@ test.each<[javascript.TypescriptConfigOptions["references"]]>([
       tsconfig: { references: [{ path: "../lib" }] },
       tsconfigDev: { references },
     });
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
 
     expect(output["tsconfig.json"].references).toEqual([{ path: "../lib" }]);
     expect(output["test/tsconfig.json"].extends).toBe("../tsconfig.json");
@@ -177,7 +177,7 @@ test("standalone dev configuration can explicitly clear project references", () 
     tsconfigDev: { references: [] },
   });
 
-  expect(Testing.snapshot(project)["tsconfig.dev.json"].references).toEqual([]);
+  expect(Testing.files(project)["tsconfig.dev.json"].references).toEqual([]);
 });
 
 test("sources and compiled output can be collocated", () => {
@@ -206,7 +206,7 @@ test("tsconfigDevFile can be used to control the name of the tsconfig dev file",
 
   expect(prj.tsconfigDev.fileName).toBe("tsconfig.foo.json");
 
-  const snapshot = Testing.snapshot(prj);
+  const snapshot = Testing.files(prj);
   expect(snapshot["tsconfig.foo.json"]).not.toBeUndefined();
 });
 
@@ -222,7 +222,7 @@ describe("typecheckTests", () => {
       defaultReleaseBranch: "main",
     });
 
-    const tasks = Testing.snapshot(prj)[".projen/tasks.json"].tasks;
+    const tasks = Testing.files(prj)[".projen/tasks.json"].tasks;
     expect(tasks["typecheck:tests"]).toBeUndefined();
     expect(tasks.test.steps).not.toContainEqual(
       typecheckStep("test/tsconfig.json"),
@@ -236,7 +236,7 @@ describe("typecheckTests", () => {
       typecheckTests: true,
     });
 
-    const tasks = Testing.snapshot(prj)[".projen/tasks.json"].tasks;
+    const tasks = Testing.files(prj)[".projen/tasks.json"].tasks;
     expect(tasks["typecheck:tests"]).toBeUndefined();
     expect(tasks.test.steps[0]).toStrictEqual(
       typecheckStep("test/tsconfig.json"),
@@ -251,7 +251,7 @@ describe("typecheckTests", () => {
       tsconfigDevFile: "tsconfig.foo.json",
     });
 
-    const tasks = Testing.snapshot(prj)[".projen/tasks.json"].tasks;
+    const tasks = Testing.files(prj)[".projen/tasks.json"].tasks;
     expect(tasks.test.steps[0]).toStrictEqual(
       typecheckStep("tsconfig.foo.json"),
     );
@@ -265,7 +265,7 @@ test("projenrc.ts", () => {
     projenrcTs: true,
   });
 
-  const snapshot = Testing.snapshot(prj);
+  const snapshot = Testing.files(prj);
   // projenrc files are no longer added to a build/dev tsconfig include; they
   // are covered by the eslint project service's default project instead.
   expect(snapshot[`${prj.testdir}/tsconfig.json`].include).not.toContain(
@@ -310,7 +310,7 @@ test("eslint configured to support .projenrc.ts and projenrc src dir", () => {
     projenrcTs: true,
   });
 
-  const snapshot = Testing.snapshot(prj);
+  const snapshot = Testing.files(prj);
   expect(snapshot[".projen/tasks.json"].tasks.eslint).toStrictEqual({
     description: "Runs eslint against the codebase",
     env: {
@@ -363,7 +363,7 @@ test("upgrade task ignores pinned versions", () => {
     deps: ["npm@^8"],
     typescriptVersion: "4.4.4",
   });
-  const tasks = Testing.snapshot(prj)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(prj)[ProjenTaskRunner.MANIFEST_FILE].tasks;
   expect(tasks.upgrade.steps).toMatchInlineSnapshot(`
    [
      {
@@ -427,7 +427,7 @@ describe("jestConfig", () => {
           jestConfig: {},
         },
       });
-      const snapshot = Testing.snapshot(prj);
+      const snapshot = Testing.files(prj);
       const jestConfig = snapshot["package.json"].jest;
       const transformConfig =
         jestConfig.transform[
@@ -455,7 +455,7 @@ describe("jestConfig", () => {
           },
         },
       });
-      const snapshot = Testing.snapshot(prj);
+      const snapshot = Testing.files(prj);
       const jestConfig = snapshot["package.json"].jest;
 
       expect(Object.keys(jestConfig.transform)).toHaveLength(2);
@@ -497,7 +497,7 @@ describe("jestConfig", () => {
           // so we shouldn't see any legacy warnings.
           expect(loggerWarnSpy).not.toHaveBeenCalledWith(LEGACY_WARNING);
 
-          const snapshot = Testing.snapshot(prj);
+          const snapshot = Testing.files(prj);
           const jestConfig = snapshot["package.json"].jest;
           const transformConfig = jestConfig.transform[TS_WITH_JS_PATTERN];
 
@@ -526,7 +526,7 @@ describe("jestConfig", () => {
           },
         },
       });
-      const snapshot = Testing.snapshot(prj);
+      const snapshot = Testing.files(prj);
       const jestConfig = snapshot["package.json"].jest;
       const transformConfig =
         jestConfig.transform[
@@ -557,7 +557,7 @@ describe("jestConfig", () => {
           },
         },
       });
-      const snapshot = Testing.snapshot(prj);
+      const snapshot = Testing.files(prj);
       const jestConfig = snapshot["package.json"].jest;
       const transformConfig =
         jestConfig.transform[
@@ -583,7 +583,7 @@ describe("jestConfig", () => {
           jestConfig: {},
         },
       });
-      const snapshot = Testing.snapshot(prj);
+      const snapshot = Testing.files(prj);
       const jestConfig = snapshot["package.json"].jest;
       expect(jestConfig.testMatch).toStrictEqual([
         "<rootDir>/@(src|test)/**/*(*.)@(spec|test).ts?(x)",
@@ -600,7 +600,7 @@ describe("jestConfig", () => {
           jestConfig: {},
         },
       });
-      const snapshot = Testing.snapshot(prj);
+      const snapshot = Testing.files(prj);
       const devDeps = snapshot["package.json"].devDependencies;
       expect(devDeps.jest).toMatch("30");
       expect(devDeps["ts-jest"]).toMatch("29");
@@ -623,7 +623,7 @@ describe("jestConfig", () => {
           },
         },
       });
-      const snapshot = Testing.snapshot(prj);
+      const snapshot = Testing.files(prj);
       const jestConfig = snapshot["package.json"].jest;
       expect(jestConfig.preset).toStrictEqual("ts-jest");
       expect(jestConfig.globals["ts-jest"].tsconfig).toStrictEqual(
@@ -651,7 +651,7 @@ describe("jestConfig", () => {
           },
         },
       });
-      const snapshot = Testing.snapshot(prj);
+      const snapshot = Testing.files(prj);
       const jestConfig = snapshot["package.json"].jest;
       expect(jestConfig.preset).toStrictEqual("foo");
       expect(jestConfig.globals["ts-jest"].tsconfig).toStrictEqual("bar");
@@ -693,7 +693,7 @@ describe("tsconfig", () => {
       defaultReleaseBranch: "main",
     });
 
-    const snapshot = Testing.snapshot(prj);
+    const snapshot = Testing.files(prj);
     expect(prj.tsconfig?.fileName).toBe("tsconfig.json");
     expect(snapshot["tsconfig.json"]).not.toBeUndefined();
     expect(prj.compileTask.steps[0].execArgs).toEqual(["tsc", "--build"]);
@@ -715,7 +715,7 @@ describe("tsconfig", () => {
       },
     });
 
-    const snapshot = Testing.snapshot(prj);
+    const snapshot = Testing.files(prj);
     expect(prj.tsconfig?.fileName).toBe("foo.json");
     expect(snapshot["foo.json"]).not.toBeUndefined();
     expect(prj.compileTask.steps[0].execArgs).toEqual([
@@ -740,7 +740,7 @@ describe("tsconfigDev", () => {
       defaultReleaseBranch: "main",
     });
 
-    const snapshot = Testing.snapshot(prj);
+    const snapshot = Testing.files(prj);
     expect(prj.tsconfigDev.fileName).toBe("test/tsconfig.json");
     expect(snapshot["tsconfig.json"]).not.toBeUndefined();
     expect(snapshot["test/tsconfig.json"]).not.toBeUndefined();
@@ -769,7 +769,7 @@ describe("tsconfigDev", () => {
       disableTsconfigDev: true,
     });
 
-    const snapshot = Testing.snapshot(prj);
+    const snapshot = Testing.files(prj);
     expect(prj.tsconfigDev.fileName).toBe("tsconfig.json");
     expect(snapshot["tsconfig.json"]).not.toBeUndefined();
     expect(snapshot["tsconfig.dev.json"]).toBeUndefined();
@@ -851,7 +851,7 @@ describe("tsconfigDev", () => {
         minNodeVersion,
       });
 
-      const packageJson = Testing.snapshot(project)["package.json"];
+      const packageJson = Testing.files(project)["package.json"];
       expect(packageJson.devDependencies["@types/node"]).toBe(typesVersion);
     },
   );
@@ -864,7 +864,7 @@ describe("tsconfigDev", () => {
       typescriptVersion: "~5.4.0",
     });
 
-    const packageJson = Testing.snapshot(project)["package.json"];
+    const packageJson = Testing.files(project)["package.json"];
     expect(packageJson.devDependencies["@types/node"]).toBe("ts5.4");
   });
 
@@ -877,7 +877,7 @@ describe("tsconfigDev", () => {
       devDeps: ["@types/node@ts4.8"],
     });
 
-    const packageJson = Testing.snapshot(project)["package.json"];
+    const packageJson = Testing.files(project)["package.json"];
     expect(packageJson.devDependencies["@types/node"]).toBe("ts4.8");
   });
 });
@@ -891,7 +891,7 @@ describe("tsconfig types resolution", () => {
 
     project.package.addPackageResolutions("@types/responselike@1.0.0");
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const tsconfig = snapshot["tsconfig.json"];
     expect(tsconfig.compilerOptions.types).not.toContain("responselike");
   });

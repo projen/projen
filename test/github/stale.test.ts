@@ -48,9 +48,10 @@ test("with custom runner", () => {
     },
   });
 
-  expect(
-    Testing.snapshot(project)[".github/workflows/stale.yml"],
-  ).toHaveProperty("jobs.stale.runs-on", "self-hosted");
+  expect(Testing.files(project)[".github/workflows/stale.yml"]).toHaveProperty(
+    "jobs.stale.runs-on",
+    "self-hosted",
+  );
 });
 
 test("with custom runner group", () => {
@@ -64,7 +65,7 @@ test("with custom runner group", () => {
     },
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const build = snapshot[".github/workflows/stale.yml"];
 
   expect(build).toHaveProperty("jobs.stale.runs-on.group", "Default");
@@ -154,7 +155,7 @@ test("exempt labels in workflow output", () => {
     },
   });
 
-  const workflow = Testing.snapshot(project)[".github/workflows/stale.yml"];
+  const workflow = Testing.files(project)[".github/workflows/stale.yml"];
 
   expect(workflow.jobs.stale.steps[0]).toStrictEqual({
     id: "run-actions-stale",

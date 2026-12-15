@@ -1,10 +1,11 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`prettier snapshot 1`] = `
-{
-  "overrides": [],
+"{
   "printWidth": 140,
+  "overrides": []
 }
+"
 `;
 
 exports[`prettier snapshot with ignore 1`] = `

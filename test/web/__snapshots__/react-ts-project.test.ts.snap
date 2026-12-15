@@ -2,235 +2,237 @@
 
 exports[`defaults 1`] = `
 {
-  ".eslintrc.json": {
-    "env": {
-      "jest": true,
-      "node": true,
-    },
-    "extends": [
-      "plugin:import/typescript",
-    ],
-    "ignorePatterns": [
-      "*.js",
-      "*.d.ts",
-      "node_modules/",
-      "*.generated.ts",
-      "coverage",
-      "!.projenrc.js",
-    ],
-    "overrides": [
-      {
-        "files": [
-          ".projenrc.js",
-        ],
-        "rules": {
-          "@typescript-eslint/no-require-imports": "off",
-          "import/no-extraneous-dependencies": "off",
-        },
-      },
-    ],
-    "parser": "@typescript-eslint/parser",
-    "parserOptions": {
-      "ecmaVersion": 2018,
-      "projectService": {
-        "allowDefaultProject": [
-          ".projenrc.js",
-        ],
-        "defaultProject": "./tsconfig.json",
-      },
-      "sourceType": "module",
-    },
-    "plugins": [
-      "@typescript-eslint",
-      "import",
-      "@stylistic",
-    ],
-    "root": true,
-    "rules": {
-      "@stylistic/array-bracket-newline": [
-        "error",
-        "consistent",
-      ],
-      "@stylistic/array-bracket-spacing": [
-        "error",
-        "never",
-      ],
-      "@stylistic/brace-style": [
-        "error",
-        "1tbs",
-        {
-          "allowSingleLine": true,
-        },
-      ],
-      "@stylistic/comma-dangle": [
-        "error",
-        "always-multiline",
-      ],
-      "@stylistic/comma-spacing": [
-        "error",
-        {
-          "after": true,
-          "before": false,
-        },
-      ],
-      "@stylistic/indent": [
-        "error",
-        2,
-      ],
-      "@stylistic/key-spacing": [
-        "error",
-      ],
-      "@stylistic/keyword-spacing": [
-        "error",
-      ],
-      "@stylistic/max-len": [
-        "error",
-        {
-          "code": 150,
-          "ignoreComments": true,
-          "ignoreRegExpLiterals": true,
-          "ignoreStrings": true,
-          "ignoreTemplateLiterals": true,
-          "ignoreUrls": true,
-        },
-      ],
-      "@stylistic/member-delimiter-style": [
-        "error",
-      ],
-      "@stylistic/no-multi-spaces": [
-        "error",
-        {
-          "ignoreEOLComments": false,
-        },
-      ],
-      "@stylistic/no-multiple-empty-lines": [
-        "error",
-      ],
-      "@stylistic/no-trailing-spaces": [
-        "error",
-      ],
-      "@stylistic/object-curly-newline": [
-        "error",
-        {
-          "consistent": true,
-          "multiline": true,
-        },
-      ],
-      "@stylistic/object-curly-spacing": [
-        "error",
-        "always",
-      ],
-      "@stylistic/object-property-newline": [
-        "error",
-        {
-          "allowAllPropertiesOnSameLine": true,
-        },
-      ],
-      "@stylistic/quote-props": [
-        "error",
-        "consistent-as-needed",
-      ],
-      "@stylistic/quotes": [
-        "error",
-        "single",
-        {
-          "avoidEscape": true,
-        },
-      ],
-      "@stylistic/semi": [
-        "error",
-        "always",
-      ],
-      "@stylistic/space-before-blocks": [
-        "error",
-      ],
-      "@typescript-eslint/member-ordering": [
-        "error",
-        {
-          "default": [
-            "public-static-field",
-            "public-static-method",
-            "protected-static-field",
-            "protected-static-method",
-            "private-static-field",
-            "private-static-method",
-            "field",
-            "constructor",
-            "method",
-          ],
-        },
-      ],
-      "@typescript-eslint/no-floating-promises": "error",
-      "@typescript-eslint/no-require-imports": "error",
-      "@typescript-eslint/no-shadow": "error",
-      "@typescript-eslint/return-await": "error",
-      "curly": [
-        "error",
-        "multi-line",
-        "consistent",
-      ],
-      "dot-notation": [
-        "error",
-      ],
-      "import/no-duplicates": [
-        "error",
-      ],
-      "import/no-extraneous-dependencies": [
-        "error",
-        {
-          "devDependencies": [
-            "**/test/**",
-            "**/build-tools/**",
-            "**/src/**/*.test.tsx",
-            "**/src/setupTests.ts",
-            ".projenrc.js",
-          ],
-          "optionalDependencies": false,
-          "peerDependencies": true,
-        },
-      ],
-      "import/no-unresolved": [
-        "error",
-      ],
-      "import/order": [
-        "warn",
-        {
-          "alphabetize": {
-            "caseInsensitive": true,
-            "order": "asc",
-          },
-          "groups": [
-            "builtin",
-            "external",
-          ],
-        },
-      ],
-      "no-bitwise": [
-        "error",
-      ],
-      "no-return-await": [
-        "off",
-      ],
-      "no-shadow": [
-        "off",
-      ],
-    },
-    "settings": {
-      "import/parsers": {
-        "@typescript-eslint/parser": [
-          ".ts",
-          ".tsx",
-        ],
-      },
-      "import/resolver": {
-        "node": {},
-        "typescript": {
-          "alwaysTryTypes": true,
-          "project": "./tsconfig.json",
-        },
-      },
-    },
+  ".eslintrc.json": "// ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
+{
+  "env": {
+    "jest": true,
+    "node": true
   },
+  "root": true,
+  "plugins": [
+    "@typescript-eslint",
+    "import",
+    "@stylistic"
+  ],
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": 2018,
+    "sourceType": "module",
+    "projectService": {
+      "allowDefaultProject": [
+        ".projenrc.js"
+      ],
+      "defaultProject": "./tsconfig.json"
+    }
+  },
+  "extends": [
+    "plugin:import/typescript"
+  ],
+  "settings": {
+    "import/parsers": {
+      "@typescript-eslint/parser": [
+        ".ts",
+        ".tsx"
+      ]
+    },
+    "import/resolver": {
+      "node": {},
+      "typescript": {
+        "project": "./tsconfig.json",
+        "alwaysTryTypes": true
+      }
+    }
+  },
+  "ignorePatterns": [
+    "*.js",
+    "*.d.ts",
+    "node_modules/",
+    "*.generated.ts",
+    "coverage",
+    "!.projenrc.js"
+  ],
+  "rules": {
+    "@stylistic/indent": [
+      "error",
+      2
+    ],
+    "@stylistic/quotes": [
+      "error",
+      "single",
+      {
+        "avoidEscape": true
+      }
+    ],
+    "@stylistic/comma-dangle": [
+      "error",
+      "always-multiline"
+    ],
+    "@stylistic/comma-spacing": [
+      "error",
+      {
+        "before": false,
+        "after": true
+      }
+    ],
+    "@stylistic/no-multi-spaces": [
+      "error",
+      {
+        "ignoreEOLComments": false
+      }
+    ],
+    "@stylistic/array-bracket-spacing": [
+      "error",
+      "never"
+    ],
+    "@stylistic/array-bracket-newline": [
+      "error",
+      "consistent"
+    ],
+    "@stylistic/object-curly-spacing": [
+      "error",
+      "always"
+    ],
+    "@stylistic/object-curly-newline": [
+      "error",
+      {
+        "multiline": true,
+        "consistent": true
+      }
+    ],
+    "@stylistic/object-property-newline": [
+      "error",
+      {
+        "allowAllPropertiesOnSameLine": true
+      }
+    ],
+    "@stylistic/keyword-spacing": [
+      "error"
+    ],
+    "@stylistic/brace-style": [
+      "error",
+      "1tbs",
+      {
+        "allowSingleLine": true
+      }
+    ],
+    "@stylistic/space-before-blocks": [
+      "error"
+    ],
+    "@stylistic/member-delimiter-style": [
+      "error"
+    ],
+    "@stylistic/semi": [
+      "error",
+      "always"
+    ],
+    "@stylistic/max-len": [
+      "error",
+      {
+        "code": 150,
+        "ignoreUrls": true,
+        "ignoreStrings": true,
+        "ignoreTemplateLiterals": true,
+        "ignoreComments": true,
+        "ignoreRegExpLiterals": true
+      }
+    ],
+    "@stylistic/quote-props": [
+      "error",
+      "consistent-as-needed"
+    ],
+    "@stylistic/key-spacing": [
+      "error"
+    ],
+    "@stylistic/no-multiple-empty-lines": [
+      "error"
+    ],
+    "@stylistic/no-trailing-spaces": [
+      "error"
+    ],
+    "curly": [
+      "error",
+      "multi-line",
+      "consistent"
+    ],
+    "@typescript-eslint/no-require-imports": "error",
+    "import/no-extraneous-dependencies": [
+      "error",
+      {
+        "devDependencies": [
+          "**/test/**",
+          "**/build-tools/**",
+          "**/src/**/*.test.tsx",
+          "**/src/setupTests.ts",
+          ".projenrc.js"
+        ],
+        "optionalDependencies": false,
+        "peerDependencies": true
+      }
+    ],
+    "import/no-unresolved": [
+      "error"
+    ],
+    "import/order": [
+      "warn",
+      {
+        "groups": [
+          "builtin",
+          "external"
+        ],
+        "alphabetize": {
+          "order": "asc",
+          "caseInsensitive": true
+        }
+      }
+    ],
+    "import/no-duplicates": [
+      "error"
+    ],
+    "no-shadow": [
+      "off"
+    ],
+    "@typescript-eslint/no-shadow": "error",
+    "@typescript-eslint/no-floating-promises": "error",
+    "no-return-await": [
+      "off"
+    ],
+    "@typescript-eslint/return-await": "error",
+    "dot-notation": [
+      "error"
+    ],
+    "no-bitwise": [
+      "error"
+    ],
+    "@typescript-eslint/member-ordering": [
+      "error",
+      {
+        "default": [
+          "public-static-field",
+          "public-static-method",
+          "protected-static-field",
+          "protected-static-method",
+          "private-static-field",
+          "private-static-method",
+          "field",
+          "constructor",
+          "method"
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        ".projenrc.js"
+      ],
+      "rules": {
+        "@typescript-eslint/no-require-imports": "off",
+        "import/no-extraneous-dependencies": "off"
+      }
+    }
+  ]
+}
+",
   ".gitattributes": "# ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
 
 * text=auto eol=lf
@@ -254,343 +256,255 @@ exports[`defaults 1`] = `
 /tsconfig.json linguist-generated linguist-language=JSON-with-Comments
 /yarn.lock linguist-generated",
   ".github/pull_request_template.md": "Fixes #",
-  ".github/workflows/build.yml": {
-    "jobs": {
-      "build": {
-        "env": {
-          "CI": "true",
-        },
-        "outputs": {
-          "self_mutation_happened": "\${{ steps.self_mutation.outputs.self_mutation_happened }}",
-        },
-        "permissions": {
-          "contents": "write",
-        },
-        "runs-on": "ubuntu-latest",
-        "steps": [
-          {
-            "name": "Checkout",
-            "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-            "with": {
-              "ref": "\${{ github.event.pull_request.head.ref }}",
-              "repository": "\${{ github.event.pull_request.head.repo.full_name }}",
-            },
-          },
-          {
-            "name": "Install dependencies",
-            "run": "yarn install --check-files",
-          },
-          {
-            "name": "build",
-            "run": "npx projen build",
-          },
-          {
-            "id": "self_mutation",
-            "name": "Find mutations",
-            "run": "git add .
-git diff --staged --patch --exit-code > repo.patch || echo "self_mutation_happened=true" >> $GITHUB_OUTPUT",
-            "shell": "bash",
-            "working-directory": "./",
-          },
-          {
-            "if": "steps.self_mutation.outputs.self_mutation_happened",
-            "name": "Upload patch",
-            "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-            "with": {
-              "name": "repo.patch",
-              "overwrite": true,
-              "path": "repo.patch",
-            },
-          },
-          {
-            "if": "steps.self_mutation.outputs.self_mutation_happened",
-            "name": "Fail build on mutation",
-            "run": "echo "::error::Files were changed during build (see build log). If this was triggered from a fork, you will need to update your branch."
-cat repo.patch
-exit 1",
-          },
-        ],
-      },
-    },
-    "name": "build",
-    "on": {
-      "pull_request": {},
-      "workflow_dispatch": {},
-    },
-  },
-  ".github/workflows/pull-request-lint.yml": {
-    "jobs": {
-      "pull-request-lint": {
-        "if": "always()",
-        "needs": "validate",
-        "permissions": {},
-        "runs-on": "ubuntu-latest",
-        "steps": [
-          {
-            "id": "validate_result",
-            "name": "validate result",
-            "run": "echo \${{ needs.validate.result }}",
-          },
-          {
-            "id": "set_status_based_on_pull_request_checks",
-            "if": "\${{ (needs.validate.result != 'success' && needs.validate.result != 'skipped') }}",
-            "name": "Set status based on pull request checks",
-            "run": "exit 1",
-          },
-        ],
-      },
-      "validate": {
-        "if": "(github.event_name == 'pull_request' || github.event_name == 'pull_request_target')",
-        "name": "Validate PR title",
-        "permissions": {
-          "pull-requests": "read",
-        },
-        "runs-on": "ubuntu-latest",
-        "steps": [
-          {
-            "env": {
-              "GITHUB_TOKEN": "\${{ secrets.GITHUB_TOKEN }}",
-            },
-            "id": "validate-pr-title",
-            "uses": "amannn/action-semantic-pull-request@v6.1.4",
-            "with": {
-              "requireScope": false,
-              "types": "feat
-fix
-chore",
-            },
-          },
-        ],
-      },
-    },
-    "name": "pull-request-lint",
-    "on": {
-      "merge_group": {},
-      "pull_request_target": {
-        "types": [
-          "labeled",
-          "opened",
-          "synchronize",
-          "reopened",
-          "ready_for_review",
-          "edited",
-        ],
-      },
-    },
-  },
-  ".github/workflows/self-mutation.yml": {
-    "jobs": {
-      "check": {
-        "if": "github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.event == 'pull_request' && !startsWith(github.event.workflow_run.head_commit.message, 'chore: self mutation') && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch != github.event.repository.default_branch",
-        "outputs": {
-          "has_patch": "\${{ steps.find_patch.outputs.has_patch }}",
-        },
-        "permissions": {
-          "actions": "read",
-        },
-        "runs-on": "ubuntu-latest",
-        "steps": [
-          {
-            "env": {
-              "GH_TOKEN": "\${{ github.token }}",
-              "RUN_ID": "\${{ github.event.workflow_run.id }}",
-            },
-            "id": "find_patch",
-            "name": "Find patch",
-            "run": "echo "has_patch=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?name=repo.patch" --jq '.total_count > 0')" >> $GITHUB_OUTPUT",
-          },
-        ],
-      },
-      "self-mutation": {
-        "if": "needs.check.outputs.has_patch == 'true'",
-        "needs": "check",
-        "permissions": {
-          "actions": "read",
-        },
-        "runs-on": "ubuntu-latest",
-        "steps": [
-          {
-            "id": "download_patch",
-            "name": "Download patch",
-            "uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
-            "with": {
-              "github-token": "\${{ github.token }}",
-              "name": "repo.patch",
-              "path": "\${{ runner.temp }}",
-              "run-id": "\${{ github.event.workflow_run.id }}",
-            },
-          },
-          {
-            "id": "checkout",
-            "name": "Checkout",
-            "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-            "with": {
-              "ref": "\${{ github.event.workflow_run.head_sha }}",
-              "repository": "\${{ github.event.workflow_run.head_repository.full_name }}",
-              "token": "\${{ secrets.PROJEN_GITHUB_TOKEN }}",
-            },
-          },
-          {
-            "id": "apply_patch",
-            "name": "Apply patch",
-            "run": "git apply \${{ runner.temp }}/repo.patch",
-          },
-          {
-            "id": "set_git_identity",
-            "name": "Set git identity",
-            "run": "git config user.name "github-actions[bot]"
-git config user.email "41898282+github-actions[bot]@users.noreply.github.com"",
-          },
-          {
-            "env": {
-              "HEAD_BRANCH": "\${{ github.event.workflow_run.head_branch }}",
-              "HEAD_SHA": "\${{ github.event.workflow_run.head_sha }}",
-            },
-            "id": "push_changes",
-            "name": "Push changes",
-            "run": "git add .
-git commit -s -m "chore: self mutation"
-git push --force-with-lease="refs/heads/$HEAD_BRANCH:$HEAD_SHA" origin "HEAD:refs/heads/$HEAD_BRANCH"",
-          },
-        ],
-      },
-    },
-    "name": "self-mutation",
-    "on": {
-      "workflow_run": {
-        "types": [
-          "completed",
-        ],
-        "workflows": [
-          "build",
-        ],
-      },
-    },
-  },
-  ".github/workflows/upgrade.yml": {
-    "jobs": {
-      "pr": {
-        "if": "\${{ needs.upgrade.outputs.patch_created }}",
-        "name": "Create Pull Request",
-        "needs": "upgrade",
-        "permissions": {
-          "contents": "read",
-        },
-        "runs-on": "ubuntu-latest",
-        "steps": [
-          {
-            "id": "checkout",
-            "name": "Checkout",
-            "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-          },
-          {
-            "id": "download_patch",
-            "name": "Download patch",
-            "uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
-            "with": {
-              "name": "repo.patch",
-              "path": "\${{ runner.temp }}",
-            },
-          },
-          {
-            "id": "apply_patch",
-            "name": "Apply patch",
-            "run": "[ -s \${{ runner.temp }}/repo.patch ] && git apply \${{ runner.temp }}/repo.patch || echo "Empty patch. Skipping."",
-          },
-          {
-            "id": "set_git_identity",
-            "name": "Set git identity",
-            "run": "git config user.name "github-actions[bot]"
-git config user.email "41898282+github-actions[bot]@users.noreply.github.com"",
-          },
-          {
-            "id": "create-pr",
-            "name": "Create Pull Request",
-            "uses": "peter-evans/create-pull-request@v8.1.3",
-            "with": {
-              "author": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
-              "body": "Upgrades project dependencies. See details in [workflow run].
+  ".github/workflows/build.yml": "# ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
 
-[Workflow Run]: \${{ github.server_url }}/\${{ github.repository }}/actions/runs/\${{ github.run_id }}
+name: build
+on:
+  pull_request: {}
+  workflow_dispatch: {}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      self_mutation_happened: \${{ steps.self_mutation.outputs.self_mutation_happened }}
+    env:
+      CI: "true"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: \${{ github.event.pull_request.head.ref }}
+          repository: \${{ github.event.pull_request.head.repo.full_name }}
+      - name: Install dependencies
+        run: yarn install --check-files
+      - name: build
+        run: npx projen build
+      - name: Find mutations
+        id: self_mutation
+        run: |-
+          git add .
+          git diff --staged --patch --exit-code > repo.patch || echo "self_mutation_happened=true" >> $GITHUB_OUTPUT
+        shell: bash
+        working-directory: ./
+      - name: Upload patch
+        if: steps.self_mutation.outputs.self_mutation_happened
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: repo.patch
+          path: repo.patch
+          overwrite: true
+      - name: Fail build on mutation
+        if: steps.self_mutation.outputs.self_mutation_happened
+        run: |-
+          echo "::error::Files were changed during build (see build log). If this was triggered from a fork, you will need to update your branch."
+          cat repo.patch
+          exit 1
+",
+  ".github/workflows/pull-request-lint.yml": "# ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
 
-------
+name: pull-request-lint
+on:
+  pull_request_target:
+    types:
+      - labeled
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+      - edited
+  merge_group: {}
+jobs:
+  validate:
+    name: Validate PR title
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    if: (github.event_name == 'pull_request' || github.event_name == 'pull_request_target')
+    steps:
+      - id: validate-pr-title
+        uses: amannn/action-semantic-pull-request@v6.1.4
+        env:
+          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |-
+            feat
+            fix
+            chore
+          requireScope: false
+  pull-request-lint:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions: {}
+    if: always()
+    steps:
+      - name: validate result
+        id: validate_result
+        run: echo \${{ needs.validate.result }}
+      - name: Set status based on pull request checks
+        id: set_status_based_on_pull_request_checks
+        if: \${{ (needs.validate.result != 'success' && needs.validate.result != 'skipped') }}
+        run: exit 1
+",
+  ".github/workflows/self-mutation.yml": "# ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
 
-*Automatically created by projen via the "upgrade" workflow*",
-              "branch": "github-actions/upgrade",
-              "commit-message": "chore(deps): upgrade dependencies
+name: self-mutation
+on:
+  workflow_run:
+    workflows:
+      - build
+    types:
+      - completed
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      has_patch: \${{ steps.find_patch.outputs.has_patch }}
+    if: "github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.event == 'pull_request' && !startsWith(github.event.workflow_run.head_commit.message, 'chore: self mutation') && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch != github.event.repository.default_branch"
+    steps:
+      - name: Find patch
+        id: find_patch
+        env:
+          GH_TOKEN: \${{ github.token }}
+          RUN_ID: \${{ github.event.workflow_run.id }}
+        run: echo "has_patch=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?name=repo.patch" --jq '.total_count > 0')" >> $GITHUB_OUTPUT
+  self-mutation:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    if: needs.check.outputs.has_patch == 'true'
+    steps:
+      - name: Download patch
+        id: download_patch
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: repo.patch
+          path: \${{ runner.temp }}
+          github-token: \${{ github.token }}
+          run-id: \${{ github.event.workflow_run.id }}
+      - name: Checkout
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          token: \${{ secrets.PROJEN_GITHUB_TOKEN }}
+          ref: \${{ github.event.workflow_run.head_sha }}
+          repository: \${{ github.event.workflow_run.head_repository.full_name }}
+      - name: Apply patch
+        id: apply_patch
+        run: git apply \${{ runner.temp }}/repo.patch
+      - name: Set git identity
+        id: set_git_identity
+        run: |-
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Push changes
+        id: push_changes
+        env:
+          HEAD_BRANCH: \${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: \${{ github.event.workflow_run.head_sha }}
+        run: |-
+          git add .
+          git commit -s -m "chore: self mutation"
+          git push --force-with-lease="refs/heads/$HEAD_BRANCH:$HEAD_SHA" origin "HEAD:refs/heads/$HEAD_BRANCH"
+",
+  ".github/workflows/upgrade.yml": "# ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
 
-Upgrades project dependencies. See details in [workflow run].
+name: upgrade
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: 0 0 * * *
+jobs:
+  upgrade:
+    name: Upgrade
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      patch_created: \${{ steps.create_patch.outputs.patch_created }}
+    steps:
+      - name: Checkout
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install dependencies
+        id: install_dependencies
+        run: yarn install --check-files --frozen-lockfile
+      - name: Upgrade dependencies
+        id: upgrade_dependencies
+        run: npx projen upgrade
+      - name: Find mutations
+        id: create_patch
+        run: |-
+          git add .
+          git diff --staged --patch --exit-code > repo.patch || echo "patch_created=true" >> $GITHUB_OUTPUT
+        shell: bash
+        working-directory: ./
+      - name: Upload patch
+        id: upload_patch
+        if: steps.create_patch.outputs.patch_created
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: repo.patch
+          path: repo.patch
+          overwrite: true
+  pr:
+    name: Create Pull Request
+    needs: upgrade
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    if: \${{ needs.upgrade.outputs.patch_created }}
+    steps:
+      - name: Checkout
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Download patch
+        id: download_patch
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: repo.patch
+          path: \${{ runner.temp }}
+      - name: Apply patch
+        id: apply_patch
+        run: '[ -s \${{ runner.temp }}/repo.patch ] && git apply \${{ runner.temp }}/repo.patch || echo "Empty patch. Skipping."'
+      - name: Set git identity
+        id: set_git_identity
+        run: |-
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Create Pull Request
+        id: create-pr
+        uses: peter-evans/create-pull-request@v8.1.3
+        with:
+          token: \${{ secrets.PROJEN_GITHUB_TOKEN }}
+          commit-message: |-
+            chore(deps): upgrade dependencies
 
-[Workflow Run]: \${{ github.server_url }}/\${{ github.repository }}/actions/runs/\${{ github.run_id }}
+            Upgrades project dependencies. See details in [workflow run].
 
-------
+            [Workflow Run]: \${{ github.server_url }}/\${{ github.repository }}/actions/runs/\${{ github.run_id }}
 
-*Automatically created by projen via the "upgrade" workflow*",
-              "committer": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
-              "signoff": true,
-              "title": "chore(deps): upgrade dependencies",
-              "token": "\${{ secrets.PROJEN_GITHUB_TOKEN }}",
-            },
-          },
-        ],
-      },
-      "upgrade": {
-        "name": "Upgrade",
-        "outputs": {
-          "patch_created": "\${{ steps.create_patch.outputs.patch_created }}",
-        },
-        "permissions": {
-          "contents": "read",
-        },
-        "runs-on": "ubuntu-latest",
-        "steps": [
-          {
-            "id": "checkout",
-            "name": "Checkout",
-            "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-          },
-          {
-            "id": "install_dependencies",
-            "name": "Install dependencies",
-            "run": "yarn install --check-files --frozen-lockfile",
-          },
-          {
-            "id": "upgrade_dependencies",
-            "name": "Upgrade dependencies",
-            "run": "npx projen upgrade",
-          },
-          {
-            "id": "create_patch",
-            "name": "Find mutations",
-            "run": "git add .
-git diff --staged --patch --exit-code > repo.patch || echo "patch_created=true" >> $GITHUB_OUTPUT",
-            "shell": "bash",
-            "working-directory": "./",
-          },
-          {
-            "id": "upload_patch",
-            "if": "steps.create_patch.outputs.patch_created",
-            "name": "Upload patch",
-            "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-            "with": {
-              "name": "repo.patch",
-              "overwrite": true,
-              "path": "repo.patch",
-            },
-          },
-        ],
-      },
-    },
-    "name": "upgrade",
-    "on": {
-      "schedule": [
-        {
-          "cron": "0 0 * * *",
-        },
-      ],
-      "workflow_dispatch": {},
-    },
-  },
+            ------
+
+            *Automatically created by projen via the "upgrade" workflow*
+          branch: github-actions/upgrade
+          title: "chore(deps): upgrade dependencies"
+          body: |-
+            Upgrades project dependencies. See details in [workflow run].
+
+            [Workflow Run]: \${{ github.server_url }}/\${{ github.repository }}/actions/runs/\${{ github.run_id }}
+
+            ------
+
+            *Automatically created by projen via the "upgrade" workflow*
+          author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+          committer: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+          signoff: true
+",
   ".gitignore": "# ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
 !/.gitattributes
 !/.projen/tasks.json
@@ -638,42 +552,31 @@ jspm_packages/
 /build/
 !/.projenrc.js
 ",
-  ".mergify.yml": {
-    "merge_queue": {
-      "max_parallel_checks": 1,
-    },
-    "pull_request_rules": [
-      {
-        "actions": {
-          "queue": {
-            "name": "default",
-          },
-        },
-        "conditions": [
-          "#approved-reviews-by>=1",
-          "-label~=(do-not-merge)",
-          "check-success=build",
-        ],
-        "name": "Automatic merge on approval and successful build",
-      },
-    ],
-    "queue_rules": [
-      {
-        "commit_message_format": {
-          "body": "pr-body",
-          "title": "pr-title",
-        },
-        "merge_method": "squash",
-        "name": "default",
-        "queue_conditions": [
-          "#approved-reviews-by>=1",
-          "-label~=(do-not-merge)",
-          "check-success=build",
-        ],
-        "update_method": "merge",
-      },
-    ],
-  },
+  ".mergify.yml": "# ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
+
+queue_rules:
+  - name: default
+    update_method: merge
+    queue_conditions:
+      - "#approved-reviews-by>=1"
+      - -label~=(do-not-merge)
+      - check-success=build
+    merge_method: squash
+    commit_message_format:
+      title: pr-title
+      body: pr-body
+pull_request_rules:
+  - name: Automatic merge on approval and successful build
+    actions:
+      queue:
+        name: default
+    conditions:
+      - "#approved-reviews-by>=1"
+      - -label~=(do-not-merge)
+      - check-success=build
+merge_queue:
+  max_parallel_checks: 1
+",
   ".npmignore": "# ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
 /.projen/
 permissions-backup.acl
@@ -695,360 +598,363 @@ tsconfig.tsbuildinfo
 /.gitattributes
 /.projenrc.js
 ",
-  ".projen/deps.json": {
-    "//": "~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".",
-    "dependencies": [
-      {
-        "name": "@stylistic/eslint-plugin",
-        "type": "build",
-        "version": "^2",
-      },
-      {
-        "name": "@testing-library/dom",
-        "type": "build",
-      },
-      {
-        "name": "@testing-library/jest-dom",
-        "type": "build",
-      },
-      {
-        "name": "@testing-library/react",
-        "type": "build",
-      },
-      {
-        "name": "@testing-library/user-event",
-        "type": "build",
-      },
-      {
-        "name": "@types/jest",
-        "type": "build",
-      },
-      {
-        "name": "@types/node",
-        "type": "build",
-        "version": "ts4.0",
-      },
-      {
-        "name": "@types/react",
-        "type": "build",
-      },
-      {
-        "name": "@types/react-dom",
-        "type": "build",
-      },
-      {
-        "name": "@typescript-eslint/eslint-plugin",
-        "type": "build",
-        "version": "^8",
-      },
-      {
-        "name": "@typescript-eslint/parser",
-        "type": "build",
-        "version": "^8",
-      },
-      {
-        "name": "constructs",
-        "type": "build",
-        "version": "^10.0.0",
-      },
-      {
-        "name": "eslint-import-resolver-typescript",
-        "type": "build",
-      },
-      {
-        "name": "eslint-plugin-import",
-        "type": "build",
-      },
-      {
-        "name": "eslint",
-        "type": "build",
-        "version": "^9",
-      },
-      {
-        "name": "projen",
-        "type": "build",
-      },
-      {
-        "name": "react-scripts",
-        "type": "build",
-        "version": "^5",
-      },
-      {
-        "name": "typescript",
-        "type": "build",
-        "version": "^4.0.3",
-      },
-      {
-        "name": "@types/express-serve-static-core",
-        "type": "override",
-        "version": "4.17.30",
-      },
-      {
-        "name": "@types/express",
-        "type": "override",
-        "version": "4.17.13",
-      },
-      {
-        "name": "react",
-        "type": "runtime",
-      },
-      {
-        "name": "react-dom",
-        "type": "runtime",
-      },
-      {
-        "name": "web-vitals",
-        "type": "runtime",
-      },
-    ],
-  },
-  ".projen/files.json": {
-    "//": "~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".",
-    "files": [
-      ".eslintrc.json",
-      ".gitattributes",
-      ".github/pull_request_template.md",
-      ".github/workflows/build.yml",
-      ".github/workflows/pull-request-lint.yml",
-      ".github/workflows/self-mutation.yml",
-      ".github/workflows/upgrade.yml",
-      ".gitignore",
-      ".mergify.yml",
-      ".npmignore",
-      ".projen/deps.json",
-      ".projen/files.json",
-      ".projen/tasks.json",
-      "LICENSE",
-      "test/tsconfig.json",
-      "tsconfig.json",
-    ],
-  },
-  ".projen/tasks.json": {
-    "//": "~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".",
-    "env": {
-      "PATH": "$(npx -c "node --print process.env.PATH")",
+  ".projen/deps.json": "{
+  "dependencies": [
+    {
+      "name": "@stylistic/eslint-plugin",
+      "version": "^2",
+      "type": "build"
     },
-    "manifestVersion": 3,
-    "tasks": {
-      "build": {
-        "description": "Full release build",
-        "name": "build",
-        "steps": [
-          {
-            "spawn": "default",
-          },
-          {
-            "spawn": "pre-compile",
-          },
-          {
-            "spawn": "compile",
-          },
-          {
-            "spawn": "post-compile",
-          },
-          {
-            "spawn": "test",
-          },
-          {
-            "spawn": "package",
-          },
-        ],
-      },
-      "compile": {
-        "description": "Only compile",
-        "name": "compile",
-        "steps": [
-          {
-            "execArgs": [
-              "react-scripts",
-              "build",
-            ],
-          },
-        ],
-      },
-      "default": {
-        "description": "Synthesize project files",
-        "name": "default",
-        "steps": [
-          {
-            "execArgs": [
-              "node",
-              ".projenrc.js",
-            ],
-          },
-        ],
-      },
-      "dev": {
-        "description": "Starts the react application",
-        "name": "dev",
-        "steps": [
-          {
-            "execArgs": [
-              "react-scripts",
-              "start",
-            ],
-          },
-        ],
-      },
-      "eject": {
-        "description": "Remove projen from the project",
-        "env": {
-          "PROJEN_EJECTING": "true",
-        },
-        "name": "eject",
-        "steps": [
-          {
-            "spawn": "default",
-          },
-        ],
-      },
-      "eslint": {
-        "description": "Runs eslint against the codebase",
-        "env": {
-          "ESLINT_USE_FLAT_CONFIG": "false",
-          "NODE_NO_WARNINGS": "1",
-        },
-        "name": "eslint",
-        "steps": [
-          {
-            "execArgs": [
-              "eslint",
-              "--ext",
-              ".ts,.tsx",
-              "--fix",
-              "--no-error-on-unmatched-pattern",
-              "$@",
-              "src",
-              "test",
-              "build-tools",
-              ".projenrc.js",
-            ],
-            "receiveArgs": true,
-          },
-        ],
-      },
-      "install": {
-        "description": "Install project dependencies and update lockfile (non-frozen)",
-        "name": "install",
-        "steps": [
-          {
-            "exec": "yarn install --check-files",
-          },
-        ],
-      },
-      "install:ci": {
-        "description": "Install project dependencies using frozen lockfile",
-        "name": "install:ci",
-        "steps": [
-          {
-            "exec": "yarn install --check-files --frozen-lockfile",
-          },
-        ],
-      },
-      "package": {
-        "description": "Creates the distribution package",
-        "name": "package",
-      },
-      "post-compile": {
-        "description": "Runs after successful compilation",
-        "name": "post-compile",
-      },
-      "post-upgrade": {
-        "description": "Runs after upgrading dependencies",
-        "name": "post-upgrade",
-      },
-      "pre-compile": {
-        "description": "Prepare the project for compilation",
-        "name": "pre-compile",
-      },
-      "test": {
-        "description": "Run tests",
-        "name": "test",
-        "steps": [
-          {
-            "spawn": "eslint",
-          },
-          {
-            "execArgs": [
-              "react-scripts",
-              "test",
-              "--watchAll=false",
-            ],
-          },
-        ],
-      },
-      "upgrade": {
-        "description": "upgrade dependencies",
-        "env": {
-          "CI": "0",
-        },
-        "name": "upgrade",
-        "steps": [
-          {
-            "execArgs": [
-              "npx",
-              "npm-check-updates@22",
-              "--upgrade",
-              "--target=minor",
-              "--peer",
-              "--no-deprecated",
-              "--dep=dev,prod,peer,optional",
-              "--filter=@testing-library/dom,@testing-library/jest-dom,@testing-library/react,@testing-library/user-event,@types/jest,@types/react,@types/react-dom,eslint-import-resolver-typescript,eslint-plugin-import,projen,react,react-dom,web-vitals",
-            ],
-          },
-          {
-            "exec": "yarn install --check-files",
-          },
-          {
-            "execArgs": [
-              "yarn",
-              "upgrade",
-              "@stylistic/eslint-plugin",
-              "@testing-library/dom",
-              "@testing-library/jest-dom",
-              "@testing-library/react",
-              "@testing-library/user-event",
-              "@types/jest",
-              "@types/node",
-              "@types/react",
-              "@types/react-dom",
-              "@typescript-eslint/eslint-plugin",
-              "@typescript-eslint/parser",
-              "constructs",
-              "eslint-import-resolver-typescript",
-              "eslint-plugin-import",
-              "eslint",
-              "projen",
-              "react-scripts",
-              "typescript",
-              "react",
-              "react-dom",
-              "web-vitals",
-            ],
-          },
-          {
-            "exec": "npx projen",
-          },
-          {
-            "spawn": "post-upgrade",
-          },
-        ],
-      },
-      "watch": {
-        "description": "Watch & compile in the background",
-        "name": "watch",
-        "steps": [
-          {
-            "execArgs": [
-              "tsc",
-              "--build",
-              "-w",
-            ],
-          },
-        ],
-      },
+    {
+      "name": "@testing-library/dom",
+      "type": "build"
     },
+    {
+      "name": "@testing-library/jest-dom",
+      "type": "build"
+    },
+    {
+      "name": "@testing-library/react",
+      "type": "build"
+    },
+    {
+      "name": "@testing-library/user-event",
+      "type": "build"
+    },
+    {
+      "name": "@types/jest",
+      "type": "build"
+    },
+    {
+      "name": "@types/node",
+      "version": "ts4.0",
+      "type": "build"
+    },
+    {
+      "name": "@types/react",
+      "type": "build"
+    },
+    {
+      "name": "@types/react-dom",
+      "type": "build"
+    },
+    {
+      "name": "@typescript-eslint/eslint-plugin",
+      "version": "^8",
+      "type": "build"
+    },
+    {
+      "name": "@typescript-eslint/parser",
+      "version": "^8",
+      "type": "build"
+    },
+    {
+      "name": "constructs",
+      "version": "^10.0.0",
+      "type": "build"
+    },
+    {
+      "name": "eslint-import-resolver-typescript",
+      "type": "build"
+    },
+    {
+      "name": "eslint-plugin-import",
+      "type": "build"
+    },
+    {
+      "name": "eslint",
+      "version": "^9",
+      "type": "build"
+    },
+    {
+      "name": "projen",
+      "type": "build"
+    },
+    {
+      "name": "react-scripts",
+      "version": "^5",
+      "type": "build"
+    },
+    {
+      "name": "typescript",
+      "version": "^4.0.3",
+      "type": "build"
+    },
+    {
+      "name": "@types/express-serve-static-core",
+      "version": "4.17.30",
+      "type": "override"
+    },
+    {
+      "name": "@types/express",
+      "version": "4.17.13",
+      "type": "override"
+    },
+    {
+      "name": "react",
+      "type": "runtime"
+    },
+    {
+      "name": "react-dom",
+      "type": "runtime"
+    },
+    {
+      "name": "web-vitals",
+      "type": "runtime"
+    }
+  ],
+  "//": "~~ Generated by projen. To modify, edit .projenrc.js and run \\"npx projen\\"."
+}
+",
+  ".projen/files.json": "{
+  "files": [
+    ".eslintrc.json",
+    ".gitattributes",
+    ".github/pull_request_template.md",
+    ".github/workflows/build.yml",
+    ".github/workflows/pull-request-lint.yml",
+    ".github/workflows/self-mutation.yml",
+    ".github/workflows/upgrade.yml",
+    ".gitignore",
+    ".mergify.yml",
+    ".npmignore",
+    ".projen/deps.json",
+    ".projen/files.json",
+    ".projen/tasks.json",
+    "LICENSE",
+    "test/tsconfig.json",
+    "tsconfig.json"
+  ],
+  "//": "~~ Generated by projen. To modify, edit .projenrc.js and run \\"npx projen\\"."
+}
+",
+  ".projen/tasks.json": "{
+  "manifestVersion": 3,
+  "env": {
+    "PATH": "$(npx -c \\"node --print process.env.PATH\\")"
   },
+  "tasks": {
+    "build": {
+      "name": "build",
+      "description": "Full release build",
+      "steps": [
+        {
+          "spawn": "default"
+        },
+        {
+          "spawn": "pre-compile"
+        },
+        {
+          "spawn": "compile"
+        },
+        {
+          "spawn": "post-compile"
+        },
+        {
+          "spawn": "test"
+        },
+        {
+          "spawn": "package"
+        }
+      ]
+    },
+    "compile": {
+      "name": "compile",
+      "description": "Only compile",
+      "steps": [
+        {
+          "execArgs": [
+            "react-scripts",
+            "build"
+          ]
+        }
+      ]
+    },
+    "default": {
+      "name": "default",
+      "description": "Synthesize project files",
+      "steps": [
+        {
+          "execArgs": [
+            "node",
+            ".projenrc.js"
+          ]
+        }
+      ]
+    },
+    "dev": {
+      "name": "dev",
+      "description": "Starts the react application",
+      "steps": [
+        {
+          "execArgs": [
+            "react-scripts",
+            "start"
+          ]
+        }
+      ]
+    },
+    "eject": {
+      "name": "eject",
+      "description": "Remove projen from the project",
+      "env": {
+        "PROJEN_EJECTING": "true"
+      },
+      "steps": [
+        {
+          "spawn": "default"
+        }
+      ]
+    },
+    "eslint": {
+      "name": "eslint",
+      "description": "Runs eslint against the codebase",
+      "env": {
+        "ESLINT_USE_FLAT_CONFIG": "false",
+        "NODE_NO_WARNINGS": "1"
+      },
+      "steps": [
+        {
+          "execArgs": [
+            "eslint",
+            "--ext",
+            ".ts,.tsx",
+            "--fix",
+            "--no-error-on-unmatched-pattern",
+            "$@",
+            "src",
+            "test",
+            "build-tools",
+            ".projenrc.js"
+          ],
+          "receiveArgs": true
+        }
+      ]
+    },
+    "install": {
+      "name": "install",
+      "description": "Install project dependencies and update lockfile (non-frozen)",
+      "steps": [
+        {
+          "exec": "yarn install --check-files"
+        }
+      ]
+    },
+    "install:ci": {
+      "name": "install:ci",
+      "description": "Install project dependencies using frozen lockfile",
+      "steps": [
+        {
+          "exec": "yarn install --check-files --frozen-lockfile"
+        }
+      ]
+    },
+    "package": {
+      "name": "package",
+      "description": "Creates the distribution package"
+    },
+    "post-compile": {
+      "name": "post-compile",
+      "description": "Runs after successful compilation"
+    },
+    "post-upgrade": {
+      "name": "post-upgrade",
+      "description": "Runs after upgrading dependencies"
+    },
+    "pre-compile": {
+      "name": "pre-compile",
+      "description": "Prepare the project for compilation"
+    },
+    "test": {
+      "name": "test",
+      "description": "Run tests",
+      "steps": [
+        {
+          "spawn": "eslint"
+        },
+        {
+          "execArgs": [
+            "react-scripts",
+            "test",
+            "--watchAll=false"
+          ]
+        }
+      ]
+    },
+    "upgrade": {
+      "name": "upgrade",
+      "description": "upgrade dependencies",
+      "env": {
+        "CI": "0"
+      },
+      "steps": [
+        {
+          "execArgs": [
+            "npx",
+            "npm-check-updates@22",
+            "--upgrade",
+            "--target=minor",
+            "--peer",
+            "--no-deprecated",
+            "--dep=dev,prod,peer,optional",
+            "--filter=@testing-library/dom,@testing-library/jest-dom,@testing-library/react,@testing-library/user-event,@types/jest,@types/react,@types/react-dom,eslint-import-resolver-typescript,eslint-plugin-import,projen,react,react-dom,web-vitals"
+          ]
+        },
+        {
+          "exec": "yarn install --check-files"
+        },
+        {
+          "execArgs": [
+            "yarn",
+            "upgrade",
+            "@stylistic/eslint-plugin",
+            "@testing-library/dom",
+            "@testing-library/jest-dom",
+            "@testing-library/react",
+            "@testing-library/user-event",
+            "@types/jest",
+            "@types/node",
+            "@types/react",
+            "@types/react-dom",
+            "@typescript-eslint/eslint-plugin",
+            "@typescript-eslint/parser",
+            "constructs",
+            "eslint-import-resolver-typescript",
+            "eslint-plugin-import",
+            "eslint",
+            "projen",
+            "react-scripts",
+            "typescript",
+            "react",
+            "react-dom",
+            "web-vitals"
+          ]
+        },
+        {
+          "exec": "npx projen"
+        },
+        {
+          "spawn": "post-upgrade"
+        }
+      ]
+    },
+    "watch": {
+      "name": "watch",
+      "description": "Watch & compile in the background",
+      "steps": [
+        {
+          "execArgs": [
+            "tsc",
+            "--build",
+            "-w"
+          ]
+        }
+      ]
+    }
+  },
+  "//": "~~ Generated by projen. To modify, edit .projenrc.js and run \\"npx projen\\"."
+}
+",
   "LICENSE": "
                                  Apache License
                            Version 2.0, January 2004
@@ -1253,78 +1159,79 @@ tsconfig.tsbuildinfo
    limitations under the License.
 ",
   "README.md": "# replace this",
-  "package.json": {
-    "//": "~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".",
-    "browserslist": {
-      "development": [
-        "last 1 chrome version",
-        "last 1 firefox version",
-        "last 1 safari version",
-      ],
-      "production": [
-        ">0.2%",
-        "not dead",
-        "not op_mini all",
-      ],
-    },
-    "dependencies": {
-      "react": "*",
-      "react-dom": "*",
-      "web-vitals": "*",
-    },
-    "devDependencies": {
-      "@stylistic/eslint-plugin": "^2",
-      "@testing-library/dom": "*",
-      "@testing-library/jest-dom": "*",
-      "@testing-library/react": "*",
-      "@testing-library/user-event": "*",
-      "@types/jest": "*",
-      "@types/node": "ts4.0",
-      "@types/react": "*",
-      "@types/react-dom": "*",
-      "@typescript-eslint/eslint-plugin": "^8",
-      "@typescript-eslint/parser": "^8",
-      "constructs": "^10.0.0",
-      "eslint": "^9",
-      "eslint-import-resolver-typescript": "*",
-      "eslint-plugin-import": "*",
-      "projen": "*",
-      "react-scripts": "^5",
-      "typescript": "^4.0.3",
-    },
-    "eslintConfig": {
-      "extends": [
-        "react-app",
-        "react-app/jest",
-      ],
-    },
-    "license": "Apache-2.0",
-    "name": "test-nextjs-project",
-    "publishConfig": {
-      "access": "public",
-    },
-    "resolutions": {
-      "@types/express": "4.17.13",
-      "@types/express-serve-static-core": "4.17.30",
-    },
-    "scripts": {
-      "build": "projen build",
-      "compile": "projen compile",
-      "default": "projen default",
-      "dev": "projen dev",
-      "eject": "projen eject",
-      "eslint": "projen eslint",
-      "package": "projen package",
-      "post-compile": "projen post-compile",
-      "post-upgrade": "projen post-upgrade",
-      "pre-compile": "projen pre-compile",
-      "projen": "projen",
-      "test": "projen test",
-      "upgrade": "projen upgrade",
-      "watch": "projen watch",
-    },
-    "version": "0.0.0",
+  "package.json": "{
+  "name": "test-nextjs-project",
+  "scripts": {
+    "build": "projen build",
+    "compile": "projen compile",
+    "default": "projen default",
+    "dev": "projen dev",
+    "eject": "projen eject",
+    "eslint": "projen eslint",
+    "package": "projen package",
+    "post-compile": "projen post-compile",
+    "post-upgrade": "projen post-upgrade",
+    "pre-compile": "projen pre-compile",
+    "test": "projen test",
+    "upgrade": "projen upgrade",
+    "watch": "projen watch",
+    "projen": "projen"
   },
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "^2",
+    "@testing-library/dom": "*",
+    "@testing-library/jest-dom": "*",
+    "@testing-library/react": "*",
+    "@testing-library/user-event": "*",
+    "@types/jest": "*",
+    "@types/node": "ts4.0",
+    "@types/react": "*",
+    "@types/react-dom": "*",
+    "@typescript-eslint/eslint-plugin": "^8",
+    "@typescript-eslint/parser": "^8",
+    "constructs": "^10.0.0",
+    "eslint": "^9",
+    "eslint-import-resolver-typescript": "*",
+    "eslint-plugin-import": "*",
+    "projen": "*",
+    "react-scripts": "^5",
+    "typescript": "^4.0.3"
+  },
+  "dependencies": {
+    "react": "*",
+    "react-dom": "*",
+    "web-vitals": "*"
+  },
+  "resolutions": {
+    "@types/express-serve-static-core": "4.17.30",
+    "@types/express": "4.17.13"
+  },
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "version": "0.0.0",
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "//": "~~ Generated by projen. To modify, edit .projenrc.js and run \\"npx projen\\"."
+}
+",
   "public/index.html": "<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -1537,70 +1444,74 @@ export default reportWebVitals;",
 // learn more: https://github.com/testing-library/jest-dom
 import '@testing-library/jest-dom';
 ",
-  "test/tsconfig.json": {
-    "compilerOptions": {
-      "noEmit": true,
-      "rootDir": "..",
-    },
-    "exclude": [
-      "node_modules",
-    ],
-    "extends": "../tsconfig.json",
-    "include": [
-      "**/*.ts",
-    ],
+  "test/tsconfig.json": "// ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".."
   },
-  "tsconfig.json": {
-    "compilerOptions": {
-      "allowJs": true,
-      "allowSyntheticDefaultImports": true,
-      "alwaysStrict": true,
-      "declaration": true,
-      "esModuleInterop": true,
-      "experimentalDecorators": true,
-      "forceConsistentCasingInFileNames": true,
-      "inlineSourceMap": true,
-      "inlineSources": true,
-      "isolatedModules": true,
-      "jsx": "react-jsx",
-      "lib": [
-        "dom",
-        "dom.iterable",
-        "esnext",
-      ],
-      "module": "commonjs",
-      "moduleResolution": "node",
-      "noEmit": true,
-      "noEmitOnError": false,
-      "noFallthroughCasesInSwitch": true,
-      "noImplicitAny": true,
-      "noImplicitReturns": true,
-      "noImplicitThis": true,
-      "noUnusedLocals": true,
-      "noUnusedParameters": true,
-      "outDir": "lib",
-      "resolveJsonModule": true,
-      "rootDir": "src",
-      "skipLibCheck": true,
-      "strict": true,
-      "strictNullChecks": true,
-      "strictPropertyInitialization": true,
-      "stripInternal": true,
-      "target": "es5",
-      "types": [
-        "jest",
-        "node",
-        "react",
-        "react-dom",
-      ],
-    },
-    "exclude": [
-      "node_modules",
+  "include": [
+    "**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
+",
+  "tsconfig.json": "// ~~ Generated by projen. To modify, edit .projenrc.js and run "npx projen".
+{
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "lib",
+    "alwaysStrict": true,
+    "declaration": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "inlineSourceMap": true,
+    "inlineSources": true,
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
     ],
-    "include": [
-      "src/**/*.ts",
-      "src",
+    "module": "commonjs",
+    "noEmitOnError": false,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitAny": true,
+    "noImplicitReturns": true,
+    "noImplicitThis": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "resolveJsonModule": true,
+    "strict": true,
+    "strictNullChecks": true,
+    "strictPropertyInitialization": true,
+    "stripInternal": true,
+    "target": "es5",
+    "types": [
+      "jest",
+      "node",
+      "react",
+      "react-dom"
     ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "moduleResolution": "node",
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx"
   },
+  "include": [
+    "src/**/*.ts",
+    "src"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
+",
 }
 `;

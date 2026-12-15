@@ -9,7 +9,7 @@ describe("cdktf dependency selection", () => {
     const project = new TestProject({ cdktfVersion: "0.99" });
 
     // WHEN
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
 
     // THEN
     expect(snapshot["package.json"]?.peerDependencies?.cdktf).toBe("0.99");
@@ -27,7 +27,7 @@ describe("constructs dependency selection", () => {
     });
 
     // WHEN
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
 
     // THEN
     expect(snapshot["package.json"]?.peerDependencies?.constructs).toBe(
@@ -48,7 +48,7 @@ describe("constructs dependency selection", () => {
     });
 
     // WHEN
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
 
     // THEN
     expect(snapshot["package.json"]?.peerDependencies?.constructs).toBe(

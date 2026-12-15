@@ -38,7 +38,7 @@ describe("author", () => {
       defaultReleaseBranch: "master",
     });
 
-    const pkgjson = Testing.snapshot(project)["package.json"];
+    const pkgjson = Testing.files(project)["package.json"];
     expect(pkgjson.author).toStrictEqual({
       email: "hello@hello.com",
       name: "My Name",
@@ -56,7 +56,7 @@ describe("author", () => {
       defaultReleaseBranch: "master",
     });
 
-    const pkgjson = Testing.snapshot(project)["package.json"];
+    const pkgjson = Testing.files(project)["package.json"];
     expect(pkgjson.author).toStrictEqual({
       name: "My Name",
       organization: false,
@@ -82,7 +82,7 @@ describe("maven repository options", () => {
       publishTasks: true,
     });
 
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.files(project);
 
     expect(outdir[".projen/tasks.json"].tasks["publish:maven"]).toStrictEqual({
       name: "publish:maven",
@@ -138,7 +138,7 @@ describe("maven repository options", () => {
       publishTasks: true,
     });
 
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.files(project);
 
     expect(outdir[".projen/tasks.json"].tasks["publish:maven"]).toStrictEqual({
       name: "publish:maven",
@@ -195,7 +195,7 @@ describe("maven repository options", () => {
       publishTasks: true,
     });
 
-    const outdir = Testing.snapshot(project);
+    const outdir = Testing.files(project);
 
     expect(outdir[".projen/tasks.json"].tasks["publish:maven"]).toStrictEqual({
       name: "publish:maven",
@@ -265,7 +265,7 @@ describe("publish to go", () => {
       publishTasks: true,
     });
 
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     const targets = output["package.json"].jsii.targets;
     expect(targets).toStrictEqual({
       go: {
@@ -273,7 +273,9 @@ describe("publish to go", () => {
       },
     });
 
-    expect(output[".github/workflows/release.yml"]).toMatchSnapshot();
+    expect(
+      Testing.snapshot(project)[".github/workflows/release.yml"],
+    ).toMatchSnapshot();
   });
 
   test("release to npm undefined", () => {
@@ -287,7 +289,7 @@ describe("publish to go", () => {
       publishTasks: true,
     });
 
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     expect(output[".github/workflows/release.yml"].jobs).toHaveProperty(
       "release_npm",
     );
@@ -305,7 +307,7 @@ describe("publish to go", () => {
       publishTasks: true,
     });
 
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     expect(output[".github/workflows/release.yml"].jobs).toHaveProperty(
       "release_npm",
     );
@@ -324,7 +326,7 @@ describe("publish to go", () => {
       npmVerifyPublishedTimeoutSeconds: 600,
     });
 
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     const workflow = output[".github/workflows/release.yml"];
     const publishStep = workflow.jobs.release_npm.steps.find(
       (step: any) => step.env?.NPM_DIST_TAG,
@@ -347,7 +349,7 @@ describe("publish to go", () => {
       publishTasks: true,
     });
 
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     expect(output[".github/workflows/release.yml"].jobs).not.toHaveProperty(
       "release_npm",
     );
@@ -373,7 +375,7 @@ describe("publish to go", () => {
       workflowBootstrapSteps: [workflowBootstrapStep],
     });
 
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     const build = output[".github/workflows/build.yml"];
     const release = output[".github/workflows/release.yml"];
     expect(build.jobs.build.steps).toContainEqual(workflowBootstrapStep);
@@ -404,13 +406,15 @@ describe("publish to go", () => {
       excludeTypescript: ["src/**/test/*.ts", "src/**/__tests__/*.ts"],
     });
 
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     expect(output["package.json"].jsii.targets.go).toStrictEqual({
       moduleName: "github.com/foo/bar",
       packageName: "baz",
       versionSuffix: "-dev",
     });
-    expect(output[".github/workflows/release.yml"]).toMatchSnapshot();
+    expect(
+      Testing.snapshot(project)[".github/workflows/release.yml"],
+    ).toMatchSnapshot();
     expect(output["tsconfig.json"].exclude).toContain("src/**/test/*.ts");
     expect(output["tsconfig.json"].exclude).toContain("src/**/__tests__/*.ts");
   });
@@ -426,7 +430,7 @@ describe("publish to go", () => {
       excludeTypescript: ["src/lambda"],
     });
 
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     expect(output["tsconfig.json"].exclude).toContain("src/lambda");
     expect(output[".eslintrc.json"].ignorePatterns).toContain("src/lambda");
   });
@@ -443,7 +447,7 @@ describe("publish to go", () => {
       excludeTypescript: ["src/**/test/*.ts"],
     });
 
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     expect(output["package.json"].jsii.excludeTypescript).toStrictEqual([
       "src/**/test/*.ts",
     ]);
@@ -466,7 +470,7 @@ describe("publish to nuget", () => {
       publishTasks: true,
     });
 
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     const targets = output["package.json"].jsii.targets;
     expect(targets).toStrictEqual({
       dotnet: {
@@ -475,7 +479,9 @@ describe("publish to nuget", () => {
       },
     });
 
-    expect(output[".github/workflows/release.yml"]).toMatchSnapshot();
+    expect(
+      Testing.snapshot(project)[".github/workflows/release.yml"],
+    ).toMatchSnapshot();
   });
   test("all options", () => {
     const project = new JsiiProject({
@@ -493,7 +499,7 @@ describe("publish to nuget", () => {
       publishTasks: true,
     });
 
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     const targets = output["package.json"].jsii.targets;
     expect(targets).toStrictEqual({
       dotnet: {
@@ -503,7 +509,9 @@ describe("publish to nuget", () => {
       },
     });
 
-    expect(output[".github/workflows/release.yml"]).toMatchSnapshot();
+    expect(
+      Testing.snapshot(project)[".github/workflows/release.yml"],
+    ).toMatchSnapshot();
   });
 });
 
@@ -519,7 +527,7 @@ describe("docgen", () => {
       publishTasks: true,
     });
 
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     expect(
       output[".projen/tasks.json"].tasks.docgen.steps[0].execArgs,
     ).toStrictEqual(["jsii-docgen", "-o", "API.md"]);
@@ -537,7 +545,7 @@ describe("docgen", () => {
       publishTasks: true,
     });
 
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     expect(
       output[".projen/tasks.json"].tasks.docgen.steps[0].execArgs,
     ).toStrictEqual(["jsii-docgen", "-o", "docs.md"]);
@@ -554,7 +562,7 @@ describe("compile options", () => {
       repositoryUrl: "https://github.com/foo/bar.git",
     });
 
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     expect(
       output[".projen/tasks.json"].tasks.compile.steps[0].exec,
     ).toStrictEqual("jsii --silence-warnings=reserved-word");
@@ -570,7 +578,7 @@ describe("compile options", () => {
       compressAssembly: true,
     });
 
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     expect(
       output[".projen/tasks.json"].tasks.compile.steps[0].exec,
     ).toStrictEqual(
@@ -599,7 +607,7 @@ describe("language bindings", () => {
     publishToPypi: { distName: "dist-name", module: "module-name" },
   });
 
-  const output = Testing.snapshot(project);
+  const output = Testing.files(project);
   const build = output[".github/workflows/build.yml"];
   const release = output[".github/workflows/release.yml"];
   const tasks = output[".projen/tasks.json"].tasks;
@@ -722,7 +730,7 @@ describe("packaging workflow directories", () => {
     const project = cdk
       ? new awscdk.AwsCdkConstructLibrary({ ...options, cdkVersion: "2.1.0" })
       : new JsiiProject(options);
-    const output = Testing.snapshot(project.root);
+    const output = Testing.files(project.root);
     const workflowName = parent ? "release_example" : "release";
     const workflow = output[`.github/workflows/${workflowName}.yml`];
 
@@ -737,7 +745,7 @@ describe("packaging workflow directories", () => {
       outdir: join("packages", "example"),
       buildWorkflow: true,
     });
-    const output = Testing.snapshot(parent);
+    const output = Testing.files(parent);
     const workflow = output[".github/workflows/build_example.yml"];
 
     expectPackagingJob(workflow, "package-js", ".repo/packages/example");
@@ -767,7 +775,7 @@ describe("workflows use global workflowRunsOn option", () => {
     },
   });
 
-  const output = Testing.snapshot(project);
+  const output = Testing.files(project);
   const build = output[".github/workflows/build.yml"];
   const selfMutation = output[".github/workflows/self-mutation.yml"];
   const release = output[".github/workflows/release.yml"];
@@ -841,7 +849,7 @@ describe("workflows use global workflowRunsOn option - runner group extended", (
     },
   });
 
-  const output = Testing.snapshot(project);
+  const output = Testing.files(project);
   const build = output[".github/workflows/build.yml"];
   const selfMutation = output[".github/workflows/self-mutation.yml"];
   const release = output[".github/workflows/release.yml"];
@@ -930,7 +938,7 @@ describe("workflows use global workflowContainerImage option", () => {
     workflowContainerImage: "node:16",
   });
 
-  const output = Testing.snapshot(project);
+  const output = Testing.files(project);
   const build = output[".github/workflows/build.yml"];
   const release = output[".github/workflows/release.yml"];
 
@@ -980,7 +988,7 @@ describe("release workflow use packageManager option", () => {
     packageManager: javascript.NodePackageManager.PNPM,
   });
 
-  const output = Testing.snapshot(project);
+  const output = Testing.files(project);
   const release = output[".github/workflows/release.yml"];
 
   const EXPECTED_STEP = "pnpm/action-setup";
@@ -1021,7 +1029,7 @@ describe("release workflow use Yarn Berry packageManager option", () => {
     packageManager: javascript.NodePackageManager.YARN_BERRY,
   });
 
-  const output = Testing.snapshot(project);
+  const output = Testing.files(project);
   const release = output[".github/workflows/release.yml"];
 
   test.each(["pypi", "nuget", "npm", "maven", "golang"])(
@@ -1055,7 +1063,7 @@ describe("tsconfig", () => {
       },
     });
 
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     const tsconfig = output["tsconfig.json"];
 
     // User override applied
@@ -1077,7 +1085,7 @@ describe("tsconfig", () => {
       defaultReleaseBranch: "main",
     });
 
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     const pkg = output["package.json"];
 
     expect(pkg.jsii.tsconfig).toBe("tsconfig.json");
@@ -1095,7 +1103,7 @@ describe("tsconfig", () => {
       disableTsconfig: true,
     });
 
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     const pkg = output["package.json"];
 
     expect(pkg.jsii.tsc).toStrictEqual({ outDir: "lib", rootDir: "src" });
@@ -1113,7 +1121,7 @@ describe("tsconfig", () => {
       jsiiVersion: "~6.0.0",
     });
 
-    const output = Testing.snapshot(project);
+    const output = Testing.files(project);
     const tsconfig = output["tsconfig.json"];
     const pkg = output["package.json"];
 
@@ -1141,7 +1149,7 @@ describe("entrypoint declaration paths", () => {
       ...baseOptions,
       ...options,
     });
-    return Testing.snapshot(project)["package.json"];
+    return Testing.files(project)["package.json"];
   }
 
   test("default project emits main and types for lib/index", () => {

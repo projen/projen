@@ -55,7 +55,7 @@ describe("auto-approve", () => {
     });
 
     const workflow =
-      Testing.snapshot(project)[".github/workflows/auto-approve.yml"];
+      Testing.files(project)[".github/workflows/auto-approve.yml"];
 
     expect(workflow).toHaveProperty("jobs.approve.environment", "approver");
     expect(workflow.jobs.approve.steps).toHaveLength(1);
@@ -72,7 +72,7 @@ describe("auto-approve", () => {
     });
 
     const workflow =
-      Testing.snapshot(project)[".github/workflows/auto-approve.yml"];
+      Testing.files(project)[".github/workflows/auto-approve.yml"];
     const steps = workflow.jobs.approve.steps;
 
     expect(workflow).toHaveProperty("jobs.approve.environment", "approver");
@@ -264,7 +264,7 @@ describe("auto-approve", () => {
       runsOn: ["self-hosted"],
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
 
     expect(snapshot[".github/workflows/auto-approve.yml"]).toHaveProperty(
       "jobs.approve.runs-on",
@@ -283,7 +283,7 @@ describe("auto-approve", () => {
       },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const build = snapshot[".github/workflows/auto-approve.yml"];
 
     expect(build).toHaveProperty("jobs.approve.runs-on.group", "Default");
@@ -296,8 +296,7 @@ describe("auto-approve", () => {
 });
 
 function approveCondition(project: NodeProject): string {
-  const workflow =
-    Testing.snapshot(project)[".github/workflows/auto-approve.yml"];
+  const workflow = Testing.files(project)[".github/workflows/auto-approve.yml"];
   return workflow.jobs.approve.if;
 }
 

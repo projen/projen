@@ -13,7 +13,7 @@ test("basic options", () => {
   });
 
   // WHEN
-  const output = Testing.snapshot(project);
+  const output = Testing.files(project);
 
   // THEN
   // expect a synth task

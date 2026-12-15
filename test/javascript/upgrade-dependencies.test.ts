@@ -18,7 +18,7 @@ test("allows including deprecated versions", () => {
     },
   });
 
-  const tasks = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
   expect(tasks.upgrade.steps[0]).toMatchInlineSnapshot(`
    {
      "execArgs": [
@@ -57,7 +57,7 @@ test("allows configuring specific dependency types", () => {
     },
   });
 
-  const tasks = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
   expect(tasks.upgrade.steps).toMatchInlineSnapshot(`
    [
      {
@@ -105,7 +105,7 @@ test("bundled dependency type maps to prod for ncu", () => {
     },
   });
 
-  const tasks = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
   expect(tasks.upgrade.steps[0].execArgs).toContain("--dep=prod");
   expect(tasks.upgrade.steps[0].execArgs).toContain(
     "--filter=some-bundled-dep",
@@ -121,7 +121,7 @@ test("upgrade command includes only dependencies of configured types", () => {
       types: [DependencyType.BUILD],
     },
   });
-  const tasks = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
   expect(tasks.upgrade.steps[2].execArgs).toStrictEqual([
     "yarn",
     "upgrade",
@@ -139,7 +139,7 @@ test("upgrades command includes all dependencies", () => {
     deps: ["some-dep"],
   });
 
-  const tasks = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
   expect(tasks.upgrade.steps).toMatchInlineSnapshot(`
    [
      {
@@ -184,7 +184,7 @@ test("ncu upgrade command does not include dependencies with any version constra
     deps: ["some-dep@^10", "other-dep@10.0.0"],
   });
 
-  const tasks = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
 
   expect(tasks.upgrade.steps[0].execArgs).not.toContain("some-dep");
   expect(tasks.upgrade.steps[2].execArgs).toContain("some-dep");
@@ -233,7 +233,7 @@ test("ncu upgrade command should include dependencies with * versions, along wit
     deps: ["some-dep@*"],
   });
 
-  const tasks = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
 
   expect(tasks.upgrade.steps[0].execArgs).toContain(
     "--filter=jest,projen,some-dep",
@@ -292,7 +292,7 @@ test("ncu upgrade command is not added if no ncu upgrades are needed", () => {
     },
   });
 
-  const tasks = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
 
   expect(tasks.upgrade.steps[0].exec).not.toContain("npm-check-updates");
   expect(tasks.upgrade.steps).toMatchInlineSnapshot(`
@@ -323,7 +323,7 @@ test("upgrades command includes dependencies added post instantiation", () => {
 
   project.addDeps("some-dep");
 
-  const tasks = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
   expect(tasks.upgrade.steps).toMatchInlineSnapshot(`
    [
      {
@@ -371,7 +371,7 @@ test("upgrades command doesn't include ignored packages", () => {
     },
   });
 
-  const tasks = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
   expect(tasks.upgrade.steps).toMatchInlineSnapshot(`
    [
      {
@@ -419,7 +419,7 @@ test("upgrades command includes only included packages", () => {
     },
   });
 
-  const tasks = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
   expect(tasks.upgrade.steps[0].execArgs).toMatchInlineSnapshot(`
    [
      "npx",
@@ -448,7 +448,7 @@ test("upgrade task can be overwritten", () => {
   const newTask = project.addTask("upgrade");
   newTask.exec("echo 'hello world'");
 
-  const tasks = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
 
   expect(tasks.upgrade.steps[0].exec).toStrictEqual(`echo 'hello world'`);
 });
@@ -463,7 +463,7 @@ test("upgrade workflow can be overwritten", () => {
     .tryFindObjectFile(".github/workflows/upgrade-main.yml")
     ?.addOverride("hello", "world");
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const upgrade = snapshot[".github/workflows/upgrade-main.yml"];
   expect(upgrade.hello).toStrictEqual("world");
 });
@@ -509,7 +509,7 @@ test.each([
     pullRequestTitle: "review dependencies",
     pullRequestDescription: description,
   };
-  const snapshot = Testing.snapshot(createProject({ depsUpgradeOptions }));
+  const snapshot = Testing.files(createProject({ depsUpgradeOptions }));
   const upgrade: { jobs: { pr: workflows.Job } } =
     snapshot[".github/workflows/upgrade-main.yml"];
   const createPr = upgrade.jobs.pr.steps.find(
@@ -546,12 +546,12 @@ test("custom description changes only PR bodies and commit messages for all targ
       projenCredentials: GithubCredentials.fromApp(),
     },
   };
-  const baseline = Testing.snapshot(createProject({ depsUpgradeOptions }));
+  const baseline = Testing.files(createProject({ depsUpgradeOptions }));
   const customOptions = {
     ...depsUpgradeOptions,
     pullRequestDescription: "Check the migration guide before merging.",
   };
-  const customized = Testing.snapshot(
+  const customized = Testing.files(
     createProject({ depsUpgradeOptions: customOptions }),
   );
 
@@ -737,7 +737,7 @@ test("git identity can be customized", () => {
     },
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const upgrade = snapshot[".github/workflows/upgrade-main.yml"];
   expect(upgrade.jobs.pr.steps[3]).toEqual({
     name: "Set git identity",
@@ -758,7 +758,7 @@ test("github runner can be customized", () => {
     },
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const upgrade = snapshot[".github/workflows/upgrade-main.yml"];
   expect(upgrade.jobs.upgrade["runs-on"]).toEqual("self-hosted");
   expect(upgrade.jobs.pr["runs-on"]).toEqual("self-hosted");
@@ -774,7 +774,7 @@ test("labels and assignees can be customized", () => {
     },
   });
 
-  const snapshot = Testing.snapshot(project);
+  const snapshot = Testing.files(project);
   const upgrade = snapshot[".github/workflows/upgrade-main.yml"];
   expect(upgrade.jobs.pr.steps[4].with.labels).toEqual("deps-upgrade-label");
   expect(upgrade.jobs.pr.steps[4].with.assignees).toEqual("repo-maintainer");
@@ -786,7 +786,7 @@ test("upgrade task created without projen defined versions at NodeProject", () =
     name: "test project",
     deps: ["npm@^8", "axios@~0.20.0", "markdownlint@0.24.0"],
   });
-  const tasks = Testing.snapshot(prj)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(prj)[ProjenTaskRunner.MANIFEST_FILE].tasks;
   expect(tasks.upgrade.steps).toMatchInlineSnapshot(`
    [
      {
@@ -841,7 +841,7 @@ test("empty upgrade list", () => {
       ],
     },
   });
-  const tasks = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
   expect(tasks.upgrade.steps[0].execArgs).toStrictEqual([
     "echo",
     "No dependencies to upgrade.",
@@ -853,7 +853,7 @@ test("uses the proper yarn berry upgrade command", () => {
     packageManager: NodePackageManager.YARN_BERRY,
   });
 
-  const tasks = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
   expect(tasks.upgrade.env).toStrictEqual({
     CI: "0",
     YARN_ENABLE_IMMUTABLE_INSTALLS: "false",
@@ -934,7 +934,7 @@ test("subprojects get upgrade workflows and are run in the correct working direc
   });
 
   // THEN
-  const snapshot = Testing.snapshot(parent);
+  const snapshot = Testing.files(parent);
   const rootWf = snapshot[".github/workflows/upgrade.yml"];
   const childWf = snapshot[".github/workflows/upgrade_child.yml"];
 
@@ -959,7 +959,7 @@ test("subprojects can have custom upgrade workflows", () => {
   });
 
   // THEN
-  const snapshot = Testing.snapshot(parent);
+  const snapshot = Testing.files(parent);
   const wf = snapshot[".github/workflows/upgrade-something_child.yml"];
 
   expect(wf.jobs.upgrade.steps[2]["working-directory"]).toBe("./asdf/xyz");
@@ -974,7 +974,7 @@ test("cooldown adds flags to npm-check-updates and npm", () => {
     },
   });
 
-  const tasks = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
   expect(tasks.upgrade.steps[0].execArgs).toContain("--cooldown=3");
   expect(tasks.upgrade.env?.NPM_CONFIG_BEFORE).toContain(
     'node -p "new Date(Date.now()-259200000).toISOString()"',
@@ -990,7 +990,7 @@ test("cooldown adds flags to npm-check-updates and pnpm", () => {
     },
   });
 
-  const tasks = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
   expect(tasks.upgrade.steps[0].execArgs).toContain("--cooldown=3");
   expect(tasks.upgrade.steps[2].execArgs).toContain(
     "--config.minimum-release-age=4320",
@@ -1006,7 +1006,7 @@ test("cooldown adds flags to npm-check-updates and bun", () => {
     },
   });
 
-  const tasks = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
   expect(tasks.upgrade.steps[0].execArgs).toContain("--cooldown=3");
   expect(tasks.upgrade.steps[2].execArgs).toContain(
     "--minimum-release-age=259200",
@@ -1022,7 +1022,7 @@ test("cooldown adds flags to npm-check-updates and yarn berry", () => {
     },
   });
 
-  const tasks = Testing.snapshot(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
+  const tasks = Testing.files(project)[ProjenTaskRunner.MANIFEST_FILE].tasks;
   expect(tasks.upgrade.steps[0].execArgs).toContain("--cooldown=3");
   expect(tasks.upgrade.env?.YARN_NPM_MINIMAL_AGE_GATE).toBe("4320");
 });

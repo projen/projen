@@ -33,7 +33,7 @@ describe("version reporting", () => {
 
     project.synth();
     const first = readFileSync(config.json.absolutePath, "utf8");
-    const second = Testing.snapshot(project, { parseFiles: false })["cdk.json"];
+    const second = Testing.snapshot(project)["cdk.json"];
 
     expect(second).toBe(first);
     expect(JSON.parse(second)).toStrictEqual({
@@ -86,11 +86,11 @@ describe("version reporting", () => {
         }),
     },
   ])("forwards the option from the $language app", ({ createApp }) => {
-    const defaults = Testing.snapshot(createApp({}))["cdk.json"];
+    const defaults = Testing.files(createApp({}))["cdk.json"];
     expect(defaults).not.toHaveProperty("versionReporting");
 
     for (const versionReporting of [true, false]) {
-      const output = Testing.snapshot(createApp({ versionReporting }));
+      const output = Testing.files(createApp({ versionReporting }));
       expect(output["cdk.json"]).toStrictEqual({
         ...defaults,
         versionReporting,

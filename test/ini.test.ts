@@ -1,5 +1,5 @@
 import { TestProject } from "./util";
-import { IniFile, SnapshotParser, Testing } from "../src";
+import { IniFile, Testing } from "../src";
 
 test("ini object can be mutated before synthesis", () => {
   const prj = new TestProject();
@@ -15,7 +15,7 @@ test("ini object can be mutated before synthesis", () => {
     foo: 1234,
   };
 
-  const out = Testing.snapshot(prj);
+  const out = Testing.files(prj);
   expect(out["my/ini/file.ini"]).toMatchObject({
     hello: "world",
     anotherField: { foo: "1234" },
@@ -32,9 +32,7 @@ test("ini file can contain projen marker", () => {
     marker: true,
   });
 
-  const output = Testing.snapshot(prj, {
-    parsers: { "my/ini/file-marker.ini": SnapshotParser.TEXT },
-  })["my/ini/file-marker.ini"];
+  const output = Testing.snapshot(prj)["my/ini/file-marker.ini"];
 
   const firstLine = output.split("\n")[0];
 

@@ -63,7 +63,7 @@ describe("task-workflow", () => {
       runsOn: ["self-hosted"],
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
 
     expect(snapshot[".github/workflows/task-workflow.yml"]).toHaveProperty(
       "jobs.build.runs-on",
@@ -84,7 +84,7 @@ describe("task-workflow", () => {
       },
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     const build = snapshot[".github/workflows/task-workflow.yml"];
 
     expect(build).toHaveProperty("jobs.build.runs-on.group", "Default");
@@ -108,7 +108,7 @@ describe("task-workflow", () => {
       permissions: {},
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
 
     // LFS is enabled in the workflows
     expect(
@@ -130,7 +130,7 @@ describe("task-workflow", () => {
       permissions: {},
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
 
     expect(
       checkoutStep(snapshot[".github/workflows/task-workflow.yml"]).with
@@ -151,7 +151,7 @@ describe("task-workflow", () => {
       permissions: {},
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
 
     expect(
       checkoutStep(snapshot[".github/workflows/task-workflow.yml"]).with
@@ -169,7 +169,7 @@ describe("task-workflow", () => {
       runsOn: ["self-hosted", "ubuntu-18.04"],
     });
 
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
 
     expect(snapshot[".github/workflows/task-workflow.yml"]).toHaveProperty(
       "jobs.build.runs-on",

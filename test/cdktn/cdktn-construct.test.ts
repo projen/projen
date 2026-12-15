@@ -12,7 +12,7 @@ describe("cdktn dependency selection", () => {
     const project = new TestProject({ cdktnVersion: "0.99" });
 
     // WHEN
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
 
     // THEN
     expect(snapshot["package.json"]?.peerDependencies?.cdktn).toBe("0.99");
@@ -28,7 +28,7 @@ describe("cdktn dependency selection", () => {
     });
 
     // WHEN
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
 
     // THEN
     expect(snapshot["package.json"]?.peerDependencies?.cdktn).toBe("^0.99.0");
@@ -45,7 +45,7 @@ describe("constructs dependency selection", () => {
     });
 
     // WHEN
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
 
     // THEN
     expect(snapshot["package.json"]?.peerDependencies?.constructs).toBe(
@@ -66,7 +66,7 @@ describe("constructs dependency selection", () => {
     });
 
     // WHEN
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
 
     // THEN
     expect(snapshot["package.json"]?.peerDependencies?.constructs).toBe(
@@ -82,7 +82,7 @@ describe("backward compatibility", () => {
     const project = new TestProject({ cdktnVersion: "0.24.0" });
 
     // WHEN
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
 
     // THEN
     expect(snapshot["package.json"]?.peerDependencies?.cdktn).toBe("0.24.0");
@@ -96,7 +96,7 @@ describe("backward compatibility", () => {
     const project = new TestProject({ cdktnVersion: "0.24.0" });
 
     // WHEN
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
 
     // THEN
     expect(snapshot["package.json"]?.keywords).toContain("cdktn");
@@ -149,7 +149,7 @@ describe("default constructs version selection", () => {
     const project = new TestProject({ cdktnVersion: "0.20.0" });
 
     // WHEN
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
 
     // THEN
     expect(snapshot["package.json"]?.peerDependencies?.constructs).toBe(
@@ -162,7 +162,7 @@ describe("default constructs version selection", () => {
     const project = new TestProject({ cdktnVersion: "0.25.0" });
 
     // WHEN
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
 
     // THEN
     expect(snapshot["package.json"]?.peerDependencies?.constructs).toBe("^10");

@@ -13,7 +13,7 @@ describe("cdktf.json", () => {
       cdktnVersion: "0.24.0",
       app: "bun --smol my-app.ts",
     });
-    const files = Testing.snapshot(project);
+    const files = Testing.files(project);
     expect(files["cdktf.json"].app).toStrictEqual("bun --smol my-app.ts");
   });
 
@@ -23,7 +23,7 @@ describe("cdktf.json", () => {
       defaultReleaseBranch: "main",
       cdktnVersion: "0.24.0",
     });
-    const files = Testing.snapshot(project);
+    const files = Testing.files(project);
     expect(files["cdktf.json"].app).toStrictEqual(
       "node --enable-source-maps --import=amaro/transform src/main.ts",
     );
@@ -36,7 +36,7 @@ describe("cdktf.json", () => {
       cdktnVersion: "0.24.0",
       appEntrypoint: "my-app.ts",
     });
-    const files = Testing.snapshot(project);
+    const files = Testing.files(project);
     expect(files["cdktf.json"].app).toStrictEqual(
       "node --enable-source-maps --import=amaro/transform src/my-app.ts",
     );
@@ -62,7 +62,7 @@ describe("cdktf.json", () => {
       terraformProviders: ["aws@~>5.0"],
       terraformModules: ["terraform-aws-modules/vpc/aws"],
     });
-    const files = Testing.snapshot(project);
+    const files = Testing.files(project);
     expect(files["cdktf.json"].terraformProviders).toStrictEqual(["aws@~>5.0"]);
     expect(files["cdktf.json"].terraformModules).toStrictEqual([
       "terraform-aws-modules/vpc/aws",
@@ -76,7 +76,7 @@ describe("cdktf.json", () => {
       cdktnVersion: "0.24.0",
       disableTsconfig: true,
     });
-    const files = Testing.snapshot(project);
+    const files = Testing.files(project);
     expect(files["cdktf.json"].app).toStrictEqual(
       "node --enable-source-maps --import=amaro/transform src/main.ts",
     );
@@ -89,7 +89,7 @@ describe("cdktf.json", () => {
       cdktnVersion: "0.24.0",
       runner: TypeScriptRunner.tsx(),
     });
-    const files = Testing.snapshot(project);
+    const files = Testing.files(project);
     expect(files["cdktf.json"].app).toStrictEqual("tsx src/main.ts");
   });
 
@@ -107,7 +107,7 @@ describe("cdktf.json", () => {
         defaultReleaseBranch: "main",
         cdktnVersion: "0.24.0",
       });
-      const files = Testing.snapshot(project);
+      const files = Testing.files(project);
       expect(files["cdktf.json"].app).toStrictEqual("node src/main.ts");
     } finally {
       configForSpy.mockRestore();
@@ -122,7 +122,7 @@ describe("dependencies", () => {
       defaultReleaseBranch: "main",
       cdktnVersion: "0.24.0",
     });
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     expect(snapshot["package.json"].dependencies).toMatchObject({
       cdktn: "^0.24.0",
     });
@@ -134,7 +134,7 @@ describe("dependencies", () => {
       defaultReleaseBranch: "main",
       cdktnVersion: "0.24.0",
     });
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     expect(snapshot["package.json"].devDependencies).toMatchObject({
       "cdktn-cli": "^0.24.0",
     });
@@ -146,7 +146,7 @@ describe("dependencies", () => {
       defaultReleaseBranch: "main",
       cdktnVersion: "0.24.0",
     });
-    const snapshot = Testing.snapshot(project);
+    const snapshot = Testing.files(project);
     expect(snapshot["package.json"].devDependencies["ts-node"]).toBeUndefined();
   });
 
@@ -245,7 +245,7 @@ describe("synth", () => {
       cdktnVersion: "0.24.0",
     });
 
-    files = Testing.snapshot(project);
+    files = Testing.files(project);
   });
 
   it('adds a "synth" task', () => {
@@ -288,7 +288,7 @@ describe("watch", () => {
       cdktnVersion: "0.24.0",
     });
 
-    const files = Testing.snapshot(project);
+    const files = Testing.files(project);
     expect(files[".projen/tasks.json"].tasks.watch).toStrictEqual({
       name: "watch",
       description:

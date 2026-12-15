@@ -9,7 +9,7 @@ test("no devcontainer configured", () => {
 
   // THEN
   expect(project.devContainer).toBe(undefined);
-  expect(Testing.snapshot(project)).not.toHaveProperty(DEVCONTAINER_FILE);
+  expect(Testing.files(project)).not.toHaveProperty(DEVCONTAINER_FILE);
 });
 
 test("add docker image", () => {
@@ -25,7 +25,7 @@ test("add docker image", () => {
   });
 
   // THEN
-  const devcontainer = Testing.snapshot(project)[DEVCONTAINER_FILE];
+  const devcontainer = Testing.files(project)[DEVCONTAINER_FILE];
 
   expect(devcontainer).toStrictEqual({
     "//": expect.anything(),
@@ -44,7 +44,7 @@ test("add port", () => {
   project.devContainer?.addPorts("80", "443");
 
   // THEN
-  const devcontainer = Testing.snapshot(project)[DEVCONTAINER_FILE];
+  const devcontainer = Testing.files(project)[DEVCONTAINER_FILE];
 
   expect(devcontainer).toStrictEqual({
     "//": expect.anything(),
@@ -65,7 +65,7 @@ test("add extensions", () => {
   );
 
   // THEN
-  const devcontainer = Testing.snapshot(project)[DEVCONTAINER_FILE];
+  const devcontainer = Testing.files(project)[DEVCONTAINER_FILE];
 
   expect(devcontainer).toStrictEqual({
     "//": expect.anything(),
@@ -89,7 +89,7 @@ test("add postCreateCommands", () => {
   );
 
   // THEN
-  const devcontainer = Testing.snapshot(project)[DEVCONTAINER_FILE];
+  const devcontainer = Testing.files(project)[DEVCONTAINER_FILE];
 
   expect(devcontainer).toStrictEqual({
     "//": expect.anything(),
@@ -118,7 +118,7 @@ test.each([
   );
 
   // THEN
-  const devcontainer = Testing.snapshot(project)[DEVCONTAINER_FILE];
+  const devcontainer = Testing.files(project)[DEVCONTAINER_FILE];
   expect(devcontainer.postCreateCommand).toBe(
     `( ${projenCommand} task1 ) && ( ${projenCommand} task2 )`,
   );
@@ -137,7 +137,7 @@ test("add features", () => {
   );
 
   // THEN
-  const devcontainer = Testing.snapshot(project)[DEVCONTAINER_FILE];
+  const devcontainer = Testing.files(project)[DEVCONTAINER_FILE];
 
   expect(devcontainer).toStrictEqual({
     "//": expect.anything(),
