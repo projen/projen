@@ -18441,6 +18441,7 @@ const testingSnapshotOptions: TestingSnapshotOptions = { ... }
 | --- | --- | --- |
 | <code><a href="#projen.TestingSnapshotOptions.property.parseFiles">parseFiles</a></code> | <code>boolean</code> | Parse files created by object file components into JS objects. |
 | <code><a href="#projen.TestingSnapshotOptions.property.parsers">parsers</a></code> | <code>{[ key: string ]: <a href="#projen.SnapshotParser">SnapshotParser</a>}</code> | Parsers for specific files, keyed by file path relative to the project's outdir. |
+| <code><a href="#projen.TestingSnapshotOptions.property.post">post</a></code> | <code>boolean</code> | Run post-synthesis steps, such as installing dependencies and `postSynthesize()` of components. |
 
 ---
 
@@ -18477,6 +18478,19 @@ Parsers for specific files, keyed by file path relative to the project's outdir.
 
 Use this for files that are not created by an object file component, or to override the parser for a file.
 Takes precedence over `parseFiles`.
+
+---
+
+##### `post`<sup>Optional</sup> <a name="post" id="projen.TestingSnapshotOptions.property.post"></a>
+
+```typescript
+public readonly post: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Run post-synthesis steps, such as installing dependencies and `postSynthesize()` of components.
 
 ---
 

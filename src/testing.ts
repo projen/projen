@@ -63,6 +63,13 @@ export interface TestingSnapshotOptions {
    * @default - the parser is selected by the type of the file component
    */
   readonly parsers?: { [filePath: string]: SnapshotParser };
+
+  /**
+   * Run post-synthesis steps, such as installing dependencies and `postSynthesize()` of components.
+   *
+   * @default false
+   */
+  readonly post?: boolean;
 }
 
 /**
@@ -85,7 +92,10 @@ export class Testing {
     project: Project,
     options: TestingSnapshotOptions = {},
   ): Record<string, any> {
-    const output = synthOutput(project, { parseJson: false });
+    const output = synthOutput(project, {
+      parseJson: false,
+      post: options.post,
+    });
 
     const parsers: Record<string, SnapshotParser> = {};
     if (options.parseFiles ?? true) {

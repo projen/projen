@@ -1,9 +1,5 @@
-import {
-  simulateProjenNew,
-  synthSnapshot,
-  synthSnapshotWithPost,
-  TestProject,
-} from "./util";
+import { simulateProjenNew, synthSnapshot, TestProject } from "./util";
+import { Testing } from "../src";
 import { Component } from "../src/component";
 import type { InitProject } from "../src/project";
 
@@ -72,7 +68,7 @@ test("both hooks run when post-synthesis steps are explicitly enabled", () => {
   const comp = new RecordingComponent(project);
 
   // WHEN
-  synthSnapshotWithPost(project);
+  Testing.snapshot(project, { post: true });
 
   // THEN
   expect(comp.projectCreationCalls).toHaveLength(1);

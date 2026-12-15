@@ -1,7 +1,6 @@
 import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
-import type { Project } from "../src";
 import { installPackage } from "../src/cli/util";
 import type { GitHubProjectOptions } from "../src/github/github-project";
 import { GitHubProject } from "../src/github/github-project";
@@ -10,7 +9,6 @@ import * as logging from "../src/logging";
 import { InitProjectOptionHints } from "../src/option-hints";
 import type { Task } from "../src/task";
 import { git, node } from "../src/util/exec";
-import { directorySnapshot } from "../src/util/synth";
 
 const PROJEN_CLI = require.resolve("../lib/cli/index.js");
 
@@ -181,15 +179,6 @@ export function mkdtemp(opts: { cleanup?: boolean; dir?: string } = {}) {
     autoRemove.add(tmpdir);
   }
   return tmpdir;
-}
-
-export function synthSnapshotWithPost(project: Project) {
-  try {
-    project.synth();
-    return directorySnapshot(project.outdir);
-  } finally {
-    fs.rmSync(project.outdir, { force: true, recursive: true });
-  }
 }
 
 export async function withProjectDir(
