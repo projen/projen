@@ -2766,6 +2766,11 @@ export interface RuleDomains {
   readonly drizzle?: RuleDomainValue;
 
   /**
+   * @schema RuleDomains#github
+   */
+  readonly github?: RuleDomainValue;
+
+  /**
    * @schema RuleDomains#next
    */
   readonly next?: RuleDomainValue;
@@ -2848,6 +2853,7 @@ export function toJson_RuleDomains(obj: RuleDomains | undefined): Record<string,
     'biomePlugin': obj.biomePlugin,
     'convex': obj.convex,
     'drizzle': obj.drizzle,
+    'github': obj.github,
     'next': obj.next,
     'playwright': obj.playwright,
     'project': obj.project,
