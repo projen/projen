@@ -274,7 +274,7 @@ describe("projen new --from", () => {
       test("is enabled", () => {
         const project = new TestProject();
         expect(
-          Testing.snapshot(project, { post: true })[".postsynth"],
+          Testing.snapshot(project, { post: true }).text[".postsynth"],
         ).toContain("postsynth");
       });
 
