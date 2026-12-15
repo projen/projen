@@ -4073,6 +4073,7 @@ const ruleDomains: javascript.biome_config.RuleDomains = { ... }
 | <code><a href="#projen.javascript.biome_config.RuleDomains.property.biomePlugin">biomePlugin</a></code> | <code>projen.javascript.biome_config.RuleDomainValue</code> | *No description.* |
 | <code><a href="#projen.javascript.biome_config.RuleDomains.property.convex">convex</a></code> | <code>projen.javascript.biome_config.RuleDomainValue</code> | *No description.* |
 | <code><a href="#projen.javascript.biome_config.RuleDomains.property.drizzle">drizzle</a></code> | <code>projen.javascript.biome_config.RuleDomainValue</code> | *No description.* |
+| <code><a href="#projen.javascript.biome_config.RuleDomains.property.github">github</a></code> | <code>projen.javascript.biome_config.RuleDomainValue</code> | *No description.* |
 | <code><a href="#projen.javascript.biome_config.RuleDomains.property.next">next</a></code> | <code>projen.javascript.biome_config.RuleDomainValue</code> | *No description.* |
 | <code><a href="#projen.javascript.biome_config.RuleDomains.property.playwright">playwright</a></code> | <code>projen.javascript.biome_config.RuleDomainValue</code> | *No description.* |
 | <code><a href="#projen.javascript.biome_config.RuleDomains.property.project">project</a></code> | <code>projen.javascript.biome_config.RuleDomainValue</code> | *No description.* |
@@ -4124,6 +4125,16 @@ public readonly convex: RuleDomainValue;
 
 ```typescript
 public readonly drizzle: RuleDomainValue;
+```
+
+- *Type:* projen.javascript.biome_config.RuleDomainValue
+
+---
+
+##### `github`<sup>Optional</sup> <a name="github" id="projen.javascript.biome_config.RuleDomains.property.github"></a>
+
+```typescript
+public readonly github: RuleDomainValue;
 ```
 
 - *Type:* projen.javascript.biome_config.RuleDomainValue
