@@ -12,6 +12,7 @@ import type { TypeScriptProjectOptions } from "../typescript";
 import { TypeScriptAppProject } from "../typescript";
 import { deepMerge } from "../util";
 import { AutoDiscover } from "./auto-discover";
+import type { IntegRunnerOptions } from "./awscdk-construct";
 import type { AwsCdkDeps, AwsCdkDepsCommonOptions } from "./awscdk-deps";
 import { AwsCdkDepsJs } from "./awscdk-deps-js";
 import type { CdkConfigCommonOptions } from "./cdk-config";
@@ -91,15 +92,12 @@ export interface AwsCdkTypeScriptAppOptions
   readonly experimentalIntegRunner?: boolean;
 
   /**
-   * AWS regions the integ-runner deploys test stacks to. Requires `experimentalIntegRunner`.
+   * Options for the integ-runner. Requires `experimentalIntegRunner`.
    *
-   * Written to `integ.config.json`, replacing any existing file.
-   * `--parallel-regions` on the command line takes precedence.
-   *
-   * @default - the integ-runner's default regions
+   * @default - integ-runner's own defaults
    * @experimental
    */
-  readonly integRunnerParallelRegions?: string[];
+  readonly integRunnerOptions?: IntegRunnerOptions;
 
   /**
    * Common options for all AWS Lambda functions.
@@ -273,7 +271,7 @@ export class AwsCdkTypeScriptApp extends TypeScriptAppProject {
     });
 
     if (options.experimentalIntegRunner) {
-      new IntegRunner(this, options.integRunnerParallelRegions);
+      new IntegRunner(this, options.integRunnerOptions);
     }
   }
 

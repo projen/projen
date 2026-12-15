@@ -3677,25 +3677,22 @@ exports[`inventory 1`] = `
         },
       },
       {
-        "default": "- the integ-runner's default regions",
-        "docs": "AWS regions the integ-runner deploys test stacks to. Requires \`experimentalIntegRunner\`.",
+        "default": "- integ-runner's own defaults",
+        "docs": "Options for the integ-runner.",
         "featured": false,
+        "fqn": "projen.awscdk.IntegRunnerOptions",
         "jsonLike": true,
-        "name": "integRunnerParallelRegions",
+        "kind": "interface",
+        "name": "integRunnerOptions",
         "optional": true,
         "parent": "AwsCdkTypeScriptAppOptions",
         "path": [
-          "integRunnerParallelRegions",
+          "integRunnerOptions",
         ],
-        "simpleType": "unknown",
-        "switch": "integ-runner-parallel-regions",
+        "simpleType": "IntegRunnerOptions",
+        "switch": "integ-runner-options",
         "type": {
-          "collection": {
-            "elementtype": {
-              "primitive": "string",
-            },
-            "kind": "array",
-          },
+          "fqn": "projen.awscdk.IntegRunnerOptions",
         },
       },
       {
@@ -6963,25 +6960,22 @@ exports[`inventory 1`] = `
         },
       },
       {
-        "default": "- the integ-runner's default regions",
-        "docs": "AWS regions the integ-runner deploys test stacks to. Requires \`experimentalIntegRunner\`.",
+        "default": "- integ-runner's own defaults",
+        "docs": "Options for the integ-runner.",
         "featured": false,
+        "fqn": "projen.awscdk.IntegRunnerOptions",
         "jsonLike": true,
-        "name": "integRunnerParallelRegions",
+        "kind": "interface",
+        "name": "integRunnerOptions",
         "optional": true,
         "parent": "AwsCdkConstructLibraryOptions",
         "path": [
-          "integRunnerParallelRegions",
+          "integRunnerOptions",
         ],
-        "simpleType": "unknown",
-        "switch": "integ-runner-parallel-regions",
+        "simpleType": "IntegRunnerOptions",
+        "switch": "integ-runner-options",
         "type": {
-          "collection": {
-            "elementtype": {
-              "primitive": "string",
-            },
-            "kind": "array",
-          },
+          "fqn": "projen.awscdk.IntegRunnerOptions",
         },
       },
       {

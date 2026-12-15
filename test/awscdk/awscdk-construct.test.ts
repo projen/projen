@@ -292,7 +292,7 @@ describe("integ-runner", () => {
     const project = new TestProject({
       cdkVersion: "2.12.0",
       experimentalIntegRunner: true,
-      integRunnerParallelRegions: ["eu-west-1", "eu-central-1"],
+      integRunnerOptions: { parallelRegions: ["eu-west-1", "eu-central-1"] },
     });
 
     const snapshot = synthSnapshot(project);

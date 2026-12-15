@@ -2,15 +2,17 @@ import { Component } from "../component";
 import { DependencyType } from "../dependencies";
 import { JsonFile } from "../json";
 import type { TypeScriptProject } from "../typescript";
+import type { IntegRunnerOptions } from "./awscdk-construct";
 
 /**
  * This component adds support for using `integ-runner` and `integ-tests`
  * in a construct library.
  */
 export class IntegRunner extends Component {
-  constructor(project: TypeScriptProject, parallelRegions?: string[]) {
+  constructor(project: TypeScriptProject, options: IntegRunnerOptions = {}) {
     super(project);
 
+    const { parallelRegions } = options;
     if (parallelRegions) {
       new JsonFile(project, "integ.config.json", {
         obj: { parallelRegions },

@@ -322,15 +322,19 @@ the `test` directory will be automatically discovered and treated as
 integration tests. Projen will check that these integration tests match the
 committed snapshots at build-time, or whenever the test task is run.
 
-To choose the regions test stacks deploy to, set `integRunnerParallelRegions`.
-Projen writes them to `integ.config.json`, replacing any existing file, and
-`--parallel-regions` on the command line still takes precedence.
+To choose the regions test stacks deploy to, set `parallelRegions` in
+`integRunnerOptions`. Projen writes them to `integ.config.json`, replacing any
+existing file, and `--parallel-regions` on the command line still takes
+precedence. `integ-runner --watch` accepts only one region, so with more than
+one configured, pass a single `--parallel-regions <region>` when watching.
 
 ```typescript
 new awscdk.AwsCdkConstructLibrary({
   // ...
   experimentalIntegRunner: true,
-  integRunnerParallelRegions: ['eu-west-1', 'eu-central-1'],
+  integRunnerOptions: {
+    parallelRegions: ['eu-west-1', 'eu-central-1'],
+  },
 });
 ```
 
