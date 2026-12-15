@@ -51,6 +51,25 @@ describe("Testing.snapshot", () => {
     expect(text[".postsynth"]).toBe("# postsynth");
   });
 
+  test("runs post-synthesis steps when post is true and PROJEN_DISABLE_POST is set", () => {
+    const previous = process.env.PROJEN_DISABLE_POST;
+    process.env.PROJEN_DISABLE_POST = "true";
+    try {
+      const project = new TestProject();
+
+      const { text } = Testing.snapshot(project, { post: true });
+
+      expect(text[".postsynth"]).toBe("# postsynth");
+      expect(process.env.PROJEN_DISABLE_POST).toBe("true");
+    } finally {
+      if (previous === undefined) {
+        delete process.env.PROJEN_DISABLE_POST;
+      } else {
+        process.env.PROJEN_DISABLE_POST = previous;
+      }
+    }
+  });
+
   test("excludes node_modules when post is true", () => {
     const project = new TestProject();
     new (class extends Component {

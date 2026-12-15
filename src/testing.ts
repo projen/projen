@@ -11,6 +11,7 @@ import { JsonFile } from "./json";
 import type { Project } from "./project";
 import { PropertiesFile } from "./properties-file";
 import { TomlFile } from "./toml";
+import { normalizePersistedPath } from "./util";
 import type { SnapshotOptions } from "./util/synth";
 import { cleanCommentArrays, markSynthesized, synthOutput } from "./util/synth";
 import { XmlFile } from "./xmlfile";
@@ -164,10 +165,9 @@ function allFiles(project: Project): FileBase[] {
 }
 
 function relativePath(project: Project, file: FileBase): string {
-  return path
-    .relative(project.outdir, file.absolutePath)
-    .split(path.sep)
-    .join("/");
+  return normalizePersistedPath(
+    path.relative(project.outdir, file.absolutePath),
+  );
 }
 
 function parserFor(file: FileBase): TestingFileParser | undefined {
