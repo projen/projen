@@ -79,15 +79,15 @@ export class WorkflowActions {
   public static checkoutWithPatch(
     options: CheckoutWithPatchOptions = {},
   ): JobStep[] {
-    const { patchFile, ...restOfOptions } = options;
-    const GIT_PATCH_FILE = options.patchFile ?? GIT_PATCH_FILE_DEFAULT;
+    const { patchFile, artifactName, ...restOfOptions } = options;
+    const GIT_PATCH_FILE = patchFile ?? GIT_PATCH_FILE_DEFAULT;
 
     return [
       WorkflowSteps.checkout({ with: restOfOptions }),
       {
         name: "Download patch",
         uses: ActionRefs.ACTIONS_DOWNLOAD_ARTIFACT,
-        with: { name: GIT_PATCH_FILE, path: RUNNER_TEMP },
+        with: { name: artifactName ?? GIT_PATCH_FILE, path: RUNNER_TEMP },
       },
       {
         name: "Apply patch",
@@ -158,10 +158,16 @@ export class WorkflowActions {
  */
 export interface CheckoutWithPatchOptions extends CheckoutWith {
   /**
-   * The name of the artifact the patch is stored as.
-   * @default ".repo.patch"
+   * The name of the patch file inside the downloaded artifact.
+   * @default "repo.patch"
    */
   readonly patchFile?: string;
+
+  /**
+   * The name of the patch artifact to download.
+   * @default - the patch file name
+   */
+  readonly artifactName?: string;
 }
 
 /**
