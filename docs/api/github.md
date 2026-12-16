@@ -13132,8 +13132,9 @@ const uploadGitPatchOptions: github.UploadGitPatchOptions = { ... }
 | --- | --- | --- |
 | <code><a href="#projen.github.UploadGitPatchOptions.property.outputName">outputName</a></code> | <code>string</code> | The name of the output to emit. |
 | <code><a href="#projen.github.UploadGitPatchOptions.property.stepId">stepId</a></code> | <code>string</code> | The step ID which produces the output which indicates if a patch was created. |
+| <code><a href="#projen.github.UploadGitPatchOptions.property.artifactName">artifactName</a></code> | <code>string</code> | The name of the uploaded patch artifact. |
 | <code><a href="#projen.github.UploadGitPatchOptions.property.mutationError">mutationError</a></code> | <code>string</code> | Fail if a mutation was found and print this error message. |
-| <code><a href="#projen.github.UploadGitPatchOptions.property.patchFile">patchFile</a></code> | <code>string</code> | The name of the artifact the patch is stored as. |
+| <code><a href="#projen.github.UploadGitPatchOptions.property.patchFile">patchFile</a></code> | <code>string</code> | The local file used to store the patch. |
 | <code><a href="#projen.github.UploadGitPatchOptions.property.stepName">stepName</a></code> | <code>string</code> | The name of the step. |
 
 ---
@@ -13164,6 +13165,19 @@ The step ID which produces the output which indicates if a patch was created.
 
 ---
 
+##### `artifactName`<sup>Optional</sup> <a name="artifactName" id="projen.github.UploadGitPatchOptions.property.artifactName"></a>
+
+```typescript
+public readonly artifactName: string;
+```
+
+- *Type:* string
+- *Default:* the patch file name
+
+The name of the uploaded patch artifact.
+
+---
+
 ##### `mutationError`<sup>Optional</sup> <a name="mutationError" id="projen.github.UploadGitPatchOptions.property.mutationError"></a>
 
 ```typescript
@@ -13184,9 +13198,9 @@ public readonly patchFile: string;
 ```
 
 - *Type:* string
-- *Default:* ".repo.patch"
+- *Default:* "repo.patch"
 
-The name of the artifact the patch is stored as.
+The local file used to store the patch.
 
 ---
 

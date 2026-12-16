@@ -1,5 +1,18 @@
 import { WorkflowActions } from "../../src/github/workflow-actions";
 
+test("uploadGitPatch defaults the artifact name to the patch file", () => {
+  const [, upload] = WorkflowActions.uploadGitPatch({
+    stepId: "diff",
+    outputName: "changed",
+    patchFile: "custom.patch",
+  });
+
+  expect(upload.with).toMatchObject({
+    name: "custom.patch",
+    path: "custom.patch",
+  });
+});
+
 function createPullRequestWith(
   options: Partial<
     Parameters<typeof WorkflowActions.createPullRequest>[0]

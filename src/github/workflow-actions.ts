@@ -48,7 +48,7 @@ export class WorkflowActions {
         if: MUTATIONS_FOUND,
         name: "Upload patch",
         with: {
-          name: GIT_PATCH_FILE,
+          name: options.artifactName ?? GIT_PATCH_FILE,
           path: GIT_PATCH_FILE,
           includeHiddenFiles: isHiddenPath(GIT_PATCH_FILE) ? true : undefined,
         },
@@ -180,10 +180,16 @@ export interface UploadGitPatchOptions {
   readonly stepName?: string;
 
   /**
-   * The name of the artifact the patch is stored as.
-   * @default ".repo.patch"
+   * The local file used to store the patch.
+   * @default "repo.patch"
    */
   readonly patchFile?: string;
+
+  /**
+   * The name of the uploaded patch artifact.
+   * @default - the patch file name
+   */
+  readonly artifactName?: string;
 
   /**
    * The name of the output to emit. It will be set to `true` if there was a diff.

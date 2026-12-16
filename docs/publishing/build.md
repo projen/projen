@@ -60,6 +60,28 @@ The `self-mutation` workflow is triggered by `workflow_run`.
 GitHub always runs the version of this workflow on your default branch, not the one in the pull request.
 Changes to the workflow only take effect once they are merged.
 
+#### Matrix builds
+
+By default, every job that changes files uploads an artifact named `repo.patch`.
+In a matrix, concurrent uploads can conflict or overwrite another job's patch.
+If your project already defines a Node.js matrix, you can give each job a
+[distinct artifact name](https://github.com/actions/upload-artifact#not-uploading-to-the-same-artifact)
+and choose the first job for automatic updates:
+
+```ts
+buildWorkflowOptions: {
+  mutationPatchArtifactName: "${{ strategy.job-index == 0 && 'repo.patch' || format('repo.patch-{0}', strategy.job-index) }}",
+},
+```
+
+GitHub [numbers matrix jobs from zero](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#strategy-context).
+Jobs 0 and 1 both write `repo.patch` locally, but upload `repo.patch` and `repo.patch-1`, respectively.
+The `self-mutation` workflow only checks for and downloads `repo.patch`. It never combines patches.
+If only job 1 changes files, the build fails and you can download `repo.patch-1` for manual review.
+No automatic commit is made.
+
+With `mutableBuild: false`, you can set `mutationPatchArtifactName` to `repo.patch-${{ strategy.job-index }}` for every job.
+
 #### When nothing is pushed
 
 The workflow does not push in these cases:
