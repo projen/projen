@@ -1,5 +1,11 @@
 import { Testing } from "../../src";
-import { KodiakDependencyVersion, MergeMethod } from "../../src/github";
+import {
+  KodiakDependencyVersion,
+  KodiakMessageBody,
+  KodiakMessageBodyType,
+  KodiakMessageTitle,
+  MergeMethod,
+} from "../../src/github";
 import { TestProject } from "../util";
 
 describe("kodiak", () => {
@@ -86,6 +92,83 @@ describe("kodiak", () => {
         always: true,
         autoupdate_label: "autoupdate",
         ignored_usernames: ["bot-user"],
+      },
+    });
+  });
+
+  test("merge message, blocking and top-level options", () => {
+    const project = new TestProject({
+      githubOptions: {
+        mergify: false,
+        kodiak: true,
+        kodiakOptions: {
+          disableBotLabel: "no-kodiak",
+          approve: {
+            autoApproveLabels: ["dependencies"],
+          },
+          merge: {
+            showMissingAutomergeLabelMessage: false,
+            blockingTitleRegex: "^DRAFT:.*",
+            blockingLabels: ["wip"],
+            blockOnNeutralRequiredCheckRuns: true,
+            notifyOnConflict: false,
+            optimisticUpdates: false,
+            dontWaitOnStatusChecks: ["deploy"],
+            priorityMergeLabel: "urgent",
+            message: {
+              title: KodiakMessageTitle.PULL_REQUEST_TITLE,
+              body: KodiakMessageBody.PULL_REQUEST_BODY,
+              includePrNumber: false,
+              bodyType: KodiakMessageBodyType.PLAIN_TEXT,
+              stripHtmlComments: true,
+              includePullRequestAuthor: true,
+              includeCoauthors: true,
+              includePullRequestUrl: true,
+              cutBodyBefore: "<!-- begin -->",
+              cutBodyAfter: "<!-- end -->",
+              cutBodyAndText: true,
+            },
+          },
+          update: {
+            requireAutomergeLabel: false,
+          },
+        },
+      },
+    });
+
+    const parsed = Testing.snapshot(project).files[".kodiak.toml"];
+
+    expect(parsed).toEqual({
+      version: 1,
+      disable_bot_label: "no-kodiak",
+      approve: {
+        auto_approve_labels: ["dependencies"],
+      },
+      merge: {
+        show_missing_automerge_label_message: false,
+        blocking_title_regex: "^DRAFT:.*",
+        blocking_labels: ["wip"],
+        block_on_neutral_required_check_runs: true,
+        notify_on_conflict: false,
+        optimistic_updates: false,
+        dont_wait_on_status_checks: ["deploy"],
+        priority_merge_label: "urgent",
+        message: {
+          title: "pull_request_title",
+          body: "pull_request_body",
+          include_pr_number: false,
+          body_type: "plain_text",
+          strip_html_comments: true,
+          include_pull_request_author: true,
+          include_coauthors: true,
+          include_pull_request_url: true,
+          cut_body_before: "<!-- begin -->",
+          cut_body_after: "<!-- end -->",
+          cut_body_and_text: true,
+        },
+      },
+      update: {
+        require_automerge_label: false,
       },
     });
   });

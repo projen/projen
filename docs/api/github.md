@@ -10034,7 +10034,21 @@ const kodiakApproveOptions: github.KodiakApproveOptions = { ... }
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
+| <code><a href="#projen.github.KodiakApproveOptions.property.autoApproveLabels">autoApproveLabels</a></code> | <code>string[]</code> | Automatically approve pull requests that have any of these labels. |
 | <code><a href="#projen.github.KodiakApproveOptions.property.autoApproveUsernames">autoApproveUsernames</a></code> | <code>string[]</code> | Automatically approve pull requests opened by these usernames. |
+
+---
+
+##### `autoApproveLabels`<sup>Optional</sup> <a name="autoApproveLabels" id="projen.github.KodiakApproveOptions.property.autoApproveLabels"></a>
+
+```typescript
+public readonly autoApproveLabels: string[];
+```
+
+- *Type:* string[]
+- *Default:* no labels auto-approved
+
+Automatically approve pull requests that have any of these labels.
 
 ---
 
@@ -10098,6 +10112,195 @@ Restrict auto-merging to specific semver upgrade levels.
 
 ---
 
+### KodiakMergeMessageOptions <a name="KodiakMergeMessageOptions" id="projen.github.KodiakMergeMessageOptions"></a>
+
+Options for Kodiak `[merge.message]`.
+
+#### Initializer <a name="Initializer" id="projen.github.KodiakMergeMessageOptions.Initializer"></a>
+
+```typescript
+import { github } from 'projen'
+
+const kodiakMergeMessageOptions: github.KodiakMergeMessageOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.github.KodiakMergeMessageOptions.property.body">body</a></code> | <code><a href="#projen.github.KodiakMessageBody">KodiakMessageBody</a></code> | Body of the merge commit. |
+| <code><a href="#projen.github.KodiakMergeMessageOptions.property.bodyType">bodyType</a></code> | <code><a href="#projen.github.KodiakMessageBodyType">KodiakMessageBodyType</a></code> | Format used to render the pull request body in the merge commit. |
+| <code><a href="#projen.github.KodiakMergeMessageOptions.property.cutBodyAfter">cutBodyAfter</a></code> | <code>string</code> | Remove all content after this string in the pull request body. |
+| <code><a href="#projen.github.KodiakMergeMessageOptions.property.cutBodyAndText">cutBodyAndText</a></code> | <code>boolean</code> | Also remove the strings set in `cutBodyBefore` and `cutBodyAfter`. |
+| <code><a href="#projen.github.KodiakMergeMessageOptions.property.cutBodyBefore">cutBodyBefore</a></code> | <code>string</code> | Remove all content before this string in the pull request body. |
+| <code><a href="#projen.github.KodiakMergeMessageOptions.property.includeCoauthors">includeCoauthors</a></code> | <code>boolean</code> | Add authors of the pull request's commits as coauthors of the merge commit. |
+| <code><a href="#projen.github.KodiakMergeMessageOptions.property.includePrNumber">includePrNumber</a></code> | <code>boolean</code> | Add the pull request number to the merge commit title. |
+| <code><a href="#projen.github.KodiakMergeMessageOptions.property.includePullRequestAuthor">includePullRequestAuthor</a></code> | <code>boolean</code> | Add the pull request author as a coauthor of the merge commit. |
+| <code><a href="#projen.github.KodiakMergeMessageOptions.property.includePullRequestUrl">includePullRequestUrl</a></code> | <code>boolean</code> | Append the pull request URL to the merge commit body. |
+| <code><a href="#projen.github.KodiakMergeMessageOptions.property.stripHtmlComments">stripHtmlComments</a></code> | <code>boolean</code> | Strip HTML comments from the merge commit body. |
+| <code><a href="#projen.github.KodiakMergeMessageOptions.property.title">title</a></code> | <code><a href="#projen.github.KodiakMessageTitle">KodiakMessageTitle</a></code> | Title of the merge commit. |
+
+---
+
+##### `body`<sup>Optional</sup> <a name="body" id="projen.github.KodiakMergeMessageOptions.property.body"></a>
+
+```typescript
+public readonly body: KodiakMessageBody;
+```
+
+- *Type:* <a href="#projen.github.KodiakMessageBody">KodiakMessageBody</a>
+- *Default:* KodiakMessageBody.GITHUB_DEFAULT
+
+Body of the merge commit.
+
+---
+
+##### `bodyType`<sup>Optional</sup> <a name="bodyType" id="projen.github.KodiakMergeMessageOptions.property.bodyType"></a>
+
+```typescript
+public readonly bodyType: KodiakMessageBodyType;
+```
+
+- *Type:* <a href="#projen.github.KodiakMessageBodyType">KodiakMessageBodyType</a>
+- *Default:* KodiakMessageBodyType.MARKDOWN
+
+Format used to render the pull request body in the merge commit.
+
+Only applies when `body` is `KodiakMessageBody.PULL_REQUEST_BODY`.
+
+---
+
+##### `cutBodyAfter`<sup>Optional</sup> <a name="cutBodyAfter" id="projen.github.KodiakMergeMessageOptions.property.cutBodyAfter"></a>
+
+```typescript
+public readonly cutBodyAfter: string;
+```
+
+- *Type:* string
+- *Default:* no content is removed
+
+Remove all content after this string in the pull request body.
+
+Only applies when `bodyType` is `KodiakMessageBodyType.MARKDOWN`.
+
+---
+
+##### `cutBodyAndText`<sup>Optional</sup> <a name="cutBodyAndText" id="projen.github.KodiakMergeMessageOptions.property.cutBodyAndText"></a>
+
+```typescript
+public readonly cutBodyAndText: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Also remove the strings set in `cutBodyBefore` and `cutBodyAfter`.
+
+---
+
+##### `cutBodyBefore`<sup>Optional</sup> <a name="cutBodyBefore" id="projen.github.KodiakMergeMessageOptions.property.cutBodyBefore"></a>
+
+```typescript
+public readonly cutBodyBefore: string;
+```
+
+- *Type:* string
+- *Default:* no content is removed
+
+Remove all content before this string in the pull request body.
+
+Only applies when `bodyType` is `KodiakMessageBodyType.MARKDOWN`.
+
+---
+
+##### `includeCoauthors`<sup>Optional</sup> <a name="includeCoauthors" id="projen.github.KodiakMergeMessageOptions.property.includeCoauthors"></a>
+
+```typescript
+public readonly includeCoauthors: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Add authors of the pull request's commits as coauthors of the merge commit.
+
+Only applies when `body` is `KodiakMessageBody.PULL_REQUEST_BODY`.
+
+---
+
+##### `includePrNumber`<sup>Optional</sup> <a name="includePrNumber" id="projen.github.KodiakMergeMessageOptions.property.includePrNumber"></a>
+
+```typescript
+public readonly includePrNumber: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Add the pull request number to the merge commit title.
+
+Only applies when `title` is not `KodiakMessageTitle.GITHUB_DEFAULT`.
+
+---
+
+##### `includePullRequestAuthor`<sup>Optional</sup> <a name="includePullRequestAuthor" id="projen.github.KodiakMergeMessageOptions.property.includePullRequestAuthor"></a>
+
+```typescript
+public readonly includePullRequestAuthor: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Add the pull request author as a coauthor of the merge commit.
+
+Only applies when `body` is `KodiakMessageBody.PULL_REQUEST_BODY`.
+
+---
+
+##### `includePullRequestUrl`<sup>Optional</sup> <a name="includePullRequestUrl" id="projen.github.KodiakMergeMessageOptions.property.includePullRequestUrl"></a>
+
+```typescript
+public readonly includePullRequestUrl: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Append the pull request URL to the merge commit body.
+
+Only applies when `body` is `KodiakMessageBody.PULL_REQUEST_BODY`.
+
+---
+
+##### `stripHtmlComments`<sup>Optional</sup> <a name="stripHtmlComments" id="projen.github.KodiakMergeMessageOptions.property.stripHtmlComments"></a>
+
+```typescript
+public readonly stripHtmlComments: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Strip HTML comments from the merge commit body.
+
+Only applies when `bodyType` is `KodiakMessageBodyType.MARKDOWN`.
+
+---
+
+##### `title`<sup>Optional</sup> <a name="title" id="projen.github.KodiakMergeMessageOptions.property.title"></a>
+
+```typescript
+public readonly title: KodiakMessageTitle;
+```
+
+- *Type:* <a href="#projen.github.KodiakMessageTitle">KodiakMessageTitle</a>
+- *Default:* KodiakMessageTitle.GITHUB_DEFAULT
+
+Title of the merge commit.
+
+---
+
 ### KodiakMergeOptions <a name="KodiakMergeOptions" id="projen.github.KodiakMergeOptions"></a>
 
 Options for Kodiak `[merge]`.
@@ -10116,11 +10319,20 @@ const kodiakMergeOptions: github.KodiakMergeOptions = { ... }
 | --- | --- | --- |
 | <code><a href="#projen.github.KodiakMergeOptions.property.automergeDependencies">automergeDependencies</a></code> | <code><a href="#projen.github.KodiakAutomergeDependencies">KodiakAutomergeDependencies</a></code> | Configure automatic merging for dependency update bots such as Dependabot or Renovate. |
 | <code><a href="#projen.github.KodiakMergeOptions.property.automergeLabel">automergeLabel</a></code> | <code>string</code> | Label required on a pull request to trigger auto-merge. |
+| <code><a href="#projen.github.KodiakMergeOptions.property.blockingLabels">blockingLabels</a></code> | <code>string[]</code> | Do not merge pull requests that have any of these labels. |
+| <code><a href="#projen.github.KodiakMergeOptions.property.blockingTitleRegex">blockingTitleRegex</a></code> | <code>string</code> | Do not merge pull requests whose title matches this regex. |
+| <code><a href="#projen.github.KodiakMergeOptions.property.blockOnNeutralRequiredCheckRuns">blockOnNeutralRequiredCheckRuns</a></code> | <code>boolean</code> | Do not merge pull requests when a required check run has a neutral conclusion. |
 | <code><a href="#projen.github.KodiakMergeOptions.property.deleteBranchOnMerge">deleteBranchOnMerge</a></code> | <code>boolean</code> | Automatically delete the head branch after merging. |
 | <code><a href="#projen.github.KodiakMergeOptions.property.doNotMerge">doNotMerge</a></code> | <code>boolean</code> | Prevent Kodiak from merging pull requests while still allowing updates. |
+| <code><a href="#projen.github.KodiakMergeOptions.property.dontWaitOnStatusChecks">dontWaitOnStatusChecks</a></code> | <code>string[]</code> | Names of status checks not to wait for when merging. |
+| <code><a href="#projen.github.KodiakMergeOptions.property.message">message</a></code> | <code><a href="#projen.github.KodiakMergeMessageOptions">KodiakMergeMessageOptions</a></code> | Merge commit message settings (`[merge.message]`). |
 | <code><a href="#projen.github.KodiakMergeOptions.property.method">method</a></code> | <code><a href="#projen.github.MergeMethod">MergeMethod</a></code> | Merge strategy used when merging pull requests. |
+| <code><a href="#projen.github.KodiakMergeOptions.property.notifyOnConflict">notifyOnConflict</a></code> | <code>boolean</code> | Comment on the pull request and remove the automerge label when there is a merge conflict. |
+| <code><a href="#projen.github.KodiakMergeOptions.property.optimisticUpdates">optimisticUpdates</a></code> | <code>boolean</code> | Update out-of-date pull requests without waiting for running status checks to finish. |
 | <code><a href="#projen.github.KodiakMergeOptions.property.prioritizeReadyToMerge">prioritizeReadyToMerge</a></code> | <code>boolean</code> | Prioritize pull requests that are already up-to-date and passing checks. |
+| <code><a href="#projen.github.KodiakMergeOptions.property.priorityMergeLabel">priorityMergeLabel</a></code> | <code>string</code> | Label that moves a pull request to the front of the merge queue. |
 | <code><a href="#projen.github.KodiakMergeOptions.property.requireAutomergeLabel">requireAutomergeLabel</a></code> | <code>boolean</code> | Whether pull requests must have `automergeLabel` to be merged by Kodiak. |
+| <code><a href="#projen.github.KodiakMergeOptions.property.showMissingAutomergeLabelMessage">showMissingAutomergeLabelMessage</a></code> | <code>boolean</code> | Show a status message when the automerge label is required but missing on a pull request. |
 
 ---
 
@@ -10150,6 +10362,47 @@ Label required on a pull request to trigger auto-merge.
 
 ---
 
+##### `blockingLabels`<sup>Optional</sup> <a name="blockingLabels" id="projen.github.KodiakMergeOptions.property.blockingLabels"></a>
+
+```typescript
+public readonly blockingLabels: string[];
+```
+
+- *Type:* string[]
+- *Default:* no blocking labels
+
+Do not merge pull requests that have any of these labels.
+
+---
+
+##### `blockingTitleRegex`<sup>Optional</sup> <a name="blockingTitleRegex" id="projen.github.KodiakMergeOptions.property.blockingTitleRegex"></a>
+
+```typescript
+public readonly blockingTitleRegex: string;
+```
+
+- *Type:* string
+- *Default:* "^WIP:.*"
+
+Do not merge pull requests whose title matches this regex.
+
+Set to `""` to disable.
+
+---
+
+##### `blockOnNeutralRequiredCheckRuns`<sup>Optional</sup> <a name="blockOnNeutralRequiredCheckRuns" id="projen.github.KodiakMergeOptions.property.blockOnNeutralRequiredCheckRuns"></a>
+
+```typescript
+public readonly blockOnNeutralRequiredCheckRuns: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Do not merge pull requests when a required check run has a neutral conclusion.
+
+---
+
 ##### `deleteBranchOnMerge`<sup>Optional</sup> <a name="deleteBranchOnMerge" id="projen.github.KodiakMergeOptions.property.deleteBranchOnMerge"></a>
 
 ```typescript
@@ -10176,6 +10429,34 @@ Prevent Kodiak from merging pull requests while still allowing updates.
 
 ---
 
+##### `dontWaitOnStatusChecks`<sup>Optional</sup> <a name="dontWaitOnStatusChecks" id="projen.github.KodiakMergeOptions.property.dontWaitOnStatusChecks"></a>
+
+```typescript
+public readonly dontWaitOnStatusChecks: string[];
+```
+
+- *Type:* string[]
+- *Default:* wait for all status checks
+
+Names of status checks not to wait for when merging.
+
+Pull requests with any of these checks still running are skipped.
+
+---
+
+##### `message`<sup>Optional</sup> <a name="message" id="projen.github.KodiakMergeOptions.property.message"></a>
+
+```typescript
+public readonly message: KodiakMergeMessageOptions;
+```
+
+- *Type:* <a href="#projen.github.KodiakMergeMessageOptions">KodiakMergeMessageOptions</a>
+- *Default:* GitHub's default merge commit message
+
+Merge commit message settings (`[merge.message]`).
+
+---
+
 ##### `method`<sup>Optional</sup> <a name="method" id="projen.github.KodiakMergeOptions.property.method"></a>
 
 ```typescript
@@ -10186,6 +10467,34 @@ public readonly method: MergeMethod;
 - *Default:* the first merge method enabled on the repository (merge, then squash, then rebase)
 
 Merge strategy used when merging pull requests.
+
+---
+
+##### `notifyOnConflict`<sup>Optional</sup> <a name="notifyOnConflict" id="projen.github.KodiakMergeOptions.property.notifyOnConflict"></a>
+
+```typescript
+public readonly notifyOnConflict: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Comment on the pull request and remove the automerge label when there is a merge conflict.
+
+Only applies when `requireAutomergeLabel` is enabled.
+
+---
+
+##### `optimisticUpdates`<sup>Optional</sup> <a name="optimisticUpdates" id="projen.github.KodiakMergeOptions.property.optimisticUpdates"></a>
+
+```typescript
+public readonly optimisticUpdates: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Update out-of-date pull requests without waiting for running status checks to finish.
 
 ---
 
@@ -10202,6 +10511,19 @@ Prioritize pull requests that are already up-to-date and passing checks.
 
 ---
 
+##### `priorityMergeLabel`<sup>Optional</sup> <a name="priorityMergeLabel" id="projen.github.KodiakMergeOptions.property.priorityMergeLabel"></a>
+
+```typescript
+public readonly priorityMergeLabel: string;
+```
+
+- *Type:* string
+- *Default:* no priority label
+
+Label that moves a pull request to the front of the merge queue.
+
+---
+
 ##### `requireAutomergeLabel`<sup>Optional</sup> <a name="requireAutomergeLabel" id="projen.github.KodiakMergeOptions.property.requireAutomergeLabel"></a>
 
 ```typescript
@@ -10212,6 +10534,19 @@ public readonly requireAutomergeLabel: boolean;
 - *Default:* true
 
 Whether pull requests must have `automergeLabel` to be merged by Kodiak.
+
+---
+
+##### `showMissingAutomergeLabelMessage`<sup>Optional</sup> <a name="showMissingAutomergeLabelMessage" id="projen.github.KodiakMergeOptions.property.showMissingAutomergeLabelMessage"></a>
+
+```typescript
+public readonly showMissingAutomergeLabelMessage: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Show a status message when the automerge label is required but missing on a pull request.
 
 ---
 
@@ -10234,6 +10569,7 @@ const kodiakOptions: github.KodiakOptions = { ... }
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | <code><a href="#projen.github.KodiakOptions.property.approve">approve</a></code> | <code><a href="#projen.github.KodiakApproveOptions">KodiakApproveOptions</a></code> | Auto-approval settings (`[approve]`). |
+| <code><a href="#projen.github.KodiakOptions.property.disableBotLabel">disableBotLabel</a></code> | <code>string</code> | Label that disables Kodiak on a pull request. |
 | <code><a href="#projen.github.KodiakOptions.property.merge">merge</a></code> | <code><a href="#projen.github.KodiakMergeOptions">KodiakMergeOptions</a></code> | Merge settings (`[merge]`). |
 | <code><a href="#projen.github.KodiakOptions.property.update">update</a></code> | <code><a href="#projen.github.KodiakUpdateOptions">KodiakUpdateOptions</a></code> | Branch update settings (`[update]`). |
 | <code><a href="#projen.github.KodiakOptions.property.version">version</a></code> | <code>number</code> | Kodiak configuration format version. |
@@ -10250,6 +10586,19 @@ public readonly approve: KodiakApproveOptions;
 - *Default:* no auto-approval rules configured
 
 Auto-approval settings (`[approve]`).
+
+---
+
+##### `disableBotLabel`<sup>Optional</sup> <a name="disableBotLabel" id="projen.github.KodiakOptions.property.disableBotLabel"></a>
+
+```typescript
+public readonly disableBotLabel: string;
+```
+
+- *Type:* string
+- *Default:* "kodiak:disabled"
+
+Label that disables Kodiak on a pull request.
 
 ---
 
@@ -10311,6 +10660,7 @@ const kodiakUpdateOptions: github.KodiakUpdateOptions = { ... }
 | <code><a href="#projen.github.KodiakUpdateOptions.property.always">always</a></code> | <code>boolean</code> | Automatically update out-of-date pull requests rather than waiting until queued for merge. |
 | <code><a href="#projen.github.KodiakUpdateOptions.property.autoupdateLabel">autoupdateLabel</a></code> | <code>string</code> | Only update pull requests carrying this label. |
 | <code><a href="#projen.github.KodiakUpdateOptions.property.ignoredUsernames">ignoredUsernames</a></code> | <code>string[]</code> | Usernames whose pull requests should not be automatically updated. |
+| <code><a href="#projen.github.KodiakUpdateOptions.property.requireAutomergeLabel">requireAutomergeLabel</a></code> | <code>boolean</code> | Only update pull requests that have the automerge label. |
 
 ---
 
@@ -10350,6 +10700,21 @@ public readonly ignoredUsernames: string[];
 - *Default:* no usernames ignored
 
 Usernames whose pull requests should not be automatically updated.
+
+---
+
+##### `requireAutomergeLabel`<sup>Optional</sup> <a name="requireAutomergeLabel" id="projen.github.KodiakUpdateOptions.property.requireAutomergeLabel"></a>
+
+```typescript
+public readonly requireAutomergeLabel: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Only update pull requests that have the automerge label.
+
+Only applies when `always` is enabled.
 
 ---
 
@@ -14314,6 +14679,103 @@ Minor semver updates.
 ##### `PATCH` <a name="PATCH" id="projen.github.KodiakDependencyVersion.PATCH"></a>
 
 Patch semver updates.
+
+---
+
+
+### KodiakMessageBody <a name="KodiakMessageBody" id="projen.github.KodiakMessageBody"></a>
+
+Merge commit body styles for Kodiak `merge.message.body`.
+
+#### Members <a name="Members" id="Members"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.github.KodiakMessageBody.GITHUB_DEFAULT">GITHUB_DEFAULT</a></code> | Use GitHub's default body, which combines the titles of the pull request's commits. |
+| <code><a href="#projen.github.KodiakMessageBody.PULL_REQUEST_BODY">PULL_REQUEST_BODY</a></code> | Use the pull request body. |
+| <code><a href="#projen.github.KodiakMessageBody.EMPTY">EMPTY</a></code> | Use an empty body. |
+
+---
+
+##### `GITHUB_DEFAULT` <a name="GITHUB_DEFAULT" id="projen.github.KodiakMessageBody.GITHUB_DEFAULT"></a>
+
+Use GitHub's default body, which combines the titles of the pull request's commits.
+
+---
+
+
+##### `PULL_REQUEST_BODY` <a name="PULL_REQUEST_BODY" id="projen.github.KodiakMessageBody.PULL_REQUEST_BODY"></a>
+
+Use the pull request body.
+
+---
+
+
+##### `EMPTY` <a name="EMPTY" id="projen.github.KodiakMessageBody.EMPTY"></a>
+
+Use an empty body.
+
+---
+
+
+### KodiakMessageBodyType <a name="KodiakMessageBodyType" id="projen.github.KodiakMessageBodyType"></a>
+
+Text formats for Kodiak `merge.message.body_type`.
+
+#### Members <a name="Members" id="Members"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.github.KodiakMessageBodyType.MARKDOWN">MARKDOWN</a></code> | Markdown. |
+| <code><a href="#projen.github.KodiakMessageBodyType.PLAIN_TEXT">PLAIN_TEXT</a></code> | Plain text. |
+| <code><a href="#projen.github.KodiakMessageBodyType.HTML">HTML</a></code> | HTML. |
+
+---
+
+##### `MARKDOWN` <a name="MARKDOWN" id="projen.github.KodiakMessageBodyType.MARKDOWN"></a>
+
+Markdown.
+
+---
+
+
+##### `PLAIN_TEXT` <a name="PLAIN_TEXT" id="projen.github.KodiakMessageBodyType.PLAIN_TEXT"></a>
+
+Plain text.
+
+---
+
+
+##### `HTML` <a name="HTML" id="projen.github.KodiakMessageBodyType.HTML"></a>
+
+HTML.
+
+---
+
+
+### KodiakMessageTitle <a name="KodiakMessageTitle" id="projen.github.KodiakMessageTitle"></a>
+
+Merge commit title styles for Kodiak `merge.message.title`.
+
+#### Members <a name="Members" id="Members"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.github.KodiakMessageTitle.GITHUB_DEFAULT">GITHUB_DEFAULT</a></code> | Use GitHub's default title for the merge method. |
+| <code><a href="#projen.github.KodiakMessageTitle.PULL_REQUEST_TITLE">PULL_REQUEST_TITLE</a></code> | Use the pull request title. |
+
+---
+
+##### `GITHUB_DEFAULT` <a name="GITHUB_DEFAULT" id="projen.github.KodiakMessageTitle.GITHUB_DEFAULT"></a>
+
+Use GitHub's default title for the merge method.
+
+---
+
+
+##### `PULL_REQUEST_TITLE` <a name="PULL_REQUEST_TITLE" id="projen.github.KodiakMessageTitle.PULL_REQUEST_TITLE"></a>
+
+Use the pull request title.
 
 ---
 
