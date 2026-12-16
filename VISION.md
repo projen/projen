@@ -23,7 +23,7 @@ The desired experience is that `projen new --help` will list all public project 
 
 A simple solution that may go a long way is to create a "sources" file in the projen repo, and allow anyone to add their library
 to the file through a pull request. The source list will be basically names of npm modules. During _build_, we will process this
-list by downloading the package information from npm, and injest their `.jsii` manifests into the CLI.
+list by downloading the package information from npm, and ingest their `.jsii` manifests into the CLI.
 
 Yes, this means that new sources will be added only when projen is released. But projen is released for every merged PR.
 
