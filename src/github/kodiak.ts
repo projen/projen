@@ -387,13 +387,6 @@ export interface KodiakOptions {
   readonly version?: number;
 
   /**
-   * GitHub App ID, for self-hosted Kodiak installations.
-   *
-   * @default - not set
-   */
-  readonly appId?: string;
-
-  /**
    * Label that disables Kodiak on a pull request.
    *
    * @default "kodiak:disabled"
@@ -434,7 +427,6 @@ export class Kodiak extends Component {
     new TomlFile(this.project, ".kodiak.toml", {
       obj: {
         version: options.version ?? 1,
-        app_id: options.appId,
         disable_bot_label: options.disableBotLabel,
         ...(options.approve
           ? { approve: snakeCaseKeys(options.approve) }

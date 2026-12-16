@@ -10568,25 +10568,11 @@ const kodiakOptions: github.KodiakOptions = { ... }
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| <code><a href="#projen.github.KodiakOptions.property.appId">appId</a></code> | <code>string</code> | GitHub App ID, for self-hosted Kodiak installations. |
 | <code><a href="#projen.github.KodiakOptions.property.approve">approve</a></code> | <code><a href="#projen.github.KodiakApproveOptions">KodiakApproveOptions</a></code> | Auto-approval settings (`[approve]`). |
 | <code><a href="#projen.github.KodiakOptions.property.disableBotLabel">disableBotLabel</a></code> | <code>string</code> | Label that disables Kodiak on a pull request. |
 | <code><a href="#projen.github.KodiakOptions.property.merge">merge</a></code> | <code><a href="#projen.github.KodiakMergeOptions">KodiakMergeOptions</a></code> | Merge settings (`[merge]`). |
 | <code><a href="#projen.github.KodiakOptions.property.update">update</a></code> | <code><a href="#projen.github.KodiakUpdateOptions">KodiakUpdateOptions</a></code> | Branch update settings (`[update]`). |
 | <code><a href="#projen.github.KodiakOptions.property.version">version</a></code> | <code>number</code> | Kodiak configuration format version. |
-
----
-
-##### `appId`<sup>Optional</sup> <a name="appId" id="projen.github.KodiakOptions.property.appId"></a>
-
-```typescript
-public readonly appId: string;
-```
-
-- *Type:* string
-- *Default:* not set
-
-GitHub App ID, for self-hosted Kodiak installations.
 
 ---
 

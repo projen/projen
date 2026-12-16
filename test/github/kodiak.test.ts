@@ -102,7 +102,6 @@ describe("kodiak", () => {
         mergify: false,
         kodiak: true,
         kodiakOptions: {
-          appId: "12345",
           disableBotLabel: "no-kodiak",
           approve: {
             autoApproveLabels: ["dependencies"],
@@ -141,7 +140,6 @@ describe("kodiak", () => {
 
     expect(parsed).toEqual({
       version: 1,
-      app_id: "12345",
       disable_bot_label: "no-kodiak",
       approve: {
         auto_approve_labels: ["dependencies"],
