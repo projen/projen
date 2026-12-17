@@ -63,7 +63,7 @@ Changes to the workflow only take effect once they are merged.
 #### Matrix builds
 
 By default, every job that changes files uploads an artifact named `repo.patch`.
-In a matrix, concurrent uploads can conflict or overwrite another job's patch.
+After the first upload succeeds, any other matrix job that uploads an artifact with the same name in that workflow run gets a 409 Conflict error.
 If your project already defines a Node.js matrix, you can give each job a
 [distinct artifact name](https://github.com/actions/upload-artifact#not-uploading-to-the-same-artifact)
 and choose the first job for automatic updates:
