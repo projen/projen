@@ -11360,7 +11360,8 @@ const pullRequestPatchSource: github.PullRequestPatchSource = { ... }
 | <code><a href="#projen.github.PullRequestPatchSource.property.repository">repository</a></code> | <code>string</code> | The repository (owner/repo) to use. |
 | <code><a href="#projen.github.PullRequestPatchSource.property.submodules">submodules</a></code> | <code><a href="#projen.github.CheckoutSubmodules">CheckoutSubmodules</a></code> | Whether to checkout Git submodules. |
 | <code><a href="#projen.github.PullRequestPatchSource.property.token">token</a></code> | <code>string</code> | A GitHub token to use when checking out the repository. |
-| <code><a href="#projen.github.PullRequestPatchSource.property.patchFile">patchFile</a></code> | <code>string</code> | The name of the artifact the patch is stored as. |
+| <code><a href="#projen.github.PullRequestPatchSource.property.artifactName">artifactName</a></code> | <code>string</code> | The name of the patch artifact to download. |
+| <code><a href="#projen.github.PullRequestPatchSource.property.patchFile">patchFile</a></code> | <code>string</code> | The name of the patch file inside the downloaded artifact. |
 | <code><a href="#projen.github.PullRequestPatchSource.property.jobId">jobId</a></code> | <code>string</code> | The id of the job that created the patch file. |
 | <code><a href="#projen.github.PullRequestPatchSource.property.outputName">outputName</a></code> | <code>string</code> | The name of the output that indicates if a patch has been created. |
 
@@ -11477,6 +11478,19 @@ PAT with `repo` (and possibly `workflows`) permissions.
 
 ---
 
+##### `artifactName`<sup>Optional</sup> <a name="artifactName" id="projen.github.PullRequestPatchSource.property.artifactName"></a>
+
+```typescript
+public readonly artifactName: string;
+```
+
+- *Type:* string
+- *Default:* the patch file name
+
+The name of the patch artifact to download.
+
+---
+
 ##### `patchFile`<sup>Optional</sup> <a name="patchFile" id="projen.github.PullRequestPatchSource.property.patchFile"></a>
 
 ```typescript
@@ -11484,9 +11498,9 @@ public readonly patchFile: string;
 ```
 
 - *Type:* string
-- *Default:* ".repo.patch"
+- *Default:* "repo.patch"
 
-The name of the artifact the patch is stored as.
+The name of the patch file inside the downloaded artifact.
 
 ---
 
