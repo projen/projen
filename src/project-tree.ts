@@ -1,5 +1,6 @@
 import type { IConstruct } from "constructs";
 import { Component } from "./component";
+import { Defer } from "./deferred";
 import { JsonFile } from "./json";
 import type { Project } from "./project";
 
@@ -24,10 +25,12 @@ export class ProjectTree extends Component {
     this.file = new JsonFile(project, ".projen/tree.json", {
       readonly: true,
       marker: false,
-      obj: () => ({
-        ["//"]:
-          "Experimental. Expect frequent changes to the structure of this file.",
-        ...renderConstruct(project),
+      obj: Defer.objectFrom({
+        produce: () => ({
+          ["//"]:
+            "Experimental. Expect frequent changes to the structure of this file.",
+          ...renderConstruct(project),
+        }),
       }),
     });
   }

@@ -3,6 +3,7 @@ import type { IConstruct } from "constructs";
 import { resolve } from "./_resolve";
 import { PROJEN_DIR, TASKS_MANIFEST_VERSION } from "./common";
 import { Component } from "./component";
+import { Defer } from "./deferred";
 import type { IResolver } from "./file";
 import { JsonFile } from "./json";
 import type { Task } from "./task";
@@ -38,7 +39,7 @@ export class ProjenTaskRunner extends Component implements ITaskRunner {
     // loop are not themselves synthesized (the file would never be written).
     new JsonFile(this.project, ProjenTaskRunner.MANIFEST_FILE, {
       omitEmpty: true,
-      obj: (() => this.tasksManifest) as any,
+      obj: Defer.objectFrom({ produce: () => this.tasksManifest }),
     });
   }
 

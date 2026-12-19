@@ -1,4 +1,5 @@
 import { Component } from "../component";
+import { Defer } from "../deferred";
 import type { IgnoreFileOptions } from "../ignore-file";
 import { IgnoreFile } from "../ignore-file";
 import type { NodeProject } from "../javascript";
@@ -396,13 +397,23 @@ export class Prettier extends Component {
 
     if (options.yaml) {
       new YamlFile(project, ".prettierrc.yml", {
-        obj: () => ({ ...this.settings, overrides: [...this._overrides] }),
+        obj: Defer.objectFrom({
+          produce: () => ({
+            ...this.settings,
+            overrides: [...this._overrides],
+          }),
+        }),
         marker: true,
       });
       project.addPackageIgnore("/.prettierrc.yml");
     } else {
       new JsonFile(project, ".prettierrc.json", {
-        obj: () => ({ ...this.settings, overrides: [...this._overrides] }),
+        obj: Defer.objectFrom({
+          produce: () => ({
+            ...this.settings,
+            overrides: [...this._overrides],
+          }),
+        }),
         marker: false,
       });
       project.addPackageIgnore("/.prettierrc.json");

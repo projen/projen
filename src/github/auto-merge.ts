@@ -1,5 +1,6 @@
 import type { GitHub } from "./github";
 import { Component } from "../component";
+import { Defer, Token } from "../deferred";
 
 export interface AutoMergeOptions {
   /**
@@ -77,13 +78,17 @@ export class AutoMerge extends Component {
     mergify.addRule({
       name: ruleName,
       actions: mergeAction,
-      conditions: (() => this.renderConditions()) as any,
+      conditions: Token.asStringList(
+        Defer.listFrom({ produce: () => this.renderConditions() }),
+      ),
     });
 
     mergify.addQueue({
       name: queueName,
       updateMethod: "merge",
-      queueConditions: (() => this.renderConditions()) as any,
+      queueConditions: Token.asStringList(
+        Defer.listFrom({ produce: () => this.renderConditions() }),
+      ),
       // squash all commits into a single commit when merging
       mergeMethod: "squash",
       // use PR title+body as the commit message

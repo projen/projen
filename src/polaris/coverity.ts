@@ -4,6 +4,7 @@ import { deepMerge } from "../util";
 import { YamlFile } from "../yaml";
 import type { PolarisCoveritySchema } from "./coverity-config";
 import { toJson_PolarisCoveritySchema } from "./coverity-config";
+import { Defer } from "../deferred";
 
 /**
  * Options for `PolarisCoverity`.
@@ -37,7 +38,9 @@ export class PolarisCoverity extends Component {
     ) as PolarisCoverityOptions;
 
     this.file = new YamlFile(project, "coverity.yml", {
-      obj: () => toJson_PolarisCoveritySchema(resolvedOptions),
+      obj: Defer.objectFrom({
+        produce: () => toJson_PolarisCoveritySchema(resolvedOptions),
+      }),
       omitEmpty: true,
     });
   }
