@@ -36,6 +36,20 @@ export interface UvConfiguration {
   readonly allowInsecureHost?: string[];
 
   /**
+   * Control when to generate PEP 740 publish attestations.
+   *
+   * With the `pypi-attestations` preview feature enabled, uv signs distributions by default
+   * when using trusted publishing on PyPI or TestPyPI. Use `always` to require signing, even
+   * on other indexes, or `never` to upload only attestations that already exist.
+   *
+   * Signing sends the filename and digest to Sigstore's public instance and records the
+   * signing identity and signature in its public transparency log.
+   *
+   * @schema UvConfiguration#attestations
+   */
+  readonly attestations?: Attestations;
+
+  /**
    * @schema UvConfiguration#audit
    */
   readonly audit?: AuditOptions;
@@ -103,7 +117,7 @@ export interface UvConfiguration {
    * determine whether any files have changed.
    *
    * Cache keys can also include version control information. For example, if a project uses
-   * `setuptools_scm` to read its version from a Git commit, you can specify `cache-keys = [{ git = { commit = true }, { file = "pyproject.toml" }]`
+   * `setuptools_scm` to read its version from a Git commit, you can specify `cache-keys = [{ git = { commit = true } }, { file = "pyproject.toml" }]`
    * to include the current Git commit hash in the cache key (in addition to the
    * `pyproject.toml`). Git tags are also supported via `cache-keys = [{ git = { commit = true, tags = true } }]`.
    *
@@ -554,10 +568,8 @@ export interface UvConfiguration {
   /**
    * Whether to load TLS certificates from the platform's native certificate store.
    *
-   * By default, uv uses bundled Mozilla root certificates. When enabled, this loads
-   * certificates from the platform's native certificate store instead.
-   *
-   * (Deprecated: use `system-certs` instead.)
+   * Set [`tls-ca-store`](#tls-ca-store) to `"system"` in place of `native-tls = true`
+   * or `"bundled"` in place of `native-tls = false`.
    *
    * @schema UvConfiguration#native-tls
    */
@@ -762,6 +774,19 @@ export interface UvConfiguration {
   readonly previewFeatures?: any;
 
   /**
+   * The proxy indexes to use when resolving and downloading packages.
+   *
+   * `proxy-for` selects the upstream index by name or Simple API URL. uv looks up packages
+   * at the proxy's `url` and downloads files under the proxy's `artifact-base-url`.
+   *
+   * In lockfiles, uv records the upstream index URL. For package file URLs, uv replaces
+   * the proxy's `artifact-base-url` with the upstream index's `artifact-base-url`.
+   *
+   * @schema UvConfiguration#proxy-index
+   */
+  readonly proxyIndex?: ProxyIndex[];
+
+  /**
    * The URL for publishing packages to the Python package index (by default:
    * <https://upload.pypi.org/legacy/>).
    *
@@ -909,12 +934,34 @@ export interface UvConfiguration {
   /**
    * Whether to load TLS certificates from the platform's native certificate store.
    *
-   * By default, uv uses bundled Mozilla root certificates. When enabled, this loads
-   * certificates from the platform's native certificate store instead.
+   * Enabling this setting selects the same roots as setting [`tls-ca-store`](#tls-ca-store)
+   * to `"system"`. When disabled, uv uses the bundled Mozilla roots (`"bundled"`).
    *
    * @schema UvConfiguration#system-certs
    */
   readonly systemCerts?: boolean;
+
+  /**
+   * The certificate authority (CA) stores to trust when verifying TLS certificates.
+   *
+   * Use `"system"` for the operating system's certificate store or `"bundled"` for
+   * the Mozilla roots bundled with uv. To trust both, specify a list. Including
+   * `"bundled"` can restore trust in roots removed from the system store.
+   *
+   * Within a single file, uv prefers `tls-ca-store` over [`system-certs`](#system-certs)
+   * and `system-certs` over the deprecated [`native-tls`](#native-tls).
+   *
+   * If any file sets `tls-ca-store`, the highest-priority file that sets any of these
+   * three options determines the entire selection. For example, `system-certs = true`
+   * or `native-tls = true` in the project's `uv.toml` overrides `tls-ca-store = "bundled"`
+   * in the user's `uv.toml`.
+   *
+   * If no file sets `tls-ca-store`, `system-certs` takes precedence over `native-tls`
+   * even when `system-certs` comes from a lower-priority file.
+   *
+   * @schema UvConfiguration#tls-ca-store
+   */
+  readonly tlsCaStore?: TlsCaStore[];
 
   /**
    * The backend to use when fetching packages in the PyTorch ecosystem.
@@ -983,6 +1030,7 @@ export function toJson_UvConfiguration(obj: UvConfiguration | undefined): Record
   const result = {
     'add-bounds': obj.addBounds,
     'allow-insecure-host': obj.allowInsecureHost?.map(y => y),
+    'attestations': obj.attestations,
     'audit': toJson_AuditOptions(obj.audit),
     'build-backend': toJson_BuildBackendSettings(obj.buildBackend),
     'build-constraint-dependencies': obj.buildConstraintDependencies?.map(y => y),
@@ -1040,6 +1088,7 @@ export function toJson_UvConfiguration(obj: UvConfiguration | undefined): Record
     'prerelease-package': ((obj.prereleasePackage) === undefined) ? undefined : (Object.entries(obj.prereleasePackage).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {})),
     'preview': obj.preview,
     'preview-features': obj.previewFeatures,
+    'proxy-index': obj.proxyIndex?.map(y => toJson_ProxyIndex(y)),
     'publish-url': obj.publishUrl,
     'pyodide-install-mirror': obj.pyodideInstallMirror,
     'pypy-install-mirror': obj.pypyInstallMirror,
@@ -1055,6 +1104,7 @@ export function toJson_UvConfiguration(obj: UvConfiguration | undefined): Record
     'resolution': obj.resolution,
     'sources': ((obj.sources) === undefined) ? undefined : (Object.entries(obj.sources).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1]?.map(y => y) }), {})),
     'system-certs': obj.systemCerts,
+    'tls-ca-store': obj.tlsCaStore?.map(y => y),
     'torch-backend': obj.torchBackend,
     'trusted-publishing': obj.trustedPublishing,
     'upgrade': obj.upgrade,
@@ -1086,6 +1136,20 @@ Leading zeroes are skipped, e.g. `>=0.1.2, <0.1.3`. (minor) */
 
 This option is not recommended, as versions are already pinned in the uv lockfile. (exact) */
   EXACT = "exact",
+}
+
+/**
+ * When to generate a PEP 740 publish attestation for each distribution.
+ *
+ * @schema Attestations
+ */
+export enum Attestations {
+  /** Sign when using trusted publishing on PyPI or TestPyPI. (automatic) */
+  AUTOMATIC = "automatic",
+  /** Require signing, including on other indexes. Fails without trusted publishing. (always) */
+  ALWAYS = "always",
+  /** Do not generate attestations. Matching attestation files are still uploaded. (never) */
+  NEVER = "never",
 }
 
 /**
@@ -1486,6 +1550,19 @@ version. (requires-python) */
  */
 export interface Index {
   /**
+   * The URL prefix from which this index serves package files.
+   *
+   * When this index is proxied, uv uses its `artifact-base-url` and the proxy's
+   * `artifact-base-url` to download packages without changing the URLs recorded in the
+   * lockfile.
+   *
+   * PyPI defaults to `https://files.pythonhosted.org/packages/`.
+   *
+   * @schema Index#artifact-base-url
+   */
+  readonly artifactBaseUrl?: string;
+
+  /**
    * When uv should use authentication for requests to the index.
    *
    * ```toml
@@ -1556,6 +1633,30 @@ export interface Index {
    * @schema Index#exclude-newer
    */
   readonly excludeNewer?: ExcludeNewerOverride;
+
+  /**
+   * Package-specific cutoffs for distributions resolved from this index.
+   *
+   * For each package, accepts the same date, timestamp, and duration values as the global
+   * `exclude-newer` setting. Set a package's value to `false` to disable `exclude-newer` for that
+   * package on this index.
+   *
+   * These override the index's `exclude-newer` value and the global cutoff. Top-level
+   * `exclude-newer-package` settings take precedence over these overrides.
+   *
+   * This option is in preview and may change in any future release.
+   *
+   * ```toml
+   * [[tool.uv.index]]
+   * name = "internal"
+   * url = "https://internal.example.com/simple"
+   * exclude-newer = "7 days"
+   * exclude-newer-package = { example = false }
+   * ```
+   *
+   * @schema Index#exclude-newer-package
+   */
+  readonly excludeNewerPackage?: { [key: string]: ExcludeNewerOverride };
 
   /**
    * Mark the index as explicit.
@@ -1677,10 +1778,12 @@ export interface Index {
 export function toJson_Index(obj: Index | undefined): Record<string, any> | undefined {
   if (obj === undefined) { return undefined; }
   const result = {
+    'artifact-base-url': obj.artifactBaseUrl,
     'authenticate': obj.authenticate,
     'cache-control': toJson_IndexCacheControl(obj.cacheControl),
     'default': obj.default,
     'exclude-newer': obj.excludeNewer?.value,
+    'exclude-newer-package': ((obj.excludeNewerPackage) === undefined) ? undefined : (Object.entries(obj.excludeNewerPackage).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1]?.value }), {})),
     'explicit': obj.explicit,
     'format': obj.format,
     'hash-algorithm': obj.hashAlgorithm,
@@ -2581,6 +2684,83 @@ other packages. (explicit) */
 }
 
 /**
+ * A proxy for a package index.
+ *
+ * @schema ProxyIndex
+ */
+export interface ProxyIndex {
+  /**
+   * The URL prefix under which the proxy serves package files.
+   *
+   * @schema ProxyIndex#artifact-base-url
+   */
+  readonly artifactBaseUrl: string;
+
+  /**
+   * When to authenticate requests to the proxy's Simple API.
+   *
+   * @schema ProxyIndex#authenticate
+   */
+  readonly authenticate?: AuthPolicy;
+
+  /**
+   * Cache control headers for the proxy's Simple API and package files.
+   *
+   * @schema ProxyIndex#cache-control
+   */
+  readonly cacheControl?: IndexCacheControl;
+
+  /**
+   * HTTP status codes to ignore when querying the proxy.
+   *
+   * @schema ProxyIndex#ignore-error-codes
+   */
+  readonly ignoreErrorCodes?: number[];
+
+  /**
+   * The proxy's name, used for credential lookup.
+   *
+   * @schema ProxyIndex#name
+   */
+  readonly name?: string;
+
+  /**
+   * The upstream index's name or Simple API URL.
+   *
+   * @schema ProxyIndex#proxy-for
+   */
+  readonly proxyFor: string;
+
+  /**
+   * The proxy's Simple API endpoint.
+   *
+   * @schema ProxyIndex#url
+   */
+  readonly url: string;
+}
+
+/**
+ * Converts an object of type 'ProxyIndex' to JSON representation.
+ * @internal
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_ProxyIndex(obj: ProxyIndex | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'artifact-base-url': obj.artifactBaseUrl,
+    'authenticate': obj.authenticate,
+    'cache-control': toJson_IndexCacheControl(obj.cacheControl),
+    'ignore-error-codes': obj.ignoreErrorCodes?.map(y => y),
+    'name': obj.name,
+    'proxy-for': obj.proxyFor,
+    'url': obj.url,
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
  * @schema PythonDownloads
  */
 export enum PythonDownloads {
@@ -2622,6 +2802,18 @@ export enum ResolutionMode {
   /** Resolve the lowest compatible version of any direct dependencies, and the highest
 compatible version of any transitive dependencies. (lowest-direct) */
   LOWEST_HYPHEN_DIRECT = "lowest-direct",
+}
+
+/**
+ * A CA store used to verify TLS certificates.
+ *
+ * @schema TlsCaStore
+ */
+export enum TlsCaStore {
+  /** The operating system's certificate store. (system) */
+  SYSTEM = "system",
+  /** Mozilla roots bundled with uv. (bundled) */
+  BUNDLED = "bundled",
 }
 
 /**
@@ -3157,6 +3349,9 @@ See <https://pyodide.org/en/stable/development/abi/312.html> (wasm32-pyodide2024
   /** A wasm32 target using the Pyodide 2025 platform. Meant for use with Python 3.13.
 See <https://pyodide.org/en/stable/development/abi/313.html> (wasm32-pyodide2025) */
   WASM32_HYPHEN_PYODIDE2025 = "wasm32-pyodide2025",
+  /** A wasm32 target using the `pyemscripten_2026_0` platform. Meant for use with Python 3.14.
+See <https://pyodide.org/en/stable/development/abi/314.html> (wasm32-pyemscripten_2026_0) */
+  WASM32_HYPHEN_PYEMSCRIPTEN_UNDERSCORE_2026_UNDERSCORE_0 = "wasm32-pyemscripten_2026_0",
   /** An ARM64 target for iOS device
 
 By default, iOS 13.0 is used, but respects the `IPHONEOS_DEPLOYMENT_TARGET`

@@ -6346,9 +6346,11 @@ const pyprojectTomlTool: python.PyprojectTomlTool = { ... }
 | <code><a href="#projen.python.PyprojectTomlTool.property.black">black</a></code> | <code>any</code> | The uncompromising Python code formatter. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.cibuildwheel">cibuildwheel</a></code> | <code>any</code> | Build Python wheels for all platforms. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.complexipy">complexipy</a></code> | <code>any</code> | Measures how hard Python code is for humans to understand. |
+| <code><a href="#projen.python.PyprojectTomlTool.property.coverage">coverage</a></code> | <code>any</code> | *No description.* |
 | <code><a href="#projen.python.PyprojectTomlTool.property.dfc">dfc</a></code> | <code>any</code> | A CLI tool to check and validate Python docstring formatting and completeness. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.docstringFormatChecker">docstringFormatChecker</a></code> | <code>any</code> | A CLI tool to check and validate Python docstring formatting and completeness. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.fastapi">fastapi</a></code> | <code>any</code> | FastAPI web framework configuration. |
+| <code><a href="#projen.python.PyprojectTomlTool.property.flit">flit</a></code> | <code>any</code> | Simple packaging tool for pure Python modules and packages. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.hatch">hatch</a></code> | <code>any</code> | Modern, extensible Python project management. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.inwards">inwards</a></code> | <code>any</code> | Architecture linter for Python: layers, bounded contexts and package shapes. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.maturin">maturin</a></code> | <code>any</code> | Build and publish crates with pyo3, cffi and uniffi bindings as well as rust binaries as python packages. |
@@ -6412,6 +6414,16 @@ Measures how hard Python code is for humans to understand.
 
 ---
 
+##### `coverage`<sup>Optional</sup> <a name="coverage" id="projen.python.PyprojectTomlTool.property.coverage"></a>
+
+```typescript
+public readonly coverage: any;
+```
+
+- *Type:* any
+
+---
+
 ##### `dfc`<sup>Optional</sup> <a name="dfc" id="projen.python.PyprojectTomlTool.property.dfc"></a>
 
 ```typescript
@@ -6445,6 +6457,18 @@ public readonly fastapi: any;
 - *Type:* any
 
 FastAPI web framework configuration.
+
+---
+
+##### `flit`<sup>Optional</sup> <a name="flit" id="projen.python.PyprojectTomlTool.property.flit"></a>
+
+```typescript
+public readonly flit: any;
+```
+
+- *Type:* any
+
+Simple packaging tool for pure Python modules and packages.
 
 ---
 
