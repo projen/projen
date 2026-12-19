@@ -279,12 +279,23 @@ of your API, **and** it is used as the initial value in the generated projenrc f
 **mandatory** (non-optional) options.
 
 ```ts
+export interface JavaPackageInfo {
+  readonly groupId: string;
+  readonly artifactId: string;
+}
+
 export interface MyProjectOptions extends GitHubProjectOptions {
   /**
    * The name of the team that owns this project.
    * @default "platform"
    */
-  owningTeam: string; // mandatory — "platform" will appear in the generated projenrc
+  readonly owningTeam: string; // mandatory — "platform" will appear in the generated projenrc
+
+  /**
+   * Maven package coordinates for this project.
+   * @default {"groupId":"com.example","artifactId":"demo"}
+   */
+  readonly javaPackage: JavaPackageInfo; // mandatory struct — JSON object will appear in the generated projenrc
 }
 ```
 
@@ -292,10 +303,12 @@ For **optional** options (`?:`), the `@default` tag is documentation only and wi
 cause a value to be rendered in the generated projenrc. Use `@pjnew` for that.
 
 :::note
-The value must be valid JSON and match the property's primitive type (`string`, `number`,
-`boolean`, or a primitive array). Strings must be quoted: `@default "my-value"`, not
-`@default my-value`. Values starting with `$` are treated as pass-through macros (e.g.
-`@default $GIT_REMOTE`).
+The value must be valid JSON and match the property's type: a primitive (`string`,
+`number`, `boolean`), a primitive array, or a struct (data interface). Strings must be
+quoted: `@default "my-value"`, not `@default my-value`. For structs, supply the complete
+initial JSON object, including any required nested properties; descriptive defaults such
+as `@default - default options` do not provide a usable JSON value. Values starting with
+`$` are treated as pass-through macros (e.g. `@default $GIT_REMOTE`).
 :::
 
 ### `@pjnew`
