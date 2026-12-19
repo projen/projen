@@ -950,6 +950,9 @@
           "title": "Wheel Builder",
           "description": "Build Python wheels for all platforms."
         },
+        "coverage": {
+          "$ref": "partial-coverage.json"
+        },
         "fastapi": {
           "$ref": "partial-fastapi.json",
           "title": "Web Framework",
@@ -989,6 +992,11 @@
           "$ref": "https://www.schemastore.org/complexipy.json",
           "title": "Cognitive Complexity Analyzer",
           "description": "Measures how hard Python code is for humans to understand."
+        },
+        "flit": {
+          "$ref": "partial-flit.json",
+          "title": "Build Backend",
+          "description": "Simple packaging tool for pure Python modules and packages."
         },
         "hatch": {
           "$ref": "hatch.json",
