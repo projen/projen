@@ -56,6 +56,7 @@ interface JsiiType {
   name: string;
   assembly: string;
   kind: string;
+  datatype?: boolean;
   abstract?: boolean;
   base?: string;
   fqn: string;
@@ -359,10 +360,8 @@ function discoverOptions(
         );
       }
 
-      let jsiiKind;
-      if (prop.type?.fqn) {
-        jsiiKind = jsii[prop.type?.fqn].kind; // e.g. 'class', 'interface', 'enum'
-      }
+      const jsiiType = prop.type?.fqn ? jsii[prop.type.fqn] : undefined;
+      const jsiiKind = jsiiType?.kind; // e.g. 'class', 'interface', 'enum'
 
       const isOptional = prop.optional;
       const defaultValue = sanitizeValue(prop.docs?.default);
@@ -373,7 +372,7 @@ function discoverOptions(
       // the value has to be JSON-parsable to the correct type
       const initialValue = getInitialValue(defaultValue, pjnew, isOptional);
       if (initialValue) {
-        checkDefaultIsParsable(prop.name, initialValue, prop.type);
+        checkDefaultIsParsable(prop.name, initialValue, prop.type, jsiiType);
       }
 
       options[prop.name] = filterUndefined({
@@ -508,19 +507,26 @@ function isPrimitiveOrPrimitiveArray(type: JsiiPropertyType) {
   return Boolean(type?.primitive || isPrimitiveArray(type));
 }
 
+function isStructType(jsiiType?: JsiiType) {
+  return Boolean(jsiiType?.kind === "interface" && jsiiType?.datatype === true);
+}
+
 function checkDefaultIsParsable(
   prop: string,
   value: string,
   type?: JsiiPropertyType,
+  jsiiType?: JsiiType,
 ) {
   // macros are pass-through
   if (value.startsWith("$")) {
     return;
   }
 
-  if (!(type && isPrimitiveOrPrimitiveArray(type))) {
+  const isStruct = Boolean(type?.fqn && isStructType(jsiiType));
+
+  if (!(type && (isPrimitiveOrPrimitiveArray(type) || isStruct))) {
     throw new Error(
-      `required option "${prop}" with a @default must use primitive types (string, number and boolean) or a primitive array. type found is: ${JSON.stringify(
+      `required option "${prop}" with a @default must use primitive types (string, number and boolean), a primitive array, or a struct. type found is: ${JSON.stringify(
         type,
       )}`,
     );
@@ -545,6 +551,16 @@ function checkDefaultIsParsable(
       if (typeof parsed[0] === type?.collection?.elementtype.primitive) {
         return;
       }
+    }
+
+    // Struct (data interface)
+    if (
+      isStruct &&
+      typeof parsed === "object" &&
+      parsed !== null &&
+      !Array.isArray(parsed)
+    ) {
+      return;
     }
 
     // Parsed value does not match type

@@ -230,6 +230,201 @@ describe("project option documentation overrides", () => {
   });
 });
 
+describe("project option struct defaults", () => {
+  const baseTypes = {
+    "projen.Project": {
+      assembly: "projen",
+      name: "Project",
+      fqn: "projen.Project",
+      kind: "class",
+    },
+    "test.TestProject": {
+      assembly: "test",
+      name: "TestProject",
+      fqn: "test.TestProject",
+      kind: "class",
+      base: "projen.Project",
+      initializer: {
+        parameters: [
+          {
+            name: "options",
+            type: { fqn: "test.TestProjectOptions" },
+          },
+        ],
+      },
+    },
+    "test.JavaPackageInfo": {
+      assembly: "test",
+      datatype: true,
+      fqn: "test.JavaPackageInfo",
+      kind: "interface",
+      name: "JavaPackageInfo",
+      properties: [
+        {
+          name: "groupId",
+          docs: {},
+          type: { primitive: "string" },
+        },
+        {
+          name: "artifactId",
+          docs: {},
+          type: { primitive: "string" },
+        },
+      ],
+    },
+    "test.BehavioralInterface": {
+      assembly: "test",
+      fqn: "test.BehavioralInterface",
+      kind: "interface",
+      name: "BehavioralInterface",
+    },
+    "test.SomeClass": {
+      assembly: "test",
+      fqn: "test.SomeClass",
+      kind: "class",
+      name: "SomeClass",
+    },
+    "test.SomeEnum": {
+      assembly: "test",
+      fqn: "test.SomeEnum",
+      kind: "enum",
+      name: "SomeEnum",
+    },
+  };
+
+  function discoverOption(property: any) {
+    return toProjectType(
+      {
+        ...baseTypes,
+        "test.TestProjectOptions": {
+          assembly: "test",
+          datatype: true,
+          fqn: "test.TestProjectOptions",
+          kind: "interface",
+          name: "TestProjectOptions",
+          properties: [property],
+        },
+      },
+      "test.TestProject",
+    ).options[0];
+  }
+
+  test("accepts a JSON object default for a required struct option", () => {
+    const option = discoverOption({
+      name: "javaPackage",
+      docs: { default: '{"groupId":"com.example","artifactId":"demo"}' },
+      type: { fqn: "test.JavaPackageInfo" },
+    });
+
+    expect(option.initialValue).toBe(
+      '{"groupId":"com.example","artifactId":"demo"}',
+    );
+    expect(JSON.parse(option.initialValue!)).toEqual({
+      groupId: "com.example",
+      artifactId: "demo",
+    });
+    expect(option.jsonLike).toBe(true);
+  });
+
+  test.each([
+    [
+      "nested object",
+      '{"groupId":"com.example","nested":{"enabled":true,"tags":["a","b"]}}',
+      { groupId: "com.example", nested: { enabled: true, tags: ["a", "b"] } },
+    ],
+    ["empty object", "{}", {}],
+  ])("accepts %s for a required struct option", (_label, raw, expected) => {
+    const option = discoverOption({
+      name: "javaPackage",
+      docs: { default: raw },
+      type: { fqn: "test.JavaPackageInfo" },
+    });
+
+    expect(JSON.parse(option.initialValue!)).toEqual(expected);
+  });
+
+  test.each([
+    ["malformed JSON", "{invalid}"],
+    ["descriptive prose", "- default options"],
+    ["null", "null"],
+    ["empty array", "[]"],
+    ["non-empty array", '["a"]'],
+    ["string scalar", '"com.example"'],
+    ["number scalar", "42"],
+    ["boolean scalar", "true"],
+  ])("rejects %s for a required struct option", (_label, raw) => {
+    expect(() =>
+      discoverOption({
+        name: "javaPackage",
+        docs: { default: raw },
+        type: { fqn: "test.JavaPackageInfo" },
+      }),
+    ).toThrow(/unable to JSON\.parse\(\)/);
+  });
+
+  test.each([
+    ["class", "test.SomeClass"],
+    ["behavioral interface", "test.BehavioralInterface"],
+    ["enum", "test.SomeEnum"],
+  ])("rejects %s as an unsupported type for @default", (_label, fqn) => {
+    expect(() =>
+      discoverOption({
+        name: "myOption",
+        docs: { default: "{}" },
+        type: { fqn },
+      }),
+    ).toThrow(
+      /must use primitive types \(string, number and boolean\), a primitive array, or a struct/,
+    );
+  });
+
+  test("treats optional struct @default as documentation-only", () => {
+    const descriptive = discoverOption({
+      name: "javaPackage",
+      optional: true,
+      docs: { default: "- default options" },
+      type: { fqn: "test.JavaPackageInfo" },
+    });
+    expect(descriptive.default).toBe("- default options");
+    expect(descriptive.initialValue).toBeUndefined();
+
+    const jsonDefault = discoverOption({
+      name: "javaPackage",
+      optional: true,
+      docs: { default: '{"groupId":"com.example","artifactId":"demo"}' },
+      type: { fqn: "test.JavaPackageInfo" },
+    });
+    expect(jsonDefault.initialValue).toBeUndefined();
+  });
+
+  test("validates @pjnew on optional struct options", () => {
+    const option = discoverOption({
+      name: "javaPackage",
+      optional: true,
+      docs: {
+        default: "- default options",
+        custom: { pjnew: '{"groupId":"com.example","artifactId":"demo"}' },
+      },
+      type: { fqn: "test.JavaPackageInfo" },
+    });
+    expect(JSON.parse(option.initialValue!)).toEqual({
+      groupId: "com.example",
+      artifactId: "demo",
+    });
+
+    expect(() =>
+      discoverOption({
+        name: "javaPackage",
+        optional: true,
+        docs: {
+          custom: { pjnew: "[]" },
+        },
+        type: { fqn: "test.JavaPackageInfo" },
+      }),
+    ).toThrow(/unable to JSON\.parse\(\)/);
+  });
+});
+
 function throwIfNotRenderable(option: inventory.InventoryProjectOption) {
   return (
     option.default === undefined ||
