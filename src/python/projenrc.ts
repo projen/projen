@@ -169,6 +169,12 @@ function toPythonValue(
   name: string,
   optionFqns: Record<string, string>,
 ) {
+  if (isStructValue(value, name, optionFqns)) {
+    throw new Error(
+      `Cannot render option "${name}" in .projenrc.py: struct initial values are only supported for JavaScript, TypeScript and JSON projenrc files.`,
+    );
+  }
+
   if (typeof value === "boolean") {
     return { pythonValue: value ? "True" : "False" };
   } else if (typeof value === "number") {
@@ -198,4 +204,17 @@ function toPythonImport(fqn: string) {
       parts[parts.length - 1]
     }`;
   }
+}
+
+function isStructValue(
+  value: any,
+  name: string,
+  optionFqns: Record<string, string>,
+) {
+  return (
+    optionFqns[name] !== undefined &&
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value)
+  );
 }

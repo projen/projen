@@ -51,6 +51,23 @@ test("javascript values are translated to python", () => {
   expect(Testing.snapshot(project).text[".projenrc.py"]).toMatchSnapshot();
 });
 
+test("struct initial values are rejected with a clear error", () => {
+  // GIVEN
+  const project = new TestProject(
+    renderProjenInitOptions("projen.python.PythonProject", {
+      pytestOptions: { version: "7.4.3", maxFailures: 1 },
+    }),
+  );
+
+  // WHEN
+  new Projenrc(project);
+
+  // THEN
+  expect(() => Testing.synth(project)).toThrow(
+    /Cannot render option "pytestOptions" in \.projenrc\.py: struct initial values are only supported for JavaScript, TypeScript and JSON projenrc files/,
+  );
+});
+
 test("ensure python import is correctly resolved when python module exists", () => {
   // GIVEN
   const jsiiManifest: any = {

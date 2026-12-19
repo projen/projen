@@ -82,6 +82,28 @@ test("generate projenrc in java", () => {
   ).toMatchSnapshot();
 });
 
+test("struct initial values are rejected with a clear error", () => {
+  // GIVEN
+  const project = new TestProject(
+    renderProjenInitOptions("projen.java.JavaProject", {
+      compileOptions: { source: "11", target: "11" },
+    }),
+  );
+  const pom = new Pom(project, {
+    groupId: "my.group.id",
+    artifactId: "hello-world",
+    version: "1.2.3",
+  });
+
+  // WHEN
+  new Projenrc(project, pom);
+
+  // THEN
+  expect(() => Testing.synth(project)).toThrow(
+    /Cannot render option "compileOptions" in projenrc\.java: struct initial values are only supported for JavaScript, TypeScript and JSON projenrc files/,
+  );
+});
+
 test("assert unknown manifest type doesn't throw", () => {
   // GIVEN
   const options: InventoryProjectOption[] = [
