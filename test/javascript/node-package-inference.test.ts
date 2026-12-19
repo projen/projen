@@ -202,6 +202,97 @@ describe("packageManager inference", () => {
 });
 
 describe("devEngines rendering", () => {
+  test("keeps the auto-populated version when only onFail is overridden", () => {
+    const project = new Project({ name: "test" });
+    new NodePackage(project, {
+      packageManager: NodePackageManager.PNPM,
+      pnpmVersion: "10.34.5",
+      devEngines: {
+        packageManager: { name: "pnpm", onFail: "download" },
+      },
+    });
+    const snap = synthSnapshot(project);
+    expect(snap["package.json"].devEngines).toEqual({
+      packageManager: { name: "pnpm", version: "10.34.5", onFail: "download" },
+    });
+  });
+
+  test("prefers a user-provided version over the auto-populated one", () => {
+    const project = new Project({ name: "test" });
+    new NodePackage(project, {
+      packageManager: NodePackageManager.PNPM,
+      pnpmVersion: "10.34.5",
+      devEngines: {
+        packageManager: { name: "pnpm", version: ">=11", onFail: "error" },
+      },
+    });
+    const snap = synthSnapshot(project);
+    expect(snap["package.json"].devEngines).toEqual({
+      packageManager: { name: "pnpm", version: ">=11", onFail: "error" },
+    });
+  });
+
+  test("does not merge a packageManager entry without onFail", () => {
+    const project = new Project({ name: "test" });
+    new NodePackage(project, {
+      packageManager: NodePackageManager.PNPM,
+      pnpmVersion: "10.34.5",
+      devEngines: {
+        packageManager: { name: "pnpm" },
+      },
+    });
+    const snap = synthSnapshot(project);
+    expect(snap["package.json"].devEngines).toEqual({
+      packageManager: { name: "pnpm" },
+    });
+  });
+
+  test("does not merge a packageManager entry with a different name", () => {
+    const project = new Project({ name: "test" });
+    new NodePackage(project, {
+      packageManager: NodePackageManager.PNPM,
+      pnpmVersion: "10.34.5",
+      devEngines: {
+        packageManager: { name: "npm", onFail: "error" },
+      },
+    });
+    const snap = synthSnapshot(project);
+    expect(snap["package.json"].devEngines).toEqual({
+      packageManager: { name: "npm", onFail: "error" },
+    });
+  });
+
+  test("does not merge a packageManager list", () => {
+    const project = new Project({ name: "test" });
+    new NodePackage(project, {
+      packageManager: NodePackageManager.PNPM,
+      pnpmVersion: "10.34.5",
+      devEngines: {
+        packageManager: [{ name: "pnpm", onFail: "download" }],
+      },
+    });
+    const snap = synthSnapshot(project);
+    expect(snap["package.json"].devEngines).toEqual({
+      packageManager: [{ name: "pnpm", onFail: "download" }],
+    });
+  });
+
+  test("does not add a version when the automatic entry is disabled", () => {
+    const project = new Project({ name: "test" });
+    new NodePackage(project, {
+      packageManager: NodePackageManager.PNPM,
+      pnpmVersion: "10.34.5",
+      addPackageManagerToDevEngines: false,
+      devEngines: {
+        packageManager: { name: "pnpm", onFail: "download" },
+      },
+    });
+    const snap = synthSnapshot(project);
+    expect(snap["package.json"].devEngines).toEqual({
+      packageManager: { name: "pnpm", onFail: "download" },
+    });
+  });
+
   test("writes devEngines.packageManager when packageManager is explicit", () => {
     const project = new Project({ name: "test" });
     new NodePackage(project, {

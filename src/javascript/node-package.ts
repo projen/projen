@@ -2108,8 +2108,31 @@ export class NodePackage extends Component {
       ? { packageManager: this.packageManagerToDevEngine() }
       : {};
 
-    const merged = { ...base, ...this._options.devEngines };
+    const merged = {
+      ...base,
+      ...this._options.devEngines,
+      ...this.mergePackageManagerOnFail(base, this._options.devEngines),
+    };
     return Object.keys(merged).length > 0 ? merged : undefined;
+  }
+
+  /**
+   * Allows `onFail` to be overridden without restating the auto-populated
+   * `devEngines.packageManager` entry.
+   */
+  private mergePackageManagerOnFail(
+    base: DevEngines,
+    overrides?: DevEngines,
+  ): DevEngines {
+    const auto = base.packageManager;
+    const custom = overrides?.packageManager;
+    if (!auto || !custom || Array.isArray(auto) || Array.isArray(custom)) {
+      return {};
+    }
+    if (auto.name !== custom.name || !custom.onFail) {
+      return {};
+    }
+    return { packageManager: { ...auto, ...custom } };
   }
 
   private deleteOrphanedLockFiles() {
