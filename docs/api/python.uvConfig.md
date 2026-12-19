@@ -341,10 +341,12 @@ const index: python.uvConfig.Index = { ... }
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | <code><a href="#projen.python.uvConfig.Index.property.url">url</a></code> | <code>string</code> | The URL of the index. |
+| <code><a href="#projen.python.uvConfig.Index.property.artifactBaseUrl">artifactBaseUrl</a></code> | <code>string</code> | The URL prefix from which this index serves package files. |
 | <code><a href="#projen.python.uvConfig.Index.property.authenticate">authenticate</a></code> | <code>projen.python.uvConfig.AuthPolicy</code> | When uv should use authentication for requests to the index. |
 | <code><a href="#projen.python.uvConfig.Index.property.cacheControl">cacheControl</a></code> | <code>projen.python.uvConfig.IndexCacheControl</code> | Cache control configuration for this index. |
 | <code><a href="#projen.python.uvConfig.Index.property.default">default</a></code> | <code>boolean</code> | Mark the index as the default index. |
 | <code><a href="#projen.python.uvConfig.Index.property.excludeNewer">excludeNewer</a></code> | <code>projen.python.uvConfig.ExcludeNewerOverride</code> | An index-specific `exclude-newer` cutoff. |
+| <code><a href="#projen.python.uvConfig.Index.property.excludeNewerPackage">excludeNewerPackage</a></code> | <code>{[ key: string ]: projen.python.uvConfig.ExcludeNewerOverride}</code> | Package-specific cutoffs for distributions resolved from this index. |
 | <code><a href="#projen.python.uvConfig.Index.property.explicit">explicit</a></code> | <code>boolean</code> | Mark the index as explicit. |
 | <code><a href="#projen.python.uvConfig.Index.property.format">format</a></code> | <code>projen.python.uvConfig.IndexFormat</code> | The format used by the index. |
 | <code><a href="#projen.python.uvConfig.Index.property.hashAlgorithm">hashAlgorithm</a></code> | <code>projen.python.uvConfig.IndexHashAlgorithm</code> | The hash algorithm that must be used for distributions resolved from this index. |
@@ -365,6 +367,24 @@ public readonly url: string;
 The URL of the index.
 
 Expects to receive a URL (e.g., `https://pypi.org/simple`) or a local path.
+
+---
+
+##### `artifactBaseUrl`<sup>Optional</sup> <a name="artifactBaseUrl" id="projen.python.uvConfig.Index.property.artifactBaseUrl"></a>
+
+```typescript
+public readonly artifactBaseUrl: string;
+```
+
+- *Type:* string
+
+The URL prefix from which this index serves package files.
+
+When this index is proxied, uv uses its `artifact-base-url` and the proxy's
+`artifact-base-url` to download packages without changing the URLs recorded in the
+lockfile.
+
+PyPI defaults to `https://files.pythonhosted.org/packages/`.
 
 ---
 
@@ -456,6 +476,35 @@ exclude-newer = "2025-01-01T00:00:00Z"
 name = "internal"
 url = "https://internal.example.com/simple"
 exclude-newer = "7 days"
+```
+
+---
+
+##### `excludeNewerPackage`<sup>Optional</sup> <a name="excludeNewerPackage" id="projen.python.uvConfig.Index.property.excludeNewerPackage"></a>
+
+```typescript
+public readonly excludeNewerPackage: {[ key: string ]: ExcludeNewerOverride};
+```
+
+- *Type:* {[ key: string ]: projen.python.uvConfig.ExcludeNewerOverride}
+
+Package-specific cutoffs for distributions resolved from this index.
+
+For each package, accepts the same date, timestamp, and duration values as the global
+`exclude-newer` setting. Set a package's value to `false` to disable `exclude-newer` for that
+package on this index.
+
+These override the index's `exclude-newer` value and the global cutoff. Top-level
+`exclude-newer-package` settings take precedence over these overrides.
+
+This option is in preview and may change in any future release.
+
+```toml
+[[tool.uv.index]]
+name = "internal"
+url = "https://internal.example.com/simple"
+exclude-newer = "7 days"
+exclude-newer-package = { example = false }
 ```
 
 ---
@@ -1783,6 +1832,116 @@ include them.
 
 ---
 
+### ProxyIndex <a name="ProxyIndex" id="projen.python.uvConfig.ProxyIndex"></a>
+
+A proxy for a package index.
+
+#### Initializer <a name="Initializer" id="projen.python.uvConfig.ProxyIndex.Initializer"></a>
+
+```typescript
+import { python } from 'projen'
+
+const proxyIndex: python.uvConfig.ProxyIndex = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.python.uvConfig.ProxyIndex.property.artifactBaseUrl">artifactBaseUrl</a></code> | <code>string</code> | The URL prefix under which the proxy serves package files. |
+| <code><a href="#projen.python.uvConfig.ProxyIndex.property.proxyFor">proxyFor</a></code> | <code>string</code> | The upstream index's name or Simple API URL. |
+| <code><a href="#projen.python.uvConfig.ProxyIndex.property.url">url</a></code> | <code>string</code> | The proxy's Simple API endpoint. |
+| <code><a href="#projen.python.uvConfig.ProxyIndex.property.authenticate">authenticate</a></code> | <code>projen.python.uvConfig.AuthPolicy</code> | When to authenticate requests to the proxy's Simple API. |
+| <code><a href="#projen.python.uvConfig.ProxyIndex.property.cacheControl">cacheControl</a></code> | <code>projen.python.uvConfig.IndexCacheControl</code> | Cache control headers for the proxy's Simple API and package files. |
+| <code><a href="#projen.python.uvConfig.ProxyIndex.property.ignoreErrorCodes">ignoreErrorCodes</a></code> | <code>number[]</code> | HTTP status codes to ignore when querying the proxy. |
+| <code><a href="#projen.python.uvConfig.ProxyIndex.property.name">name</a></code> | <code>string</code> | The proxy's name, used for credential lookup. |
+
+---
+
+##### `artifactBaseUrl`<sup>Required</sup> <a name="artifactBaseUrl" id="projen.python.uvConfig.ProxyIndex.property.artifactBaseUrl"></a>
+
+```typescript
+public readonly artifactBaseUrl: string;
+```
+
+- *Type:* string
+
+The URL prefix under which the proxy serves package files.
+
+---
+
+##### `proxyFor`<sup>Required</sup> <a name="proxyFor" id="projen.python.uvConfig.ProxyIndex.property.proxyFor"></a>
+
+```typescript
+public readonly proxyFor: string;
+```
+
+- *Type:* string
+
+The upstream index's name or Simple API URL.
+
+---
+
+##### `url`<sup>Required</sup> <a name="url" id="projen.python.uvConfig.ProxyIndex.property.url"></a>
+
+```typescript
+public readonly url: string;
+```
+
+- *Type:* string
+
+The proxy's Simple API endpoint.
+
+---
+
+##### `authenticate`<sup>Optional</sup> <a name="authenticate" id="projen.python.uvConfig.ProxyIndex.property.authenticate"></a>
+
+```typescript
+public readonly authenticate: AuthPolicy;
+```
+
+- *Type:* projen.python.uvConfig.AuthPolicy
+
+When to authenticate requests to the proxy's Simple API.
+
+---
+
+##### `cacheControl`<sup>Optional</sup> <a name="cacheControl" id="projen.python.uvConfig.ProxyIndex.property.cacheControl"></a>
+
+```typescript
+public readonly cacheControl: IndexCacheControl;
+```
+
+- *Type:* projen.python.uvConfig.IndexCacheControl
+
+Cache control headers for the proxy's Simple API and package files.
+
+---
+
+##### `ignoreErrorCodes`<sup>Optional</sup> <a name="ignoreErrorCodes" id="projen.python.uvConfig.ProxyIndex.property.ignoreErrorCodes"></a>
+
+```typescript
+public readonly ignoreErrorCodes: number[];
+```
+
+- *Type:* number[]
+
+HTTP status codes to ignore when querying the proxy.
+
+---
+
+##### `name`<sup>Optional</sup> <a name="name" id="projen.python.uvConfig.ProxyIndex.property.name"></a>
+
+```typescript
+public readonly name: string;
+```
+
+- *Type:* string
+
+The proxy's name, used for credential lookup.
+
+---
+
 ### SchemaConflictItem <a name="SchemaConflictItem" id="projen.python.uvConfig.SchemaConflictItem"></a>
 
 A single item in a conflicting set.
@@ -1985,6 +2144,7 @@ const uvConfiguration: python.uvConfig.UvConfiguration = { ... }
 | --- | --- | --- |
 | <code><a href="#projen.python.uvConfig.UvConfiguration.property.addBounds">addBounds</a></code> | <code>projen.python.uvConfig.AddBoundsKind</code> | The default version specifier when adding a dependency. |
 | <code><a href="#projen.python.uvConfig.UvConfiguration.property.allowInsecureHost">allowInsecureHost</a></code> | <code>string[]</code> | Allow insecure connections to host. |
+| <code><a href="#projen.python.uvConfig.UvConfiguration.property.attestations">attestations</a></code> | <code>projen.python.uvConfig.Attestations</code> | Control when to generate PEP 740 publish attestations. |
 | <code><a href="#projen.python.uvConfig.UvConfiguration.property.audit">audit</a></code> | <code>projen.python.uvConfig.AuditOptions</code> | *No description.* |
 | <code><a href="#projen.python.uvConfig.UvConfiguration.property.buildBackend">buildBackend</a></code> | <code>projen.python.uvConfig.BuildBackendSettings</code> | Configuration for the uv build backend. |
 | <code><a href="#projen.python.uvConfig.UvConfiguration.property.buildConstraintDependencies">buildConstraintDependencies</a></code> | <code>any[]</code> | Constraints to apply when solving build dependencies. |
@@ -2042,6 +2202,7 @@ const uvConfiguration: python.uvConfig.UvConfiguration = { ... }
 | <code><a href="#projen.python.uvConfig.UvConfiguration.property.prereleasePackage">prereleasePackage</a></code> | <code>{[ key: string ]: projen.python.uvConfig.PrereleaseMode}</code> | The strategy to use when considering pre-release versions for specific packages. |
 | <code><a href="#projen.python.uvConfig.UvConfiguration.property.preview">preview</a></code> | <code>boolean</code> | Whether to enable all experimental, preview features. |
 | <code><a href="#projen.python.uvConfig.UvConfiguration.property.previewFeatures">previewFeatures</a></code> | <code>any</code> | Whether to enable specific or all experimental preview features. |
+| <code><a href="#projen.python.uvConfig.UvConfiguration.property.proxyIndex">proxyIndex</a></code> | <code>projen.python.uvConfig.ProxyIndex[]</code> | The proxy indexes to use when resolving and downloading packages. |
 | <code><a href="#projen.python.uvConfig.UvConfiguration.property.publishUrl">publishUrl</a></code> | <code>string</code> | The URL for publishing packages to the Python package index (by default: <https://upload.pypi.org/legacy/>). |
 | <code><a href="#projen.python.uvConfig.UvConfiguration.property.pyodideInstallMirror">pyodideInstallMirror</a></code> | <code>string</code> | Mirror URL to use for downloading managed Pyodide installations. |
 | <code><a href="#projen.python.uvConfig.UvConfiguration.property.pypyInstallMirror">pypyInstallMirror</a></code> | <code>string</code> | Mirror URL to use for downloading managed PyPy installations. |
@@ -2057,6 +2218,7 @@ const uvConfiguration: python.uvConfig.UvConfiguration = { ... }
 | <code><a href="#projen.python.uvConfig.UvConfiguration.property.resolution">resolution</a></code> | <code>projen.python.uvConfig.ResolutionMode</code> | The strategy to use when selecting between the different compatible versions for a given package requirement. |
 | <code><a href="#projen.python.uvConfig.UvConfiguration.property.sources">sources</a></code> | <code>{[ key: string ]: any[]}</code> | The sources to use when resolving dependencies. |
 | <code><a href="#projen.python.uvConfig.UvConfiguration.property.systemCerts">systemCerts</a></code> | <code>boolean</code> | Whether to load TLS certificates from the platform's native certificate store. |
+| <code><a href="#projen.python.uvConfig.UvConfiguration.property.tlsCaStore">tlsCaStore</a></code> | <code>projen.python.uvConfig.TlsCaStore[]</code> | The certificate authority (CA) stores to trust when verifying TLS certificates. |
 | <code><a href="#projen.python.uvConfig.UvConfiguration.property.torchBackend">torchBackend</a></code> | <code>projen.python.uvConfig.TorchMode</code> | The backend to use when fetching packages in the PyTorch ecosystem. |
 | <code><a href="#projen.python.uvConfig.UvConfiguration.property.trustedPublishing">trustedPublishing</a></code> | <code>projen.python.uvConfig.TrustedPublishing</code> | Configure trusted publishing. |
 | <code><a href="#projen.python.uvConfig.UvConfiguration.property.upgrade">upgrade</a></code> | <code>boolean</code> | Allow package upgrades, ignoring pinned versions in any existing output file. |
@@ -2102,6 +2264,25 @@ Expects to receive either a hostname (e.g., `localhost`), a host-port pair (e.g.
 WARNING: Hosts included in this list will not be verified against the system's certificate
 store. Only use `--allow-insecure-host` in a secure network with verified sources, as it
 bypasses SSL verification and could expose you to MITM attacks.
+
+---
+
+##### `attestations`<sup>Optional</sup> <a name="attestations" id="projen.python.uvConfig.UvConfiguration.property.attestations"></a>
+
+```typescript
+public readonly attestations: Attestations;
+```
+
+- *Type:* projen.python.uvConfig.Attestations
+
+Control when to generate PEP 740 publish attestations.
+
+With the `pypi-attestations` preview feature enabled, uv signs distributions by default
+when using trusted publishing on PyPI or TestPyPI. Use `always` to require signing, even
+on other indexes, or `never` to upload only attestations that already exist.
+
+Signing sends the filename and digest to Sigstore's public instance and records the
+signing identity and signature in its public transparency log.
 
 ---
 
@@ -2200,7 +2381,7 @@ Note that the use of globs can be expensive, as uv may need to walk the filesyst
 determine whether any files have changed.
 
 Cache keys can also include version control information. For example, if a project uses
-`setuptools_scm` to read its version from a Git commit, you can specify `cache-keys = [{ git = { commit = true }, { file = "pyproject.toml" }]`
+`setuptools_scm` to read its version from a Git commit, you can specify `cache-keys = [{ git = { commit = true } }, { file = "pyproject.toml" }]`
 to include the current Git commit hash in the cache key (in addition to the
 `pyproject.toml`). Git tags are also supported via `cache-keys = [{ git = { commit = true, tags = true } }]`.
 
@@ -2813,10 +2994,8 @@ public readonly nativeTls: boolean;
 
 Whether to load TLS certificates from the platform's native certificate store.
 
-By default, uv uses bundled Mozilla root certificates. When enabled, this loads
-certificates from the platform's native certificate store instead.
-
-(Deprecated: use `system-certs` instead.)
+Set [`tls-ca-store`](#tls-ca-store) to `"system"` in place of `native-tls = true`
+or `"bundled"` in place of `native-tls = false`.
 
 ---
 
@@ -3108,6 +3287,24 @@ Unknown feature names are ignored with a warning.
 
 ---
 
+##### `proxyIndex`<sup>Optional</sup> <a name="proxyIndex" id="projen.python.uvConfig.UvConfiguration.property.proxyIndex"></a>
+
+```typescript
+public readonly proxyIndex: ProxyIndex[];
+```
+
+- *Type:* projen.python.uvConfig.ProxyIndex[]
+
+The proxy indexes to use when resolving and downloading packages.
+
+`proxy-for` selects the upstream index by name or Simple API URL. uv looks up packages
+at the proxy's `url` and downloads files under the proxy's `artifact-base-url`.
+
+In lockfiles, uv records the upstream index URL. For package file URLs, uv replaces
+the proxy's `artifact-base-url` with the upstream index's `artifact-base-url`.
+
+---
+
 ##### `publishUrl`<sup>Optional</sup> <a name="publishUrl" id="projen.python.uvConfig.UvConfiguration.property.publishUrl"></a>
 
 ```typescript
@@ -3334,8 +3531,35 @@ public readonly systemCerts: boolean;
 
 Whether to load TLS certificates from the platform's native certificate store.
 
-By default, uv uses bundled Mozilla root certificates. When enabled, this loads
-certificates from the platform's native certificate store instead.
+Enabling this setting selects the same roots as setting [`tls-ca-store`](#tls-ca-store)
+to `"system"`. When disabled, uv uses the bundled Mozilla roots (`"bundled"`).
+
+---
+
+##### `tlsCaStore`<sup>Optional</sup> <a name="tlsCaStore" id="projen.python.uvConfig.UvConfiguration.property.tlsCaStore"></a>
+
+```typescript
+public readonly tlsCaStore: TlsCaStore[];
+```
+
+- *Type:* projen.python.uvConfig.TlsCaStore[]
+
+The certificate authority (CA) stores to trust when verifying TLS certificates.
+
+Use `"system"` for the operating system's certificate store or `"bundled"` for
+the Mozilla roots bundled with uv. To trust both, specify a list. Including
+`"bundled"` can restore trust in roots removed from the system store.
+
+Within a single file, uv prefers `tls-ca-store` over [`system-certs`](#system-certs)
+and `system-certs` over the deprecated [`native-tls`](#native-tls).
+
+If any file sets `tls-ca-store`, the highest-priority file that sets any of these
+three options determines the entire selection. For example, `system-certs = true`
+or `native-tls = true` in the project's `uv.toml` overrides `tls-ca-store = "bundled"`
+in the user's `uv.toml`.
+
+If no file sets `tls-ca-store`, `system-certs` takes precedence over `native-tls`
+even when `system-certs` comes from a lower-priority file.
 
 ---
 
@@ -3635,6 +3859,47 @@ Render the annotations on a single, comma-separated line.
 Render each annotation on its own line.
 
 (split)
+
+---
+
+
+### Attestations <a name="Attestations" id="projen.python.uvConfig.Attestations"></a>
+
+When to generate a PEP 740 publish attestation for each distribution.
+
+#### Members <a name="Members" id="Members"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.python.uvConfig.Attestations.AUTOMATIC">AUTOMATIC</a></code> | Sign when using trusted publishing on PyPI or TestPyPI. |
+| <code><a href="#projen.python.uvConfig.Attestations.ALWAYS">ALWAYS</a></code> | Require signing, including on other indexes. |
+| <code><a href="#projen.python.uvConfig.Attestations.NEVER">NEVER</a></code> | Do not generate attestations. |
+
+---
+
+##### `AUTOMATIC` <a name="AUTOMATIC" id="projen.python.uvConfig.Attestations.AUTOMATIC"></a>
+
+Sign when using trusted publishing on PyPI or TestPyPI.
+
+(automatic)
+
+---
+
+
+##### `ALWAYS` <a name="ALWAYS" id="projen.python.uvConfig.Attestations.ALWAYS"></a>
+
+Require signing, including on other indexes.
+
+Fails without trusted publishing. (always)
+
+---
+
+
+##### `NEVER` <a name="NEVER" id="projen.python.uvConfig.Attestations.NEVER"></a>
+
+Do not generate attestations.
+
+Matching attestation files are still uploaded. (never)
 
 ---
 
@@ -4212,6 +4477,7 @@ See: <https://doc.rust-lang.org/nightly/rustc/platform-support.html>
 | <code><a href="#projen.python.uvConfig.TargetTriple.X86_UNDERSCORE_64_HYPHEN_LINUX_HYPHEN_ANDROID">X86_UNDERSCORE_64_HYPHEN_LINUX_HYPHEN_ANDROID</a></code> | An `x86_64` Android target. |
 | <code><a href="#projen.python.uvConfig.TargetTriple.WASM32_HYPHEN_PYODIDE2024">WASM32_HYPHEN_PYODIDE2024</a></code> | A wasm32 target using the Pyodide 2024 platform. |
 | <code><a href="#projen.python.uvConfig.TargetTriple.WASM32_HYPHEN_PYODIDE2025">WASM32_HYPHEN_PYODIDE2025</a></code> | A wasm32 target using the Pyodide 2025 platform. |
+| <code><a href="#projen.python.uvConfig.TargetTriple.WASM32_HYPHEN_PYEMSCRIPTEN_UNDERSCORE_2026_UNDERSCORE_0">WASM32_HYPHEN_PYEMSCRIPTEN_UNDERSCORE_2026_UNDERSCORE_0</a></code> | A wasm32 target using the `pyemscripten_2026_0` platform. |
 | <code><a href="#projen.python.uvConfig.TargetTriple.ARM64_HYPHEN_APPLE_HYPHEN_IOS">ARM64_HYPHEN_APPLE_HYPHEN_IOS</a></code> | An ARM64 target for iOS device. |
 | <code><a href="#projen.python.uvConfig.TargetTriple.ARM64_HYPHEN_APPLE_HYPHEN_IOS_HYPHEN_SIMULATOR">ARM64_HYPHEN_APPLE_HYPHEN_IOS_HYPHEN_SIMULATOR</a></code> | An ARM64 target for iOS simulator. |
 | <code><a href="#projen.python.uvConfig.TargetTriple.X86_UNDERSCORE_64_HYPHEN_APPLE_HYPHEN_IOS_HYPHEN_SIMULATOR">X86_UNDERSCORE_64_HYPHEN_APPLE_HYPHEN_IOS_HYPHEN_SIMULATOR</a></code> | An `x86_64` target for iOS simulator. |
@@ -4917,6 +5183,16 @@ See <https://pyodide.org/en/stable/development/abi/313.html> (wasm32-pyodide2025
 ---
 
 
+##### `WASM32_HYPHEN_PYEMSCRIPTEN_UNDERSCORE_2026_UNDERSCORE_0` <a name="WASM32_HYPHEN_PYEMSCRIPTEN_UNDERSCORE_2026_UNDERSCORE_0" id="projen.python.uvConfig.TargetTriple.WASM32_HYPHEN_PYEMSCRIPTEN_UNDERSCORE_2026_UNDERSCORE_0"></a>
+
+A wasm32 target using the `pyemscripten_2026_0` platform.
+
+Meant for use with Python 3.14.
+See <https://pyodide.org/en/stable/development/abi/314.html> (wasm32-pyemscripten_2026_0)
+
+---
+
+
 ##### `ARM64_HYPHEN_APPLE_HYPHEN_IOS` <a name="ARM64_HYPHEN_APPLE_HYPHEN_IOS" id="projen.python.uvConfig.TargetTriple.ARM64_HYPHEN_APPLE_HYPHEN_IOS"></a>
 
 An ARM64 target for iOS device.
@@ -4943,6 +5219,37 @@ An `x86_64` target for iOS simulator.
 
 By default, iOS 13.0 is used, but respects the `IPHONEOS_DEPLOYMENT_TARGET`
 environment variable if set. (x86_64-apple-ios-simulator)
+
+---
+
+
+### TlsCaStore <a name="TlsCaStore" id="projen.python.uvConfig.TlsCaStore"></a>
+
+A CA store used to verify TLS certificates.
+
+#### Members <a name="Members" id="Members"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.python.uvConfig.TlsCaStore.SYSTEM">SYSTEM</a></code> | The operating system's certificate store. |
+| <code><a href="#projen.python.uvConfig.TlsCaStore.BUNDLED">BUNDLED</a></code> | Mozilla roots bundled with uv. |
+
+---
+
+##### `SYSTEM` <a name="SYSTEM" id="projen.python.uvConfig.TlsCaStore.SYSTEM"></a>
+
+The operating system's certificate store.
+
+(system)
+
+---
+
+
+##### `BUNDLED` <a name="BUNDLED" id="projen.python.uvConfig.TlsCaStore.BUNDLED"></a>
+
+Mozilla roots bundled with uv.
+
+(bundled)
 
 ---
 

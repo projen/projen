@@ -306,6 +306,11 @@ export interface PyprojectTomlTool {
   readonly cibuildwheel?: any;
 
   /**
+   * @schema PyprojectTomlTool#coverage
+   */
+  readonly coverage?: any;
+
+  /**
    * FastAPI web framework configuration.
    *
    * @schema PyprojectTomlTool#fastapi
@@ -403,6 +408,13 @@ export interface PyprojectTomlTool {
    * @schema PyprojectTomlTool#complexipy
    */
   readonly complexipy?: any;
+
+  /**
+   * Simple packaging tool for pure Python modules and packages.
+   *
+   * @schema PyprojectTomlTool#flit
+   */
+  readonly flit?: any;
 
   /**
    * Modern, extensible Python project management.
@@ -555,6 +567,7 @@ export function toJson_PyprojectTomlTool(obj: PyprojectTomlTool | undefined): Re
   const result = {
     'black': obj.black,
     'cibuildwheel': obj.cibuildwheel,
+    'coverage': obj.coverage,
     'fastapi': obj.fastapi,
     'scheduled': obj.scheduled,
     'workers': obj.workers,
@@ -563,6 +576,7 @@ export function toJson_PyprojectTomlTool(obj: PyprojectTomlTool | undefined): Re
     'ruff': obj.ruff,
     'ty': obj.ty,
     'complexipy': obj.complexipy,
+    'flit': obj.flit,
     'hatch': obj.hatch,
     'maturin': obj.maturin,
     'scikit-build': obj.scikitBuild,
