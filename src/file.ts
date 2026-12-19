@@ -4,6 +4,8 @@ import type { IConstruct } from "constructs";
 import { resolve } from "./_resolve";
 import { PROJEN_MARKER, DEFAULT_PROJEN_RC_JS_FILENAME } from "./common";
 import { Component } from "./component";
+import { findTokenLeftover } from "./deferred/private/tokens";
+import { Token } from "./deferred/token";
 import { ProjenrcFile } from "./projenrc";
 import {
   assertExecutablePermissions,
@@ -105,6 +107,11 @@ export abstract class FileBase extends Component {
     filePath: string,
     options: FileBaseOptions = {},
   ) {
+    if (Token.isUnresolved(filePath)) {
+      throw new Error(
+        `File paths can't hold tokens: "${filePath}". Call resolve() on the deferred value first.`,
+      );
+    }
     const project = findClosestProject(scope, new.target.name);
     const root = project.root;
     const normalizedPath = path.normalize(filePath);
@@ -162,10 +169,21 @@ export abstract class FileBase extends Component {
   public synthesize() {
     const outdir = this.project.outdir;
     const filePath = path.join(outdir, this.path);
+    const context = { project: this.project, file: this };
     const resolver: IResolver = {
-      resolve: (obj, options) => resolve(obj, options),
+      resolve: (obj, options) => resolve(obj, options, context),
     };
     const content = this.synthesizeContent(resolver);
+    if (content !== undefined) {
+      const leftover = findTokenLeftover(content);
+      if (leftover !== undefined) {
+        throw new Error(
+          `Unresolved or broken token in ${this.path}: "...${leftover}...". ` +
+            "A token was changed with a string method or math, or this file does not resolve tokens. " +
+            "Use the deferred value's operations instead.",
+        );
+      }
+    }
     if (content === undefined) {
       // remove file (if exists) and skip rest of synthesis
       rmSync(filePath, { force: true, recursive: true });
