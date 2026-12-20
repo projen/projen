@@ -267,7 +267,7 @@ function toJavaValue(
   // type is in this manifest, so reject every one.
   if (isPlainObject(value)) {
     throw new Error(
-      `Cannot render option "${name}" in projenrc.java: struct initial values are only supported for JavaScript, TypeScript, JSON and Python projenrc files.`,
+      `Cannot render option "${name}" in projenrc.java: struct initial values are only supported for JavaScript, TypeScript, JSON and Python projenrc files. Re-run \`projen new\` with \`--projenrc-json\`.`,
     );
   }
 

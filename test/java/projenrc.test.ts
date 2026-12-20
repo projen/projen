@@ -100,7 +100,7 @@ test("struct initial values are rejected with a clear error", () => {
 
   // THEN
   expect(() => Testing.synth(project)).toThrow(
-    /Cannot render option "compileOptions" in projenrc\.java: struct initial values are only supported for JavaScript, TypeScript, JSON and Python projenrc files/,
+    /Cannot render option "compileOptions" in projenrc\.java: struct initial values are only supported for JavaScript, TypeScript, JSON and Python projenrc files\. Re-run `projen new` with `--projenrc-json`\./,
   );
 });
 
