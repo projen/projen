@@ -295,7 +295,7 @@ export interface MyProjectOptions extends GitHubProjectOptions {
    * Maven package coordinates for this project.
    * @default {"groupId":"com.example","artifactId":"demo"}
    */
-  readonly javaPackage: JavaPackageInfo; // mandatory struct — JSON object will appear in a JS/TS/JSON projenrc
+  readonly javaPackage: JavaPackageInfo; // mandatory struct — rendered into a JS/TS/JSON or Python projenrc
 }
 ```
 
@@ -308,8 +308,9 @@ The value must be valid JSON and match the property's type: a primitive (`string
 quoted: `@default "my-value"`, not `@default my-value`. For structs, supply the complete
 initial JSON object, including any required nested properties; descriptive defaults such
 as `@default - default options` do not provide a usable JSON value. Struct initial values
-are only rendered into JavaScript, TypeScript and JSON projenrc files; `projen new` fails
-with an error naming the option when a Java or Python projenrc would need one. Values
+render as objects in JavaScript, TypeScript and JSON projenrc files and as dicts with
+snake_case keys in a Python projenrc; `projen new` fails with an error naming the option
+when a Java projenrc would need one. Values
 starting with `$` are treated as pass-through macros (e.g. `@default $GIT_REMOTE`).
 :::
 

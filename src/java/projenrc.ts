@@ -265,7 +265,7 @@ function toJavaValue(
 ) {
   if (isStructValue(value, name, optionFqns)) {
     throw new Error(
-      `Cannot render option "${name}" in projenrc.java: struct initial values are only supported for JavaScript, TypeScript and JSON projenrc files.`,
+      `Cannot render option "${name}" in projenrc.java: struct initial values are only supported for JavaScript, TypeScript, JSON and Python projenrc files.`,
     );
   }
 
