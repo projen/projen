@@ -263,7 +263,9 @@ function toJavaValue(
   name: string,
   optionFqns: Record<string, string>,
 ) {
-  if (isStructValue(value, name, optionFqns)) {
+  // A plain object never renders as Java, whether or not the option's struct
+  // type is in this manifest, so reject every one.
+  if (isPlainObject(value)) {
     throw new Error(
       `Cannot render option "${name}" in projenrc.java: struct initial values are only supported for JavaScript, TypeScript, JSON and Python projenrc files.`,
     );
@@ -294,15 +296,6 @@ export function getJavaImport(jsiiType: any, jsiiManifest: any) {
   return `${packageName}.${jsiiType.name}`;
 }
 
-function isStructValue(
-  value: any,
-  name: string,
-  optionFqns: Record<string, string>,
-) {
-  return (
-    optionFqns[name] !== undefined &&
-    typeof value === "object" &&
-    value !== null &&
-    !Array.isArray(value)
-  );
+function isPlainObject(value: any) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
