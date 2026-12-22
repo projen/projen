@@ -261,6 +261,23 @@ describe("project option struct defaults", () => {
       name: "JavaPackageInfo",
       properties: [
         {
+          name: "nested",
+          docs: {},
+          type: { fqn: "test.JavaPackageInfo" },
+        },
+        {
+          name: "mode",
+          docs: {},
+          type: { fqn: "test.SomeEnum" },
+        },
+        {
+          name: "instances",
+          docs: {},
+          type: {
+            collection: { kind: "map", elementtype: { fqn: "test.SomeClass" } },
+          },
+        },
+        {
           name: "groupId",
           docs: {},
           type: { primitive: "string" },
@@ -308,6 +325,19 @@ describe("project option struct defaults", () => {
       "test.TestProject",
     ).options[0];
   }
+
+  test.each([
+    [{ nested: { mode: "VALUE" } }, "settings.nested.mode"],
+    [{ instances: { first: {} } }, "settings.instances[first]"],
+  ])("rejects unsafe struct value %j", (value, memberPath) => {
+    expect(() =>
+      discoverOption({
+        name: "settings",
+        type: { fqn: "test.JavaPackageInfo" },
+        docs: { default: JSON.stringify(value) },
+      }),
+    ).toThrow(String(memberPath));
+  });
 
   test("accepts a JSON object default for a required struct option", () => {
     const option = discoverOption({

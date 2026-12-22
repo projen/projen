@@ -307,7 +307,8 @@ The value must be valid JSON and match the property's type: a primitive (`string
 `number`, `boolean`), a primitive array, or a struct (data interface). Strings must be
 quoted: `@default "my-value"`, not `@default my-value`. For structs, supply the complete
 initial JSON object, including any required nested properties; descriptive defaults such
-as `@default - default options` do not provide a usable JSON value. Struct initial values
+as `@default - default options` do not provide a usable JSON value. Enum members and class instances cannot be supplied in struct defaults or
+`@pjnew` values, including inside nested structs, arrays, and maps. Struct initial values
 render as objects in JavaScript, TypeScript and JSON projenrc files and as dicts with
 snake_case keys in a Python projenrc; `projen new` fails with an error naming the option
 when a Java projenrc would need one. Values
