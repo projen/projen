@@ -1871,7 +1871,7 @@ export function toJson_PnpmWorkspaceYamlSchemaPeerDependencyRules(obj: PnpmWorks
  */
 export interface PnpmWorkspaceYamlSchemaUpdate {
   /**
-   * A list of dependency name patterns that pnpm update and pnpm outdated should skip.
+   * A list of package name patterns that pnpm update and pnpm outdated should skip. Patterns also apply to GitHub Actions checked with update.githubActions or pnpm update --include-github-actions, such as actions/checkout or actions/*. GitHub Actions support was added in pnpm v12.30.0.
    *
    * @schema PnpmWorkspaceYamlSchemaUpdate#ignoreDeps
    */

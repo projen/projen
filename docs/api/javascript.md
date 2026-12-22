@@ -23612,7 +23612,7 @@ const pnpmWorkspaceYamlSchemaUpdate: javascript.PnpmWorkspaceYamlSchemaUpdate = 
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaUpdate.property.changeset">changeset</a></code> | <code>boolean</code> | When true, pnpm update writes a change intent after updating workspace manifests. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaUpdate.property.githubActions">githubActions</a></code> | <code>boolean</code> | When true, pnpm update and pnpm outdated also check the GitHub Actions referenced by the repository's workflow files. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaUpdate.property.githubActionsServer">githubActionsServer</a></code> | <code>string</code> | The base URL of the GitHub server that hosts the repositories of the GitHub Actions referenced by the workflow files. |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaUpdate.property.ignoreDeps">ignoreDeps</a></code> | <code>string[]</code> | A list of dependency name patterns that pnpm update and pnpm outdated should skip. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaUpdate.property.ignoreDeps">ignoreDeps</a></code> | <code>string[]</code> | A list of package name patterns that pnpm update and pnpm outdated should skip. |
 
 ---
 
@@ -23660,7 +23660,9 @@ public readonly ignoreDeps: string[];
 
 - *Type:* string[]
 
-A list of dependency name patterns that pnpm update and pnpm outdated should skip.
+A list of package name patterns that pnpm update and pnpm outdated should skip.
+
+Patterns also apply to GitHub Actions checked with update.githubActions or pnpm update --include-github-actions, such as actions/checkout or actions/*. GitHub Actions support was added in pnpm v12.30.0.
 
 ---
 
