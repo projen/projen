@@ -17,3 +17,6 @@ export * from "./upgrade-dependencies";
 export * from "./yarnrc";
 export * from "./biome/biome";
 export * as biome_config from "./biome/biome-config";
+export * from "./js-code";
+export * from "./js-module-file";
+export * from "./module-type";
