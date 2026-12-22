@@ -4,11 +4,13 @@ import { AutoDiscover } from "./auto-discover";
 import type { AwsCdkDeps, AwsCdkDepsCommonOptions } from "./awscdk-deps";
 import { AwsCdkDepsJs } from "./awscdk-deps-js";
 import { IntegRunner } from "./integ-runner";
+import { IntegrationTest } from "./integration-test";
 import type { LambdaFunctionCommonOptions } from "./lambda-function";
 import type { ConstructLibraryOptions } from "../cdk";
 import { ConstructLibrary } from "../cdk";
 import { Component } from "../component";
 import { DependencyType } from "../dependencies";
+import { JsonFile } from "../json";
 import { dirContainsFile } from "../util/fs";
 
 /**
@@ -129,6 +131,32 @@ export class AwsCdkConstructLibrary extends ConstructLibrary {
    */
   public get cdkVersion() {
     return this.cdkDeps.cdkVersion;
+  }
+
+  public override preSynthesize() {
+    super.preSynthesize();
+
+    // `cdk watch` (used by `integ:NAME:watch`) only reads its settings from cdk.json.
+    // Deferred to synthesis so integration tests added in .projenrc are seen and a
+    // cdk.json defined by the user (e.g. via `CdkConfig`) is kept.
+    if (
+      this.tryFindFile("cdk.json") ||
+      !this.components.some((c) => c instanceof IntegrationTest)
+    ) {
+      return;
+    }
+
+    // look up rather than create the bundle task, so libraries without bundles are unaffected
+    const bundleTask = this.tasks.tryFind("bundle");
+    new JsonFile(this, "cdk.json", {
+      obj: {
+        build: bundleTask ? this.runTaskCommand(bundleTask) : undefined,
+        watch: {
+          include: [`${this.srcdir}/**/*.ts`, `${this.testdir}/**/*.integ.ts`],
+        },
+      },
+    });
+    this.addPackageIgnore("/cdk.json");
   }
 }
 
