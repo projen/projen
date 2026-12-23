@@ -3,6 +3,7 @@ import { underline } from "chalk";
 import * as semver from "semver";
 import { PROJEN_DIR } from "./common";
 import { Component } from "./component";
+import { Defer } from "./deferred";
 import { JsonFile } from "./json";
 import type { Project } from "./project";
 
@@ -60,7 +61,7 @@ export class Dependencies extends Component {
     if (!project.ejected) {
       new JsonFile(project, Dependencies.MANIFEST_FILE, {
         omitEmpty: true,
-        obj: () => this.toJson(),
+        obj: Defer.objectFrom({ produce: () => this.toJson() }),
       });
     }
   }

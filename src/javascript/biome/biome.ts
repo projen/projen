@@ -20,6 +20,7 @@ import {
   toJson_Rules,
   VcsClientKind,
 } from "./biome-config";
+import { Defer } from "../../deferred";
 
 /**
  * Enabling VCS configuration by default.
@@ -196,45 +197,49 @@ export class Biome extends Component {
         toJson_BiomeConfiguration(deepClone(defaultConfig)),
         toJson_BiomeConfiguration(deepClone(options.biomeConfig ?? {})),
         {
-          $schema: () => {
-            const localSchema = path.join(
-              this.project.outdir,
-              "node_modules",
-              biomejs,
-              "configuration_schema.json",
-            );
-            if (fs.existsSync(localSchema)) {
-              return normalizePersistedPath(
-                path.relative(this.project.outdir, localSchema),
+          $schema: Defer.stringFrom({
+            produce: () => {
+              const localSchema = path.join(
+                this.project.outdir,
+                "node_modules",
+                biomejs,
+                "configuration_schema.json",
               );
-            }
+              if (fs.existsSync(localSchema)) {
+                return normalizePersistedPath(
+                  path.relative(this.project.outdir, localSchema),
+                );
+              }
 
-            const resolvedSchema = tryResolveModule(
-              `${biomejs}/configuration_schema.json`,
-              { paths: [this.project.outdir] },
-            );
-            if (
-              // not found
-              !resolvedSchema ||
-              // not within the project dir
-              !path
-                .resolve(resolvedSchema)
-                .startsWith(path.resolve(this.project.outdir))
-            ) {
-              return "https://biomejs.dev/schemas/latest/schema.json";
-            }
+              const resolvedSchema = tryResolveModule(
+                `${biomejs}/configuration_schema.json`,
+                { paths: [this.project.outdir] },
+              );
+              if (
+                // not found
+                !resolvedSchema ||
+                // not within the project dir
+                !path
+                  .resolve(resolvedSchema)
+                  .startsWith(path.resolve(this.project.outdir))
+              ) {
+                return "https://biomejs.dev/schemas/latest/schema.json";
+              }
 
-            return normalizePersistedPath(
-              path.relative(this.project.outdir, resolvedSchema),
-            );
-          },
-          files: {
-            includes: () => {
-              const patterns = Array.from(this._filePatterns);
-              const generatedPatterns = getGeneratedIgnorePatterns();
-              // Use Set to deduplicate patterns
-              return [...new Set([...patterns, ...generatedPatterns])];
+              return normalizePersistedPath(
+                path.relative(this.project.outdir, resolvedSchema),
+              );
             },
+          }),
+          files: {
+            includes: Defer.listFrom({
+              produce: () => {
+                const patterns = Array.from(this._filePatterns);
+                const generatedPatterns = getGeneratedIgnorePatterns();
+                // Use Set to deduplicate patterns
+                return [...new Set([...patterns, ...generatedPatterns])];
+              },
+            }),
           },
         },
       ],

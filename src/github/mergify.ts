@@ -1,5 +1,6 @@
 import type { GitHub } from "./github";
 import { Component } from "../component";
+import { Defer } from "../deferred";
 import { snakeCaseKeys } from "../util";
 import { YamlFile } from "../yaml";
 
@@ -161,7 +162,9 @@ export class Mergify extends Component {
     if (this.yamlFile == null) {
       this.yamlFile = new YamlFile(this.project, ".mergify.yml", {
         obj: {
-          queue_rules: () => this.queues.map((q) => snakeCaseKeys(q, false)),
+          queue_rules: Defer.listFrom({
+            produce: () => this.queues.map((q) => snakeCaseKeys(q, false)),
+          }),
           pull_request_rules: this.rules,
           merge_queue: {
             max_parallel_checks: 1,

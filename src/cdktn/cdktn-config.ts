@@ -2,6 +2,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import type { IConstruct } from "constructs";
 import { Component } from "../component";
+import { Defer } from "../deferred";
 import { JsonFile } from "../json";
 
 /**
@@ -112,8 +113,12 @@ export class CdktnConfig extends Component {
         language: options.language ?? "typescript",
         app: options.app,
         output: this.cdktnOut,
-        terraformProviders: () => this.resolveTerraformProviders(),
-        terraformModules: () => this.resolveTerraformModules(),
+        terraformProviders: Defer.listFrom({
+          produce: () => this.resolveTerraformProviders(),
+        }),
+        terraformModules: Defer.listFrom({
+          produce: () => this.resolveTerraformModules(),
+        }),
         context: options.context,
         projectId: options.projectId,
         sendCrashReports: options.sendCrashReports,

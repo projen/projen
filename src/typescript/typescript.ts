@@ -2,6 +2,7 @@ import * as path from "path";
 import * as semver from "semver";
 import { PROJEN_DIR } from "../common";
 import { Component } from "../component";
+import { Defer } from "../deferred";
 import { DependencyType } from "../dependencies";
 import type {
   EslintOptions,
@@ -738,7 +739,9 @@ export class TypeScriptProject extends NodeProject {
       strictPropertyInitialization: true,
       stripInternal: true,
       target: "ES2020",
-      types: (() => this.resolveInstalledTypes()) as any, // TS6.0 compat, @see https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/#up-front-adjustments
+      types: Defer.listFrom({
+        produce: () => this.resolveInstalledTypes(),
+      }) as any, // TS6.0 compat, @see https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/#up-front-adjustments
     };
   }
 

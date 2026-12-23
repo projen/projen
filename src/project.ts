@@ -7,6 +7,7 @@ import * as glob from "fast-glob";
 import { cleanup, FILE_MANIFEST } from "./cleanup";
 import { DEFAULT_TASK, IS_TEST_RUN, PROJEN_VERSION } from "./common";
 import type { Component } from "./component";
+import { Defer } from "./deferred";
 import { Dependencies } from "./dependencies";
 import { FileBase } from "./file";
 import type { EndOfLine } from "./gitattributes";
@@ -399,11 +400,13 @@ export class Project extends Construct {
     if (!this.ejected) {
       new JsonFile(this, FILE_MANIFEST, {
         omitEmpty: true,
-        obj: () => ({
-          // replace `\` with `/` to ensure paths match across platforms
-          files: this.files
-            .filter((f) => f.readonly)
-            .map((f) => normalizePersistedPath(f.path)),
+        obj: Defer.objectFrom({
+          produce: () => ({
+            // replace `\` with `/` to ensure paths match across platforms
+            files: this.files
+              .filter((f) => f.readonly)
+              .map((f) => normalizePersistedPath(f.path)),
+          }),
         }),
         // This file is used by projen to track the generated files, so must be committed.
         committed: true,

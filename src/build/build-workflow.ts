@@ -1,6 +1,7 @@
 import * as posixPath from "node:path/posix";
 import type { Task } from "..";
 import { Component } from "../component";
+import { Defer } from "../deferred";
 import type { GitIdentity, workflows } from "../github";
 import {
   CheckoutSubmodules,
@@ -270,7 +271,9 @@ export class BuildWorkflow extends Component {
             },
           }
         : undefined,
-      steps: (() => this.renderBuildSteps(projectPathRelativeToRoot)) as any,
+      steps: Defer.listFrom({
+        produce: () => this.renderBuildSteps(projectPathRelativeToRoot),
+      }) as any,
       outputs: {
         [SELF_MUTATION_HAPPENED_OUTPUT]: {
           stepId: SELF_MUTATION_STEP,

@@ -3,6 +3,7 @@ import type { Project } from "../project";
 import { YamlFile } from "../yaml";
 import type { PnpmWorkspaceYamlSchema } from "./pnpm-workspace-config";
 import { toJson_PnpmWorkspaceYamlSchema } from "./pnpm-workspace-config";
+import { Defer } from "../deferred";
 
 /**
  * Options for `PnpmWorkspaceYaml`.
@@ -37,7 +38,9 @@ export class PnpmWorkspaceYaml extends Component {
 
     this.file = new YamlFile(project, "pnpm-workspace.yaml", {
       omitEmpty: true,
-      obj: () => toJson_PnpmWorkspaceYamlSchema(options),
+      obj: Defer.objectFrom({
+        produce: () => toJson_PnpmWorkspaceYamlSchema(options),
+      }),
       readonly: false,
       committed: true,
     });

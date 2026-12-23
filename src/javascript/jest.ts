@@ -1,6 +1,7 @@
 import * as path from "path";
 import type { IConstruct } from "constructs";
 import { Component } from "../component";
+import { Defer } from "../deferred";
 import { NodeProject } from "../javascript";
 import { JsonFile } from "../json";
 import type { Project } from "../project";
@@ -977,13 +978,17 @@ export class Jest extends Component {
         this.jestConfig?.coveragePathIgnorePatterns ?? this.ignorePatterns,
       testPathIgnorePatterns: this.ignorePatterns,
       watchPathIgnorePatterns: this.watchIgnorePatterns,
-      // @ts-expect-error - lazily loading the testMatch in order to only apply defaults if none are ever added
-      testMatch: () =>
-        this.testMatch.length > 0
-          ? this.testMatch
-          : [`**/__tests__/**/*.[jt]s?(x)`, `**/*(*.)@(spec|test).[jt]s?(x)`], // Jest defaults
+      // lazily loading the testMatch in order to only apply defaults if none are ever added
+      testMatch: Defer.listFrom({
+        produce: () =>
+          this.testMatch.length > 0
+            ? this.testMatch
+            : [`**/__tests__/**/*.[jt]s?(x)`, `**/*(*.)@(spec|test).[jt]s?(x)`], // Jest defaults
+      }) as any,
       reporters: this.reporters,
-      snapshotResolver: (() => this._snapshotResolver) as any,
+      snapshotResolver: Defer.stringFrom({
+        produce: () => this._snapshotResolver,
+      }) as any,
     } satisfies JestConfigOptions;
 
     if (options.junitReporting ?? true) {

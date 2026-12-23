@@ -1,4 +1,5 @@
 import { Component } from "./component";
+import { Defer } from "./deferred";
 import { DependencyType } from "./dependencies";
 import { GithubWorkflow } from "./github/workflows";
 import type { Job, JobCallingReusableWorkflow } from "./github/workflows-model";
@@ -179,7 +180,9 @@ export class Renovatebot extends Component {
     this.minimumReleaseAgeBehaviour = options.minimumReleaseAgeBehaviour;
 
     this.file = new JsonFile(this._project, "renovate.json5", {
-      obj: () => this.createRenovateConfiguration(),
+      obj: Defer.objectFrom({
+        produce: () => this.createRenovateConfiguration(),
+      }),
       committed: true,
       marker: this.marker,
     });

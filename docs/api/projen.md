@@ -19306,6 +19306,1688 @@ Maximum line width (set to 0 to disable folding).
 
 ## Classes <a name="Classes" id="Classes"></a>
 
+### Defer <a name="Defer" id="projen.Defer"></a>
+
+Creates deferred values.
+
+Every deferred value can change until it is resolved. projen resolves it
+when it writes a file, or you call `resolve()`.
+
+*Example*
+
+```typescript
+const keywords = Defer.list(["cdk"]);
+project.package.addField("keywords", keywords.unique().sort());
+keywords.push("aws");
+```
+
+
+
+#### Static Functions <a name="Static Functions" id="Static Functions"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.Defer.bool">bool</a></code> | A boolean. |
+| <code><a href="#projen.Defer.boolFrom">boolFrom</a></code> | A boolean from `producer`. |
+| <code><a href="#projen.Defer.format">format</a></code> | Text built from a template. |
+| <code><a href="#projen.Defer.list">list</a></code> | A list. |
+| <code><a href="#projen.Defer.listFrom">listFrom</a></code> | A list from `producer`. |
+| <code><a href="#projen.Defer.number">number</a></code> | A number. |
+| <code><a href="#projen.Defer.numberFrom">numberFrom</a></code> | A number from `producer`. |
+| <code><a href="#projen.Defer.object">object</a></code> | An object. |
+| <code><a href="#projen.Defer.objectFrom">objectFrom</a></code> | An object from `producer`. |
+| <code><a href="#projen.Defer.string">string</a></code> | A string. |
+| <code><a href="#projen.Defer.stringFrom">stringFrom</a></code> | A string from `producer`. |
+
+---
+
+##### `bool` <a name="bool" id="projen.Defer.bool"></a>
+
+```typescript
+import { Defer } from 'projen'
+
+Defer.bool(value?: boolean)
+```
+
+A boolean.
+
+Named `bool` because `boolean` is a reserved word in Java.
+
+###### `value`<sup>Optional</sup> <a name="value" id="projen.Defer.bool.parameter.value"></a>
+
+- *Type:* boolean
+
+---
+
+##### `boolFrom` <a name="boolFrom" id="projen.Defer.boolFrom"></a>
+
+```typescript
+import { Defer } from 'projen'
+
+Defer.boolFrom(producer: IBooleanProducer)
+```
+
+A boolean from `producer`.
+
+The producer runs once, when the value is
+first resolved.
+
+###### `producer`<sup>Required</sup> <a name="producer" id="projen.Defer.boolFrom.parameter.producer"></a>
+
+- *Type:* <a href="#projen.IBooleanProducer">IBooleanProducer</a>
+
+---
+
+##### `format` <a name="format" id="projen.Defer.format"></a>
+
+```typescript
+import { Defer } from 'projen'
+
+Defer.format(template: string, args: any[])
+```
+
+Text built from a template.
+
+`{0}` is replaced by the first of `args`,
+`{1}` by the second, and so on. Args may be deferred values or tokens.
+
+*Example*
+
+```typescript
+Defer.format("{0}@{1}", [name, version])
+```
+
+
+###### `template`<sup>Required</sup> <a name="template" id="projen.Defer.format.parameter.template"></a>
+
+- *Type:* string
+
+---
+
+###### `args`<sup>Required</sup> <a name="args" id="projen.Defer.format.parameter.args"></a>
+
+- *Type:* any[]
+
+---
+
+##### `list` <a name="list" id="projen.Defer.list"></a>
+
+```typescript
+import { Defer } from 'projen'
+
+Defer.list(items?: any[])
+```
+
+A list.
+
+Also turns a list token back into a `DeferredList`.
+
+###### `items`<sup>Optional</sup> <a name="items" id="projen.Defer.list.parameter.items"></a>
+
+- *Type:* any[]
+
+---
+
+##### `listFrom` <a name="listFrom" id="projen.Defer.listFrom"></a>
+
+```typescript
+import { Defer } from 'projen'
+
+Defer.listFrom(producer: IListProducer)
+```
+
+A list from `producer`.
+
+The producer runs once, when the value is first
+resolved.
+
+###### `producer`<sup>Required</sup> <a name="producer" id="projen.Defer.listFrom.parameter.producer"></a>
+
+- *Type:* <a href="#projen.IListProducer">IListProducer</a>
+
+---
+
+##### `number` <a name="number" id="projen.Defer.number"></a>
+
+```typescript
+import { Defer } from 'projen'
+
+Defer.number(value?: number)
+```
+
+A number.
+
+Also turns a number token back into a `DeferredNumber`.
+
+###### `value`<sup>Optional</sup> <a name="value" id="projen.Defer.number.parameter.value"></a>
+
+- *Type:* number
+
+---
+
+##### `numberFrom` <a name="numberFrom" id="projen.Defer.numberFrom"></a>
+
+```typescript
+import { Defer } from 'projen'
+
+Defer.numberFrom(producer: INumberProducer)
+```
+
+A number from `producer`.
+
+The producer runs once, when the value is
+first resolved.
+
+###### `producer`<sup>Required</sup> <a name="producer" id="projen.Defer.numberFrom.parameter.producer"></a>
+
+- *Type:* <a href="#projen.INumberProducer">INumberProducer</a>
+
+---
+
+##### `object` <a name="object" id="projen.Defer.object"></a>
+
+```typescript
+import { Defer } from 'projen'
+
+Defer.object(value?: {[ key: string ]: any})
+```
+
+An object.
+
+###### `value`<sup>Optional</sup> <a name="value" id="projen.Defer.object.parameter.value"></a>
+
+- *Type:* {[ key: string ]: any}
+
+---
+
+##### `objectFrom` <a name="objectFrom" id="projen.Defer.objectFrom"></a>
+
+```typescript
+import { Defer } from 'projen'
+
+Defer.objectFrom(producer: IObjectProducer)
+```
+
+An object from `producer`.
+
+The producer runs once, when the value is
+first resolved.
+
+###### `producer`<sup>Required</sup> <a name="producer" id="projen.Defer.objectFrom.parameter.producer"></a>
+
+- *Type:* <a href="#projen.IObjectProducer">IObjectProducer</a>
+
+---
+
+##### `string` <a name="string" id="projen.Defer.string"></a>
+
+```typescript
+import { Defer } from 'projen'
+
+Defer.string(value?: string)
+```
+
+A string.
+
+Also turns a token string back into a `DeferredString`.
+
+###### `value`<sup>Optional</sup> <a name="value" id="projen.Defer.string.parameter.value"></a>
+
+- *Type:* string
+
+---
+
+##### `stringFrom` <a name="stringFrom" id="projen.Defer.stringFrom"></a>
+
+```typescript
+import { Defer } from 'projen'
+
+Defer.stringFrom(producer: IStringProducer)
+```
+
+A string from `producer`.
+
+The producer runs once, when the value is
+first resolved.
+
+###### `producer`<sup>Required</sup> <a name="producer" id="projen.Defer.stringFrom.parameter.producer"></a>
+
+- *Type:* <a href="#projen.IStringProducer">IStringProducer</a>
+
+---
+
+
+
+### Deferred <a name="Deferred" id="projen.Deferred"></a>
+
+- *Implements:* <a href="#projen.IDeferred">IDeferred</a>
+
+Base class of all deferred value kinds.
+
+Use the `Defer` class to create deferred values.
+
+#### Initializers <a name="Initializers" id="projen.Deferred.Initializer"></a>
+
+```typescript
+import { Deferred } from 'projen'
+
+new Deferred()
+```
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+
+---
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.Deferred.resolve">resolve</a></code> | Work out the final value and lock the inputs it read. |
+| <code><a href="#projen.Deferred.toJSON">toJSON</a></code> | Deferred values can't be turned into JSON directly. |
+| <code><a href="#projen.Deferred.toString">toString</a></code> | Cast to a string token, e.g. for template strings. |
+
+---
+
+##### `resolve` <a name="resolve" id="projen.Deferred.resolve"></a>
+
+```typescript
+public resolve(context?: IResolveContext): any
+```
+
+Work out the final value and lock the inputs it read.
+
+After this, changing any input this value read throws an error.
+
+###### `context`<sup>Optional</sup> <a name="context" id="projen.Deferred.resolve.parameter.context"></a>
+
+- *Type:* <a href="#projen.IResolveContext">IResolveContext</a>
+
+Details about the file being written, if any.
+
+---
+
+##### `toJSON` <a name="toJSON" id="projen.Deferred.toJSON"></a>
+
+```typescript
+public toJSON(): any
+```
+
+Deferred values can't be turned into JSON directly.
+
+Throws an error.
+
+##### `toString` <a name="toString" id="projen.Deferred.toString"></a>
+
+```typescript
+public toString(): string
+```
+
+Cast to a string token, e.g. for template strings.
+
+The value must resolve to a string, a number or a boolean.
+
+#### Static Functions <a name="Static Functions" id="Static Functions"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.Deferred.isDeferred">isDeferred</a></code> | Checks if `x` is a deferred value. |
+
+---
+
+##### `isDeferred` <a name="isDeferred" id="projen.Deferred.isDeferred"></a>
+
+```typescript
+import { Deferred } from 'projen'
+
+Deferred.isDeferred(x: any)
+```
+
+Checks if `x` is a deferred value.
+
+###### `x`<sup>Required</sup> <a name="x" id="projen.Deferred.isDeferred.parameter.x"></a>
+
+- *Type:* any
+
+---
+
+
+
+### DeferredBoolean <a name="DeferredBoolean" id="projen.DeferredBoolean"></a>
+
+- *Implements:* <a href="#projen.IDeferred">IDeferred</a>
+
+`true` or `false`, worked out later.
+
+#### Initializers <a name="Initializers" id="projen.DeferredBoolean.Initializer"></a>
+
+```typescript
+import { DeferredBoolean } from 'projen'
+
+new DeferredBoolean()
+```
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+
+---
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.DeferredBoolean.resolve">resolve</a></code> | Work out the final value and lock the inputs it read. |
+| <code><a href="#projen.DeferredBoolean.toJSON">toJSON</a></code> | Deferred values can't be turned into JSON directly. |
+| <code><a href="#projen.DeferredBoolean.toString">toString</a></code> | Cast to a string token of `"true"` or `"false"`. |
+| <code><a href="#projen.DeferredBoolean.allOf">allOf</a></code> | True if this and all `others` are true. |
+| <code><a href="#projen.DeferredBoolean.anyOf">anyOf</a></code> | True if this or any of `others` is true. |
+| <code><a href="#projen.DeferredBoolean.choose">choose</a></code> | `whenTrue` if this is true, else `whenFalse`. |
+| <code><a href="#projen.DeferredBoolean.map">map</a></code> | This value changed by `mapper`. |
+| <code><a href="#projen.DeferredBoolean.negate">negate</a></code> | The opposite value. |
+| <code><a href="#projen.DeferredBoolean.orElse">orElse</a></code> | This value, or `fallback` if it resolves to `undefined`. |
+| <code><a href="#projen.DeferredBoolean.set">set</a></code> | Replace the value. |
+
+---
+
+##### `resolve` <a name="resolve" id="projen.DeferredBoolean.resolve"></a>
+
+```typescript
+public resolve(context?: IResolveContext): any
+```
+
+Work out the final value and lock the inputs it read.
+
+After this, changing any input this value read throws an error.
+
+###### `context`<sup>Optional</sup> <a name="context" id="projen.DeferredBoolean.resolve.parameter.context"></a>
+
+- *Type:* <a href="#projen.IResolveContext">IResolveContext</a>
+
+Details about the file being written, if any.
+
+---
+
+##### `toJSON` <a name="toJSON" id="projen.DeferredBoolean.toJSON"></a>
+
+```typescript
+public toJSON(): any
+```
+
+Deferred values can't be turned into JSON directly.
+
+Throws an error.
+
+##### `toString` <a name="toString" id="projen.DeferredBoolean.toString"></a>
+
+```typescript
+public toString(): string
+```
+
+Cast to a string token of `"true"` or `"false"`.
+
+##### `allOf` <a name="allOf" id="projen.DeferredBoolean.allOf"></a>
+
+```typescript
+public allOf(others: ...DeferredBoolean[]): DeferredBoolean
+```
+
+True if this and all `others` are true.
+
+###### `others`<sup>Required</sup> <a name="others" id="projen.DeferredBoolean.allOf.parameter.others"></a>
+
+- *Type:* ...<a href="#projen.DeferredBoolean">DeferredBoolean</a>[]
+
+---
+
+##### `anyOf` <a name="anyOf" id="projen.DeferredBoolean.anyOf"></a>
+
+```typescript
+public anyOf(others: ...DeferredBoolean[]): DeferredBoolean
+```
+
+True if this or any of `others` is true.
+
+###### `others`<sup>Required</sup> <a name="others" id="projen.DeferredBoolean.anyOf.parameter.others"></a>
+
+- *Type:* ...<a href="#projen.DeferredBoolean">DeferredBoolean</a>[]
+
+---
+
+##### `choose` <a name="choose" id="projen.DeferredBoolean.choose"></a>
+
+```typescript
+public choose(whenTrue: any, whenFalse: any): IDeferred
+```
+
+`whenTrue` if this is true, else `whenFalse`.
+
+###### `whenTrue`<sup>Required</sup> <a name="whenTrue" id="projen.DeferredBoolean.choose.parameter.whenTrue"></a>
+
+- *Type:* any
+
+---
+
+###### `whenFalse`<sup>Required</sup> <a name="whenFalse" id="projen.DeferredBoolean.choose.parameter.whenFalse"></a>
+
+- *Type:* any
+
+---
+
+##### `map` <a name="map" id="projen.DeferredBoolean.map"></a>
+
+```typescript
+public map(mapper: IBooleanMapper): DeferredBoolean
+```
+
+This value changed by `mapper`.
+
+###### `mapper`<sup>Required</sup> <a name="mapper" id="projen.DeferredBoolean.map.parameter.mapper"></a>
+
+- *Type:* <a href="#projen.IBooleanMapper">IBooleanMapper</a>
+
+---
+
+##### `negate` <a name="negate" id="projen.DeferredBoolean.negate"></a>
+
+```typescript
+public negate(): DeferredBoolean
+```
+
+The opposite value.
+
+##### `orElse` <a name="orElse" id="projen.DeferredBoolean.orElse"></a>
+
+```typescript
+public orElse(fallback: boolean): DeferredBoolean
+```
+
+This value, or `fallback` if it resolves to `undefined`.
+
+###### `fallback`<sup>Required</sup> <a name="fallback" id="projen.DeferredBoolean.orElse.parameter.fallback"></a>
+
+- *Type:* boolean
+
+---
+
+##### `set` <a name="set" id="projen.DeferredBoolean.set"></a>
+
+```typescript
+public set(value: boolean): void
+```
+
+Replace the value.
+
+###### `value`<sup>Required</sup> <a name="value" id="projen.DeferredBoolean.set.parameter.value"></a>
+
+- *Type:* boolean
+
+---
+
+#### Static Functions <a name="Static Functions" id="Static Functions"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.DeferredBoolean.isDeferred">isDeferred</a></code> | Checks if `x` is a deferred value. |
+
+---
+
+##### `isDeferred` <a name="isDeferred" id="projen.DeferredBoolean.isDeferred"></a>
+
+```typescript
+import { DeferredBoolean } from 'projen'
+
+DeferredBoolean.isDeferred(x: any)
+```
+
+Checks if `x` is a deferred value.
+
+###### `x`<sup>Required</sup> <a name="x" id="projen.DeferredBoolean.isDeferred.parameter.x"></a>
+
+- *Type:* any
+
+---
+
+
+
+### DeferredList <a name="DeferredList" id="projen.DeferredList"></a>
+
+- *Implements:* <a href="#projen.IDeferred">IDeferred</a>
+
+A list that is worked out later.
+
+#### Initializers <a name="Initializers" id="projen.DeferredList.Initializer"></a>
+
+```typescript
+import { DeferredList } from 'projen'
+
+new DeferredList()
+```
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+
+---
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.DeferredList.resolve">resolve</a></code> | Work out the final value and lock the inputs it read. |
+| <code><a href="#projen.DeferredList.toJSON">toJSON</a></code> | Deferred values can't be turned into JSON directly. |
+| <code><a href="#projen.DeferredList.toString">toString</a></code> | Cast to a string token, e.g. for template strings. |
+| <code><a href="#projen.DeferredList.clear">clear</a></code> | Make the list empty. |
+| <code><a href="#projen.DeferredList.concat">concat</a></code> | The items followed by the items of each of `lists`. |
+| <code><a href="#projen.DeferredList.filter">filter</a></code> | The items `predicate` keeps. |
+| <code><a href="#projen.DeferredList.includes">includes</a></code> | Whether the list holds an item equal to `item`. |
+| <code><a href="#projen.DeferredList.join">join</a></code> | The items as text, with `separator` between them. |
+| <code><a href="#projen.DeferredList.map">map</a></code> | The list changed by `mapper`. |
+| <code><a href="#projen.DeferredList.mapItems">mapItems</a></code> | Each item changed by `mapper`. |
+| <code><a href="#projen.DeferredList.omitIfEmpty">omitIfEmpty</a></code> | The list, or `undefined` if it is empty. |
+| <code><a href="#projen.DeferredList.orElse">orElse</a></code> | The list, or `fallback` if it resolves to `undefined`. |
+| <code><a href="#projen.DeferredList.push">push</a></code> | Add items at the end. |
+| <code><a href="#projen.DeferredList.remove">remove</a></code> | Take out every item equal to `item`. |
+| <code><a href="#projen.DeferredList.set">set</a></code> | Replace the list. |
+| <code><a href="#projen.DeferredList.size">size</a></code> | The number of items. |
+| <code><a href="#projen.DeferredList.sort">sort</a></code> | The items in order. |
+| <code><a href="#projen.DeferredList.unique">unique</a></code> | The items without repeats. |
+
+---
+
+##### `resolve` <a name="resolve" id="projen.DeferredList.resolve"></a>
+
+```typescript
+public resolve(context?: IResolveContext): any
+```
+
+Work out the final value and lock the inputs it read.
+
+After this, changing any input this value read throws an error.
+
+###### `context`<sup>Optional</sup> <a name="context" id="projen.DeferredList.resolve.parameter.context"></a>
+
+- *Type:* <a href="#projen.IResolveContext">IResolveContext</a>
+
+Details about the file being written, if any.
+
+---
+
+##### `toJSON` <a name="toJSON" id="projen.DeferredList.toJSON"></a>
+
+```typescript
+public toJSON(): any
+```
+
+Deferred values can't be turned into JSON directly.
+
+Throws an error.
+
+##### `toString` <a name="toString" id="projen.DeferredList.toString"></a>
+
+```typescript
+public toString(): string
+```
+
+Cast to a string token, e.g. for template strings.
+
+The value must resolve to a string, a number or a boolean.
+
+##### `clear` <a name="clear" id="projen.DeferredList.clear"></a>
+
+```typescript
+public clear(): void
+```
+
+Make the list empty.
+
+##### `concat` <a name="concat" id="projen.DeferredList.concat"></a>
+
+```typescript
+public concat(lists: ...any[]): DeferredList
+```
+
+The items followed by the items of each of `lists`.
+
+###### `lists`<sup>Required</sup> <a name="lists" id="projen.DeferredList.concat.parameter.lists"></a>
+
+- *Type:* ...any[]
+
+---
+
+##### `filter` <a name="filter" id="projen.DeferredList.filter"></a>
+
+```typescript
+public filter(predicate: IItemPredicate): DeferredList
+```
+
+The items `predicate` keeps.
+
+###### `predicate`<sup>Required</sup> <a name="predicate" id="projen.DeferredList.filter.parameter.predicate"></a>
+
+- *Type:* <a href="#projen.IItemPredicate">IItemPredicate</a>
+
+---
+
+##### `includes` <a name="includes" id="projen.DeferredList.includes"></a>
+
+```typescript
+public includes(item: any): DeferredBoolean
+```
+
+Whether the list holds an item equal to `item`.
+
+###### `item`<sup>Required</sup> <a name="item" id="projen.DeferredList.includes.parameter.item"></a>
+
+- *Type:* any
+
+---
+
+##### `join` <a name="join" id="projen.DeferredList.join"></a>
+
+```typescript
+public join(separator?: string): DeferredString
+```
+
+The items as text, with `separator` between them.
+
+###### `separator`<sup>Optional</sup> <a name="separator" id="projen.DeferredList.join.parameter.separator"></a>
+
+- *Type:* string
+
+---
+
+##### `map` <a name="map" id="projen.DeferredList.map"></a>
+
+```typescript
+public map(mapper: IListMapper): DeferredList
+```
+
+The list changed by `mapper`.
+
+###### `mapper`<sup>Required</sup> <a name="mapper" id="projen.DeferredList.map.parameter.mapper"></a>
+
+- *Type:* <a href="#projen.IListMapper">IListMapper</a>
+
+---
+
+##### `mapItems` <a name="mapItems" id="projen.DeferredList.mapItems"></a>
+
+```typescript
+public mapItems(mapper: IItemMapper): DeferredList
+```
+
+Each item changed by `mapper`.
+
+###### `mapper`<sup>Required</sup> <a name="mapper" id="projen.DeferredList.mapItems.parameter.mapper"></a>
+
+- *Type:* <a href="#projen.IItemMapper">IItemMapper</a>
+
+---
+
+##### `omitIfEmpty` <a name="omitIfEmpty" id="projen.DeferredList.omitIfEmpty"></a>
+
+```typescript
+public omitIfEmpty(): DeferredList
+```
+
+The list, or `undefined` if it is empty.
+
+An `undefined` value is left
+out of the file.
+
+##### `orElse` <a name="orElse" id="projen.DeferredList.orElse"></a>
+
+```typescript
+public orElse(fallback: any[]): DeferredList
+```
+
+The list, or `fallback` if it resolves to `undefined`.
+
+###### `fallback`<sup>Required</sup> <a name="fallback" id="projen.DeferredList.orElse.parameter.fallback"></a>
+
+- *Type:* any[]
+
+---
+
+##### `push` <a name="push" id="projen.DeferredList.push"></a>
+
+```typescript
+public push(items: ...any[]): void
+```
+
+Add items at the end.
+
+###### `items`<sup>Required</sup> <a name="items" id="projen.DeferredList.push.parameter.items"></a>
+
+- *Type:* ...any[]
+
+---
+
+##### `remove` <a name="remove" id="projen.DeferredList.remove"></a>
+
+```typescript
+public remove(item: any): void
+```
+
+Take out every item equal to `item`.
+
+###### `item`<sup>Required</sup> <a name="item" id="projen.DeferredList.remove.parameter.item"></a>
+
+- *Type:* any
+
+---
+
+##### `set` <a name="set" id="projen.DeferredList.set"></a>
+
+```typescript
+public set(items: any[]): void
+```
+
+Replace the list.
+
+###### `items`<sup>Required</sup> <a name="items" id="projen.DeferredList.set.parameter.items"></a>
+
+- *Type:* any[]
+
+---
+
+##### `size` <a name="size" id="projen.DeferredList.size"></a>
+
+```typescript
+public size(): DeferredNumber
+```
+
+The number of items.
+
+##### `sort` <a name="sort" id="projen.DeferredList.sort"></a>
+
+```typescript
+public sort(comparator?: IComparator): DeferredList
+```
+
+The items in order.
+
+Without a comparator, items are sorted as text.
+
+###### `comparator`<sup>Optional</sup> <a name="comparator" id="projen.DeferredList.sort.parameter.comparator"></a>
+
+- *Type:* <a href="#projen.IComparator">IComparator</a>
+
+---
+
+##### `unique` <a name="unique" id="projen.DeferredList.unique"></a>
+
+```typescript
+public unique(): DeferredList
+```
+
+The items without repeats.
+
+The first of each is kept.
+
+#### Static Functions <a name="Static Functions" id="Static Functions"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.DeferredList.isDeferred">isDeferred</a></code> | Checks if `x` is a deferred value. |
+
+---
+
+##### `isDeferred` <a name="isDeferred" id="projen.DeferredList.isDeferred"></a>
+
+```typescript
+import { DeferredList } from 'projen'
+
+DeferredList.isDeferred(x: any)
+```
+
+Checks if `x` is a deferred value.
+
+###### `x`<sup>Required</sup> <a name="x" id="projen.DeferredList.isDeferred.parameter.x"></a>
+
+- *Type:* any
+
+---
+
+
+
+### DeferredNumber <a name="DeferredNumber" id="projen.DeferredNumber"></a>
+
+- *Implements:* <a href="#projen.IDeferred">IDeferred</a>
+
+A number that is worked out later.
+
+#### Initializers <a name="Initializers" id="projen.DeferredNumber.Initializer"></a>
+
+```typescript
+import { DeferredNumber } from 'projen'
+
+new DeferredNumber()
+```
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+
+---
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.DeferredNumber.resolve">resolve</a></code> | Work out the final value and lock the inputs it read. |
+| <code><a href="#projen.DeferredNumber.toJSON">toJSON</a></code> | Deferred values can't be turned into JSON directly. |
+| <code><a href="#projen.DeferredNumber.toString">toString</a></code> | Cast to a string token of this number as text. |
+| <code><a href="#projen.DeferredNumber.format">format</a></code> | This number as text. |
+| <code><a href="#projen.DeferredNumber.greaterThan">greaterThan</a></code> | Whether this number is larger than `other`. |
+| <code><a href="#projen.DeferredNumber.isEqualTo">isEqualTo</a></code> | Whether this number is the same as `other`. |
+| <code><a href="#projen.DeferredNumber.map">map</a></code> | This number changed by `mapper`. |
+| <code><a href="#projen.DeferredNumber.max">max</a></code> | The larger of this number and `other`. |
+| <code><a href="#projen.DeferredNumber.min">min</a></code> | The smaller of this number and `other`. |
+| <code><a href="#projen.DeferredNumber.minus">minus</a></code> | This number minus `other`. |
+| <code><a href="#projen.DeferredNumber.orElse">orElse</a></code> | This number, or `fallback` if it resolves to `undefined`. |
+| <code><a href="#projen.DeferredNumber.plus">plus</a></code> | This number plus `other`. |
+| <code><a href="#projen.DeferredNumber.set">set</a></code> | Replace the value. |
+| <code><a href="#projen.DeferredNumber.times">times</a></code> | This number times `other`. |
+
+---
+
+##### `resolve` <a name="resolve" id="projen.DeferredNumber.resolve"></a>
+
+```typescript
+public resolve(context?: IResolveContext): any
+```
+
+Work out the final value and lock the inputs it read.
+
+After this, changing any input this value read throws an error.
+
+###### `context`<sup>Optional</sup> <a name="context" id="projen.DeferredNumber.resolve.parameter.context"></a>
+
+- *Type:* <a href="#projen.IResolveContext">IResolveContext</a>
+
+Details about the file being written, if any.
+
+---
+
+##### `toJSON` <a name="toJSON" id="projen.DeferredNumber.toJSON"></a>
+
+```typescript
+public toJSON(): any
+```
+
+Deferred values can't be turned into JSON directly.
+
+Throws an error.
+
+##### `toString` <a name="toString" id="projen.DeferredNumber.toString"></a>
+
+```typescript
+public toString(): string
+```
+
+Cast to a string token of this number as text.
+
+##### `format` <a name="format" id="projen.DeferredNumber.format"></a>
+
+```typescript
+public format(): DeferredString
+```
+
+This number as text.
+
+##### `greaterThan` <a name="greaterThan" id="projen.DeferredNumber.greaterThan"></a>
+
+```typescript
+public greaterThan(other: number): DeferredBoolean
+```
+
+Whether this number is larger than `other`.
+
+###### `other`<sup>Required</sup> <a name="other" id="projen.DeferredNumber.greaterThan.parameter.other"></a>
+
+- *Type:* number
+
+---
+
+##### `isEqualTo` <a name="isEqualTo" id="projen.DeferredNumber.isEqualTo"></a>
+
+```typescript
+public isEqualTo(other: number): DeferredBoolean
+```
+
+Whether this number is the same as `other`.
+
+###### `other`<sup>Required</sup> <a name="other" id="projen.DeferredNumber.isEqualTo.parameter.other"></a>
+
+- *Type:* number
+
+---
+
+##### `map` <a name="map" id="projen.DeferredNumber.map"></a>
+
+```typescript
+public map(mapper: INumberMapper): DeferredNumber
+```
+
+This number changed by `mapper`.
+
+###### `mapper`<sup>Required</sup> <a name="mapper" id="projen.DeferredNumber.map.parameter.mapper"></a>
+
+- *Type:* <a href="#projen.INumberMapper">INumberMapper</a>
+
+---
+
+##### `max` <a name="max" id="projen.DeferredNumber.max"></a>
+
+```typescript
+public max(other: number): DeferredNumber
+```
+
+The larger of this number and `other`.
+
+###### `other`<sup>Required</sup> <a name="other" id="projen.DeferredNumber.max.parameter.other"></a>
+
+- *Type:* number
+
+---
+
+##### `min` <a name="min" id="projen.DeferredNumber.min"></a>
+
+```typescript
+public min(other: number): DeferredNumber
+```
+
+The smaller of this number and `other`.
+
+###### `other`<sup>Required</sup> <a name="other" id="projen.DeferredNumber.min.parameter.other"></a>
+
+- *Type:* number
+
+---
+
+##### `minus` <a name="minus" id="projen.DeferredNumber.minus"></a>
+
+```typescript
+public minus(other: number): DeferredNumber
+```
+
+This number minus `other`.
+
+###### `other`<sup>Required</sup> <a name="other" id="projen.DeferredNumber.minus.parameter.other"></a>
+
+- *Type:* number
+
+---
+
+##### `orElse` <a name="orElse" id="projen.DeferredNumber.orElse"></a>
+
+```typescript
+public orElse(fallback: number): DeferredNumber
+```
+
+This number, or `fallback` if it resolves to `undefined`.
+
+###### `fallback`<sup>Required</sup> <a name="fallback" id="projen.DeferredNumber.orElse.parameter.fallback"></a>
+
+- *Type:* number
+
+---
+
+##### `plus` <a name="plus" id="projen.DeferredNumber.plus"></a>
+
+```typescript
+public plus(other: number): DeferredNumber
+```
+
+This number plus `other`.
+
+###### `other`<sup>Required</sup> <a name="other" id="projen.DeferredNumber.plus.parameter.other"></a>
+
+- *Type:* number
+
+---
+
+##### `set` <a name="set" id="projen.DeferredNumber.set"></a>
+
+```typescript
+public set(value: number): void
+```
+
+Replace the value.
+
+###### `value`<sup>Required</sup> <a name="value" id="projen.DeferredNumber.set.parameter.value"></a>
+
+- *Type:* number
+
+---
+
+##### `times` <a name="times" id="projen.DeferredNumber.times"></a>
+
+```typescript
+public times(other: number): DeferredNumber
+```
+
+This number times `other`.
+
+###### `other`<sup>Required</sup> <a name="other" id="projen.DeferredNumber.times.parameter.other"></a>
+
+- *Type:* number
+
+---
+
+#### Static Functions <a name="Static Functions" id="Static Functions"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.DeferredNumber.isDeferred">isDeferred</a></code> | Checks if `x` is a deferred value. |
+
+---
+
+##### `isDeferred` <a name="isDeferred" id="projen.DeferredNumber.isDeferred"></a>
+
+```typescript
+import { DeferredNumber } from 'projen'
+
+DeferredNumber.isDeferred(x: any)
+```
+
+Checks if `x` is a deferred value.
+
+###### `x`<sup>Required</sup> <a name="x" id="projen.DeferredNumber.isDeferred.parameter.x"></a>
+
+- *Type:* any
+
+---
+
+
+
+### DeferredObject <a name="DeferredObject" id="projen.DeferredObject"></a>
+
+- *Implements:* <a href="#projen.IDeferred">IDeferred</a>
+
+An object with string keys that is worked out later.
+
+Keys whose value resolves to `undefined` are left out.
+
+#### Initializers <a name="Initializers" id="projen.DeferredObject.Initializer"></a>
+
+```typescript
+import { DeferredObject } from 'projen'
+
+new DeferredObject()
+```
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+
+---
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.DeferredObject.resolve">resolve</a></code> | Work out the final value and lock the inputs it read. |
+| <code><a href="#projen.DeferredObject.toJSON">toJSON</a></code> | Deferred values can't be turned into JSON directly. |
+| <code><a href="#projen.DeferredObject.toString">toString</a></code> | Cast to a string token, e.g. for template strings. |
+| <code><a href="#projen.DeferredObject.clear">clear</a></code> | Make the object empty. |
+| <code><a href="#projen.DeferredObject.getBoolean">getBoolean</a></code> | The value of `key`, which must be a boolean. |
+| <code><a href="#projen.DeferredObject.getList">getList</a></code> | The value of `key`, which must be a list. |
+| <code><a href="#projen.DeferredObject.getNumber">getNumber</a></code> | The value of `key`, which must be a number. |
+| <code><a href="#projen.DeferredObject.getObject">getObject</a></code> | The value of `key`, which must be an object. |
+| <code><a href="#projen.DeferredObject.getString">getString</a></code> | The value of `key`, which must be a string. |
+| <code><a href="#projen.DeferredObject.hasKey">hasKey</a></code> | Whether `key` is set. |
+| <code><a href="#projen.DeferredObject.map">map</a></code> | The object changed by `mapper`. |
+| <code><a href="#projen.DeferredObject.merge">merge</a></code> | The keys of this object and of `other`. |
+| <code><a href="#projen.DeferredObject.omitIfEmpty">omitIfEmpty</a></code> | The object, or `undefined` if it has no keys. |
+| <code><a href="#projen.DeferredObject.orElse">orElse</a></code> | The object, or `fallback` if it resolves to `undefined`. |
+| <code><a href="#projen.DeferredObject.put">put</a></code> | Set one key. |
+| <code><a href="#projen.DeferredObject.remove">remove</a></code> | Take out one key. |
+| <code><a href="#projen.DeferredObject.set">set</a></code> | Replace the object. |
+
+---
+
+##### `resolve` <a name="resolve" id="projen.DeferredObject.resolve"></a>
+
+```typescript
+public resolve(context?: IResolveContext): any
+```
+
+Work out the final value and lock the inputs it read.
+
+After this, changing any input this value read throws an error.
+
+###### `context`<sup>Optional</sup> <a name="context" id="projen.DeferredObject.resolve.parameter.context"></a>
+
+- *Type:* <a href="#projen.IResolveContext">IResolveContext</a>
+
+Details about the file being written, if any.
+
+---
+
+##### `toJSON` <a name="toJSON" id="projen.DeferredObject.toJSON"></a>
+
+```typescript
+public toJSON(): any
+```
+
+Deferred values can't be turned into JSON directly.
+
+Throws an error.
+
+##### `toString` <a name="toString" id="projen.DeferredObject.toString"></a>
+
+```typescript
+public toString(): string
+```
+
+Cast to a string token, e.g. for template strings.
+
+The value must resolve to a string, a number or a boolean.
+
+##### `clear` <a name="clear" id="projen.DeferredObject.clear"></a>
+
+```typescript
+public clear(): void
+```
+
+Make the object empty.
+
+##### `getBoolean` <a name="getBoolean" id="projen.DeferredObject.getBoolean"></a>
+
+```typescript
+public getBoolean(key: string): DeferredBoolean
+```
+
+The value of `key`, which must be a boolean.
+
+###### `key`<sup>Required</sup> <a name="key" id="projen.DeferredObject.getBoolean.parameter.key"></a>
+
+- *Type:* string
+
+---
+
+##### `getList` <a name="getList" id="projen.DeferredObject.getList"></a>
+
+```typescript
+public getList(key: string): DeferredList
+```
+
+The value of `key`, which must be a list.
+
+###### `key`<sup>Required</sup> <a name="key" id="projen.DeferredObject.getList.parameter.key"></a>
+
+- *Type:* string
+
+---
+
+##### `getNumber` <a name="getNumber" id="projen.DeferredObject.getNumber"></a>
+
+```typescript
+public getNumber(key: string): DeferredNumber
+```
+
+The value of `key`, which must be a number.
+
+###### `key`<sup>Required</sup> <a name="key" id="projen.DeferredObject.getNumber.parameter.key"></a>
+
+- *Type:* string
+
+---
+
+##### `getObject` <a name="getObject" id="projen.DeferredObject.getObject"></a>
+
+```typescript
+public getObject(key: string): DeferredObject
+```
+
+The value of `key`, which must be an object.
+
+###### `key`<sup>Required</sup> <a name="key" id="projen.DeferredObject.getObject.parameter.key"></a>
+
+- *Type:* string
+
+---
+
+##### `getString` <a name="getString" id="projen.DeferredObject.getString"></a>
+
+```typescript
+public getString(key: string): DeferredString
+```
+
+The value of `key`, which must be a string.
+
+###### `key`<sup>Required</sup> <a name="key" id="projen.DeferredObject.getString.parameter.key"></a>
+
+- *Type:* string
+
+---
+
+##### `hasKey` <a name="hasKey" id="projen.DeferredObject.hasKey"></a>
+
+```typescript
+public hasKey(key: string): DeferredBoolean
+```
+
+Whether `key` is set.
+
+A key whose value resolves to `undefined` is not
+set, the same as in the written file.
+
+###### `key`<sup>Required</sup> <a name="key" id="projen.DeferredObject.hasKey.parameter.key"></a>
+
+- *Type:* string
+
+---
+
+##### `map` <a name="map" id="projen.DeferredObject.map"></a>
+
+```typescript
+public map(mapper: IObjectMapper): DeferredObject
+```
+
+The object changed by `mapper`.
+
+###### `mapper`<sup>Required</sup> <a name="mapper" id="projen.DeferredObject.map.parameter.mapper"></a>
+
+- *Type:* <a href="#projen.IObjectMapper">IObjectMapper</a>
+
+---
+
+##### `merge` <a name="merge" id="projen.DeferredObject.merge"></a>
+
+```typescript
+public merge(other: any): DeferredObject
+```
+
+The keys of this object and of `other`.
+
+Keys of `other` win. Only the
+top level is merged.
+
+###### `other`<sup>Required</sup> <a name="other" id="projen.DeferredObject.merge.parameter.other"></a>
+
+- *Type:* any
+
+---
+
+##### `omitIfEmpty` <a name="omitIfEmpty" id="projen.DeferredObject.omitIfEmpty"></a>
+
+```typescript
+public omitIfEmpty(): DeferredObject
+```
+
+The object, or `undefined` if it has no keys.
+
+An `undefined` value is
+left out of the file.
+
+##### `orElse` <a name="orElse" id="projen.DeferredObject.orElse"></a>
+
+```typescript
+public orElse(fallback: {[ key: string ]: any}): DeferredObject
+```
+
+The object, or `fallback` if it resolves to `undefined`.
+
+###### `fallback`<sup>Required</sup> <a name="fallback" id="projen.DeferredObject.orElse.parameter.fallback"></a>
+
+- *Type:* {[ key: string ]: any}
+
+---
+
+##### `put` <a name="put" id="projen.DeferredObject.put"></a>
+
+```typescript
+public put(key: string, value: any): void
+```
+
+Set one key.
+
+###### `key`<sup>Required</sup> <a name="key" id="projen.DeferredObject.put.parameter.key"></a>
+
+- *Type:* string
+
+---
+
+###### `value`<sup>Required</sup> <a name="value" id="projen.DeferredObject.put.parameter.value"></a>
+
+- *Type:* any
+
+---
+
+##### `remove` <a name="remove" id="projen.DeferredObject.remove"></a>
+
+```typescript
+public remove(key: string): void
+```
+
+Take out one key.
+
+###### `key`<sup>Required</sup> <a name="key" id="projen.DeferredObject.remove.parameter.key"></a>
+
+- *Type:* string
+
+---
+
+##### `set` <a name="set" id="projen.DeferredObject.set"></a>
+
+```typescript
+public set(value: {[ key: string ]: any}): void
+```
+
+Replace the object.
+
+###### `value`<sup>Required</sup> <a name="value" id="projen.DeferredObject.set.parameter.value"></a>
+
+- *Type:* {[ key: string ]: any}
+
+---
+
+#### Static Functions <a name="Static Functions" id="Static Functions"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.DeferredObject.isDeferred">isDeferred</a></code> | Checks if `x` is a deferred value. |
+
+---
+
+##### `isDeferred` <a name="isDeferred" id="projen.DeferredObject.isDeferred"></a>
+
+```typescript
+import { DeferredObject } from 'projen'
+
+DeferredObject.isDeferred(x: any)
+```
+
+Checks if `x` is a deferred value.
+
+###### `x`<sup>Required</sup> <a name="x" id="projen.DeferredObject.isDeferred.parameter.x"></a>
+
+- *Type:* any
+
+---
+
+
+
+### DeferredString <a name="DeferredString" id="projen.DeferredString"></a>
+
+- *Implements:* <a href="#projen.IDeferred">IDeferred</a>
+
+Text that is worked out later.
+
+#### Initializers <a name="Initializers" id="projen.DeferredString.Initializer"></a>
+
+```typescript
+import { DeferredString } from 'projen'
+
+new DeferredString()
+```
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+
+---
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.DeferredString.resolve">resolve</a></code> | Work out the final value and lock the inputs it read. |
+| <code><a href="#projen.DeferredString.toJSON">toJSON</a></code> | Deferred values can't be turned into JSON directly. |
+| <code><a href="#projen.DeferredString.toString">toString</a></code> | Cast to a string token, e.g. for template strings. |
+| <code><a href="#projen.DeferredString.concat">concat</a></code> | The text followed by `parts`. |
+| <code><a href="#projen.DeferredString.includes">includes</a></code> | Whether the text holds `search`. |
+| <code><a href="#projen.DeferredString.isEqualTo">isEqualTo</a></code> | Whether the text is the same as `other`. |
+| <code><a href="#projen.DeferredString.length">length</a></code> | The number of characters. |
+| <code><a href="#projen.DeferredString.map">map</a></code> | The text changed by `mapper`. |
+| <code><a href="#projen.DeferredString.orElse">orElse</a></code> | The text, or `fallback` if it resolves to `undefined`. |
+| <code><a href="#projen.DeferredString.replaceAll">replaceAll</a></code> | The text with every `search` replaced by `replacement`. |
+| <code><a href="#projen.DeferredString.set">set</a></code> | Replace the value. |
+| <code><a href="#projen.DeferredString.slice">slice</a></code> | A part of the text, like `String.slice`. |
+| <code><a href="#projen.DeferredString.split">split</a></code> | The text cut at each `separator`. |
+| <code><a href="#projen.DeferredString.startsWith">startsWith</a></code> | Whether the text starts with `prefix`. |
+| <code><a href="#projen.DeferredString.toLowerCase">toLowerCase</a></code> | The text in lower case. |
+| <code><a href="#projen.DeferredString.toUpperCase">toUpperCase</a></code> | The text in upper case. |
+
+---
+
+##### `resolve` <a name="resolve" id="projen.DeferredString.resolve"></a>
+
+```typescript
+public resolve(context?: IResolveContext): any
+```
+
+Work out the final value and lock the inputs it read.
+
+After this, changing any input this value read throws an error.
+
+###### `context`<sup>Optional</sup> <a name="context" id="projen.DeferredString.resolve.parameter.context"></a>
+
+- *Type:* <a href="#projen.IResolveContext">IResolveContext</a>
+
+Details about the file being written, if any.
+
+---
+
+##### `toJSON` <a name="toJSON" id="projen.DeferredString.toJSON"></a>
+
+```typescript
+public toJSON(): any
+```
+
+Deferred values can't be turned into JSON directly.
+
+Throws an error.
+
+##### `toString` <a name="toString" id="projen.DeferredString.toString"></a>
+
+```typescript
+public toString(): string
+```
+
+Cast to a string token, e.g. for template strings.
+
+##### `concat` <a name="concat" id="projen.DeferredString.concat"></a>
+
+```typescript
+public concat(parts: ...string[]): DeferredString
+```
+
+The text followed by `parts`.
+
+###### `parts`<sup>Required</sup> <a name="parts" id="projen.DeferredString.concat.parameter.parts"></a>
+
+- *Type:* ...string[]
+
+---
+
+##### `includes` <a name="includes" id="projen.DeferredString.includes"></a>
+
+```typescript
+public includes(search: string): DeferredBoolean
+```
+
+Whether the text holds `search`.
+
+###### `search`<sup>Required</sup> <a name="search" id="projen.DeferredString.includes.parameter.search"></a>
+
+- *Type:* string
+
+---
+
+##### `isEqualTo` <a name="isEqualTo" id="projen.DeferredString.isEqualTo"></a>
+
+```typescript
+public isEqualTo(other: string): DeferredBoolean
+```
+
+Whether the text is the same as `other`.
+
+###### `other`<sup>Required</sup> <a name="other" id="projen.DeferredString.isEqualTo.parameter.other"></a>
+
+- *Type:* string
+
+---
+
+##### `length` <a name="length" id="projen.DeferredString.length"></a>
+
+```typescript
+public length(): DeferredNumber
+```
+
+The number of characters.
+
+##### `map` <a name="map" id="projen.DeferredString.map"></a>
+
+```typescript
+public map(mapper: IStringMapper): DeferredString
+```
+
+The text changed by `mapper`.
+
+###### `mapper`<sup>Required</sup> <a name="mapper" id="projen.DeferredString.map.parameter.mapper"></a>
+
+- *Type:* <a href="#projen.IStringMapper">IStringMapper</a>
+
+---
+
+##### `orElse` <a name="orElse" id="projen.DeferredString.orElse"></a>
+
+```typescript
+public orElse(fallback: string): DeferredString
+```
+
+The text, or `fallback` if it resolves to `undefined`.
+
+###### `fallback`<sup>Required</sup> <a name="fallback" id="projen.DeferredString.orElse.parameter.fallback"></a>
+
+- *Type:* string
+
+---
+
+##### `replaceAll` <a name="replaceAll" id="projen.DeferredString.replaceAll"></a>
+
+```typescript
+public replaceAll(search: string, replacement: string): DeferredString
+```
+
+The text with every `search` replaced by `replacement`.
+
+###### `search`<sup>Required</sup> <a name="search" id="projen.DeferredString.replaceAll.parameter.search"></a>
+
+- *Type:* string
+
+---
+
+###### `replacement`<sup>Required</sup> <a name="replacement" id="projen.DeferredString.replaceAll.parameter.replacement"></a>
+
+- *Type:* string
+
+---
+
+##### `set` <a name="set" id="projen.DeferredString.set"></a>
+
+```typescript
+public set(value: string): void
+```
+
+Replace the value.
+
+###### `value`<sup>Required</sup> <a name="value" id="projen.DeferredString.set.parameter.value"></a>
+
+- *Type:* string
+
+---
+
+##### `slice` <a name="slice" id="projen.DeferredString.slice"></a>
+
+```typescript
+public slice(start: number, end?: number): DeferredString
+```
+
+A part of the text, like `String.slice`.
+
+###### `start`<sup>Required</sup> <a name="start" id="projen.DeferredString.slice.parameter.start"></a>
+
+- *Type:* number
+
+---
+
+###### `end`<sup>Optional</sup> <a name="end" id="projen.DeferredString.slice.parameter.end"></a>
+
+- *Type:* number
+
+---
+
+##### `split` <a name="split" id="projen.DeferredString.split"></a>
+
+```typescript
+public split(separator: string): DeferredList
+```
+
+The text cut at each `separator`.
+
+###### `separator`<sup>Required</sup> <a name="separator" id="projen.DeferredString.split.parameter.separator"></a>
+
+- *Type:* string
+
+---
+
+##### `startsWith` <a name="startsWith" id="projen.DeferredString.startsWith"></a>
+
+```typescript
+public startsWith(prefix: string): DeferredBoolean
+```
+
+Whether the text starts with `prefix`.
+
+###### `prefix`<sup>Required</sup> <a name="prefix" id="projen.DeferredString.startsWith.parameter.prefix"></a>
+
+- *Type:* string
+
+---
+
+##### `toLowerCase` <a name="toLowerCase" id="projen.DeferredString.toLowerCase"></a>
+
+```typescript
+public toLowerCase(): DeferredString
+```
+
+The text in lower case.
+
+##### `toUpperCase` <a name="toUpperCase" id="projen.DeferredString.toUpperCase"></a>
+
+```typescript
+public toUpperCase(): DeferredString
+```
+
+The text in upper case.
+
+#### Static Functions <a name="Static Functions" id="Static Functions"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.DeferredString.isDeferred">isDeferred</a></code> | Checks if `x` is a deferred value. |
+
+---
+
+##### `isDeferred` <a name="isDeferred" id="projen.DeferredString.isDeferred"></a>
+
+```typescript
+import { DeferredString } from 'projen'
+
+DeferredString.isDeferred(x: any)
+```
+
+Checks if `x` is a deferred value.
+
+###### `x`<sup>Required</sup> <a name="x" id="projen.DeferredString.isDeferred.parameter.x"></a>
+
+- *Type:* any
+
+---
+
+
+
 ### DevEnvironmentDockerImage <a name="DevEnvironmentDockerImage" id="projen.DevEnvironmentDockerImage"></a>
 
 Options for specifying the Docker image of the container.
@@ -20929,7 +22611,189 @@ the project to produce a snapshot for.
 
 
 
+### Token <a name="Token" id="projen.Token"></a>
+
+Casts a deferred value to a plain `string`, `number` or `string[]`, so it fits a typed field.
+
+The result holds a marker that projen swaps for the real value when it
+writes a file. Don't change the result with string methods or math; use
+the deferred value's operations instead.
+
+
+#### Static Functions <a name="Static Functions" id="Static Functions"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.Token.asNumber">asNumber</a></code> | Cast a deferred value to a number. |
+| <code><a href="#projen.Token.asString">asString</a></code> | Cast a deferred value to a string. |
+| <code><a href="#projen.Token.asStringList">asStringList</a></code> | Cast a deferred value to a list of strings. |
+| <code><a href="#projen.Token.isUnresolved">isUnresolved</a></code> | Checks if a value is, or holds, a deferred value or a token. |
+
+---
+
+##### `asNumber` <a name="asNumber" id="projen.Token.asNumber"></a>
+
+```typescript
+import { Token } from 'projen'
+
+Token.asNumber(value: IDeferred)
+```
+
+Cast a deferred value to a number.
+
+Math on the result is not safe. `Token.asNumber(x) + 1` is lost without
+an error; use `x.plus(1)` instead.
+
+###### `value`<sup>Required</sup> <a name="value" id="projen.Token.asNumber.parameter.value"></a>
+
+- *Type:* <a href="#projen.IDeferred">IDeferred</a>
+
+---
+
+##### `asString` <a name="asString" id="projen.Token.asString"></a>
+
+```typescript
+import { Token } from 'projen'
+
+Token.asString(value: IDeferred)
+```
+
+Cast a deferred value to a string.
+
+The result can be used inside other strings, e.g. in a task command.
+The value must resolve to a string, a number or a boolean.
+
+###### `value`<sup>Required</sup> <a name="value" id="projen.Token.asString.parameter.value"></a>
+
+- *Type:* <a href="#projen.IDeferred">IDeferred</a>
+
+---
+
+##### `asStringList` <a name="asStringList" id="projen.Token.asStringList"></a>
+
+```typescript
+import { Token } from 'projen'
+
+Token.asStringList(value: IDeferred)
+```
+
+Cast a deferred value to a list of strings.
+
+The result can be used inside other lists; its items are put in its
+place.
+
+###### `value`<sup>Required</sup> <a name="value" id="projen.Token.asStringList.parameter.value"></a>
+
+- *Type:* <a href="#projen.IDeferred">IDeferred</a>
+
+---
+
+##### `isUnresolved` <a name="isUnresolved" id="projen.Token.isUnresolved"></a>
+
+```typescript
+import { Token } from 'projen'
+
+Token.isUnresolved(value: any)
+```
+
+Checks if a value is, or holds, a deferred value or a token.
+
+###### `value`<sup>Required</sup> <a name="value" id="projen.Token.isUnresolved.parameter.value"></a>
+
+- *Type:* any
+
+---
+
+
+
 ## Protocols <a name="Protocols" id="Protocols"></a>
+
+### IBooleanMapper <a name="IBooleanMapper" id="projen.IBooleanMapper"></a>
+
+- *Implemented By:* <a href="#projen.IBooleanMapper">IBooleanMapper</a>
+
+Changes a boolean.
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.IBooleanMapper.map">map</a></code> | Return the new value. |
+
+---
+
+##### `map` <a name="map" id="projen.IBooleanMapper.map"></a>
+
+```typescript
+public map(value: boolean): boolean
+```
+
+Return the new value.
+
+###### `value`<sup>Required</sup> <a name="value" id="projen.IBooleanMapper.map.parameter.value"></a>
+
+- *Type:* boolean
+
+---
+
+
+### IBooleanProducer <a name="IBooleanProducer" id="projen.IBooleanProducer"></a>
+
+- *Implemented By:* <a href="#projen.IBooleanProducer">IBooleanProducer</a>
+
+Produces a boolean when projen needs it.
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.IBooleanProducer.produce">produce</a></code> | Return the value, or `undefined` to leave it out. |
+
+---
+
+##### `produce` <a name="produce" id="projen.IBooleanProducer.produce"></a>
+
+```typescript
+public produce(): boolean
+```
+
+Return the value, or `undefined` to leave it out.
+
+
+### IComparator <a name="IComparator" id="projen.IComparator"></a>
+
+- *Implemented By:* <a href="#projen.IComparator">IComparator</a>
+
+Orders items of a list.
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.IComparator.compare">compare</a></code> | Return a negative number if `a` comes first, a positive number if `b` comes first, or 0 if they are equal. |
+
+---
+
+##### `compare` <a name="compare" id="projen.IComparator.compare"></a>
+
+```typescript
+public compare(a: any, b: any): number
+```
+
+Return a negative number if `a` comes first, a positive number if `b` comes first, or 0 if they are equal.
+
+###### `a`<sup>Required</sup> <a name="a" id="projen.IComparator.compare.parameter.a"></a>
+
+- *Type:* any
+
+---
+
+###### `b`<sup>Required</sup> <a name="b" id="projen.IComparator.compare.parameter.b"></a>
+
+- *Type:* any
+
+---
+
 
 ### ICompareString <a name="ICompareString" id="projen.ICompareString"></a>
 
@@ -20962,6 +22826,46 @@ The first string.
 - *Type:* string
 
 The second string.
+
+---
+
+
+### IDeferred <a name="IDeferred" id="projen.IDeferred"></a>
+
+- *Implemented By:* <a href="#projen.Deferred">Deferred</a>, <a href="#projen.DeferredBoolean">DeferredBoolean</a>, <a href="#projen.DeferredList">DeferredList</a>, <a href="#projen.DeferredNumber">DeferredNumber</a>, <a href="#projen.DeferredObject">DeferredObject</a>, <a href="#projen.DeferredString">DeferredString</a>, <a href="#projen.IDeferred">IDeferred</a>
+
+A value that is worked out later.
+
+Anything that implements this interface can be used in file data. projen
+calls `resolve()` with a context when it writes a file.
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.IDeferred.resolve">resolve</a></code> | Work out the final value and lock the inputs it read. |
+
+---
+
+##### `resolve` <a name="resolve" id="projen.IDeferred.resolve"></a>
+
+```typescript
+public resolve(context?: IResolveContext): any
+```
+
+Work out the final value and lock the inputs it read.
+
+projen passes a context when it writes a file. User code and producers
+call it without one.
+
+The returned value may contain other deferred values or tokens. They are
+resolved too.
+
+###### `context`<sup>Optional</sup> <a name="context" id="projen.IDeferred.resolve.parameter.context"></a>
+
+- *Type:* <a href="#projen.IResolveContext">IResolveContext</a>
+
+Details about the file being written, if any.
 
 ---
 
@@ -21207,6 +23111,220 @@ Add volume configuration to the repository.
 ---
 
 
+### IItemMapper <a name="IItemMapper" id="projen.IItemMapper"></a>
+
+- *Implemented By:* <a href="#projen.IItemMapper">IItemMapper</a>
+
+Changes one item of a list.
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.IItemMapper.map">map</a></code> | Return the new item. |
+
+---
+
+##### `map` <a name="map" id="projen.IItemMapper.map"></a>
+
+```typescript
+public map(item: any): any
+```
+
+Return the new item.
+
+###### `item`<sup>Required</sup> <a name="item" id="projen.IItemMapper.map.parameter.item"></a>
+
+- *Type:* any
+
+---
+
+
+### IItemPredicate <a name="IItemPredicate" id="projen.IItemPredicate"></a>
+
+- *Implemented By:* <a href="#projen.IItemPredicate">IItemPredicate</a>
+
+Picks items of a list.
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.IItemPredicate.test">test</a></code> | Return true to keep the item. |
+
+---
+
+##### `test` <a name="test" id="projen.IItemPredicate.test"></a>
+
+```typescript
+public test(item: any): boolean
+```
+
+Return true to keep the item.
+
+###### `item`<sup>Required</sup> <a name="item" id="projen.IItemPredicate.test.parameter.item"></a>
+
+- *Type:* any
+
+---
+
+
+### IListMapper <a name="IListMapper" id="projen.IListMapper"></a>
+
+- *Implemented By:* <a href="#projen.IListMapper">IListMapper</a>
+
+Changes a whole list.
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.IListMapper.map">map</a></code> | Return the new list. |
+
+---
+
+##### `map` <a name="map" id="projen.IListMapper.map"></a>
+
+```typescript
+public map(items: any[]): any[]
+```
+
+Return the new list.
+
+###### `items`<sup>Required</sup> <a name="items" id="projen.IListMapper.map.parameter.items"></a>
+
+- *Type:* any[]
+
+---
+
+
+### IListProducer <a name="IListProducer" id="projen.IListProducer"></a>
+
+- *Implemented By:* <a href="#projen.IListProducer">IListProducer</a>
+
+Produces a list when projen needs it.
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.IListProducer.produce">produce</a></code> | Return the value, or `undefined` to leave it out. |
+
+---
+
+##### `produce` <a name="produce" id="projen.IListProducer.produce"></a>
+
+```typescript
+public produce(): any[]
+```
+
+Return the value, or `undefined` to leave it out.
+
+
+### INumberMapper <a name="INumberMapper" id="projen.INumberMapper"></a>
+
+- *Implemented By:* <a href="#projen.INumberMapper">INumberMapper</a>
+
+Changes a number.
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.INumberMapper.map">map</a></code> | Return the new value. |
+
+---
+
+##### `map` <a name="map" id="projen.INumberMapper.map"></a>
+
+```typescript
+public map(value: number): number
+```
+
+Return the new value.
+
+###### `value`<sup>Required</sup> <a name="value" id="projen.INumberMapper.map.parameter.value"></a>
+
+- *Type:* number
+
+---
+
+
+### INumberProducer <a name="INumberProducer" id="projen.INumberProducer"></a>
+
+- *Implemented By:* <a href="#projen.INumberProducer">INumberProducer</a>
+
+Produces a number when projen needs it.
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.INumberProducer.produce">produce</a></code> | Return the value, or `undefined` to leave it out. |
+
+---
+
+##### `produce` <a name="produce" id="projen.INumberProducer.produce"></a>
+
+```typescript
+public produce(): number
+```
+
+Return the value, or `undefined` to leave it out.
+
+
+### IObjectMapper <a name="IObjectMapper" id="projen.IObjectMapper"></a>
+
+- *Implemented By:* <a href="#projen.IObjectMapper">IObjectMapper</a>
+
+Changes an object.
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.IObjectMapper.map">map</a></code> | Return the new object. |
+
+---
+
+##### `map` <a name="map" id="projen.IObjectMapper.map"></a>
+
+```typescript
+public map(value: {[ key: string ]: any}): {[ key: string ]: any}
+```
+
+Return the new object.
+
+###### `value`<sup>Required</sup> <a name="value" id="projen.IObjectMapper.map.parameter.value"></a>
+
+- *Type:* {[ key: string ]: any}
+
+---
+
+
+### IObjectProducer <a name="IObjectProducer" id="projen.IObjectProducer"></a>
+
+- *Implemented By:* <a href="#projen.IObjectProducer">IObjectProducer</a>
+
+Produces an object when projen needs it.
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.IObjectProducer.produce">produce</a></code> | Return the value, or `undefined` to leave it out. |
+
+---
+
+##### `produce` <a name="produce" id="projen.IObjectProducer.produce"></a>
+
+```typescript
+public produce(): {[ key: string ]: any}
+```
+
+Return the value, or `undefined` to leave it out.
+
+
 ### IResolvable <a name="IResolvable" id="projen.IResolvable"></a>
 
 - *Implemented By:* <a href="#projen.IResolvable">IResolvable</a>
@@ -21227,6 +23345,62 @@ public toJSON(): any
 
 Resolves and returns content.
 
+
+### IResolveContext <a name="IResolveContext" id="projen.IResolveContext"></a>
+
+- *Implemented By:* <a href="#projen.IResolveContext">IResolveContext</a>
+
+Details about where a deferred value is being written.
+
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.IResolveContext.property.file">file</a></code> | <code><a href="#projen.FileBase">FileBase</a></code> | The file being written. |
+| <code><a href="#projen.IResolveContext.property.project">project</a></code> | <code><a href="#projen.Project">Project</a></code> | The project that owns the file being written. |
+| <code><a href="#projen.IResolveContext.property.documentPath">documentPath</a></code> | <code>string[]</code> | Where in the document the value sits, e.g. `["scripts", "build"]`. |
+
+---
+
+##### `file`<sup>Required</sup> <a name="file" id="projen.IResolveContext.property.file"></a>
+
+```typescript
+public readonly file: FileBase;
+```
+
+- *Type:* <a href="#projen.FileBase">FileBase</a>
+
+The file being written.
+
+---
+
+##### `project`<sup>Required</sup> <a name="project" id="projen.IResolveContext.property.project"></a>
+
+```typescript
+public readonly project: Project;
+```
+
+- *Type:* <a href="#projen.Project">Project</a>
+
+The project that owns the file being written.
+
+---
+
+##### `documentPath`<sup>Optional</sup> <a name="documentPath" id="projen.IResolveContext.property.documentPath"></a>
+
+```typescript
+public readonly documentPath: string[];
+```
+
+- *Type:* string[]
+- *Default:* not a structured file
+
+Where in the document the value sits, e.g. `["scripts", "build"]`.
+
+Only set in structured files such as JSON, YAML or TOML.
+
+---
 
 ### IResolver <a name="IResolver" id="projen.IResolver"></a>
 
@@ -21292,6 +23466,58 @@ Produce the configuration to run the given entrypoint.
 - *Type:* string
 
 ---
+
+
+### IStringMapper <a name="IStringMapper" id="projen.IStringMapper"></a>
+
+- *Implemented By:* <a href="#projen.IStringMapper">IStringMapper</a>
+
+Changes a string.
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.IStringMapper.map">map</a></code> | Return the new value. |
+
+---
+
+##### `map` <a name="map" id="projen.IStringMapper.map"></a>
+
+```typescript
+public map(value: string): string
+```
+
+Return the new value.
+
+###### `value`<sup>Required</sup> <a name="value" id="projen.IStringMapper.map.parameter.value"></a>
+
+- *Type:* string
+
+---
+
+
+### IStringProducer <a name="IStringProducer" id="projen.IStringProducer"></a>
+
+- *Implemented By:* <a href="#projen.IStringProducer">IStringProducer</a>
+
+Produces a string when projen needs it.
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#projen.IStringProducer.produce">produce</a></code> | Return the value, or `undefined` to leave it out. |
+
+---
+
+##### `produce` <a name="produce" id="projen.IStringProducer.produce"></a>
+
+```typescript
+public produce(): string
+```
+
+Return the value, or `undefined` to leave it out.
 
 
 ## Enums <a name="Enums" id="Enums"></a>

@@ -1,4 +1,5 @@
 import { Component } from "./component";
+import { Defer } from "./deferred";
 import type {
   IDevEnvironment,
   DevEnvironmentOptions,
@@ -316,7 +317,7 @@ export class Gitpod extends Component implements IDevEnvironment {
     this.config = {
       image: () => this.renderDockerImage(),
       tasks: this.tasks,
-      github: () => this.renderPrebuilds(),
+      github: Defer.objectFrom({ produce: () => this.renderPrebuilds() }),
       ports: this.ports,
       vscode: {
         extensions: this.vscodeExtensions,
