@@ -6353,6 +6353,7 @@ const pyprojectTomlTool: python.PyprojectTomlTool = { ... }
 | <code><a href="#projen.python.PyprojectTomlTool.property.flit">flit</a></code> | <code>any</code> | Simple packaging tool for pure Python modules and packages. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.hatch">hatch</a></code> | <code>any</code> | Modern, extensible Python project management. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.inwards">inwards</a></code> | <code>any</code> | Architecture linter for Python: layers, bounded contexts and package shapes. |
+| <code><a href="#projen.python.PyprojectTomlTool.property.isort">isort</a></code> | <code>any</code> | A Python utility to sort imports. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.maturin">maturin</a></code> | <code>any</code> | Build and publish crates with pyo3, cffi and uniffi bindings as well as rust binaries as python packages. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.mypy">mypy</a></code> | <code>any</code> | Optional static typing for Python. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.pdm">pdm</a></code> | <code>any</code> | A modern Python package manager with PEP 621 support. |
@@ -6495,6 +6496,18 @@ public readonly inwards: any;
 Architecture linter for Python: layers, bounded contexts and package shapes.
 
 https://sircypkowskyy.github.io/inwards/guides/configuration/
+
+---
+
+##### `isort`<sup>Optional</sup> <a name="isort" id="projen.python.PyprojectTomlTool.property.isort"></a>
+
+```typescript
+public readonly isort: any;
+```
+
+- *Type:* any
+
+A Python utility to sort imports.
 
 ---
 
