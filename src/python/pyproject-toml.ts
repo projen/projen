@@ -382,6 +382,13 @@ export interface PyprojectTomlTool {
   readonly inwards?: any;
 
   /**
+   * A Python utility to sort imports.
+   *
+   * @schema PyprojectTomlTool#isort
+   */
+  readonly isort?: any;
+
+  /**
    * Optional static typing for Python.
    *
    * @schema PyprojectTomlTool#mypy
@@ -572,6 +579,7 @@ export function toJson_PyprojectTomlTool(obj: PyprojectTomlTool | undefined): Re
     'scheduled': obj.scheduled,
     'workers': obj.workers,
     'inwards': obj.inwards,
+    'isort': obj.isort,
     'mypy': obj.mypy,
     'ruff': obj.ruff,
     'ty': obj.ty,
