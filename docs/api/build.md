@@ -544,6 +544,7 @@ const buildWorkflowCommonOptions: build.BuildWorkflowCommonOptions = { ... }
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | <code><a href="#projen.build.BuildWorkflowCommonOptions.property.env">env</a></code> | <code>{[ key: string ]: string}</code> | Build environment variables. |
+| <code><a href="#projen.build.BuildWorkflowCommonOptions.property.mutationPatchArtifactName">mutationPatchArtifactName</a></code> | <code>string</code> | Name of the artifact uploaded when the build changes files. |
 | <code><a href="#projen.build.BuildWorkflowCommonOptions.property.name">name</a></code> | <code>string</code> | Name of the buildfile (e.g. "build" becomes "build.yml"). |
 | <code><a href="#projen.build.BuildWorkflowCommonOptions.property.permissions">permissions</a></code> | <code>projen.github.workflows.JobPermissions</code> | Permissions granted to the build job To limit job permissions for `contents`, the desired permissions have to be explicitly set, e.g.: `{ contents: JobPermission.NONE }`. |
 | <code><a href="#projen.build.BuildWorkflowCommonOptions.property.preBuildSteps">preBuildSteps</a></code> | <code>projen.github.workflows.JobStep[]</code> | Steps to execute before the build. |
@@ -561,6 +562,21 @@ public readonly env: {[ key: string ]: string};
 - *Default:* {}
 
 Build environment variables.
+
+---
+
+##### `mutationPatchArtifactName`<sup>Optional</sup> <a name="mutationPatchArtifactName" id="projen.build.BuildWorkflowCommonOptions.property.mutationPatchArtifactName"></a>
+
+```typescript
+public readonly mutationPatchArtifactName: string;
+```
+
+- *Type:* string
+- *Default:* "repo.patch"
+
+Name of the artifact uploaded when the build changes files.
+
+The self-mutation workflow only applies the artifact named `repo.patch`.
 
 ---
 
@@ -631,6 +647,7 @@ const buildWorkflowOptions: build.BuildWorkflowOptions = { ... }
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | <code><a href="#projen.build.BuildWorkflowOptions.property.env">env</a></code> | <code>{[ key: string ]: string}</code> | Build environment variables. |
+| <code><a href="#projen.build.BuildWorkflowOptions.property.mutationPatchArtifactName">mutationPatchArtifactName</a></code> | <code>string</code> | Name of the artifact uploaded when the build changes files. |
 | <code><a href="#projen.build.BuildWorkflowOptions.property.name">name</a></code> | <code>string</code> | Name of the buildfile (e.g. "build" becomes "build.yml"). |
 | <code><a href="#projen.build.BuildWorkflowOptions.property.permissions">permissions</a></code> | <code>projen.github.workflows.JobPermissions</code> | Permissions granted to the build job To limit job permissions for `contents`, the desired permissions have to be explicitly set, e.g.: `{ contents: JobPermission.NONE }`. |
 | <code><a href="#projen.build.BuildWorkflowOptions.property.preBuildSteps">preBuildSteps</a></code> | <code>projen.github.workflows.JobStep[]</code> | Steps to execute before the build. |
@@ -659,6 +676,21 @@ public readonly env: {[ key: string ]: string};
 - *Default:* {}
 
 Build environment variables.
+
+---
+
+##### `mutationPatchArtifactName`<sup>Optional</sup> <a name="mutationPatchArtifactName" id="projen.build.BuildWorkflowOptions.property.mutationPatchArtifactName"></a>
+
+```typescript
+public readonly mutationPatchArtifactName: string;
+```
+
+- *Type:* string
+- *Default:* "repo.patch"
+
+Name of the artifact uploaded when the build changes files.
+
+The self-mutation workflow only applies the artifact named `repo.patch`.
 
 ---
 
