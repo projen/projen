@@ -1,0 +1,9 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`struct initial values render as object literals in projenrc.js 1`] = `
+"const { javascript } = require("projen");
+const project = new javascript.NodeProject({
+  jestOptions: {"passWithNoTests":false,"jestConfig":{"bail":1,"verbose":true}},
+});
+project.synth();"
+`;

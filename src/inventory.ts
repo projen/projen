@@ -56,6 +56,7 @@ interface JsiiType {
   name: string;
   assembly: string;
   kind: string;
+  datatype?: boolean;
   abstract?: boolean;
   base?: string;
   fqn: string;
@@ -359,10 +360,8 @@ function discoverOptions(
         );
       }
 
-      let jsiiKind;
-      if (prop.type?.fqn) {
-        jsiiKind = jsii[prop.type?.fqn].kind; // e.g. 'class', 'interface', 'enum'
-      }
+      const jsiiType = prop.type?.fqn ? jsii[prop.type.fqn] : undefined;
+      const jsiiKind = jsiiType?.kind; // e.g. 'class', 'interface', 'enum'
 
       const isOptional = prop.optional;
       const defaultValue = sanitizeValue(prop.docs?.default);
@@ -373,7 +372,7 @@ function discoverOptions(
       // the value has to be JSON-parsable to the correct type
       const initialValue = getInitialValue(defaultValue, pjnew, isOptional);
       if (initialValue) {
-        checkDefaultIsParsable(prop.name, initialValue, prop.type);
+        checkDefaultIsParsable(prop.name, initialValue, jsii, prop.type);
       }
 
       options[prop.name] = filterUndefined({
@@ -508,9 +507,14 @@ function isPrimitiveOrPrimitiveArray(type: JsiiPropertyType) {
   return Boolean(type?.primitive || isPrimitiveArray(type));
 }
 
+function isStructType(jsiiType?: JsiiType) {
+  return Boolean(jsiiType?.kind === "interface" && jsiiType?.datatype === true);
+}
+
 function checkDefaultIsParsable(
   prop: string,
   value: string,
+  jsii: JsiiTypes,
   type?: JsiiPropertyType,
 ) {
   // macros are pass-through
@@ -518,9 +522,11 @@ function checkDefaultIsParsable(
     return;
   }
 
-  if (!(type && isPrimitiveOrPrimitiveArray(type))) {
+  const isStruct = Boolean(type?.fqn && isStructType(jsii[type.fqn]));
+
+  if (!(type && (isPrimitiveOrPrimitiveArray(type) || isStruct))) {
     throw new Error(
-      `required option "${prop}" with a @default must use primitive types (string, number and boolean) or a primitive array. type found is: ${JSON.stringify(
+      `required option "${prop}" with a @default must use primitive types (string, number and boolean), a primitive array, or a struct. type found is: ${JSON.stringify(
         type,
       )}`,
     );
@@ -547,6 +553,17 @@ function checkDefaultIsParsable(
       }
     }
 
+    // Struct (data interface)
+    if (
+      isStruct &&
+      typeof parsed === "object" &&
+      parsed !== null &&
+      !Array.isArray(parsed)
+    ) {
+      checkStructMembers(jsii, type, parsed, prop);
+      return;
+    }
+
     // Parsed value does not match type
     throw new Error(
       `cannot parse @default value for mandatory option ${prop} as a ${type}: ${parsed}`,
@@ -557,5 +574,53 @@ function checkDefaultIsParsable(
         (e as any).message
       }`,
     );
+  }
+}
+
+function checkStructMembers(
+  jsii: JsiiTypes,
+  type: JsiiPropertyType,
+  value: unknown,
+  memberPath: string,
+) {
+  const target = type.fqn && jsii[type.fqn];
+  if (target && (target.kind === "enum" || target.kind === "class")) {
+    throw new Error(
+      `Cannot render ${memberPath} of type ${target.fqn} as JSON`,
+    );
+  }
+
+  if (value === null || typeof value !== "object") {
+    return;
+  }
+
+  if (type.collection) {
+    for (const [key, item] of Object.entries(value)) {
+      checkStructMembers(
+        jsii,
+        type.collection.elementtype,
+        item,
+        `${memberPath}[${key}]`,
+      );
+    }
+  }
+
+  if (target && isStructType(target)) {
+    for (const parent of target.interfaces ?? []) {
+      checkStructMembers(jsii, { fqn: parent }, value, memberPath);
+    }
+    for (const member of target.properties ?? []) {
+      if (
+        member.type &&
+        Object.prototype.hasOwnProperty.call(value, member.name)
+      ) {
+        checkStructMembers(
+          jsii,
+          member.type,
+          (value as Record<string, unknown>)[member.name],
+          `${memberPath}.${member.name}`,
+        );
+      }
+    }
   }
 }

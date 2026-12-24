@@ -51,6 +51,32 @@ test("javascript values are translated to python", () => {
   expect(Testing.snapshot(project).text[".projenrc.py"]).toMatchSnapshot();
 });
 
+test("struct values are rendered as python dicts", () => {
+  // GIVEN
+  const project = new TestProject(
+    renderProjenInitOptions("projen.python.PythonProject", {
+      pytestOptions: { version: "7.4.3", maxFailures: 1 },
+      readme: { filename: "README.md", contents: "# hello" },
+      projenrcPythonOptions: { pythonExec: null },
+      deps: [{ name: "a", pinned: true }],
+    }),
+  );
+
+  // WHEN
+  new Projenrc(project);
+
+  // THEN
+  const projenrc = Testing.synth(project)[".projenrc.py"];
+  expect(projenrc).toContain(
+    'pytest_options={"version":"7.4.3","max_failures":1},',
+  );
+  expect(projenrc).toContain(
+    'readme={"filename":"README.md","contents":"# hello"},',
+  );
+  expect(projenrc).toContain('projenrc_python_options={"python_exec":None},');
+  expect(projenrc).toContain('deps=[{"name":"a","pinned":True}],');
+});
+
 test("ensure python import is correctly resolved when python module exists", () => {
   // GIVEN
   const jsiiManifest: any = {

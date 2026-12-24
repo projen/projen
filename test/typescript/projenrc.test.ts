@@ -312,3 +312,30 @@ test("generates the bootstrap .projenrc.ts file on project creation", () => {
   expect(snapshot[".projenrc.ts"]).toContain("project.synth();");
   expect(snapshot[".projenrc.ts"]).toContain(fqn.split(".").pop());
 });
+
+test("struct initial values render as object literals in .projenrc.ts", () => {
+  // GIVEN
+  const prj = simulateProjenNew(
+    TypeScriptProject,
+    "projen.typescript.TypeScriptProject",
+    {
+      args: {
+        name: "test",
+        defaultReleaseBranch: "main",
+        projenrcTs: true,
+        jestOptions: {
+          passWithNoTests: false,
+          jestConfig: { bail: 1, verbose: true },
+        },
+      },
+      post: false,
+    },
+  );
+
+  // THEN
+  const projenrc = Testing.snapshot(prj).text[".projenrc.ts"];
+  expect(projenrc).toContain(
+    'jestOptions: {"passWithNoTests":false,"jestConfig":{"bail":1,"verbose":true}},',
+  );
+  expect(projenrc).toMatchSnapshot();
+});

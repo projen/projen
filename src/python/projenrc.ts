@@ -169,6 +169,14 @@ function toPythonValue(
   name: string,
   optionFqns: Record<string, string>,
 ) {
+  if (isStructValue(value, name, optionFqns)) {
+    // jsii builds the struct from a dict with its snake_case property names.
+    const entries = Object.entries(value).map(
+      ([key, v]) => `${JSON.stringify(snake(key))}:${toPythonLiteral(v)}`,
+    );
+    return { pythonValue: `{${entries.join(",")}}` };
+  }
+
   if (typeof value === "boolean") {
     return { pythonValue: value ? "True" : "False" };
   } else if (typeof value === "number") {
@@ -185,7 +193,28 @@ function toPythonValue(
   } else if (value === undefined || value === null) {
     return { pythonValue: "None" };
   } else {
-    return { pythonValue: JSON.stringify(value) };
+    return { pythonValue: toPythonLiteral(value) };
+  }
+}
+
+/**
+ * Renders a JSON value as a Python literal, so nested booleans and nulls
+ * become True, False and None.
+ */
+function toPythonLiteral(value: any): string {
+  if (value === undefined || value === null) {
+    return "None";
+  } else if (typeof value === "boolean") {
+    return value ? "True" : "False";
+  } else if (Array.isArray(value)) {
+    return `[${value.map(toPythonLiteral).join(",")}]`;
+  } else if (typeof value === "object") {
+    const entries = Object.entries(value).map(
+      ([key, v]) => `${JSON.stringify(key)}:${toPythonLiteral(v)}`,
+    );
+    return `{${entries.join(",")}}`;
+  } else {
+    return JSON.stringify(value);
   }
 }
 
@@ -198,4 +227,17 @@ function toPythonImport(fqn: string) {
       parts[parts.length - 1]
     }`;
   }
+}
+
+function isStructValue(
+  value: any,
+  name: string,
+  optionFqns: Record<string, string>,
+) {
+  return (
+    optionFqns[name] !== undefined &&
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value)
+  );
 }
