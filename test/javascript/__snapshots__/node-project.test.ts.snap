@@ -147,9 +147,10 @@ exports[`enabling renovatebot does not overturn mergify: false 1`] = `
     "constructs",
     "jest-junit",
     "projen",
-    "amannn/action-semantic-pull-request",
     "actions/checkout",
     "actions/upload-artifact",
+    "amannn/action-semantic-pull-request",
+    "actions/setup-node",
     "actions/download-artifact",
     "peter-evans/create-pull-request"
   ]
@@ -603,9 +604,10 @@ exports[`renovatebot ignored dependency overrides 1`] = `
     "axios",
     "some-overriden-package",
     "projen",
-    "amannn/action-semantic-pull-request",
     "actions/checkout",
     "actions/upload-artifact",
+    "amannn/action-semantic-pull-request",
+    "actions/setup-node",
     "actions/download-artifact",
     "peter-evans/create-pull-request"
   ]
