@@ -455,15 +455,16 @@ class RunTask {
         // A string command is a shell line: splice task args in per the `$@`
         // marker rules. An `execArgs` argv already carries its args, untouched.
         if (typeof command === "string") {
+          // A replacer function inserts the args literally, `$` has a special
+          // meaning in a replacement string.
           if (command.includes(QUOTED_ARGS_MARKER)) {
             // `"$@"`: splice each arg in as a separate verbatim word (like
             // bash's quoted `"$@"`), so whitespace and metacharacters survive.
-            command = command.replace(
-              QUOTED_ARGS_MARKER,
+            command = command.replace(QUOTED_ARGS_MARKER, () =>
               escapeArgsFor(stepShell, argsList),
             );
           } else if (command.includes(ARGS_MARKER)) {
-            command = command.replace(ARGS_MARKER, argsList.join(" "));
+            command = command.replace(ARGS_MARKER, () => argsList.join(" "));
           } else {
             command = [command, ...argsList].join(" ");
           }
