@@ -8,6 +8,7 @@ import {
   GithubWorkflow,
   WorkflowSteps,
 } from "../github";
+import { ActionRefs } from "../github/actions.const";
 import {
   BUILD_ARTIFACT_NAME,
   DEFAULT_GITHUB_ACTIONS_USER,
@@ -397,7 +398,7 @@ export class BuildWorkflow extends Component {
     commands: string[],
     options?: AddPostBuildJobCommandsOptions,
   ) {
-    const steps = [];
+    const steps: JobStep[] = [];
 
     if (options?.checkoutRepo) {
       steps.push(
@@ -419,10 +420,14 @@ export class BuildWorkflow extends Component {
       options?.installDeps &&
       this.project instanceof NodeProject
     ) {
-      steps.push({
-        name: "Install dependencies",
-        run: `${this.project.package.installCommand}`,
-      });
+      const setupSteps = this.project.renderWorkflowSetup({ mutable: false });
+      steps.push(
+        ...setupSteps.filter(
+          // a Node.js version requested via `tools` wins over the project's version
+          (step) =>
+            !options.tools?.node || step.uses !== ActionRefs.ACTIONS_SETUP_NODE,
+        ),
+      );
     }
 
     steps.push({ run: commands.join("\n") });
