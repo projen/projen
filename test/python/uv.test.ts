@@ -105,6 +105,7 @@ test.each([
   // valid in Python, but not in semver
   ["types-requests@2.31.0.6", "types-requests==2.31.0.6"],
   ["types-requests@^2.31.0.6", "types-requests>=2.31.0.6,<3.0.0"],
+  ["certifi@~2024.07.04", "certifi>=2024.07.04,<2024.8.0"],
   ["requests@>=2.31,<3", "requests>=2.31,<3"],
   ["requests@!=2.32.0", "requests!=2.32.0"],
 ])("uv writes %p as %p", (spec, requirement) => {
