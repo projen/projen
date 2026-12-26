@@ -12,6 +12,7 @@ import type { TypeScriptProjectOptions } from "../typescript";
 import { TypeScriptAppProject } from "../typescript";
 import { deepMerge } from "../util";
 import { AutoDiscover } from "./auto-discover";
+import type { IntegRunnerOptions } from "./awscdk-construct";
 import type { AwsCdkDeps, AwsCdkDepsCommonOptions } from "./awscdk-deps";
 import { AwsCdkDepsJs } from "./awscdk-deps-js";
 import type { CdkConfigCommonOptions } from "./cdk-config";
@@ -89,6 +90,14 @@ export interface AwsCdkTypeScriptAppOptions
    * @experimental
    */
   readonly experimentalIntegRunner?: boolean;
+
+  /**
+   * Options for the integ-runner. Requires `experimentalIntegRunner`.
+   *
+   * @default - integ-runner's own defaults
+   * @experimental
+   */
+  readonly integRunnerOptions?: IntegRunnerOptions;
 
   /**
    * Common options for all AWS Lambda functions.
@@ -262,7 +271,7 @@ export class AwsCdkTypeScriptApp extends TypeScriptAppProject {
     });
 
     if (options.experimentalIntegRunner) {
-      new IntegRunner(this);
+      new IntegRunner(this, options.integRunnerOptions);
     }
   }
 

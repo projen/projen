@@ -9333,6 +9333,7 @@ const awsCdkConstructLibraryOptions: awscdk.AwsCdkConstructLibraryOptions = { ..
 | <code><a href="#projen.awscdk.AwsCdkConstructLibraryOptions.property.edgeLambdaAutoDiscover">edgeLambdaAutoDiscover</a></code> | <code>boolean</code> | Automatically adds an `cloudfront.experimental.EdgeFunction` for each `.edge-lambda.ts` handler in your source tree. If this is disabled, you can manually add an `awscdk.AutoDiscover` component to your project. |
 | <code><a href="#projen.awscdk.AwsCdkConstructLibraryOptions.property.experimentalIntegRunner">experimentalIntegRunner</a></code> | <code>boolean</code> | Enable experimental support for the AWS CDK integ-runner. |
 | <code><a href="#projen.awscdk.AwsCdkConstructLibraryOptions.property.integrationTestAutoDiscover">integrationTestAutoDiscover</a></code> | <code>boolean</code> | Automatically discovers and creates integration tests for each `.integ.ts` file under your test directory. |
+| <code><a href="#projen.awscdk.AwsCdkConstructLibraryOptions.property.integRunnerOptions">integRunnerOptions</a></code> | <code><a href="#projen.awscdk.IntegRunnerOptions">IntegRunnerOptions</a></code> | Options for the integ-runner. |
 | <code><a href="#projen.awscdk.AwsCdkConstructLibraryOptions.property.lambdaAutoDiscover">lambdaAutoDiscover</a></code> | <code>boolean</code> | Automatically adds an `aws_lambda.Function` for each `.lambda.ts` handler in your source tree. If this is disabled, you either need to explicitly call `aws_lambda.Function.autoDiscover()` or define a `new aws_lambda.Function()` for each handler. |
 | <code><a href="#projen.awscdk.AwsCdkConstructLibraryOptions.property.lambdaExtensionAutoDiscover">lambdaExtensionAutoDiscover</a></code> | <code>boolean</code> | Automatically adds an `awscdk.LambdaExtension` for each `.lambda-extension.ts` entrypoint in your source tree. If this is disabled, you can manually add an `awscdk.AutoDiscover` component to your project. |
 | <code><a href="#projen.awscdk.AwsCdkConstructLibraryOptions.property.lambdaOptions">lambdaOptions</a></code> | <code><a href="#projen.awscdk.LambdaFunctionCommonOptions">LambdaFunctionCommonOptions</a></code> | Common options for all AWS Lambda functions. |
@@ -12033,6 +12034,21 @@ Automatically discovers and creates integration tests for each `.integ.ts` file 
 
 ---
 
+##### `integRunnerOptions`<sup>Optional</sup> <a name="integRunnerOptions" id="projen.awscdk.AwsCdkConstructLibraryOptions.property.integRunnerOptions"></a>
+
+```typescript
+public readonly integRunnerOptions: IntegRunnerOptions;
+```
+
+- *Type:* <a href="#projen.awscdk.IntegRunnerOptions">IntegRunnerOptions</a>
+- *Default:* integ-runner's own defaults
+
+Options for the integ-runner.
+
+Requires `experimentalIntegRunner`.
+
+---
+
 ##### `lambdaAutoDiscover`<sup>Optional</sup> <a name="lambdaAutoDiscover" id="projen.awscdk.AwsCdkConstructLibraryOptions.property.lambdaAutoDiscover"></a>
 
 ```typescript
@@ -14500,6 +14516,7 @@ const awsCdkTypeScriptAppOptions: awscdk.AwsCdkTypeScriptAppOptions = { ... }
 | <code><a href="#projen.awscdk.AwsCdkTypeScriptAppOptions.property.edgeLambdaAutoDiscover">edgeLambdaAutoDiscover</a></code> | <code>boolean</code> | Automatically adds an `cloudfront.experimental.EdgeFunction` for each `.edge-lambda.ts` handler in your source tree. If this is disabled, you can manually add an `awscdk.AutoDiscover` component to your project. |
 | <code><a href="#projen.awscdk.AwsCdkTypeScriptAppOptions.property.experimentalIntegRunner">experimentalIntegRunner</a></code> | <code>boolean</code> | Enable experimental support for the AWS CDK integ-runner. |
 | <code><a href="#projen.awscdk.AwsCdkTypeScriptAppOptions.property.integrationTestAutoDiscover">integrationTestAutoDiscover</a></code> | <code>boolean</code> | Automatically discovers and creates integration tests for each `.integ.ts` file in under your test directory. |
+| <code><a href="#projen.awscdk.AwsCdkTypeScriptAppOptions.property.integRunnerOptions">integRunnerOptions</a></code> | <code><a href="#projen.awscdk.IntegRunnerOptions">IntegRunnerOptions</a></code> | Options for the integ-runner. |
 | <code><a href="#projen.awscdk.AwsCdkTypeScriptAppOptions.property.lambdaAutoDiscover">lambdaAutoDiscover</a></code> | <code>boolean</code> | Automatically adds an `awscdk.LambdaFunction` for each `.lambda.ts` handler in your source tree. If this is disabled, you can manually add an `awscdk.AutoDiscover` component to your project. |
 | <code><a href="#projen.awscdk.AwsCdkTypeScriptAppOptions.property.lambdaExtensionAutoDiscover">lambdaExtensionAutoDiscover</a></code> | <code>boolean</code> | Automatically adds an `awscdk.LambdaExtension` for each `.lambda-extension.ts` entrypoint in your source tree. If this is disabled, you can manually add an `awscdk.AutoDiscover` component to your project. |
 | <code><a href="#projen.awscdk.AwsCdkTypeScriptAppOptions.property.lambdaOptions">lambdaOptions</a></code> | <code><a href="#projen.awscdk.LambdaFunctionCommonOptions">LambdaFunctionCommonOptions</a></code> | Common options for all AWS Lambda functions. |
@@ -17101,6 +17118,21 @@ Automatically discovers and creates integration tests for each `.integ.ts` file 
 
 ---
 
+##### `integRunnerOptions`<sup>Optional</sup> <a name="integRunnerOptions" id="projen.awscdk.AwsCdkTypeScriptAppOptions.property.integRunnerOptions"></a>
+
+```typescript
+public readonly integRunnerOptions: IntegRunnerOptions;
+```
+
+- *Type:* <a href="#projen.awscdk.IntegRunnerOptions">IntegRunnerOptions</a>
+- *Default:* integ-runner's own defaults
+
+Options for the integ-runner.
+
+Requires `experimentalIntegRunner`.
+
+---
+
 ##### `lambdaAutoDiscover`<sup>Optional</sup> <a name="lambdaAutoDiscover" id="projen.awscdk.AwsCdkTypeScriptAppOptions.property.lambdaAutoDiscover"></a>
 
 ```typescript
@@ -17769,6 +17801,44 @@ public readonly stacks: string[];
 - *Default:* ["**"]
 
 A list of stacks within the integration test to deploy/destroy.
+
+---
+
+### IntegRunnerOptions <a name="IntegRunnerOptions" id="projen.awscdk.IntegRunnerOptions"></a>
+
+Options for the integ-runner.
+
+#### Initializer <a name="Initializer" id="projen.awscdk.IntegRunnerOptions.Initializer"></a>
+
+```typescript
+import { awscdk } from 'projen'
+
+const integRunnerOptions: awscdk.IntegRunnerOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#projen.awscdk.IntegRunnerOptions.property.parallelRegions">parallelRegions</a></code> | <code>string[]</code> | AWS regions the integ-runner deploys test stacks to. |
+
+---
+
+##### `parallelRegions`<sup>Optional</sup> <a name="parallelRegions" id="projen.awscdk.IntegRunnerOptions.property.parallelRegions"></a>
+
+```typescript
+public readonly parallelRegions: string[];
+```
+
+- *Type:* string[]
+- *Default:* the integ-runner's default regions
+
+AWS regions the integ-runner deploys test stacks to.
+
+Written to `integ.config.json`, replacing any existing file.
+`--parallel-regions` on the command line takes precedence.
+`integ-runner --watch` accepts only one region, so with more than one
+configured, pass a single `--parallel-regions <region>` when watching.
 
 ---
 

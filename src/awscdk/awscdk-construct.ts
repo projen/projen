@@ -70,11 +70,38 @@ export interface AwsCdkConstructLibraryOptions
   readonly experimentalIntegRunner?: boolean;
 
   /**
+   * Options for the integ-runner. Requires `experimentalIntegRunner`.
+   *
+   * @default - integ-runner's own defaults
+   * @experimental
+   */
+  readonly integRunnerOptions?: IntegRunnerOptions;
+
+  /**
    * Common options for all AWS Lambda functions.
    *
    * @default - default options
    */
   readonly lambdaOptions?: LambdaFunctionCommonOptions;
+}
+
+/**
+ * Options for the integ-runner.
+ *
+ * @experimental
+ */
+export interface IntegRunnerOptions {
+  /**
+   * AWS regions the integ-runner deploys test stacks to.
+   *
+   * Written to `integ.config.json`, replacing any existing file.
+   * `--parallel-regions` on the command line takes precedence.
+   * `integ-runner --watch` accepts only one region, so with more than one
+   * configured, pass a single `--parallel-regions <region>` when watching.
+   *
+   * @default - the integ-runner's default regions
+   */
+  readonly parallelRegions?: string[];
 }
 
 /**
@@ -116,7 +143,7 @@ export class AwsCdkConstructLibrary extends ConstructLibrary {
     });
 
     if (options.experimentalIntegRunner) {
-      new IntegRunner(this);
+      new IntegRunner(this, options.integRunnerOptions);
     }
 
     if (options.sampleCode ?? true) {
