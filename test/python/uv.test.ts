@@ -89,6 +89,33 @@ test("uv add dev dependency", () => {
   );
 });
 
+test.each([
+  // exact versions
+  ["requests@2.31.0", "requests==2.31.0"],
+  ["torch@2.1.0+cu121", "torch==2.1.0+cu121"],
+  // semver ranges
+  ["requests@>=2.31.0", "requests>=2.31.0"],
+  ["requests@>=2.31.0 <3.0.0", "requests>=2.31.0,<3.0.0"],
+  ["requests@<3.0.0", "requests<3.0.0"],
+  ["requests@2.x", "requests>=2.0.0,<3.0.0"],
+  ["requests@^2.31.0", "requests>=2.31.0,<3.0.0"],
+  ["ruff@^0.14.4", "ruff>=0.14.4,<0.15.0"],
+  ["requests@~2.31.0", "requests>=2.31.0,<2.32.0"],
+  ["requests@~2", "requests>=2.0.0,<3.0.0"],
+  // valid in Python, but not in semver
+  ["types-requests@2.31.0.6", "types-requests==2.31.0.6"],
+  ["types-requests@^2.31.0.6", "types-requests>=2.31.0.6,<3.0.0"],
+  ["requests@>=2.31,<3", "requests>=2.31,<3"],
+  ["requests@!=2.32.0", "requests!=2.32.0"],
+])("uv writes %p as %p", (spec, requirement) => {
+  const p = new TestPythonProject({ uv: true, deps: [spec] });
+
+  const snapshot = Testing.snapshot(p).files;
+  expect(snapshot["pyproject.toml"].project.dependencies).toEqual([
+    requirement,
+  ]);
+});
+
 test("uv options not using uv", () => {
   expect(
     () =>
