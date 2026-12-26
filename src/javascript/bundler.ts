@@ -154,7 +154,7 @@ export class Bundler extends Component {
           : `=${options.sourceMapMode}`;
       args.push(`--sourcemap${sourceMapValue}`);
 
-      if (options.sourcesContent === true) {
+      if (options.sourcesContent !== undefined) {
         args.push(`--sources-content=${options.sourcesContent}`);
       }
     }
@@ -186,6 +186,9 @@ export class Bundler extends Component {
     }
     if (options.keepNames) {
       args.push("--keep-names");
+    }
+    if (options.charset) {
+      args.push(`--charset=${options.charset}`);
     }
     if (options.metafile) {
       args.push(`--metafile=${pathJoin(outdir, "index.meta.json")}`);
