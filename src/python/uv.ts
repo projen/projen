@@ -1,6 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import type { IConstruct } from "constructs";
+import { valid, validRange } from "semver";
 import type { BuildSystem, PyprojectTomlProject } from "./pyproject-toml";
 import { PyprojectTomlFile } from "./pyproject-toml-file";
 import type { IPythonDeps } from "./python-deps";
@@ -14,6 +15,7 @@ import type { Dependency } from "../dependencies";
 import { DependencyType } from "../dependencies";
 import type { Task } from "../task";
 import { uv } from "../util/exec";
+import { toPythonVersionRange } from "../util/semver";
 
 /**
  * Options for UV project
@@ -111,6 +113,16 @@ export class Uv
 
     if (!version || version === "*") {
       return name;
+    }
+
+    if (!valid(version) && validRange(version)) {
+      return `${name}${toPythonVersionRange(version).replace(/, /g, ",")}`;
+    }
+
+    // Python supports more versions than semver, e.g. 2.31.0.6, so the version
+    // can also be a Python version specifier
+    if (/^(===?|[~!<>]=|[<>])/.test(version)) {
+      return `${name}${version}`;
     }
 
     // Translate caret (^) to Python compatible constraints
