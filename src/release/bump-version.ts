@@ -162,7 +162,7 @@ export async function resolveLatestTag(
       `minMajorVersion and majorVersion cannot be used together.`,
     );
   }
-  if (minor && !major) {
+  if (minor !== undefined && major === undefined) {
     throw new Error(`minorVersion and majorVersion must be used together.`);
   }
 
@@ -317,7 +317,7 @@ export async function applyVersionBump(
       `bump failed: this branch is configured to only publish v${major} releases - bump resulted in ${newVersion}`,
     );
   }
-  if (minor !== undefined && !newVersion.startsWith(`${major}.${minor}`)) {
+  if (minor !== undefined && !newVersion.startsWith(`${major}.${minor}.`)) {
     throw new Error(
       `bump failed: this branch is configured to only publish v${major}.${minor} releases - bump resulted in ${newVersion}`,
     );
