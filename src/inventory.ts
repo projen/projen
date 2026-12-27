@@ -216,6 +216,14 @@ function discoverJsiiTypes(...moduleDirs: string[]) {
 }
 
 export function resolveProjectType(projectFqn: string): InventoryProjectType {
+  return toProjectType(resolveJsiiTypes(projectFqn), projectFqn);
+}
+
+/**
+ * Reads the jsii types of the module that declares a project type, and of every
+ * jsii module it depends on.
+ */
+export function resolveJsiiTypes(projectFqn: string): JsiiTypes {
   let [moduleName] = projectFqn.split(".");
   if (moduleName === "projen") {
     moduleName = PROJEN_MODULE_ROOT;
@@ -225,11 +233,9 @@ export function resolveProjectType(projectFqn: string): InventoryProjectType {
   const jsiiManifestFile = require.resolve(`${moduleName}/.jsii`, {
     paths: [process.cwd()],
   });
-  const moduleFolder = path.dirname(jsiiManifestFile);
 
   // Read all jsii types that can be loaded from this project type
-  const jsii = discoverJsiiTypes(moduleFolder);
-  return toProjectType(jsii, projectFqn);
+  return discoverJsiiTypes(path.dirname(jsiiManifestFile));
 }
 
 export function toProjectType(

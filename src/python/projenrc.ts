@@ -4,7 +4,11 @@ import { snake } from "case";
 import { PROJEN_VERSION } from "../common";
 import { DependencyType } from "../dependencies";
 import type { JsiiPropertyType, JsiiTypes } from "../inventory";
-import { isStructType, readJsiiManifest } from "../inventory";
+import {
+  isStructType,
+  readJsiiManifest,
+  resolveJsiiTypes,
+} from "../inventory";
 import type { InitProject, Project } from "../project";
 import { ProjenrcFile } from "../projenrc";
 import { isObject } from "../util";
@@ -103,7 +107,8 @@ export class Projenrc extends ProjenrcFile {
     const { renderedOptions, imports } = renderPythonOptions(
       indent,
       optionTypes,
-      jsiiManifest.types,
+      // structs can come from the modules that the project type depends on
+      resolveJsiiTypes(jsiiFqn),
       bootstrap.args,
     );
 

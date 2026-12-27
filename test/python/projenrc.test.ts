@@ -1,8 +1,14 @@
+import * as fs from "fs";
 import * as path from "path";
 import { Testing } from "../../src";
+import * as inventory from "../../src/inventory";
 import { renderProjenInitOptions } from "../../src/javascript/render-options";
 import { Projenrc, resolvePythonImportName } from "../../src/python/projenrc";
 import { TestProject, withProjectDir } from "../util";
+
+afterEach(() => {
+  jest.restoreAllMocks();
+});
 
 test("projenrc.py support", () => {
   // GIVEN
@@ -92,6 +98,76 @@ test("struct values are rendered as python dicts", () => {
     'uv_options={"uv":{"config_settings":{"buildFlag":True},"dependency_metadata":[{"name":"demo","requires_python":">=3.10"}]}},',
   );
   expect(projenrc).toContain('deps=[{"name":"a","pinned":True}],');
+});
+
+test("struct keys are converted when the struct comes from another module", async () => {
+  await withProjectDir(
+    (dir) => {
+      // GIVEN a project type in "my-lib" that uses a struct declared by projen
+      const manifest = {
+        name: "my-lib",
+        schema: "jsii/0.10.0",
+        fingerprint: "my-lib",
+        dependencies: { projen: "*" },
+        types: {
+          "my-lib.MyProject": {
+            assembly: "my-lib",
+            name: "MyProject",
+            fqn: "my-lib.MyProject",
+            kind: "class",
+            base: "projen.Project",
+            initializer: {
+              parameters: [
+                { name: "options", type: { fqn: "my-lib.MyProjectOptions" } },
+              ],
+            },
+          },
+          "my-lib.MyProjectOptions": {
+            assembly: "my-lib",
+            name: "MyProjectOptions",
+            fqn: "my-lib.MyProjectOptions",
+            kind: "interface",
+            datatype: true,
+            properties: [
+              {
+                name: "githubOptions",
+                docs: {},
+                optional: true,
+                type: { fqn: "projen.github.GitHubOptions" },
+              },
+            ],
+          },
+        },
+      };
+      const lib = path.join(dir, "node_modules", "my-lib");
+      fs.mkdirSync(lib, { recursive: true });
+      fs.writeFileSync(path.join(lib, ".jsii"), JSON.stringify(manifest));
+      fs.symlinkSync(
+        path.join(__dirname, "..", ".."),
+        path.join(dir, "node_modules", "projen"),
+      );
+      jest.spyOn(inventory, "readJsiiManifest").mockReturnValue(manifest);
+
+      const project = new TestProject(
+        renderProjenInitOptions("my-lib.MyProject", {
+          githubOptions: {
+            pullRequestLintOptions: {
+              semanticTitleOptions: { requireScope: true },
+            },
+          },
+        }),
+      );
+
+      // WHEN
+      new Projenrc(project);
+
+      // THEN
+      expect(Testing.synth(project)[".projenrc.py"]).toContain(
+        'github_options={"pull_request_lint_options":{"semantic_title_options":{"require_scope":True}}},',
+      );
+    },
+    { chdir: true },
+  );
 });
 
 test("ensure python import is correctly resolved when python module exists", () => {
