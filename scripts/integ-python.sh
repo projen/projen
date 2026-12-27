@@ -24,6 +24,35 @@ HERE
 python3 "$WORKDIR/.projenrc.py"
 echo "Python import compatibility test passed!"
 
+# Test 1b: Run a projenrc that passes nested struct options as dicts
+#
+# This is the form Projenrc renders struct defaults in. jsii's Python runtime
+# rejects any key that is not the snake_case argument name.
+echo ""
+echo "=== Test 1b: Nested struct options as dicts ==="
+setup_workdir
+setup_pip_projen "$WHEEL"
+
+cat > "$WORKDIR/.projenrc.py" <<HERE
+from projen.python import PythonProject
+
+project = PythonProject(
+    author_email="test@example.com",
+    author_name="test",
+    module_name="my_project",
+    name="my-project",
+    version="0.1.0",
+    github_options={"pull_request_lint_options":{"semantic_title_options":{"require_scope":True}}},
+    pytest_options={"version":"7.4.3","max_failures":1},
+)
+
+project.synth()
+HERE
+
+PROJEN_DISABLE_POST=true python3 "$WORKDIR/.projenrc.py"
+grep -q "requireScope: true" "$WORKDIR/.github/workflows/pull-request-lint.yml"
+echo "Nested struct options test passed!"
+
 # Test 2: Create a new Python project using CLI
 #
 # Post-synthesis is enabled (the default): it sets up the project's virtual
