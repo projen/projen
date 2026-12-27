@@ -305,14 +305,18 @@ cause a value to be rendered in the generated projenrc. Use `@pjnew` for that.
 :::note
 The value must be valid JSON and match the property's type: a primitive (`string`,
 `number`, `boolean`), a primitive array, or a struct (data interface). Strings must be
-quoted: `@default "my-value"`, not `@default my-value`. For structs, supply the complete
-initial JSON object, including any required nested properties; descriptive defaults such
-as `@default - default options` do not provide a usable JSON value. Enum members and class instances cannot be supplied in struct defaults or
-`@pjnew` values, including inside nested structs, arrays, and maps. Struct initial values
-render as objects in JavaScript, TypeScript and JSON projenrc files and as dicts with
-snake_case keys in a Python projenrc; `projen new` fails with an error naming the option
-when a Java projenrc would need one. Values
-starting with `$` are treated as pass-through macros (e.g. `@default $GIT_REMOTE`).
+quoted: `@default "my-value"`, not `@default my-value`. For a mandatory struct, give
+`@default` a JSON object that sets every required property, including nested ones,
+or omit `@default`.
+A descriptive default such as `@default - default options` is invalid JSON and causes
+`projen new` to fail. Enum members and class instances cannot be supplied in struct
+defaults or `@pjnew` values, including inside nested structs, arrays, and maps.
+
+Struct initial values render as objects in JavaScript, TypeScript and JSON projenrc
+files. Python projenrc files use dicts with snake_case keys for structs at every
+level, including structs in arrays. Keys of map-typed properties are written as they
+are. For Java projenrc files, `projen new` fails with an error naming the option.
+Values starting with `$` are treated as pass-through macros (e.g. `@default $GIT_REMOTE`).
 :::
 
 ### `@pjnew`

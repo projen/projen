@@ -327,16 +327,24 @@ describe("project option struct defaults", () => {
   }
 
   test.each([
-    [{ nested: { mode: "VALUE" } }, "settings.nested.mode"],
-    [{ instances: { first: {} } }, "settings.instances[first]"],
-  ])("rejects unsafe struct value %j", (value, memberPath) => {
+    [{ nested: { mode: "VALUE" } }, "settings.nested.mode", "test.SomeEnum"],
+    [
+      { instances: { first: {} } },
+      "settings.instances[first]",
+      "test.SomeClass",
+    ],
+  ])("rejects unsafe struct value %j", (value, memberPath, fqn) => {
     expect(() =>
       discoverOption({
         name: "settings",
         type: { fqn: "test.JavaPackageInfo" },
         docs: { default: JSON.stringify(value) },
       }),
-    ).toThrow(String(memberPath));
+    ).toThrow(
+      new Error(
+        `Cannot render ${memberPath} of type ${fqn} as JSON. Leave that member out of the JSON object or drop the initial value.`,
+      ),
+    );
   });
 
   test("accepts a JSON object default for a required struct option", () => {
@@ -389,7 +397,11 @@ describe("project option struct defaults", () => {
         docs: { default: raw },
         type: { fqn: "test.JavaPackageInfo" },
       }),
-    ).toThrow(/unable to JSON\.parse\(\)/);
+    ).toThrow(
+      new Error(
+        `Option "javaPackage": @default must be a JSON object that sets every required property. Found: ${raw}. Alternatively, make the option optional and use @pjnew.`,
+      ),
+    );
   });
 
   test.each([
@@ -451,7 +463,11 @@ describe("project option struct defaults", () => {
         },
         type: { fqn: "test.JavaPackageInfo" },
       }),
-    ).toThrow(/unable to JSON\.parse\(\)/);
+    ).toThrow(
+      new Error(
+        'Option "javaPackage": @pjnew must be a JSON object that sets every required property. Found: [].',
+      ),
+    );
   });
 });
 

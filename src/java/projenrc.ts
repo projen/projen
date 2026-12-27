@@ -7,7 +7,7 @@ import type { ProjectOption } from "../inventory";
 import { readJsiiManifest } from "../inventory";
 import type { InitProject, Project } from "../project";
 import { ProjenrcFile } from "../projenrc";
-import { normalizePersistedPath } from "../util";
+import { isObject, normalizePersistedPath } from "../util";
 
 /**
  * Options for `Projenrc`.
@@ -265,7 +265,7 @@ function toJavaValue(
 ) {
   // A plain object never renders as Java, whether or not the option's struct
   // type is in this manifest, so reject every one.
-  if (isPlainObject(value)) {
+  if (isObject(value)) {
     throw new Error(
       `Cannot render option "${name}" in projenrc.java: struct initial values are only supported for JavaScript, TypeScript, JSON and Python projenrc files. Re-run \`projen new\` with \`--projenrc-json\`.`,
     );
@@ -294,8 +294,4 @@ export function getJavaImport(jsiiType: any, jsiiManifest: any) {
       .join(".");
 
   return `${packageName}.${jsiiType.name}`;
-}
-
-function isPlainObject(value: any) {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 }

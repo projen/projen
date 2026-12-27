@@ -3,9 +3,11 @@ import { dirname, join } from "path";
 import { snake } from "case";
 import { PROJEN_VERSION } from "../common";
 import { DependencyType } from "../dependencies";
-import { readJsiiManifest } from "../inventory";
+import type { JsiiPropertyType, JsiiTypes } from "../inventory";
+import { isStructType, readJsiiManifest } from "../inventory";
 import type { InitProject, Project } from "../project";
 import { ProjenrcFile } from "../projenrc";
+import { isObject } from "../util";
 
 /**
  * Options for `Projenrc`.
@@ -93,16 +95,15 @@ export class Projenrc extends ProjenrcFile {
     // const openBlock = (line: string = '') => { emit(line + ' {'); indent++; };
     // const closeBlock = () => { indent--; emit('}'); };
 
-    const optionFqns: Record<string, string> = {};
+    const optionTypes: Record<string, JsiiPropertyType> = {};
     for (const option of bootstrap.type.options) {
-      if (option.fqn) {
-        optionFqns[option.name] = option.fqn;
-      }
+      optionTypes[option.name] = option.fqn ? { fqn: option.fqn } : option.type;
     }
 
     const { renderedOptions, imports } = renderPythonOptions(
       indent,
-      optionFqns,
+      optionTypes,
+      jsiiManifest.types,
       bootstrap.args,
     );
 
@@ -137,7 +138,8 @@ export function resolvePythonImportName(jsiiFqn: string, jsiiManifest: any) {
 
 function renderPythonOptions(
   indent: number,
-  optionFqns: Record<string, string>,
+  optionTypes: Record<string, JsiiPropertyType>,
+  jsii: JsiiTypes,
   initOptions?: Record<string, any>,
 ) {
   const imports = new Set<string>();
@@ -149,8 +151,16 @@ function renderPythonOptions(
   const lines = [""];
 
   for (const [name, value] of Object.entries(initOptions)) {
-    const { pythonValue, importName } = toPythonValue(value, name, optionFqns);
-    if (importName) imports.add(importName);
+    const type = optionTypes[name];
+    let pythonValue: string;
+    if (typeof value === "string" && type?.fqn) {
+      imports.add(type.fqn);
+      const base = type.fqn.split(".").pop();
+      const choice = value.toUpperCase().replace(/-/g, "_");
+      pythonValue = `${base}.${choice}`;
+    } else {
+      pythonValue = toPythonValue(value, jsii, type);
+    }
     lines.push(`${toPythonProperty(name)}=${pythonValue},`);
   }
 
@@ -164,54 +174,44 @@ function toPythonProperty(prop: string) {
   return snake(prop);
 }
 
-function toPythonValue(
-  value: any,
-  name: string,
-  optionFqns: Record<string, string>,
-) {
-  if (isStructValue(value, name, optionFqns)) {
-    // jsii builds the struct from a dict with its snake_case property names.
-    const entries = Object.entries(value).map(
-      ([key, v]) => `${JSON.stringify(snake(key))}:${toPythonLiteral(v)}`,
-    );
-    return { pythonValue: `{${entries.join(",")}}` };
+function memberType(
+  jsii: JsiiTypes,
+  fqn: string,
+  key: string,
+): JsiiPropertyType | undefined {
+  const target = jsii[fqn];
+  const member = target?.properties?.find((p) => p.name === key);
+  if (member) return member.type;
+  for (const parent of target?.interfaces ?? []) {
+    const inherited = memberType(jsii, parent, key);
+    if (inherited) return inherited;
   }
-
-  if (typeof value === "boolean") {
-    return { pythonValue: value ? "True" : "False" };
-  } else if (typeof value === "number") {
-    return { pythonValue: JSON.stringify(value) };
-  } else if (typeof value === "string") {
-    if (optionFqns[name] !== undefined) {
-      const parts = optionFqns[name].split(".");
-      const base = parts[parts.length - 1];
-      const choice = String(value).toUpperCase().replace(/-/g, "_");
-      return { pythonValue: `${base}.${choice}`, importName: optionFqns[name] };
-    } else {
-      return { pythonValue: JSON.stringify(value) };
-    }
-  } else if (value === undefined || value === null) {
-    return { pythonValue: "None" };
-  } else {
-    return { pythonValue: toPythonLiteral(value) };
-  }
+  return undefined;
 }
 
-/**
- * Renders a JSON value as a Python literal, so nested booleans and nulls
- * become True, False and None.
- */
-function toPythonLiteral(value: any): string {
+function toPythonValue(
+  value: any,
+  jsii: JsiiTypes,
+  type?: JsiiPropertyType,
+): string {
   if (value === undefined || value === null) {
     return "None";
   } else if (typeof value === "boolean") {
     return value ? "True" : "False";
   } else if (Array.isArray(value)) {
-    return `[${value.map(toPythonLiteral).join(",")}]`;
-  } else if (typeof value === "object") {
-    const entries = Object.entries(value).map(
-      ([key, v]) => `${JSON.stringify(key)}:${toPythonLiteral(v)}`,
+    const items = value.map((item) =>
+      toPythonValue(item, jsii, type?.collection?.elementtype),
     );
+    return `[${items.join(",")}]`;
+  } else if (isObject(value)) {
+    const struct =
+      type?.fqn && isStructType(jsii[type.fqn]) ? type.fqn : undefined;
+    const entries = Object.entries(value).map(([key, item]) => {
+      const itemType = struct
+        ? memberType(jsii, struct, key)
+        : type?.collection?.elementtype;
+      return `${JSON.stringify(struct ? snake(key) : key)}:${toPythonValue(item, jsii, itemType)}`;
+    });
     return `{${entries.join(",")}}`;
   } else {
     return JSON.stringify(value);
@@ -227,17 +227,4 @@ function toPythonImport(fqn: string) {
       parts[parts.length - 1]
     }`;
   }
-}
-
-function isStructValue(
-  value: any,
-  name: string,
-  optionFqns: Record<string, string>,
-) {
-  return (
-    optionFqns[name] !== undefined &&
-    typeof value === "object" &&
-    value !== null &&
-    !Array.isArray(value)
-  );
 }

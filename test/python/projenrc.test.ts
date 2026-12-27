@@ -58,6 +58,17 @@ test("struct values are rendered as python dicts", () => {
       pytestOptions: { version: "7.4.3", maxFailures: 1 },
       readme: { filename: "README.md", contents: "# hello" },
       projenrcPythonOptions: { pythonExec: null },
+      githubOptions: {
+        pullRequestLintOptions: {
+          semanticTitleOptions: { requireScope: true },
+        },
+      },
+      uvOptions: {
+        uv: {
+          configSettings: { buildFlag: true },
+          dependencyMetadata: [{ name: "demo", requiresPython: ">=3.10" }],
+        },
+      },
       deps: [{ name: "a", pinned: true }],
     }),
   );
@@ -74,6 +85,12 @@ test("struct values are rendered as python dicts", () => {
     'readme={"filename":"README.md","contents":"# hello"},',
   );
   expect(projenrc).toContain('projenrc_python_options={"python_exec":None},');
+  expect(projenrc).toContain(
+    'github_options={"pull_request_lint_options":{"semantic_title_options":{"require_scope":True}}},',
+  );
+  expect(projenrc).toContain(
+    'uv_options={"uv":{"config_settings":{"buildFlag":True},"dependency_metadata":[{"name":"demo","requires_python":">=3.10"}]}},',
+  );
   expect(projenrc).toContain('deps=[{"name":"a","pinned":True}],');
 });
 

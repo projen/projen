@@ -2,11 +2,12 @@ import * as fs from "fs";
 import * as path from "path";
 import { unzipSync } from "zlib";
 import { snake } from "case";
+import { isObject } from "./util";
 
 const PROJEN_MODULE_ROOT = path.join(__dirname, "..");
 const PROJECT_BASE_FQN = "projen.Project";
 
-type JsiiTypes = { [name: string]: JsiiType };
+export type JsiiTypes = { [name: string]: JsiiType };
 
 export interface ProjectOption {
   readonly name: string;
@@ -372,7 +373,13 @@ function discoverOptions(
       // the value has to be JSON-parsable to the correct type
       const initialValue = getInitialValue(defaultValue, pjnew, isOptional);
       if (initialValue) {
-        checkDefaultIsParsable(prop.name, initialValue, jsii, prop.type);
+        checkDefaultIsParsable(
+          prop.name,
+          initialValue,
+          jsii,
+          prop.type,
+          pjnew ? "@pjnew" : "@default",
+        );
       }
 
       options[prop.name] = filterUndefined({
@@ -507,7 +514,7 @@ function isPrimitiveOrPrimitiveArray(type: JsiiPropertyType) {
   return Boolean(type?.primitive || isPrimitiveArray(type));
 }
 
-function isStructType(jsiiType?: JsiiType) {
+export function isStructType(jsiiType?: JsiiType) {
   return Boolean(jsiiType?.kind === "interface" && jsiiType?.datatype === true);
 }
 
@@ -515,7 +522,8 @@ function checkDefaultIsParsable(
   prop: string,
   value: string,
   jsii: JsiiTypes,
-  type?: JsiiPropertyType,
+  type: JsiiPropertyType | undefined,
+  tag: string,
 ) {
   // macros are pass-through
   if (value.startsWith("$")) {
@@ -530,6 +538,25 @@ function checkDefaultIsParsable(
         type,
       )}`,
     );
+  }
+
+  if (isStruct) {
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(value);
+    } catch {
+      // Report invalid JSON and non-object values together.
+    }
+    if (!isObject(parsed)) {
+      throw new Error(
+        `Option "${prop}": ${tag} must be a JSON object that sets every required property. Found: ${value}.` +
+          (tag === "@default"
+            ? " Alternatively, make the option optional and use @pjnew."
+            : ""),
+      );
+    }
+    checkStructMembers(jsii, type, parsed, prop);
+    return;
   }
 
   try {
@@ -551,17 +578,6 @@ function checkDefaultIsParsable(
       if (typeof parsed[0] === type?.collection?.elementtype.primitive) {
         return;
       }
-    }
-
-    // Struct (data interface)
-    if (
-      isStruct &&
-      typeof parsed === "object" &&
-      parsed !== null &&
-      !Array.isArray(parsed)
-    ) {
-      checkStructMembers(jsii, type, parsed, prop);
-      return;
     }
 
     // Parsed value does not match type
@@ -586,7 +602,7 @@ function checkStructMembers(
   const target = type.fqn && jsii[type.fqn];
   if (target && (target.kind === "enum" || target.kind === "class")) {
     throw new Error(
-      `Cannot render ${memberPath} of type ${target.fqn} as JSON`,
+      `Cannot render ${memberPath} of type ${target.fqn} as JSON. Leave that member out of the JSON object or drop the initial value.`,
     );
   }
 
