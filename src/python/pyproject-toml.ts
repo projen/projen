@@ -459,6 +459,13 @@ export interface PyprojectTomlTool {
   readonly setuptoolsScm?: any;
 
   /**
+   * Automatic semantic versioning, changelog generation and publishing for Python projects.
+   *
+   * @schema PyprojectTomlTool#semantic_release
+   */
+  readonly semanticRelease?: any;
+
+  /**
    * A package manager and task runner.
    *
    * @schema PyprojectTomlTool#pixi
@@ -478,6 +485,13 @@ export interface PyprojectTomlTool {
    * @schema PyprojectTomlTool#poetry
    */
   readonly poetry?: any;
+
+  /**
+   * Dynamic versioning plugin for Poetry, based on VCS tags.
+   *
+   * @schema PyprojectTomlTool#poetry-dynamic-versioning
+   */
+  readonly poetryDynamicVersioning?: any;
 
   /**
    * A modern Python package manager with PEP 621 support.
@@ -590,9 +604,11 @@ export function toJson_PyprojectTomlTool(obj: PyprojectTomlTool | undefined): Re
     'scikit-build': obj.scikitBuild,
     'setuptools': obj.setuptools,
     'setuptools_scm': obj.setuptoolsScm,
+    'semantic_release': obj.semanticRelease,
     'pixi': obj.pixi,
     'poe': obj.poe,
     'poetry': obj.poetry,
+    'poetry-dynamic-versioning': obj.poetryDynamicVersioning,
     'pdm': obj.pdm,
     'pyright': obj.pyright,
     'pytest': obj.pytest,

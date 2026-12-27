@@ -6360,6 +6360,7 @@ const pyprojectTomlTool: python.PyprojectTomlTool = { ... }
 | <code><a href="#projen.python.PyprojectTomlTool.property.pixi">pixi</a></code> | <code>any</code> | A package manager and task runner. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.poe">poe</a></code> | <code>any</code> | A task runner that works well with `pyproject.toml` files. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.poetry">poetry</a></code> | <code>any</code> | Python dependency management and packaging made easy. |
+| <code><a href="#projen.python.PyprojectTomlTool.property.poetryDynamicVersioning">poetryDynamicVersioning</a></code> | <code>any</code> | Dynamic versioning plugin for Poetry, based on VCS tags. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.pyright">pyright</a></code> | <code>any</code> | Static type checker for Python. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.pytest">pytest</a></code> | <code>any</code> | Standardized automated testing of Python packages. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.quikrun">quikrun</a></code> | <code>any</code> | A CLI tool to run code files instantly without typing complex commands in terminal. |
@@ -6367,6 +6368,7 @@ const pyprojectTomlTool: python.PyprojectTomlTool = { ... }
 | <code><a href="#projen.python.PyprojectTomlTool.property.ruff">ruff</a></code> | <code>any</code> | An extremely fast Python linter and formatter, written in Rust. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.scheduled">scheduled</a></code> | <code>any</code> | Scheduled jobs in Python's `pyproject.toml`. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.scikitBuild">scikitBuild</a></code> | <code>any</code> | Improved build system generator for Python C/C++/Fortran extensions. |
+| <code><a href="#projen.python.PyprojectTomlTool.property.semanticRelease">semanticRelease</a></code> | <code>any</code> | Automatic semantic versioning, changelog generation and publishing for Python projects. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.setuptools">setuptools</a></code> | <code>any</code> | Easily download, build, install, upgrade, and uninstall Python packages. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.setuptoolsScm">setuptoolsScm</a></code> | <code>any</code> | Manage Python package versions using SCM (e.g. Git). |
 | <code><a href="#projen.python.PyprojectTomlTool.property.simplint">simplint</a></code> | <code>any</code> | Ruff companion linter with extra checks that make Python easier to read and review. |
@@ -6583,6 +6585,18 @@ Python dependency management and packaging made easy.
 
 ---
 
+##### `poetryDynamicVersioning`<sup>Optional</sup> <a name="poetryDynamicVersioning" id="projen.python.PyprojectTomlTool.property.poetryDynamicVersioning"></a>
+
+```typescript
+public readonly poetryDynamicVersioning: any;
+```
+
+- *Type:* any
+
+Dynamic versioning plugin for Poetry, based on VCS tags.
+
+---
+
 ##### `pyright`<sup>Optional</sup> <a name="pyright" id="projen.python.PyprojectTomlTool.property.pyright"></a>
 
 ```typescript
@@ -6685,6 +6699,18 @@ public readonly scikitBuild: any;
 - *Type:* any
 
 Improved build system generator for Python C/C++/Fortran extensions.
+
+---
+
+##### `semanticRelease`<sup>Optional</sup> <a name="semanticRelease" id="projen.python.PyprojectTomlTool.property.semanticRelease"></a>
+
+```typescript
+public readonly semanticRelease: any;
+```
+
+- *Type:* any
+
+Automatic semantic versioning, changelog generation and publishing for Python projects.
 
 ---
 

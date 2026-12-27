@@ -149,11 +149,11 @@ export interface PnpmWorkspaceYamlSchema {
   readonly allowedDeprecatedVersions?: { [key: string]: string };
 
   /**
-   * A list of dependencies that are patched.
+   * A map of dependencies to patch files, or an object that configures patch rules and unused-patch handling.
    *
    * @schema PnpmWorkspaceYamlSchema#patchedDependencies
    */
-  readonly patchedDependencies?: { [key: string]: string };
+  readonly patchedDependencies?: any;
 
   /**
    * When true, installation won't fail if some of the patches from the "patchedDependencies" field were not applied. (Previously named "allowNonAppliedPatches")
@@ -1472,7 +1472,7 @@ export function toJson_PnpmWorkspaceYamlSchema(obj: PnpmWorkspaceYamlSchema | un
     'onlyBuiltDependenciesFile': obj.onlyBuiltDependenciesFile,
     'ignoredBuiltDependencies': obj.ignoredBuiltDependencies?.map(y => y),
     'allowedDeprecatedVersions': ((obj.allowedDeprecatedVersions) === undefined) ? undefined : (Object.entries(obj.allowedDeprecatedVersions).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {})),
-    'patchedDependencies': ((obj.patchedDependencies) === undefined) ? undefined : (Object.entries(obj.patchedDependencies).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {})),
+    'patchedDependencies': obj.patchedDependencies,
     'allowUnusedPatches': obj.allowUnusedPatches,
     'allowNonAppliedPatches': obj.allowNonAppliedPatches,
     'ignorePatchFailures': obj.ignorePatchFailures,
