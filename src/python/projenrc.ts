@@ -4,11 +4,7 @@ import { snake } from "case";
 import { PROJEN_VERSION } from "../common";
 import { DependencyType } from "../dependencies";
 import type { JsiiPropertyType, JsiiTypes } from "../inventory";
-import {
-  isStructType,
-  readJsiiManifest,
-  resolveJsiiTypes,
-} from "../inventory";
+import { isStructType, readJsiiManifest, resolveJsiiTypes } from "../inventory";
 import type { InitProject, Project } from "../project";
 import { ProjenrcFile } from "../projenrc";
 import { isObject } from "../util";
