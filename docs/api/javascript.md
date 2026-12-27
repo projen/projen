@@ -17077,7 +17077,7 @@ const pnpmWorkspaceYamlOptions: javascript.PnpmWorkspaceYamlOptions = { ... }
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.packageManagerStrict">packageManagerStrict</a></code> | <code>boolean</code> | If this setting is disabled, pnpm will not fail if a different package manager is specified in the packageManager field of package.json. When enabled, only the package name is checked (since pnpm v9.2.0), so you can still run any version of pnpm regardless of the version specified in the packageManager field. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.packageManagerStrictVersion">packageManagerStrictVersion</a></code> | <code>boolean</code> | When enabled, pnpm will fail if its version doesn't exactly match the version specified in the packageManager field of package.json. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.packages">packages</a></code> | <code>string[]</code> | Workspace package paths. |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.patchedDependencies">patchedDependencies</a></code> | <code>{[ key: string ]: string}</code> | A list of dependencies that are patched. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.patchedDependencies">patchedDependencies</a></code> | <code>any</code> | A map of dependencies to patch files, or an object that configures patch rules and unused-patch handling. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.patchesDir">patchesDir</a></code> | <code>string</code> | The generated patch file will be saved to this directory. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.peerDependencyRules">peerDependencyRules</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaPeerDependencyRules">PnpmWorkspaceYamlSchemaPeerDependencyRules</a></code> | Rules for handling peer dependencies. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlOptions.property.peersSuffixMaxLength">peersSuffixMaxLength</a></code> | <code>number</code> | Max length of the peer IDs suffix added to dependency keys in the lockfile. |
@@ -18772,12 +18772,12 @@ Glob patterns are supported
 ##### `patchedDependencies`<sup>Optional</sup> <a name="patchedDependencies" id="projen.javascript.PnpmWorkspaceYamlOptions.property.patchedDependencies"></a>
 
 ```typescript
-public readonly patchedDependencies: {[ key: string ]: string};
+public readonly patchedDependencies: any;
 ```
 
-- *Type:* {[ key: string ]: string}
+- *Type:* any
 
-A list of dependencies that are patched.
+A map of dependencies to patch files, or an object that configures patch rules and unused-patch handling.
 
 ---
 
@@ -19920,7 +19920,7 @@ const pnpmWorkspaceYamlSchema: javascript.PnpmWorkspaceYamlSchema = { ... }
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.packageManagerStrict">packageManagerStrict</a></code> | <code>boolean</code> | If this setting is disabled, pnpm will not fail if a different package manager is specified in the packageManager field of package.json. When enabled, only the package name is checked (since pnpm v9.2.0), so you can still run any version of pnpm regardless of the version specified in the packageManager field. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.packageManagerStrictVersion">packageManagerStrictVersion</a></code> | <code>boolean</code> | When enabled, pnpm will fail if its version doesn't exactly match the version specified in the packageManager field of package.json. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.packages">packages</a></code> | <code>string[]</code> | Workspace package paths. |
-| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.patchedDependencies">patchedDependencies</a></code> | <code>{[ key: string ]: string}</code> | A list of dependencies that are patched. |
+| <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.patchedDependencies">patchedDependencies</a></code> | <code>any</code> | A map of dependencies to patch files, or an object that configures patch rules and unused-patch handling. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.patchesDir">patchesDir</a></code> | <code>string</code> | The generated patch file will be saved to this directory. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.peerDependencyRules">peerDependencyRules</a></code> | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchemaPeerDependencyRules">PnpmWorkspaceYamlSchemaPeerDependencyRules</a></code> | Rules for handling peer dependencies. |
 | <code><a href="#projen.javascript.PnpmWorkspaceYamlSchema.property.peersSuffixMaxLength">peersSuffixMaxLength</a></code> | <code>number</code> | Max length of the peer IDs suffix added to dependency keys in the lockfile. |
@@ -21615,12 +21615,12 @@ Glob patterns are supported
 ##### `patchedDependencies`<sup>Optional</sup> <a name="patchedDependencies" id="projen.javascript.PnpmWorkspaceYamlSchema.property.patchedDependencies"></a>
 
 ```typescript
-public readonly patchedDependencies: {[ key: string ]: string};
+public readonly patchedDependencies: any;
 ```
 
-- *Type:* {[ key: string ]: string}
+- *Type:* any
 
-A list of dependencies that are patched.
+A map of dependencies to patch files, or an object that configures patch rules and unused-patch handling.
 
 ---
 
