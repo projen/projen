@@ -4,7 +4,7 @@ import { Testing } from "../../src";
 import * as inventory from "../../src/inventory";
 import { renderProjenInitOptions } from "../../src/javascript/render-options";
 import { Projenrc, resolvePythonImportName } from "../../src/python/projenrc";
-import { TestProject, withProjectDir } from "../util";
+import { mkdtemp, TestProject, withProjectDir } from "../util";
 
 afterEach(() => {
   jest.restoreAllMocks();
@@ -148,15 +148,17 @@ test("struct keys are converted when the struct comes from another module", asyn
       );
       jest.spyOn(inventory, "readJsiiManifest").mockReturnValue(manifest);
 
-      const project = new TestProject(
-        renderProjenInitOptions("my-lib.MyProject", {
+      const project = new TestProject({
+        // synth removes the outdir, which Windows refuses for the cwd
+        outdir: mkdtemp(),
+        ...renderProjenInitOptions("my-lib.MyProject", {
           githubOptions: {
             pullRequestLintOptions: {
               semanticTitleOptions: { requireScope: true },
             },
           },
         }),
-      );
+      });
 
       // WHEN
       new Projenrc(project);

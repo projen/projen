@@ -263,16 +263,19 @@ describe("project option struct defaults", () => {
         {
           name: "nested",
           docs: {},
+          optional: true,
           type: { fqn: "test.JavaPackageInfo" },
         },
         {
           name: "mode",
           docs: {},
+          optional: true,
           type: { fqn: "test.SomeEnum" },
         },
         {
           name: "instances",
           docs: {},
+          optional: true,
           type: {
             collection: { kind: "map", elementtype: { fqn: "test.SomeClass" } },
           },
@@ -280,11 +283,68 @@ describe("project option struct defaults", () => {
         {
           name: "groupId",
           docs: {},
+          optional: true,
           type: { primitive: "string" },
         },
         {
           name: "artifactId",
           docs: {},
+          optional: true,
+          type: { primitive: "string" },
+        },
+        {
+          name: "enabled",
+          docs: {},
+          optional: true,
+          type: { primitive: "boolean" },
+        },
+        {
+          name: "tags",
+          docs: {},
+          optional: true,
+          type: {
+            collection: { kind: "array", elementtype: { primitive: "string" } },
+          },
+        },
+        {
+          name: "release",
+          docs: {},
+          optional: true,
+          type: { fqn: "test.ReleaseInfo" },
+        },
+      ],
+    },
+    "test.VersionInfo": {
+      assembly: "test",
+      datatype: true,
+      fqn: "test.VersionInfo",
+      kind: "interface",
+      name: "VersionInfo",
+      properties: [
+        {
+          name: "version",
+          docs: {},
+          type: { primitive: "string" },
+        },
+      ],
+    },
+    "test.ReleaseInfo": {
+      assembly: "test",
+      datatype: true,
+      fqn: "test.ReleaseInfo",
+      interfaces: ["test.VersionInfo"],
+      kind: "interface",
+      name: "ReleaseInfo",
+      properties: [
+        {
+          name: "channel",
+          docs: {},
+          type: { primitive: "string" },
+        },
+        {
+          name: "notes",
+          docs: {},
+          optional: true,
           type: { primitive: "string" },
         },
       ],
@@ -345,6 +405,58 @@ describe("project option struct defaults", () => {
         `Cannot render ${memberPath} of type ${fqn} as JSON. Leave that member out of the JSON object or drop the initial value.`,
       ),
     );
+  });
+
+  test.each([
+    [
+      "a missing property",
+      "test.ReleaseInfo",
+      { version: "1.0.0" },
+      'settings is missing required property "channel". Add "channel" to the JSON object or drop the initial value.',
+    ],
+    [
+      "a missing inherited property",
+      "test.ReleaseInfo",
+      { channel: "stable" },
+      'settings is missing required property "version". Add "version" to the JSON object or drop the initial value.',
+    ],
+    [
+      "a missing nested property",
+      "test.JavaPackageInfo",
+      { release: { version: "1.0.0" } },
+      'settings.release is missing required property "channel". Add "channel" to the JSON object or drop the initial value.',
+    ],
+    [
+      "an unknown property",
+      "test.JavaPackageInfo",
+      { groupID: "com.example" },
+      'settings has unknown property "groupID". Remove "groupID" from the JSON object or drop the initial value.',
+    ],
+    [
+      "an unknown nested property",
+      "test.JavaPackageInfo",
+      { nested: { extra: true } },
+      'settings.nested has unknown property "extra". Remove "extra" from the JSON object or drop the initial value.',
+    ],
+  ])("rejects a struct value with %s", (_label, fqn, value, message) => {
+    expect(() =>
+      discoverOption({
+        name: "settings",
+        type: { fqn },
+        docs: { default: JSON.stringify(value) },
+      }),
+    ).toThrow(new Error(message));
+  });
+
+  test("accepts a struct value that sets inherited and own required properties", () => {
+    const value = { version: "1.0.0", channel: "stable" };
+    const option = discoverOption({
+      name: "settings",
+      type: { fqn: "test.ReleaseInfo" },
+      docs: { default: JSON.stringify(value) },
+    });
+
+    expect(JSON.parse(option.initialValue!)).toEqual(value);
   });
 
   test("accepts a JSON object default for a required struct option", () => {

@@ -628,21 +628,53 @@ function checkStructMembers(
   }
 
   if (target && isStructType(target)) {
-    for (const parent of target.interfaces ?? []) {
-      checkStructMembers(jsii, { fqn: parent }, value, memberPath);
+    const members = structMembers(jsii, target);
+    for (const key of Object.keys(value)) {
+      if (!members.has(key)) {
+        throw new Error(
+          `${memberPath} has unknown property "${key}". Remove "${key}" from the JSON object or drop the initial value.`,
+        );
+      }
     }
-    for (const member of target.properties ?? []) {
-      if (
-        member.type &&
-        Object.prototype.hasOwnProperty.call(value, member.name)
-      ) {
-        checkStructMembers(
-          jsii,
-          member.type,
-          (value as Record<string, unknown>)[member.name],
-          `${memberPath}.${member.name}`,
+    for (const [name, member] of members) {
+      if (Object.prototype.hasOwnProperty.call(value, name)) {
+        if (member.type) {
+          checkStructMembers(
+            jsii,
+            member.type,
+            (value as Record<string, unknown>)[name],
+            `${memberPath}.${name}`,
+          );
+        }
+      } else if (!member.optional) {
+        throw new Error(
+          `${memberPath} is missing required property "${name}". Add "${name}" to the JSON object or drop the initial value.`,
         );
       }
     }
   }
+}
+
+type JsiiMember = NonNullable<JsiiType["properties"]>[number];
+
+/**
+ * All properties of a struct by name, including the inherited ones.
+ */
+function structMembers(
+  jsii: JsiiTypes,
+  struct: JsiiType,
+): Map<string, JsiiMember> {
+  const members = new Map<string, JsiiMember>();
+  for (const parent of struct.interfaces ?? []) {
+    const type = jsii[parent];
+    if (type) {
+      for (const [name, member] of structMembers(jsii, type)) {
+        members.set(name, member);
+      }
+    }
+  }
+  for (const member of struct.properties ?? []) {
+    members.set(member.name, member);
+  }
+  return members;
 }
