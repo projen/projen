@@ -125,7 +125,6 @@ test("struct keys are converted when the struct comes from another module", asyn
         name: "my-lib",
         schema: "jsii/0.10.0",
         fingerprint: "my-lib",
-        dependencies: { projen: "*" },
         types: {
           "my-lib.MyProject": {
             assembly: "my-lib",
@@ -159,10 +158,6 @@ test("struct keys are converted when the struct comes from another module", asyn
       const lib = path.join(dir, "node_modules", "my-lib");
       fs.mkdirSync(lib, { recursive: true });
       fs.writeFileSync(path.join(lib, ".jsii"), JSON.stringify(manifest));
-      fs.symlinkSync(
-        path.join(__dirname, "..", ".."),
-        path.join(dir, "node_modules", "projen"),
-      );
       jest.spyOn(inventory, "readJsiiManifest").mockReturnValue(manifest);
 
       const project = new TestProject({
