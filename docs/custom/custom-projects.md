@@ -307,9 +307,9 @@ The value must be valid JSON and match the property's type: a primitive (`string
 `number`, `boolean`), a primitive array, or a struct (data interface). Strings must be
 quoted: `@default "my-value"`, not `@default my-value`. For a mandatory struct, give
 `@default` a JSON object that sets every required property, including nested ones,
-or omit `@default`.
-A descriptive default such as `@default - default options` is invalid JSON and causes
-`projen new` to fail. Enum members and class instances cannot be supplied in struct
+and no property the struct does not declare, or omit `@default`.
+On a mandatory option, a descriptive default such as `@default - default options` is
+invalid JSON and causes `projen new` to fail. Enum members and class instances cannot be supplied in struct
 defaults or `@pjnew` values, including inside nested structs, arrays, and maps.
 
 Struct initial values render as objects in JavaScript, TypeScript and JSON projenrc

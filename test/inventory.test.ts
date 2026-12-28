@@ -402,7 +402,7 @@ describe("project option struct defaults", () => {
       }),
     ).toThrow(
       new Error(
-        `Cannot render ${memberPath} of type ${fqn} as JSON. Leave that member out of the JSON object or drop the initial value.`,
+        `Cannot render ${memberPath} of type ${fqn} as JSON. Remove ${memberPath} from the @default value, or remove @default.`,
       ),
     );
   });
@@ -412,31 +412,31 @@ describe("project option struct defaults", () => {
       "a missing property",
       "test.ReleaseInfo",
       { version: "1.0.0" },
-      'settings is missing required property "channel". Add "channel" to the JSON object or drop the initial value.',
+      'settings is missing required property "channel". Add "channel" to the @default value, or remove @default.',
     ],
     [
       "a missing inherited property",
       "test.ReleaseInfo",
       { channel: "stable" },
-      'settings is missing required property "version". Add "version" to the JSON object or drop the initial value.',
+      'settings is missing required property "version". Add "version" to the @default value, or remove @default.',
     ],
     [
       "a missing nested property",
       "test.JavaPackageInfo",
       { release: { version: "1.0.0" } },
-      'settings.release is missing required property "channel". Add "channel" to the JSON object or drop the initial value.',
+      'settings.release is missing required property "channel". Add "channel" to the @default value, or remove @default.',
     ],
     [
       "an unknown property",
       "test.JavaPackageInfo",
       { groupID: "com.example" },
-      'settings has unknown property "groupID". Remove "groupID" from the JSON object or drop the initial value.',
+      'settings has unknown property "groupID". Remove "groupID" from the @default value.',
     ],
     [
       "an unknown nested property",
       "test.JavaPackageInfo",
       { nested: { extra: true } },
-      'settings.nested has unknown property "extra". Remove "extra" from the JSON object or drop the initial value.',
+      'settings.nested has unknown property "extra". Remove "extra" from the @default value.',
     ],
   ])("rejects a struct value with %s", (_label, fqn, value, message) => {
     expect(() =>
@@ -446,6 +446,21 @@ describe("project option struct defaults", () => {
         docs: { default: JSON.stringify(value) },
       }),
     ).toThrow(new Error(message));
+  });
+
+  test("struct errors name the @pjnew tag when it sets the value", () => {
+    expect(() =>
+      discoverOption({
+        name: "settings",
+        optional: true,
+        type: { fqn: "test.JavaPackageInfo" },
+        docs: { custom: { pjnew: JSON.stringify({ groupID: "com.example" }) } },
+      }),
+    ).toThrow(
+      new Error(
+        'settings has unknown property "groupID". Remove "groupID" from the @pjnew value.',
+      ),
+    );
   });
 
   test("accepts a struct value that sets inherited and own required properties", () => {

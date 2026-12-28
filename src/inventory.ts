@@ -540,7 +540,7 @@ function checkDefaultIsParsable(
 
   if (!(type && (isPrimitiveOrPrimitiveArray(type) || isStruct))) {
     throw new Error(
-      `required option "${prop}" with a @default must use primitive types (string, number and boolean), a primitive array, or a struct. type found is: ${JSON.stringify(
+      `Option "${prop}": ${tag} must use primitive types (string, number and boolean), a primitive array, or a struct. type found is: ${JSON.stringify(
         type,
       )}`,
     );
@@ -561,7 +561,7 @@ function checkDefaultIsParsable(
             : ""),
       );
     }
-    checkStructMembers(jsii, type, parsed, prop);
+    checkStructMembers(jsii, type, parsed, prop, tag);
     return;
   }
 
@@ -604,11 +604,12 @@ function checkStructMembers(
   type: JsiiPropertyType,
   value: unknown,
   memberPath: string,
+  tag: string,
 ) {
   const target = type.fqn && jsii[type.fqn];
   if (target && (target.kind === "enum" || target.kind === "class")) {
     throw new Error(
-      `Cannot render ${memberPath} of type ${target.fqn} as JSON. Leave that member out of the JSON object or drop the initial value.`,
+      `Cannot render ${memberPath} of type ${target.fqn} as JSON. Remove ${memberPath} from the ${tag} value, or remove ${tag}.`,
     );
   }
 
@@ -623,6 +624,7 @@ function checkStructMembers(
         type.collection.elementtype,
         item,
         `${memberPath}[${key}]`,
+        tag,
       );
     }
   }
@@ -632,7 +634,7 @@ function checkStructMembers(
     for (const key of Object.keys(value)) {
       if (!members.has(key)) {
         throw new Error(
-          `${memberPath} has unknown property "${key}". Remove "${key}" from the JSON object or drop the initial value.`,
+          `${memberPath} has unknown property "${key}". Remove "${key}" from the ${tag} value.`,
         );
       }
     }
@@ -644,11 +646,12 @@ function checkStructMembers(
             member.type,
             (value as Record<string, unknown>)[name],
             `${memberPath}.${name}`,
+            tag,
           );
         }
       } else if (!member.optional) {
         throw new Error(
-          `${memberPath} is missing required property "${name}". Add "${name}" to the JSON object or drop the initial value.`,
+          `${memberPath} is missing required property "${name}". Add "${name}" to the ${tag} value, or remove ${tag}.`,
         );
       }
     }
@@ -660,7 +663,7 @@ type JsiiMember = NonNullable<JsiiType["properties"]>[number];
 /**
  * All properties of a struct by name, including the inherited ones.
  */
-function structMembers(
+export function structMembers(
   jsii: JsiiTypes,
   struct: JsiiType,
 ): Map<string, JsiiMember> {

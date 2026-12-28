@@ -100,6 +100,23 @@ test("struct values are rendered as python dicts", () => {
   expect(projenrc).toContain('deps=[{"name":"a","pinned":True}],');
 });
 
+test("struct keys of inherited members are converted", () => {
+  // GIVEN
+  const project = new TestProject(
+    renderProjenInitOptions("projen.javascript.NodeProject", {
+      buildWorkflowOptions: { workflowTriggers: { workflowDispatch: {} } },
+    }),
+  );
+
+  // WHEN
+  new Projenrc(project);
+
+  // THEN
+  expect(Testing.synth(project)[".projenrc.py"]).toContain(
+    'build_workflow_options={"workflow_triggers":{"workflow_dispatch":{}}},',
+  );
+});
+
 test("struct keys are converted when the struct comes from another module", async () => {
   await withProjectDir(
     (dir) => {

@@ -4,7 +4,12 @@ import { snake } from "case";
 import { PROJEN_VERSION } from "../common";
 import { DependencyType } from "../dependencies";
 import type { JsiiPropertyType, JsiiTypes } from "../inventory";
-import { isStructType, readJsiiManifest, resolveJsiiTypes } from "../inventory";
+import {
+  isStructType,
+  readJsiiManifest,
+  resolveJsiiTypes,
+  structMembers,
+} from "../inventory";
 import type { InitProject, Project } from "../project";
 import { ProjenrcFile } from "../projenrc";
 import { isObject } from "../util";
@@ -175,21 +180,6 @@ function toPythonProperty(prop: string) {
   return snake(prop);
 }
 
-function memberType(
-  jsii: JsiiTypes,
-  fqn: string,
-  key: string,
-): JsiiPropertyType | undefined {
-  const target = jsii[fqn];
-  const member = target?.properties?.find((p) => p.name === key);
-  if (member) return member.type;
-  for (const parent of target?.interfaces ?? []) {
-    const inherited = memberType(jsii, parent, key);
-    if (inherited) return inherited;
-  }
-  return undefined;
-}
-
 function toPythonValue(
   value: any,
   jsii: JsiiTypes,
@@ -206,10 +196,11 @@ function toPythonValue(
     return `[${items.join(",")}]`;
   } else if (isObject(value)) {
     const struct =
-      type?.fqn && isStructType(jsii[type.fqn]) ? type.fqn : undefined;
+      type?.fqn && isStructType(jsii[type.fqn]) ? jsii[type.fqn] : undefined;
+    const members = struct && structMembers(jsii, struct);
     const entries = Object.entries(value).map(([key, item]) => {
-      const itemType = struct
-        ? memberType(jsii, struct, key)
+      const itemType = members
+        ? members.get(key)?.type
         : type?.collection?.elementtype;
       return `${JSON.stringify(struct ? snake(key) : key)}:${toPythonValue(item, jsii, itemType)}`;
     });
