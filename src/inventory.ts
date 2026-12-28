@@ -608,11 +608,25 @@ function checkStructMembers(
   value: unknown,
   memberPath: string,
   tag: string,
+  removable = true,
 ) {
   const target = type.fqn && jsii[type.fqn];
-  if (target && (target.kind === "enum" || target.kind === "class")) {
+  // enums, classes and behavioral interfaces
+  if (target && !isStructType(target)) {
     throw new Error(
-      `Cannot render ${memberPath} of type ${target.fqn} as JSON. Remove ${memberPath} from the ${tag} value, or remove ${tag}.`,
+      `Cannot render ${memberPath} of type ${target.fqn} as JSON. ` +
+        (removable
+          ? `Remove ${memberPath} from the ${tag} value, or remove ${tag}.`
+          : `Remove ${tag}.`),
+    );
+  }
+
+  if (target && !isObject(value)) {
+    throw new Error(
+      `${memberPath} must be a JSON object. Found: ${JSON.stringify(value)}. ` +
+        (removable
+          ? `Set ${memberPath} to an object, or remove it from the ${tag} value.`
+          : `Set ${memberPath} to an object, or remove ${tag}.`),
     );
   }
 
@@ -632,7 +646,7 @@ function checkStructMembers(
     }
   }
 
-  if (target && isStructType(target)) {
+  if (target) {
     const members = structMembers(jsii, target);
     for (const key of Object.keys(value)) {
       if (!members.has(key)) {
@@ -650,6 +664,7 @@ function checkStructMembers(
             (value as Record<string, unknown>)[name],
             `${memberPath}.${name}`,
             tag,
+            member.optional ?? false,
           );
         }
       } else if (!member.optional) {

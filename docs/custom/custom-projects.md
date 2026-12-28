@@ -309,8 +309,9 @@ quoted: `@default "my-value"`, not `@default my-value`. For a mandatory struct, 
 `@default` a JSON object that sets every required property, including nested ones,
 and no property the struct does not declare, or omit `@default`.
 On a mandatory option, a descriptive default such as `@default - default options` is
-invalid JSON and causes `projen new` to fail. Enum members and class instances cannot be supplied in struct
-defaults or `@pjnew` values, including inside nested structs, arrays, and maps.
+invalid JSON and causes `projen new` to fail. Enum members, class instances and
+behavioral interfaces cannot be supplied in struct defaults or `@pjnew` values,
+including inside nested structs, arrays, and maps.
 
 Struct initial values render as objects in JavaScript, TypeScript and JSON projenrc
 files. Python projenrc files use dicts with snake_case keys for structs and the structs

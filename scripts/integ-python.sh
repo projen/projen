@@ -27,7 +27,8 @@ echo "Python import compatibility test passed!"
 # Test 1b: Run a projenrc that passes nested struct options as dicts
 #
 # This is the form Projenrc renders struct defaults in. jsii's Python runtime
-# rejects any key that is not the snake_case argument name.
+# rejects any key that is not the snake_case argument name. Dicts inside a list
+# are not converted to structs, so those keep the camelCase property names.
 echo ""
 echo "=== Test 1b: Nested struct options as dicts ==="
 setup_workdir
@@ -44,6 +45,11 @@ project = PythonProject(
     version="0.1.0",
     github_options={"pull_request_lint_options":{"semantic_title_options":{"require_scope":True}}},
     pytest_options={"version":"7.4.3","max_failures":1},
+    pip=False,
+    setuptools=False,
+    uv=True,
+    uv_options={"uv":{"dependency_metadata":[{"name":"demo","requiresPython":">=3.10"}]}},
+    venv=False,
 )
 
 project.synth()
@@ -51,6 +57,7 @@ HERE
 
 PROJEN_DISABLE_POST=true python3 "$WORKDIR/.projenrc.py"
 grep -q "requireScope: true" "$WORKDIR/.github/workflows/pull-request-lint.yml"
+grep -q 'requires-python = ">=3.10"' "$WORKDIR/pyproject.toml"
 echo "Nested struct options test passed!"
 
 # Test 2: Create a new Python project using CLI

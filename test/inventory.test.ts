@@ -273,6 +273,12 @@ describe("project option struct defaults", () => {
           type: { fqn: "test.SomeEnum" },
         },
         {
+          name: "behavior",
+          docs: {},
+          optional: true,
+          type: { fqn: "test.BehavioralInterface" },
+        },
+        {
           name: "instances",
           docs: {},
           optional: true,
@@ -349,6 +355,34 @@ describe("project option struct defaults", () => {
         },
       ],
     },
+    "test.PublishInfo": {
+      assembly: "test",
+      datatype: true,
+      fqn: "test.PublishInfo",
+      kind: "interface",
+      name: "PublishInfo",
+      properties: [
+        {
+          name: "mode",
+          docs: {},
+          type: { fqn: "test.SomeEnum" },
+        },
+      ],
+    },
+    "test.ReleaseHolder": {
+      assembly: "test",
+      datatype: true,
+      fqn: "test.ReleaseHolder",
+      kind: "interface",
+      name: "ReleaseHolder",
+      properties: [
+        {
+          name: "release",
+          docs: {},
+          type: { fqn: "test.ReleaseInfo" },
+        },
+      ],
+    },
     "test.BehavioralInterface": {
       assembly: "test",
       fqn: "test.BehavioralInterface",
@@ -393,6 +427,7 @@ describe("project option struct defaults", () => {
       "settings.instances[first]",
       "test.SomeClass",
     ],
+    [{ behavior: {} }, "settings.behavior", "test.BehavioralInterface"],
   ])("rejects unsafe struct value %j", (value, memberPath, fqn) => {
     expect(() =>
       discoverOption({
@@ -437,6 +472,30 @@ describe("project option struct defaults", () => {
       "test.JavaPackageInfo",
       { nested: { extra: true } },
       'settings.nested has unknown property "extra". Remove "extra" from the @default value.',
+    ],
+    [
+      "a required member that cannot be written as JSON",
+      "test.PublishInfo",
+      { mode: "VALUE" },
+      "Cannot render settings.mode of type test.SomeEnum as JSON. Remove @default.",
+    ],
+    [
+      "a string for a nested struct",
+      "test.JavaPackageInfo",
+      { release: "1.0.0" },
+      'settings.release must be a JSON object. Found: "1.0.0". Set settings.release to an object, or remove it from the @default value.',
+    ],
+    [
+      "null for a nested struct",
+      "test.JavaPackageInfo",
+      { release: null },
+      "settings.release must be a JSON object. Found: null. Set settings.release to an object, or remove it from the @default value.",
+    ],
+    [
+      "an array for a required nested struct",
+      "test.ReleaseHolder",
+      { release: [] },
+      "settings.release must be a JSON object. Found: []. Set settings.release to an object, or remove @default.",
     ],
   ])("rejects a struct value with %s", (_label, fqn, value, message) => {
     expect(() =>
