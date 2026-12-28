@@ -95,7 +95,7 @@ test("struct values are rendered as python dicts", () => {
     'github_options={"pull_request_lint_options":{"semantic_title_options":{"require_scope":True}}},',
   );
   expect(projenrc).toContain(
-    'uv_options={"uv":{"config_settings":{"buildFlag":True},"dependency_metadata":[{"name":"demo","requires_python":">=3.10"}]}},',
+    'uv_options={"uv":{"config_settings":{"buildFlag":True},"dependency_metadata":[{"name":"demo","requiresPython":">=3.10"}]}},',
   );
   expect(projenrc).toContain('deps=[{"name":"a","pinned":True}],');
 });

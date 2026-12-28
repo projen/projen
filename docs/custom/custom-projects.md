@@ -313,9 +313,10 @@ invalid JSON and causes `projen new` to fail. Enum members and class instances c
 defaults or `@pjnew` values, including inside nested structs, arrays, and maps.
 
 Struct initial values render as objects in JavaScript, TypeScript and JSON projenrc
-files. Python projenrc files use dicts with snake_case keys for structs at every
-level, including structs in arrays. Keys of map-typed properties are written as they
-are. For Java projenrc files, `projen new` fails with an error naming the option.
+files. Python projenrc files use dicts with snake_case keys for structs and the structs
+nested directly in them. Structs inside arrays and maps keep their camelCase keys,
+because jsii does not convert those dicts. Keys of map-typed properties are written as
+they are. For Java projenrc files, `projen new` fails with an error naming the option.
 Values starting with `$` are treated as pass-through macros (e.g. `@default $GIT_REMOTE`).
 :::
 

@@ -180,10 +180,16 @@ function toPythonProperty(prop: string) {
   return snake(prop);
 }
 
+/**
+ * @param snakeKeys jsii only converts a dict to a struct when the member is
+ * typed as that struct. A dict inside a list or map reaches JavaScript as it
+ * is, so its struct keys have to keep their JavaScript names.
+ */
 function toPythonValue(
   value: any,
   jsii: JsiiTypes,
   type?: JsiiPropertyType,
+  snakeKeys = true,
 ): string {
   if (value === undefined || value === null) {
     return "None";
@@ -191,7 +197,7 @@ function toPythonValue(
     return value ? "True" : "False";
   } else if (Array.isArray(value)) {
     const items = value.map((item) =>
-      toPythonValue(item, jsii, type?.collection?.elementtype),
+      toPythonValue(item, jsii, type?.collection?.elementtype, false),
     );
     return `[${items.join(",")}]`;
   } else if (isObject(value)) {
@@ -202,7 +208,8 @@ function toPythonValue(
       const itemType = members
         ? members.get(key)?.type
         : type?.collection?.elementtype;
-      return `${JSON.stringify(struct ? snake(key) : key)}:${toPythonValue(item, jsii, itemType)}`;
+      const pythonKey = struct && snakeKeys ? snake(key) : key;
+      return `${JSON.stringify(pythonKey)}:${toPythonValue(item, jsii, itemType, snakeKeys && !!struct)}`;
     });
     return `{${entries.join(",")}}`;
   } else {
