@@ -543,8 +543,18 @@ describe("project option struct defaults", () => {
         type: { fqn },
       }),
     ).toThrow(
-      /must use primitive types \(string, number and boolean\), a primitive array, or a struct/,
+      /must use primitive types \(string, number and boolean\), a primitive array, or a struct\..*Remove @default from "myOption", or make "myOption" optional\./,
     );
+  });
+
+  test("tells the author to remove an unsupported @pjnew", () => {
+    expect(() =>
+      discoverOption({
+        name: "myOption",
+        docs: { custom: { pjnew: "MyEnum.FOO" } },
+        type: { fqn: "test.SomeEnum" },
+      }),
+    ).toThrow(/Remove @pjnew from "myOption"\.$/);
   });
 
   test("treats optional struct @default as documentation-only", () => {

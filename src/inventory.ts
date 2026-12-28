@@ -542,7 +542,10 @@ function checkDefaultIsParsable(
     throw new Error(
       `Option "${prop}": ${tag} must use primitive types (string, number and boolean), a primitive array, or a struct. type found is: ${JSON.stringify(
         type,
-      )}`,
+      )}. ` +
+        (tag === "@default"
+          ? `Remove @default from "${prop}", or make "${prop}" optional.`
+          : `Remove @pjnew from "${prop}".`),
     );
   }
 
