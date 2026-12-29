@@ -6361,6 +6361,7 @@ const pyprojectTomlTool: python.PyprojectTomlTool = { ... }
 | <code><a href="#projen.python.PyprojectTomlTool.property.poe">poe</a></code> | <code>any</code> | A task runner that works well with `pyproject.toml` files. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.poetry">poetry</a></code> | <code>any</code> | Python dependency management and packaging made easy. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.poetryDynamicVersioning">poetryDynamicVersioning</a></code> | <code>any</code> | Dynamic versioning plugin for Poetry, based on VCS tags. |
+| <code><a href="#projen.python.PyprojectTomlTool.property.pylint">pylint</a></code> | <code>any</code> | *No description.* |
 | <code><a href="#projen.python.PyprojectTomlTool.property.pyright">pyright</a></code> | <code>any</code> | Static type checker for Python. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.pytest">pytest</a></code> | <code>any</code> | Standardized automated testing of Python packages. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.quikrun">quikrun</a></code> | <code>any</code> | A CLI tool to run code files instantly without typing complex commands in terminal. |
@@ -6594,6 +6595,16 @@ public readonly poetryDynamicVersioning: any;
 - *Type:* any
 
 Dynamic versioning plugin for Poetry, based on VCS tags.
+
+---
+
+##### `pylint`<sup>Optional</sup> <a name="pylint" id="projen.python.PyprojectTomlTool.property.pylint"></a>
+
+```typescript
+public readonly pylint: any;
+```
+
+- *Type:* any
 
 ---
 
