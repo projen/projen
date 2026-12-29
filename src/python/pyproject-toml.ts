@@ -501,6 +501,11 @@ export interface PyprojectTomlTool {
   readonly pdm?: any;
 
   /**
+   * @schema PyprojectTomlTool#pylint
+   */
+  readonly pylint?: any;
+
+  /**
    * Static type checker for Python.
    *
    * @schema PyprojectTomlTool#pyright
@@ -610,6 +615,7 @@ export function toJson_PyprojectTomlTool(obj: PyprojectTomlTool | undefined): Re
     'poetry': obj.poetry,
     'poetry-dynamic-versioning': obj.poetryDynamicVersioning,
     'pdm': obj.pdm,
+    'pylint': obj.pylint,
     'pyright': obj.pyright,
     'pytest': obj.pytest,
     'repo-review': obj.repoReview,
