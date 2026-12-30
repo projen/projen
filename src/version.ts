@@ -286,6 +286,10 @@ export class Version extends Component {
       env.MAJOR = branchOptions.majorVersion.toString();
     }
 
+    if (branchOptions.minorVersion !== undefined) {
+      env.MINOR = branchOptions.minorVersion.toString();
+    }
+
     if (branchOptions.minMajorVersion !== undefined) {
       if (branchOptions.majorVersion !== undefined) {
         throw new Error(

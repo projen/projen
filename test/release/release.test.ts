@@ -889,6 +889,31 @@ describe("Single Project", () => {
     expect(outdir).toMatchSnapshot();
   });
 
+  test("releaseBranches can release fixes to an earlier minor version", () => {
+    // GIVEN
+    const project = new TestProject();
+
+    // WHEN
+    new Release(project, {
+      tasks: [project.buildTask],
+      versionFile: "goo.json",
+      branch: "main",
+      majorVersion: 2,
+      releaseBranches: {
+        "2.0": { majorVersion: 2, minorVersion: 0 },
+      },
+      artifactsDirectory: "dist",
+    });
+
+    // THEN
+    const { tasks } = Testing.snapshot(project).files[".projen/tasks.json"];
+    expect(tasks["release:2.0"].env).toEqual({
+      RELEASE: "true",
+      MAJOR: "2",
+      MINOR: "0",
+    });
+  });
+
   test("releaseBranches can be defined with different tag prefixes to the same major version", () => {
     // GIVEN
     const project = new TestProject();

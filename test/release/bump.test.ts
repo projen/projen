@@ -249,6 +249,21 @@ test("bump with major and minior equal to 0", async () => {
   expect(result1.tag).toStrictEqual("v0.0.2");
 });
 
+test("bump with major equal to 0 and a minor version", async () => {
+  const result = await testBump({
+    options: { majorVersion: 0, minorVersion: 3 },
+    commits: [
+      { message: "first version", tag: "v0.3.0" },
+      { message: "second version", tag: "v0.4.0" },
+      { message: "fix: bug" },
+    ],
+  });
+
+  expect(result.version).toEqual("0.3.1");
+  expect(result.bumpfile).toEqual("0.3.1");
+  expect(result.tag).toStrictEqual("v0.3.1");
+});
+
 test("already tagged version is not bumped again", async () => {
   const result = await testBump({
     commits: [
@@ -326,6 +341,24 @@ test("bump fails due to crossing minor version", async () => {
 
   await expect(promise).rejects.toThrow(
     /bump failed: this branch is configured to only publish v1.1 releases - bump resulted in 1.2/,
+  );
+});
+
+test("bump fails if the minor version only starts with the same digits", async () => {
+  const promise = testBump({
+    options: {
+      majorVersion: 1,
+      minorVersion: 1,
+      nextVersionCommand: `node -e "process.stdout.write('1.10.0')"`,
+    },
+    commits: [
+      { message: "first version", tag: "v1.1.0" },
+      { message: "fix: bug" },
+    ],
+  });
+
+  await expect(promise).rejects.toThrow(
+    /bump failed: this branch is configured to only publish v1.1 releases - bump resulted in 1.10.0/,
   );
 });
 
@@ -755,7 +788,7 @@ async function testBump(
   // through the Version component and run the real `bump` task, exercising the
   // decomposed builtins/spawns and the `outputEnv` handoffs end-to-end.
   const project = new TestProject({ outdir: workdir });
-  new Version(project, {
+  const version = new Version(project, {
     versionInputFile: "version.json",
     artifactsDirectory: "dist",
     tagPrefix: opts.options?.tagPrefix,
@@ -767,21 +800,13 @@ async function testBump(
   });
   project.synth();
 
-  // Branch-level version constraints are passed as env, mirroring
-  // `Version.envForBranch`.
-  const env: Record<string, string> = {};
-  if (opts.options?.majorVersion !== undefined) {
-    env.MAJOR = String(opts.options.majorVersion);
-  }
-  if (opts.options?.minMajorVersion !== undefined) {
-    env.MIN_MAJOR = String(opts.options.minMajorVersion);
-  }
-  if (opts.options?.minorVersion !== undefined) {
-    env.MINOR = String(opts.options.minorVersion);
-  }
-  if (opts.options?.prerelease) {
-    env.PRERELEASE = opts.options.prerelease;
-  }
+  // Branch-level version constraints are passed as env.
+  const env = version.envForBranch({
+    majorVersion: opts.options?.majorVersion,
+    minMajorVersion: opts.options?.minMajorVersion,
+    minorVersion: opts.options?.minorVersion,
+    prerelease: opts.options?.prerelease,
+  });
 
   try {
     node.capture([require.resolve("../../lib/cli"), "bump"], {
