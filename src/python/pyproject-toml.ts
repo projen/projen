@@ -417,6 +417,11 @@ export interface PyprojectTomlTool {
   readonly complexipy?: any;
 
   /**
+   * @schema PyprojectTomlTool#flake8
+   */
+  readonly flake8?: any;
+
+  /**
    * Simple packaging tool for pure Python modules and packages.
    *
    * @schema PyprojectTomlTool#flit
@@ -603,6 +608,7 @@ export function toJson_PyprojectTomlTool(obj: PyprojectTomlTool | undefined): Re
     'ruff': obj.ruff,
     'ty': obj.ty,
     'complexipy': obj.complexipy,
+    'flake8': obj.flake8,
     'flit': obj.flit,
     'hatch': obj.hatch,
     'maturin': obj.maturin,
