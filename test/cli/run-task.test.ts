@@ -1250,6 +1250,23 @@ describe("in-process task execution", () => {
     );
   });
 
+  test("passes dollar signs verbatim through a quoted marker", async () => {
+    const p = new TestProject();
+    p.addTask("q", {
+      exec: `node -e "require('fs').writeFileSync('q.txt', JSON.stringify(process.argv.slice(1)))" -- "$@"`,
+      receiveArgs: true,
+    });
+    p.synth();
+
+    // `$'`, `$&`, `$$` and "$`" are replacement patterns of String.replace()
+    const args = ["^adds numbers$", "$& and $'", "costs $$5", "$`"];
+    await new TaskRuntime(p.outdir).runTask("q", [], args);
+
+    expect(JSON.parse(readFileSync(join(p.outdir, "q.txt"), "utf-8"))).toEqual(
+      args,
+    );
+  });
+
   test("passes args verbatim through a quoted marker into a declared POSIX shell", async () => {
     const p = new TestProject();
     p.addTask("q", {
@@ -1723,6 +1740,20 @@ describe("task-runtime line coverage", () => {
     await new TaskRuntime(p.outdir).runTask("t", [], ["A", "B"]);
 
     expect(readFileSync(join(p.outdir, "o.txt"), "utf-8")).toBe("A|B");
+  });
+
+  test("dollar signs in received args are kept at a bare $@ marker in a string command", async () => {
+    const p = new TestProject();
+    const t = p.addTask("t");
+    t.exec(
+      `node -e "require('fs').writeFileSync('o.txt', process.argv.slice(1).join('|'))" $@`,
+      { receiveArgs: true },
+    );
+    p.synth();
+
+    await new TaskRuntime(p.outdir).runTask("t", [], ["'costs $$5'", "'$&'"]);
+
+    expect(readFileSync(join(p.outdir, "o.txt"), "utf-8")).toBe("costs $$5|$&");
   });
 
   test("main() prints the error and exits non-zero when the task fails", async () => {
