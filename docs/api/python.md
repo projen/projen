@@ -6350,6 +6350,7 @@ const pyprojectTomlTool: python.PyprojectTomlTool = { ... }
 | <code><a href="#projen.python.PyprojectTomlTool.property.dfc">dfc</a></code> | <code>any</code> | A CLI tool to check and validate Python docstring formatting and completeness. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.docstringFormatChecker">docstringFormatChecker</a></code> | <code>any</code> | A CLI tool to check and validate Python docstring formatting and completeness. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.fastapi">fastapi</a></code> | <code>any</code> | FastAPI web framework configuration. |
+| <code><a href="#projen.python.PyprojectTomlTool.property.flake8">flake8</a></code> | <code>any</code> | *No description.* |
 | <code><a href="#projen.python.PyprojectTomlTool.property.flit">flit</a></code> | <code>any</code> | Simple packaging tool for pure Python modules and packages. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.hatch">hatch</a></code> | <code>any</code> | Modern, extensible Python project management. |
 | <code><a href="#projen.python.PyprojectTomlTool.property.inwards">inwards</a></code> | <code>any</code> | Architecture linter for Python: layers, bounded contexts and package shapes. |
@@ -6461,6 +6462,16 @@ public readonly fastapi: any;
 - *Type:* any
 
 FastAPI web framework configuration.
+
+---
+
+##### `flake8`<sup>Optional</sup> <a name="flake8" id="projen.python.PyprojectTomlTool.property.flake8"></a>
+
+```typescript
+public readonly flake8: any;
+```
+
+- *Type:* any
 
 ---
 
