@@ -13598,7 +13598,7 @@ reviewed action version.
 | <code><a href="#projen.github.ActionRefs.property.ACTIONS_UPLOAD_ARTIFACT">ACTIONS_UPLOAD_ARTIFACT</a></code> | <code>string</code> | actions/upload-artifact at v7.0.2. |
 | <code><a href="#projen.github.ActionRefs.property.AMANNN_ACTION_SEMANTIC_PULL_REQUEST">AMANNN_ACTION_SEMANTIC_PULL_REQUEST</a></code> | <code>string</code> | amannn/action-semantic-pull-request at v6.1.4 (immutable). |
 | <code><a href="#projen.github.ActionRefs.property.AWS_ACTIONS_CONFIGURE_AWS_CREDENTIALS">AWS_ACTIONS_CONFIGURE_AWS_CREDENTIALS</a></code> | <code>string</code> | aws-actions/configure-aws-credentials at v6.3.3 (immutable). |
-| <code><a href="#projen.github.ActionRefs.property.CODECOV_CODECOV_ACTION">CODECOV_CODECOV_ACTION</a></code> | <code>string</code> | codecov/codecov-action at v7.1.1 (immutable). |
+| <code><a href="#projen.github.ActionRefs.property.CODECOV_CODECOV_ACTION">CODECOV_CODECOV_ACTION</a></code> | <code>string</code> | codecov/codecov-action at v7.2.0 (immutable). |
 | <code><a href="#projen.github.ActionRefs.property.OVEN_SH_SETUP_BUN">OVEN_SH_SETUP_BUN</a></code> | <code>string</code> | oven-sh/setup-bun at v2.2.0. |
 | <code><a href="#projen.github.ActionRefs.property.PETER_EVANS_CREATE_PULL_REQUEST">PETER_EVANS_CREATE_PULL_REQUEST</a></code> | <code>string</code> | peter-evans/create-pull-request at v8.1.4 (immutable). |
 | <code><a href="#projen.github.ActionRefs.property.PNPM_ACTION_SETUP">PNPM_ACTION_SETUP</a></code> | <code>string</code> | pnpm/action-setup at v6.1.1 (immutable). |
@@ -13782,7 +13782,7 @@ public readonly CODECOV_CODECOV_ACTION: string;
 
 - *Type:* string
 
-codecov/codecov-action at v7.1.1 (immutable).
+codecov/codecov-action at v7.2.0 (immutable).
 
 ---
 
