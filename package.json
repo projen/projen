@@ -102,7 +102,7 @@
     "comment-json": "4.2.2",
     "constructs": "^10.5.0",
     "conventional-changelog-config-spec": "^2.1.0",
-    "dax": "^0.50.2",
+    "dax": "^0.50.3",
     "fast-glob": "^3.3.3",
     "fast-json-patch": "^3.2.1",
     "ini": "^2.0.0",
