@@ -35,8 +35,8 @@ export class ActionRefs {
   public static readonly AMANNN_ACTION_SEMANTIC_PULL_REQUEST = "amannn/action-semantic-pull-request@v6.1.4";
   /** aws-actions/configure-aws-credentials at v6.3.3 (immutable) */
   public static readonly AWS_ACTIONS_CONFIGURE_AWS_CREDENTIALS = "aws-actions/configure-aws-credentials@v6.3.3";
-  /** codecov/codecov-action at v7.1.1 (immutable) */
-  public static readonly CODECOV_CODECOV_ACTION = "codecov/codecov-action@v7.1.1";
+  /** codecov/codecov-action at v7.2.0 (immutable) */
+  public static readonly CODECOV_CODECOV_ACTION = "codecov/codecov-action@v7.2.0";
   /** oven-sh/setup-bun at v2.2.0 */
   public static readonly OVEN_SH_SETUP_BUN = "oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6";
   /** peter-evans/create-pull-request at v8.1.4 (immutable) */

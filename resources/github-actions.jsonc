@@ -92,7 +92,7 @@
     },
     "codecov/codecov-action": {
       "major": "v7",
-      "pin": "v7.1.1",
+      "pin": "v7.2.0",
       "isImmutable": true
     },
     "oven-sh/setup-bun": {
