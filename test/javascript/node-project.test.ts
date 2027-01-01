@@ -1024,9 +1024,10 @@ test("enabling renovatebot does not overturn mergify: false", () => {
     "constructs",
     "jest-junit",
     "projen",
-    "amannn/action-semantic-pull-request",
     "actions/checkout",
     "actions/upload-artifact",
+    "amannn/action-semantic-pull-request",
+    "actions/setup-node",
     "actions/download-artifact",
     "peter-evans/create-pull-request",
   ]);
@@ -1057,9 +1058,10 @@ test("renovatebot ignored dependency overrides", () => {
     "axios",
     "some-overriden-package",
     "projen",
-    "amannn/action-semantic-pull-request",
     "actions/checkout",
     "actions/upload-artifact",
+    "amannn/action-semantic-pull-request",
+    "actions/setup-node",
     "actions/download-artifact",
     "peter-evans/create-pull-request",
   ]);

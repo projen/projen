@@ -1,7 +1,6 @@
 import { Component } from "./component";
 import { DependencyType } from "./dependencies";
 import { GithubWorkflow } from "./github/workflows";
-import type { Job, JobCallingReusableWorkflow } from "./github/workflows-model";
 import { JsonFile } from "./json";
 import type { Project } from "./project";
 
@@ -202,21 +201,15 @@ export class Renovatebot extends Component {
           component instanceof GithubWorkflow && component.file !== undefined,
       )
       .sort((w1, w2) => w1.name.localeCompare(w2.name));
-    if (workflows.length > 0) {
-      const actions: string[] = workflows
-        .flatMap((workflow) => Object.values(workflow.jobs))
-        .flatMap((job) => (job as Job).steps)
-        .map((step) => step?.uses?.split("@")[0])
-        .filter((actionName) => !!actionName) as string[];
+    const jobs: any[] = workflows.flatMap((workflow) =>
+      Object.values(workflow._renderWorkflow().jobs),
+    );
+    const steps = jobs
+      .flatMap((job) => job.steps ?? [])
+      .flatMap((step) => [step, ...(step.parallel ?? [])]);
 
-      const reusableWorkflows: string[] = workflows
-        .flatMap((workflow) => Object.values(workflow.jobs))
-        .flatMap((job) => (job as JobCallingReusableWorkflow).uses)
-        .map((reusableWorkflow) => reusableWorkflow?.split("@")[0]);
-
-      renovateIgnore.push(...new Set(actions));
-      renovateIgnore.push(...new Set(reusableWorkflows));
-    }
+    renovateIgnore.push(...usedNames(steps));
+    renovateIgnore.push(...usedNames(jobs));
 
     const extendsPresets = [
       ":preserveSemverRanges",
@@ -250,4 +243,13 @@ export class Renovatebot extends Component {
       ...this.overrideConfig,
     };
   }
+}
+
+/**
+ * Names of the actions or reusable workflows used, without their version.
+ */
+function usedNames(items: { uses?: string }[]): Set<string> {
+  return new Set(
+    items.flatMap((item) => (item.uses ? [item.uses.split("@")[0]] : [])),
+  );
 }

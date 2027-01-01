@@ -191,7 +191,7 @@ export class GithubWorkflow extends Component {
       }
 
       this.file = new YamlFile(this.project, `.github/workflows/${fileName}`, {
-        obj: () => this.renderWorkflow(),
+        obj: () => this._renderWorkflow(),
         // GitHub needs to read the file from the repository in order to work.
         committed: true,
       });
@@ -505,7 +505,12 @@ export class GithubWorkflow extends Component {
     }
   }
 
-  private renderWorkflow() {
+  /**
+   * Render the content of the workflow file.
+   *
+   * @internal
+   */
+  public _renderWorkflow() {
     return {
       name: this.name,
       "run-name": this.runName,

@@ -101,6 +101,39 @@ describe("renovatebot", () => {
     ]);
   });
 
+  test("renovatebot: will ignore all actions of the generated workflow files", () => {
+    // GIVEN
+    const p = new TypeScriptProject({
+      name: "test",
+      defaultReleaseBranch: "main",
+      renovatebot: true,
+    });
+    p.github!.actions.set("actions/checkout", "own-org/checkout@v1");
+    p.github!.addWorkflow("self-added").addJob("actions", {
+      permissions: {},
+      tools: { java: { version: "21" } },
+      steps: [{ parallel: [{ uses: "actions/cache@v4" }] }],
+    });
+
+    // WHEN
+    const snapshot = Testing.snapshot(p).files;
+
+    // THEN
+    const workflows = Object.entries(snapshot)
+      .filter(([file]) => file.startsWith(".github/workflows/"))
+      .map(([_, content]) => JSON.stringify(content));
+    const used = workflows
+      .flatMap((content) => content.match(/(?<="uses":")[^@"]+/g) ?? [])
+      .sort();
+    const ignored = snapshot["renovate.json5"].ignoreDeps.filter(
+      (dep: string) => /^[^@].*\//.test(dep),
+    );
+
+    expect(used).toContain("own-org/checkout");
+    expect(used).toContain("actions/setup-java");
+    expect(ignored.sort()).toEqual([...new Set(used)]);
+  });
+
   test("renovatebot: will ignore workflow actions created manually", () => {
     // GIVEN
     const p = new TestProject({
