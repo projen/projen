@@ -1,5 +1,6 @@
 import { Testing } from "../../src";
 import { BuildWorkflow } from "../../src/build";
+import { NodePackageManager, NodeProject } from "../../src/javascript";
 import type { Project } from "../../src/project";
 import { TestProject } from "../util";
 
@@ -170,6 +171,59 @@ describe("checkout ref", () => {
       "${{ github.event.pull_request.head.repo.full_name }}",
     );
   });
+});
+
+describe("post-build job with dependencies", () => {
+  test.each([
+    [NodePackageManager.PNPM, "Setup pnpm"],
+    [NodePackageManager.BUN, "Setup bun"],
+    [NodePackageManager.YARN_BERRY, "Enable corepack"],
+  ])("sets up %s before the install", (packageManager, setupStep) => {
+    const p = new NodeProject({
+      name: "test",
+      defaultReleaseBranch: "main",
+      packageManager,
+    });
+    p.buildWorkflow!.addPostBuildJobTask(p.addTask("verify"));
+
+    const build = synthWorkflows(p)[".github/workflows/build.yml"];
+    const steps = build.jobs["post-build-verify"].steps.map((s: any) => s.name);
+    expect(steps).toContain(setupStep);
+    expect(steps.indexOf(setupStep)).toBeLessThan(
+      steps.indexOf("Install dependencies"),
+    );
+  });
+
+  test("uses the Node.js version of the project", () => {
+    const p = new NodeProject({
+      name: "test",
+      defaultReleaseBranch: "main",
+      workflowNodeVersion: "22.x",
+    });
+    p.buildWorkflow!.addPostBuildJobTask(p.addTask("verify"));
+
+    expect(nodeVersions(p, "post-build-verify")).toEqual(["22.x"]);
+  });
+
+  test("tools can set a different Node.js version", () => {
+    const p = new NodeProject({
+      name: "test",
+      defaultReleaseBranch: "main",
+      workflowNodeVersion: "22.x",
+    });
+    p.buildWorkflow!.addPostBuildJobTask(p.addTask("verify"), {
+      tools: { node: { version: "24.x" } },
+    });
+
+    expect(nodeVersions(p, "post-build-verify")).toEqual(["24.x"]);
+  });
+
+  function nodeVersions(p: Project, jobId: string): string[] {
+    const build = synthWorkflows(p)[".github/workflows/build.yml"];
+    return build.jobs[jobId].steps
+      .filter((s: any) => s.uses?.startsWith("actions/setup-node"))
+      .map((s: any) => s.with["node-version"]);
+  }
 });
 
 describe("self-mutation", () => {
