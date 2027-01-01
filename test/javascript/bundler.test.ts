@@ -3,6 +3,7 @@ import type { BundlerOptions } from "../../src/javascript";
 import {
   BundleLogLevel,
   Bundler,
+  Charset,
   NodeProject,
   RunBundleTask,
   SourceMapMode,
@@ -409,6 +410,41 @@ test("format can be set to esm", () => {
   const watchCommand = tasks["bundle:hello:watch"].steps[0].execArgs;
   expect(bundleCommand).toContain("--format=esm");
   expect(watchCommand).toContain("--format=esm");
+});
+
+test("charset can be configured", () => {
+  const p = new NodeProject({
+    name: "test",
+    defaultReleaseBranch: "main",
+  });
+
+  p.bundler.addBundle("./src/hello.ts", {
+    platform: "node",
+    target: "node18",
+    charset: Charset.UTF8,
+  });
+
+  const { tasks } = Testing.snapshot(p).files[".projen/tasks.json"];
+  expect(tasks["bundle:hello"].steps[0].execArgs).toContain("--charset=utf8");
+});
+
+test("sourcesContent can be disabled", () => {
+  const p = new NodeProject({
+    name: "test",
+    defaultReleaseBranch: "main",
+  });
+
+  p.bundler.addBundle("./src/hello.ts", {
+    platform: "node",
+    target: "node18",
+    sourcemap: true,
+    sourcesContent: false,
+  });
+
+  const { tasks } = Testing.snapshot(p).files[".projen/tasks.json"];
+  expect(tasks["bundle:hello"].steps[0].execArgs).toContain(
+    "--sources-content=false",
+  );
 });
 
 test("define, minify, sourcesContent, logLevel, keepNames, metafile, banner, footer, mainFields, inject", () => {
