@@ -1479,7 +1479,7 @@ export class NodePackage extends Component {
 
     return {
       npmAccess,
-      npmRegistry: npmr.hostname + this.renderNpmRegistryPath(npmr.pathname!),
+      npmRegistry: npmr.host + this.renderNpmRegistryPath(npmr.pathname!),
       npmRegistryUrl: npmr.href,
       npmTokenSecret: options.npmTrustedPublishing
         ? undefined

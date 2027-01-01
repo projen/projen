@@ -486,6 +486,24 @@ describe("npm publishing options", () => {
     );
   });
 
+  test("registry with port", () => {
+    // GIVEN
+    const project = new TestProject();
+
+    // WHEN
+    const npm = new NodePackage(project, {
+      npmRegistryUrl: "https://foo.bar:8443/path/",
+    });
+
+    // THEN
+    expect(npm.npmRegistry).toStrictEqual("foo.bar:8443/path/");
+    expect(npm.npmRegistryUrl).toStrictEqual("https://foo.bar:8443/path/");
+    expect(packageJson(project).publishConfig).toHaveProperty(
+      "registry",
+      "https://foo.bar:8443/path/",
+    );
+  });
+
   test("registry with path without trailing slash", () => {
     // GIVEN
     const project = new TestProject();
