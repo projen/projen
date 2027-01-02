@@ -1,0 +1,31 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`module types CommonJS 1`] = `
+"const { readFile, stat: s } = require("fs");
+const myPlugin = require("my-plugin");
+
+module.exports = {
+  "plugin": myPlugin,
+  "rules": [
+    readFile,
+    s,
+  ],
+  "root": true,
+};
+"
+`;
+
+exports[`module types ESM 1`] = `
+"import { readFile, stat as s } from "fs";
+import myPlugin from "my-plugin";
+
+export default {
+  "plugin": myPlugin,
+  "rules": [
+    readFile,
+    s,
+  ],
+  "root": true,
+};
+"
+`;
