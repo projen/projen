@@ -1,5 +1,6 @@
 import type { GitHub } from "./github";
 import { Component } from "../component";
+import { Defer } from "../deferred";
 import { kebabCaseKeys } from "../util";
 import { YamlFile } from "../yaml";
 
@@ -512,8 +513,12 @@ export class Dependabot extends Component {
             interval:
               options.scheduleInterval ?? DependabotScheduleInterval.DAILY,
           },
-          allow: () => (this.allow.length > 0 ? this.allow : undefined),
-          ignore: () => (this.ignore.length > 0 ? this.ignore : undefined),
+          allow: Defer.listFrom({
+            produce: () => (this.allow.length > 0 ? this.allow : undefined),
+          }) as any,
+          ignore: Defer.listFrom({
+            produce: () => (this.ignore.length > 0 ? this.ignore : undefined),
+          }) as any,
           labels: options.labels ? options.labels : undefined,
           registries: registries ? Object.keys(registries) : undefined,
           groups: groups ? groups : undefined,
@@ -579,7 +584,9 @@ export class Dependabot extends Component {
   public addIgnore(dependencyName: string, ...versions: string[]) {
     this.ignore.push({
       "dependency-name": dependencyName,
-      versions: () => (versions.length > 0 ? versions : undefined),
+      versions: Defer.listFrom({
+        produce: () => (versions.length > 0 ? versions : undefined),
+      }) as any,
     });
   }
 }

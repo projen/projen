@@ -2,6 +2,7 @@ import * as path from "path";
 import * as semver from "semver";
 import { NodeProject } from ".";
 import { Component } from "../component";
+import { Defer } from "../deferred";
 import { JsonFile } from "../json";
 import type { Project } from "../project";
 import { normalizePersistedPath } from "../util";
@@ -833,8 +834,8 @@ export class TypescriptConfig extends Component {
           path: normalizePersistedPath(reference.path),
         })),
         compilerOptions: this.compilerOptions,
-        include: () => this.include,
-        exclude: () => this.exclude,
+        include: Defer.listFrom({ produce: () => this.include }),
+        exclude: Defer.listFrom({ produce: () => this.exclude }),
       },
     });
 

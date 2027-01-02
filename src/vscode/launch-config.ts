@@ -1,5 +1,6 @@
 import type { VsCode } from "./vscode";
 import { Component } from "../component";
+import { Defer } from "../deferred";
 import { JsonFile } from "../json";
 
 /**
@@ -149,11 +150,13 @@ export class VsCodeLaunchConfig extends Component {
     };
 
     this.file = new JsonFile(vscode.project, ".vscode/launch.json", {
-      obj: () => ({
-        ...this.content,
-        configurations: this.content.configurations.map(
-          VsCodeLaunchConfig.renderLaunchConfig,
-        ),
+      obj: Defer.objectFrom({
+        produce: () => ({
+          ...this.content,
+          configurations: this.content.configurations.map(
+            VsCodeLaunchConfig.renderLaunchConfig,
+          ),
+        }),
       }),
     });
   }

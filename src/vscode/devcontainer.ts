@@ -1,5 +1,6 @@
 import { PROJEN_VERSION } from "../common";
 import { Component } from "../component";
+import { Defer } from "../deferred";
 import type {
   DevEnvironmentDockerImage,
   DevEnvironmentOptions,
@@ -99,14 +100,18 @@ export class DevContainer
     }
 
     this.config = {
-      image: () => this.dockerImage?.image,
+      image: Defer.stringFrom({ produce: () => this.dockerImage?.image }),
       build: {
-        dockerfile: () => this.dockerImage?.dockerFile,
+        dockerfile: Defer.stringFrom({
+          produce: () => this.dockerImage?.dockerFile,
+        }),
       },
-      postCreateCommand: () => this.renderTasks(),
+      postCreateCommand: Defer.stringFrom({
+        produce: () => this.renderTasks(),
+      }),
       forwardPorts: this.ports,
       extensions: this.vscodeExtensions,
-      features: () => this.renderFeatures(),
+      features: Defer.objectFrom({ produce: () => this.renderFeatures() }),
     };
 
     new JsonFile(this.project, DEVCONTAINER_FILE, {

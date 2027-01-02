@@ -18,6 +18,7 @@ import {
   isNpm,
   executeCommandPriorInstallation,
 } from "./util";
+import { Defer, Token } from "../deferred";
 import { DEFAULT_GITHUB_ACTIONS_USER } from "../github/constants";
 import { projectPathRelativeToRepoRoot } from "../github/private/util";
 import { WorkflowActions } from "../github/workflow-actions";
@@ -293,7 +294,7 @@ export class UpgradeDependencies extends Component {
       // update package.json and lock files.
       env: taskEnv,
       description: this.pullRequestTitle,
-      steps: { toJSON: () => this.renderTaskSteps() } as any,
+      steps: Defer.listFrom({ produce: () => this.renderTaskSteps() }) as any,
     });
     this.upgradeTask.lock(); // this task is a lazy value, so make it readonly
 
@@ -458,13 +459,15 @@ export class UpgradeDependencies extends Component {
    */
   private renderUpgradePackagesCommand(include: string[]): string[] {
     function upgradePackages(command: string[], cooldownFlag?: string) {
-      return () => {
-        const parts = [...command, ...include];
-        if (cooldownFlag) {
-          parts.push(cooldownFlag);
-        }
-        return parts;
-      };
+      return Defer.listFrom({
+        produce: () => {
+          const parts = [...command, ...include];
+          if (cooldownFlag) {
+            parts.push(cooldownFlag);
+          }
+          return parts;
+        },
+      });
     }
 
     const packageManager = this.project.package.packageManager;
@@ -509,7 +512,7 @@ export class UpgradeDependencies extends Component {
 
     // return a lazy function so that dependencies include ones that were
     // added post project instantiation (i.e using project.addDeps)
-    return lazy as unknown as string[];
+    return Token.asStringList(lazy);
   }
 
   private buildDependencyList(includeDependenciesWithConstraint: boolean) {

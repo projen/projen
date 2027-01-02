@@ -1,4 +1,5 @@
 import { Component } from "../component";
+import { Defer } from "../deferred";
 import type { MavenRepository } from "../java";
 import { JsonFile } from "../json";
 import type { Project } from "../project";
@@ -154,12 +155,12 @@ export class SmithyBuild extends Component {
     this.manifest = {
       version: this.version,
       outputDirectory: this.outputDirectory,
-      imports: () => this._imports,
-      projections: () => this._projections,
-      plugins: () => this._plugins,
+      imports: Defer.listFrom({ produce: () => this._imports }),
+      projections: Defer.objectFrom({ produce: () => this._projections }),
+      plugins: Defer.objectFrom({ produce: () => this._plugins }),
       ignoreMissingPlugins: this.ignoreMissingPlugins,
-      maven: () => this._maven,
-      sources: () => this._sources,
+      maven: Defer.objectFrom({ produce: () => this._maven }),
+      sources: Defer.listFrom({ produce: () => this._sources }),
     };
 
     new JsonFile(this.project, "smithy-build.json", {

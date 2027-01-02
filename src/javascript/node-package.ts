@@ -22,6 +22,7 @@ import type { YarnrcOptions } from "./yarnrc";
 import { Yarnrc } from "./yarnrc";
 import { resolve as resolveJson } from "../_resolve";
 import { Component } from "../component";
+import { Defer } from "../deferred";
 import { DependencyType } from "../dependencies";
 import { JsonFile } from "../json";
 import type { Project } from "../project";
@@ -884,34 +885,42 @@ export class NodePackage extends Component {
             directory: options.repositoryDirectory,
           },
       bin: () => this.renderBin(),
-      scripts: () => this.renderScripts(),
+      scripts: Defer.objectFrom({ produce: () => this.renderScripts() }),
       author: this.renderAuthor(options),
       devDependencies: {},
       peerDependencies: {},
-      peerDependenciesMeta: () => this.renderPeerDependenciesMeta(),
+      peerDependenciesMeta: Defer.objectFrom({
+        produce: () => this.renderPeerDependenciesMeta(),
+      }),
       dependencies: {},
       bundledDependencies: [],
       ...this.renderPackageResolutions(),
-      keywords: () => this.renderKeywords(),
+      keywords: Defer.listFrom({ produce: () => this.renderKeywords() }),
       config: options.config,
-      engines: () => this.renderEngines(),
-      devEngines: () => this.renderDevEngines(),
+      engines: Defer.objectFrom({ produce: () => this.renderEngines() }),
+      devEngines: Defer.objectFrom({ produce: () => this.renderDevEngines() }),
       main: this.entrypoint !== "" ? this.entrypoint : undefined,
-      license: () => this.license ?? UNLICENSED,
+      license: Defer.stringFrom({ produce: () => this.license ?? UNLICENSED }),
       homepage: options.homepage,
       stability: options.stability,
-      publishConfig: () => this.renderPublishConfig(),
+      publishConfig: Defer.objectFrom({
+        produce: () => this.renderPublishConfig(),
+      }),
       typesVersions: this._prev?.typesVersions,
       allowScripts:
         this.packageManager === NodePackageManager.NPM
-          ? () => this.renderNpmAllowScripts()
+          ? Defer.objectFrom({ produce: () => this.renderNpmAllowScripts() })
           : undefined,
       trustedDependencies:
         this.packageManager === NodePackageManager.BUN
-          ? () => this.renderBunTrustedDependencies()
+          ? Defer.listFrom({
+              produce: () => this.renderBunTrustedDependencies(),
+            })
           : undefined,
       dependenciesMeta: isYarnBerry(this.packageManager)
-        ? () => this.renderYarnBerryDependenciesMeta()
+        ? Defer.objectFrom({
+            produce: () => this.renderYarnBerryDependenciesMeta(),
+          })
         : undefined,
 
       // in release CI builds we bump the version before we run "build" so we want
@@ -1737,8 +1746,9 @@ export class NodePackage extends Component {
       }
     }
 
-    // returns a lazy value to normalize during synthesis
-    const normalize = (obj: any) => () => sorted(obj);
+    // returns a deferred value to normalize during synthesis
+    const normalize = (obj: any) =>
+      Defer.objectFrom({ produce: () => sorted(obj) });
 
     // update the manifest we are about to save into `package.json`
     this.manifest.devDependencies = normalize(devDependencies);
@@ -1920,17 +1930,17 @@ export class NodePackage extends Component {
     switch (this.packageManager) {
       case NodePackageManager.NPM:
       case NodePackageManager.BUN:
-        return { overrides: render };
+        return { overrides: Defer.objectFrom({ produce: render }) };
       case NodePackageManager.PNPM:
         return this.project.parent
           ? undefined
-          : { pnpm: { overrides: render } };
+          : { pnpm: { overrides: Defer.objectFrom({ produce: render }) } };
       case NodePackageManager.YARN:
       case NodePackageManager.YARN2:
       case NodePackageManager.YARN_CLASSIC:
       case NodePackageManager.YARN_BERRY:
       default:
-        return { resolutions: render };
+        return { resolutions: Defer.objectFrom({ produce: render }) };
     }
   }
 

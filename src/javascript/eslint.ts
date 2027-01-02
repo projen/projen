@@ -1,6 +1,7 @@
 import { Prettier } from "./prettier";
 import type { ICompareString } from "../compare";
 import { Component } from "../component";
+import { Defer } from "../deferred";
 import type { NodeProject } from "../javascript";
 import { JsonFile } from "../json";
 import type { ObjectFile } from "../object-file";
@@ -326,7 +327,9 @@ export class Eslint extends Component {
         "error",
         {
           // Only allow importing devDependencies from "devdirs".
-          devDependencies: () => this.renderDevDepsAllowList(),
+          devDependencies: Defer.listFrom({
+            produce: () => this.renderDevDepsAllowList(),
+          }),
           optionalDependencies: false, // Disallow importing optional dependencies (those shouldn't be in use in the project)
           peerDependencies: true, // Allow importing peer dependencies (that aren't also direct dependencies)
         },
@@ -422,10 +425,12 @@ export class Eslint extends Component {
           ? { projectService: () => this.renderProjectService(tsconfig) }
           : { project: tsconfig }),
       },
-      extends: () =>
-        Array.from(this._extends).sort((a, b) =>
-          this.sortExtends.compare(a, b),
-        ),
+      extends: Defer.listFrom({
+        produce: () =>
+          Array.from(this._extends).sort((a, b) =>
+            this.sortExtends.compare(a, b),
+          ),
+      }),
       settings: {
         "import/parsers": {
           "@typescript-eslint/parser": [".ts", ".tsx"],
@@ -445,7 +450,9 @@ export class Eslint extends Component {
         },
       },
       ignorePatterns: this.ignorePatterns,
-      rules: () => ({ ...this._formattingRules, ...this.rules }),
+      rules: Defer.objectFrom({
+        produce: () => ({ ...this._formattingRules, ...this.rules }),
+      }),
       overrides: this.overrides,
     };
 

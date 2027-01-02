@@ -8,6 +8,7 @@ import type {
 } from "./node-config";
 import { NodeConfigFile } from "./node-config-file";
 import { NodeProject } from "./node-project";
+import { Defer, Token } from "../deferred";
 import { deepMerge } from "../util";
 import { closestProjectMustBe } from "../util/constructs";
 
@@ -446,9 +447,12 @@ export class NodeNativeTestRunner extends Component {
       // lazily resolved at synthesis time, so that reporters added or
       // removed via `reporters` after construction are reflected in the
       // generated file.
-      testReporter: (() => this.reporters.list().map((r) => r.name)) as any,
-      testReporterDestination: (() =>
-        this.reporters.list().map((r) => r.destination.value)) as any,
+      testReporter: Defer.listFrom({
+        produce: () => this.reporters.list().map((r) => r.name),
+      }) as any,
+      testReporterDestination: Defer.listFrom({
+        produce: () => this.reporters.list().map((r) => r.destination.value),
+      }) as any,
     };
     const test: NodeConfigSchemaTest = deepMerge(
       [defaultTest, options.testConfig ?? {}],
@@ -581,13 +585,11 @@ export class NodeNativeTestRunner extends Component {
  * Defers resolution of a `TaskStep`'s `execArgs` to synthesis time, when the
  * tasks manifest is rendered.
  *
- * `TaskStep.execArgs` is typed as a plain `string[]`, but the manifest is
- * written through the generic `resolve()` walker (see
- * `ProjenTaskRunner.tasksManifest`) - the same mechanism `JsonFile`/`ObjectFile`
- * use for lazy values elsewhere (e.g. `NodeReporters.list`, `TestMatch`).
- * That walker calls any function it finds, so a callback deferred here runs
- * once, at that point, in place of a plain array.
+ * `TaskStep.execArgs` is typed as a plain `string[]`, so the deferred list is
+ * cast with `Token.asStringList`. The manifest is written through the generic
+ * `resolve()` walker (see `ProjenTaskRunner.tasksManifest`), which swaps the
+ * token for the list. The callback runs once, at that point.
  */
 function lazyExecArgs(fn: () => string[]): string[] {
-  return fn as any;
+  return Token.asStringList(Defer.listFrom({ produce: fn }));
 }

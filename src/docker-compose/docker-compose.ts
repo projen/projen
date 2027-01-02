@@ -21,6 +21,7 @@ import type {
   IDockerComposeVolumeConfig,
 } from "./docker-compose-volume";
 import { Component } from "../component";
+import { Defer } from "../deferred";
 import type { Project } from "../project";
 import { YamlFile } from "../yaml";
 
@@ -166,7 +167,7 @@ export class DockerCompose extends Component {
     this.file = new YamlFile(project, `docker-compose.${nameSuffix}`, {
       committed: true,
       readonly: true,
-      obj: () => this._synthesizeDockerCompose(),
+      obj: Defer.objectFrom({ produce: () => this._synthesizeDockerCompose() }),
     });
 
     if (props?.schemaVersion && !parseFloat(props.schemaVersion)) {

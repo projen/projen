@@ -4,6 +4,7 @@ import { JsonFile } from "../json";
 import type { Project } from "../project";
 import { tryReadFileSync } from "../util";
 import { FEATURE_FLAGS_V2 } from "./internal";
+import { Defer } from "../deferred";
 
 /**
  * CDK V2 feature flags configuration.
@@ -213,8 +214,8 @@ export class CdkConfig extends Component {
         output: this.cdkout,
         build: options.buildCommand,
         watch: {
-          include: () => this._include,
-          exclude: () => this._exclude,
+          include: Defer.listFrom({ produce: () => this._include }),
+          exclude: Defer.listFrom({ produce: () => this._exclude }),
         },
       },
     });

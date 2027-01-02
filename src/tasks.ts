@@ -168,9 +168,9 @@ export class Tasks extends Component {
 
   public resolveTasksManifest(resolver: IResolver): TasksManifest {
     const obj = {
-      env: (() => this.renderEnv()) as any,
-      shell: (() => this._shell?._render()) as any,
-      tasks: (() => this.renderTasks()) as any,
+      env: this.renderEnv(),
+      shell: this._shell?._render(),
+      tasks: this.renderTasks(),
     };
 
     return (

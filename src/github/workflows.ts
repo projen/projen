@@ -8,6 +8,7 @@ import type { GithubCredentials } from "./github-credentials";
 import type * as workflows from "./workflows-model";
 import { resolve } from "../_resolve";
 import { Component } from "../component";
+import { Defer } from "../deferred";
 import { deepMerge, kebabCaseKeys } from "../util";
 import { YamlFile } from "../yaml";
 
@@ -191,7 +192,7 @@ export class GithubWorkflow extends Component {
       }
 
       this.file = new YamlFile(this.project, `.github/workflows/${fileName}`, {
-        obj: () => this.renderWorkflow(),
+        obj: Defer.objectFrom({ produce: () => this.renderWorkflow() }),
         // GitHub needs to read the file from the repository in order to work.
         committed: true,
       });

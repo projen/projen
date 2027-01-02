@@ -5,6 +5,7 @@ import type { GithubWorkflow } from "./workflows";
 import type { Job } from "./workflows-model";
 import { JobPermission } from "./workflows-model";
 import { Component } from "../component";
+import { Defer, Token } from "../deferred";
 import type { RunsOnOptions } from "../runner-options";
 
 const DEFAULT_USERNAMES = ["github-actions[bot]"];
@@ -113,7 +114,9 @@ export class AutoApprove extends Component {
       permissions: {
         pullRequests: JobPermission.WRITE,
       },
-      if: (() => this.renderCondition()) as any,
+      if: Token.asString(
+        Defer.stringFrom({ produce: () => this.renderCondition() }),
+      ),
       environment: credentials.environment,
       steps: [
         ...credentials.setupSteps,

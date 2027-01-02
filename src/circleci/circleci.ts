@@ -1,5 +1,6 @@
 import type { WorkflowJob, Workflow, Job } from "./model";
 import { Component } from "../component";
+import { Defer } from "../deferred";
 import type { Project } from "../project";
 import { snakeCaseKeys } from "../util";
 import { YamlFile } from "../yaml";
@@ -105,7 +106,7 @@ export class Circleci extends Component {
     this.workflows = options.workflows ?? [];
     this.jobs = options.jobs ?? [];
     this.file = new YamlFile(project, ".circleci/config.yml", {
-      obj: () => this.renderCircleCi(),
+      obj: Defer.objectFrom({ produce: () => this.renderCircleCi() }),
     });
   }
 
