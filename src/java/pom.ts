@@ -1,3 +1,4 @@
+import { validRange } from "semver";
 import { resolve } from "../_resolve";
 import type { ICompareString } from "../compare";
 import { Component } from "../component";
@@ -299,7 +300,8 @@ export class Pom extends Component {
   /**
    * Adds a runtime dependency.
    *
-   * @param spec Format `<groupId>/<artifactId>@<semver>`
+   * @param spec Format `<groupId>/<artifactId>@<version>`, where `<version>` is a SemVer range
+   * (converted to a Maven version range) or a Maven version such as `2.7.0.Final` (used as-is)
    */
   public addDependency(spec: string) {
     this.project.deps.addDependency(spec, DependencyType.RUNTIME);
@@ -308,7 +310,8 @@ export class Pom extends Component {
   /**
    * Adds a test dependency.
    *
-   * @param spec Format `<groupId>/<artifactId>@<semver>`
+   * @param spec Format `<groupId>/<artifactId>@<version>`, where `<version>` is a SemVer range
+   * (converted to a Maven version range) or a Maven version such as `2.7.0.Final` (used as-is)
    */
   public addTestDependency(spec: string) {
     this.project.deps.addDependency(spec, DependencyType.TEST);
@@ -461,7 +464,8 @@ export interface PluginOptions {
   /**
    * You could configure the dependencies for the plugin.
    *
-   * Dependencies are in `<groupId>/<artifactId>@<semver>` format.
+   * Dependencies use the format `<groupId>/<artifactId>@<version>`, where `<version>` is a SemVer range
+   * (converted to a Maven version range) or a Maven version such as `2.7.0.Final` (used as-is).
    *
    * @default []
    */
@@ -512,8 +516,17 @@ function mavenCoords(dep: DependencyCoordinates) {
   return {
     groupId: parts[0],
     artifactId: parts[1],
-    version: dep.version ? toMavenVersionRange(dep.version) : undefined,
+    version: dep.version ? mavenVersion(dep.version) : undefined,
   };
+}
+
+/**
+ * Converts a dependency version to a Maven version. SemVer ranges are
+ * converted to Maven's bracket notation, while versions that are not valid
+ * SemVer (e.g. `2.7.0.Final`) are native Maven versions and are used as-is.
+ */
+function mavenVersion(version: string) {
+  return validRange(version) === null ? version : toMavenVersionRange(version);
 }
 
 function pluginConfig(options: PluginOptions = {}) {

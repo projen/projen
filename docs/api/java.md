@@ -320,7 +320,7 @@ Adds a runtime dependency.
 
 - *Type:* string
 
-Format `<groupId>/<artifactId>@<semver>`.
+Format `<groupId>/<artifactId>@<version>`, where `<version>` is a SemVer range (converted to a Maven version range) or a Maven version such as `2.7.0.Final` (used as-is).
 
 ---
 
@@ -362,7 +362,7 @@ Adds a test dependency.
 
 - *Type:* string
 
-Format `<groupId>/<artifactId>@<semver>`.
+Format `<groupId>/<artifactId>@<version>`, where `<version>` is a SemVer range (converted to a Maven version range) or a Maven version such as `2.7.0.Final` (used as-is).
 
 ---
 
@@ -2062,7 +2062,7 @@ Adds a runtime dependency.
 
 - *Type:* string
 
-Format `<groupId>/<artifactId>@<semver>`.
+Format `<groupId>/<artifactId>@<version>`, where `<version>` is a SemVer range (converted to a Maven version range) or a Maven version such as `2.7.0.Final` (used as-is).
 
 ---
 
@@ -2156,7 +2156,7 @@ Adds a test dependency.
 
 - *Type:* string
 
-Format `<groupId>/<artifactId>@<semver>`.
+Format `<groupId>/<artifactId>@<version>`, where `<version>` is a SemVer range (converted to a Maven version range) or a Maven version such as `2.7.0.Final` (used as-is).
 
 ---
 
@@ -3240,7 +3240,8 @@ public readonly deps: string[];
 
 List of runtime dependencies for this project.
 
-Dependencies use the format: `<groupId>/<artifactId>@<semver>`
+Dependencies use the format `<groupId>/<artifactId>@<version>`, where `<version>` is a SemVer range
+(converted to a Maven version range) or a Maven version such as `2.7.0.Final` (used as-is).
 
 Additional dependencies can be added via `project.addDependency()`.
 
@@ -3338,7 +3339,8 @@ public readonly testDeps: string[];
 
 List of test dependencies for this project.
 
-Dependencies use the format: `<groupId>/<artifactId>@<semver>`
+Dependencies use the format `<groupId>/<artifactId>@<version>`, where `<version>` is a SemVer range
+(converted to a Maven version range) or a Maven version such as `2.7.0.Final` (used as-is).
 
 Additional dependencies can be added via `project.addTestDependency()`.
 
@@ -3946,7 +3948,8 @@ public readonly deps: string[];
 
 List of runtime dependencies for this project.
 
-Dependencies use the format: `<groupId>/<artifactId>@<semver>`
+Dependencies use the format `<groupId>/<artifactId>@<version>`, where `<version>` is a SemVer range
+(converted to a Maven version range) or a Maven version such as `2.7.0.Final` (used as-is).
 
 Additional dependencies can be added via `project.addDependency()`.
 
@@ -4044,7 +4047,8 @@ public readonly testDeps: string[];
 
 List of test dependencies for this project.
 
-Dependencies use the format: `<groupId>/<artifactId>@<semver>`
+Dependencies use the format `<groupId>/<artifactId>@<version>`, where `<version>` is a SemVer range
+(converted to a Maven version range) or a Maven version such as `2.7.0.Final` (used as-is).
 
 Additional dependencies can be added via `project.addTestDependency()`.
 
@@ -4635,7 +4639,8 @@ public readonly dependencies: string[];
 
 You could configure the dependencies for the plugin.
 
-Dependencies are in `<groupId>/<artifactId>@<semver>` format.
+Dependencies use the format `<groupId>/<artifactId>@<version>`, where `<version>` is a SemVer range
+(converted to a Maven version range) or a Maven version such as `2.7.0.Final` (used as-is).
 
 ---
 
