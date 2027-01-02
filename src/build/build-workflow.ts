@@ -58,6 +58,14 @@ export interface BuildWorkflowCommonOptions {
   readonly preBuildSteps?: JobStep[];
 
   /**
+   * Name of the artifact uploaded when the build changes files.
+   *
+   * The self-mutation workflow only applies the artifact named `repo.patch`.
+   * @default "repo.patch"
+   */
+  readonly mutationPatchArtifactName?: string;
+
+  /**
    * Build workflow triggers
    * @default "{ pullRequest: {}, workflowDispatch: {} }"
    */
@@ -270,7 +278,11 @@ export class BuildWorkflow extends Component {
             },
           }
         : undefined,
-      steps: (() => this.renderBuildSteps(projectPathRelativeToRoot)) as any,
+      steps: (() =>
+        this.renderBuildSteps(
+          projectPathRelativeToRoot,
+          options.mutationPatchArtifactName,
+        )) as any,
       outputs: {
         [SELF_MUTATION_HAPPENED_OUTPUT]: {
           stepId: SELF_MUTATION_STEP,
@@ -551,7 +563,10 @@ export class BuildWorkflow extends Component {
   /**
    * Called (lazily) during synth to render the build job steps.
    */
-  private renderBuildSteps(projectPathRelativeToRoot: string): JobStep[] {
+  private renderBuildSteps(
+    projectPathRelativeToRoot: string,
+    mutationPatchArtifactName?: string,
+  ): JobStep[] {
     return [
       WorkflowSteps.checkout({
         with: {
@@ -578,6 +593,7 @@ export class BuildWorkflow extends Component {
         stepId: SELF_MUTATION_STEP,
         outputName: SELF_MUTATION_HAPPENED_OUTPUT,
         patchFile: SELF_MUTATION_PATCH_FILE,
+        artifactName: mutationPatchArtifactName,
         mutationError:
           "Files were changed during build (see build log). If this was triggered from a fork, you will need to update your branch.",
       }),

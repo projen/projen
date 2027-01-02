@@ -1,4 +1,4 @@
-import { type Component, Testing } from "../../src";
+import { type Component, JsonPatch, Testing } from "../../src";
 import { PROJEN_MARKER } from "../../src/common";
 import { DependencyType } from "../../src/dependencies";
 import { GithubCredentials } from "../../src/github";
@@ -880,6 +880,54 @@ test("mutableBuild will push changes to PR branches", () => {
   const selfMutation = output[".github/workflows/self-mutation.yml"];
   expect(workflow.jobs.build.steps).toMatchSnapshot();
   expect(selfMutation.jobs["self-mutation"].steps).toMatchSnapshot();
+});
+
+test("matrix builds can reserve repo.patch for one job", () => {
+  const mutationPatchArtifactName =
+    "${{ strategy.job-index == 0 && 'repo.patch' || format('repo.patch-{0}', strategy.job-index) }}";
+  const project = new TestNodeProject({
+    buildWorkflowOptions: { mutationPatchArtifactName },
+  });
+  const strategy = {
+    "fail-fast": false,
+    matrix: { node: [20, 22] },
+  };
+  project.buildWorkflow!.workflow.file!.patch(
+    JsonPatch.add("/jobs/build/strategy", strategy),
+  );
+
+  const output = Testing.snapshot(project).files;
+  const build = output[".github/workflows/build.yml"].jobs.build;
+  expect(build.strategy).toEqual(strategy);
+  const guard = "steps.self_mutation.outputs.self_mutation_happened";
+  expect(build.steps).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({
+        name: "Find mutations",
+        run: expect.stringContaining("--exit-code > repo.patch"),
+      }),
+      expect.objectContaining({
+        name: "Upload patch",
+        if: guard,
+        with: expect.objectContaining({
+          name: mutationPatchArtifactName,
+          path: "repo.patch",
+        }),
+      }),
+      expect.objectContaining({
+        name: "Fail build on mutation",
+        if: guard,
+        run: expect.stringContaining("cat repo.patch\nexit 1"),
+      }),
+    ]),
+  );
+
+  const jobs = output[".github/workflows/self-mutation.yml"].jobs;
+  expect(jobs.check.steps[0].run).toContain('artifacts?name=repo.patch"');
+  expect(jobs["self-mutation"].steps[0]).toMatchObject({
+    name: "Download patch",
+    with: { name: "repo.patch" },
+  });
 });
 
 test("disabling mutableBuild will skip pushing changes to PR branches", () => {
