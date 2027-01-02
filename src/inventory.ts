@@ -2,11 +2,12 @@ import * as fs from "fs";
 import * as path from "path";
 import { unzipSync } from "zlib";
 import { snake } from "case";
+import { isObject } from "./util";
 
 const PROJEN_MODULE_ROOT = path.join(__dirname, "..");
 const PROJECT_BASE_FQN = "projen.Project";
 
-type JsiiTypes = { [name: string]: JsiiType };
+export type JsiiTypes = { [name: string]: JsiiType };
 
 export interface ProjectOption {
   readonly name: string;
@@ -56,6 +57,7 @@ interface JsiiType {
   name: string;
   assembly: string;
   kind: string;
+  datatype?: boolean;
   abstract?: boolean;
   base?: string;
   fqn: string;
@@ -214,6 +216,14 @@ function discoverJsiiTypes(...moduleDirs: string[]) {
 }
 
 export function resolveProjectType(projectFqn: string): InventoryProjectType {
+  return toProjectType(resolveJsiiTypes(projectFqn), projectFqn);
+}
+
+/**
+ * Reads the jsii types of the module that declares a project type, and of every
+ * jsii module it depends on.
+ */
+export function resolveJsiiTypes(projectFqn: string): JsiiTypes {
   let [moduleName] = projectFqn.split(".");
   if (moduleName === "projen") {
     moduleName = PROJEN_MODULE_ROOT;
@@ -223,11 +233,9 @@ export function resolveProjectType(projectFqn: string): InventoryProjectType {
   const jsiiManifestFile = require.resolve(`${moduleName}/.jsii`, {
     paths: [process.cwd()],
   });
-  const moduleFolder = path.dirname(jsiiManifestFile);
 
   // Read all jsii types that can be loaded from this project type
-  const jsii = discoverJsiiTypes(moduleFolder);
-  return toProjectType(jsii, projectFqn);
+  return discoverJsiiTypes(path.dirname(jsiiManifestFile));
 }
 
 export function toProjectType(
@@ -359,10 +367,8 @@ function discoverOptions(
         );
       }
 
-      let jsiiKind;
-      if (prop.type?.fqn) {
-        jsiiKind = jsii[prop.type?.fqn].kind; // e.g. 'class', 'interface', 'enum'
-      }
+      const jsiiType = prop.type?.fqn ? jsii[prop.type.fqn] : undefined;
+      const jsiiKind = jsiiType?.kind; // e.g. 'class', 'interface', 'enum'
 
       const isOptional = prop.optional;
       const defaultValue = sanitizeValue(prop.docs?.default);
@@ -373,7 +379,13 @@ function discoverOptions(
       // the value has to be JSON-parsable to the correct type
       const initialValue = getInitialValue(defaultValue, pjnew, isOptional);
       if (initialValue) {
-        checkDefaultIsParsable(prop.name, initialValue, prop.type);
+        checkDefaultIsParsable(
+          prop.name,
+          initialValue,
+          jsii,
+          prop.type,
+          pjnew ? "@pjnew" : "@default",
+        );
       }
 
       options[prop.name] = filterUndefined({
@@ -508,22 +520,52 @@ function isPrimitiveOrPrimitiveArray(type: JsiiPropertyType) {
   return Boolean(type?.primitive || isPrimitiveArray(type));
 }
 
+export function isStructType(jsiiType?: JsiiType) {
+  return Boolean(jsiiType?.kind === "interface" && jsiiType?.datatype === true);
+}
+
 function checkDefaultIsParsable(
   prop: string,
   value: string,
-  type?: JsiiPropertyType,
+  jsii: JsiiTypes,
+  type: JsiiPropertyType | undefined,
+  tag: string,
 ) {
   // macros are pass-through
   if (value.startsWith("$")) {
     return;
   }
 
-  if (!(type && isPrimitiveOrPrimitiveArray(type))) {
+  const isStruct = Boolean(type?.fqn && isStructType(jsii[type.fqn]));
+
+  if (!(type && (isPrimitiveOrPrimitiveArray(type) || isStruct))) {
     throw new Error(
-      `required option "${prop}" with a @default must use primitive types (string, number and boolean) or a primitive array. type found is: ${JSON.stringify(
+      `Option "${prop}": ${tag} must use primitive types (string, number and boolean), a primitive array, or a struct. type found is: ${JSON.stringify(
         type,
-      )}`,
+      )}. ` +
+        (tag === "@default"
+          ? `Remove @default from "${prop}", or make "${prop}" optional.`
+          : `Remove @pjnew from "${prop}".`),
     );
+  }
+
+  if (isStruct) {
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(value);
+    } catch {
+      // Report invalid JSON and non-object values together.
+    }
+    if (!isObject(parsed)) {
+      throw new Error(
+        `Option "${prop}": ${tag} must be a JSON object that sets every required property. Found: ${value}.` +
+          (tag === "@default"
+            ? " Alternatively, make the option optional and use @pjnew."
+            : ""),
+      );
+    }
+    checkStructMembers(jsii, type, parsed, prop, tag);
+    return;
   }
 
   try {
@@ -558,4 +600,102 @@ function checkDefaultIsParsable(
       }`,
     );
   }
+}
+
+function checkStructMembers(
+  jsii: JsiiTypes,
+  type: JsiiPropertyType,
+  value: unknown,
+  memberPath: string,
+  tag: string,
+  removable = true,
+) {
+  const target = type.fqn && jsii[type.fqn];
+  // enums, classes and behavioral interfaces
+  if (target && !isStructType(target)) {
+    throw new Error(
+      `Cannot render ${memberPath} of type ${target.fqn} as JSON. ` +
+        (removable
+          ? `Remove ${memberPath} from the ${tag} value, or remove ${tag}.`
+          : `Remove ${tag}.`),
+    );
+  }
+
+  if (target && !isObject(value)) {
+    throw new Error(
+      `${memberPath} must be a JSON object. Found: ${JSON.stringify(value)}. ` +
+        (removable
+          ? `Set ${memberPath} to an object, or remove it from the ${tag} value.`
+          : `Set ${memberPath} to an object, or remove ${tag}.`),
+    );
+  }
+
+  if (value === null || typeof value !== "object") {
+    return;
+  }
+
+  if (type.collection) {
+    for (const [key, item] of Object.entries(value)) {
+      checkStructMembers(
+        jsii,
+        type.collection.elementtype,
+        item,
+        `${memberPath}[${key}]`,
+        tag,
+      );
+    }
+  }
+
+  if (target) {
+    const members = structMembers(jsii, target);
+    for (const key of Object.keys(value)) {
+      if (!members.has(key)) {
+        throw new Error(
+          `${memberPath} has unknown property "${key}". Remove "${key}" from the ${tag} value.`,
+        );
+      }
+    }
+    for (const [name, member] of members) {
+      if (Object.prototype.hasOwnProperty.call(value, name)) {
+        if (member.type) {
+          checkStructMembers(
+            jsii,
+            member.type,
+            (value as Record<string, unknown>)[name],
+            `${memberPath}.${name}`,
+            tag,
+            member.optional ?? false,
+          );
+        }
+      } else if (!member.optional) {
+        throw new Error(
+          `${memberPath} is missing required property "${name}". Add "${name}" to the ${tag} value, or remove ${tag}.`,
+        );
+      }
+    }
+  }
+}
+
+type JsiiMember = NonNullable<JsiiType["properties"]>[number];
+
+/**
+ * All properties of a struct by name, including the inherited ones.
+ */
+export function structMembers(
+  jsii: JsiiTypes,
+  struct: JsiiType,
+): Map<string, JsiiMember> {
+  const members = new Map<string, JsiiMember>();
+  for (const parent of struct.interfaces ?? []) {
+    const type = jsii[parent];
+    if (type) {
+      for (const [name, member] of structMembers(jsii, type)) {
+        members.set(name, member);
+      }
+    }
+  }
+  for (const member of struct.properties ?? []) {
+    members.set(member.name, member);
+  }
+  return members;
 }

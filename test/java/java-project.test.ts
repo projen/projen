@@ -72,17 +72,19 @@ function snapPom(p: JavaProject) {
 
 class TestJavaProject extends JavaProject {
   constructor(options: Partial<JavaProjectOptions> = {}) {
-    super(
-      renderProjenInitOptions("projen.java.JavaProject", {
+    super({
+      ...renderProjenInitOptions("projen.java.JavaProject", {
         ...options,
         groupId: "org.acme",
         artifactId: "my-artifact",
         name: "test-project",
         version: "1.0.0",
-        projenrcJavaOptions: {
-          projenVersion: "^1.2.3",
-        },
       }),
-    );
+      // Passed outside the init options: projenrc.java cannot render struct
+      // initial values.
+      projenrcJavaOptions: {
+        projenVersion: "^1.2.3",
+      },
+    });
   }
 }

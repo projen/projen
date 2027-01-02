@@ -1,0 +1,12 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`struct initial values render as object literals in .projenrc.ts 1`] = `
+"import { typescript } from "projen";
+const project = new typescript.TypeScriptProject({
+  defaultReleaseBranch: "main",
+  jestOptions: {"passWithNoTests":false,"jestConfig":{"bail":1,"verbose":true}},
+  name: "test",
+  projenrcTs: true,
+});
+project.synth();"
+`;

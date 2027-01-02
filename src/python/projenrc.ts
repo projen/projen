@@ -3,9 +3,16 @@ import { dirname, join } from "path";
 import { snake } from "case";
 import { PROJEN_VERSION } from "../common";
 import { DependencyType } from "../dependencies";
-import { readJsiiManifest } from "../inventory";
+import type { JsiiPropertyType, JsiiTypes } from "../inventory";
+import {
+  isStructType,
+  readJsiiManifest,
+  resolveJsiiTypes,
+  structMembers,
+} from "../inventory";
 import type { InitProject, Project } from "../project";
 import { ProjenrcFile } from "../projenrc";
+import { isObject } from "../util";
 
 /**
  * Options for `Projenrc`.
@@ -93,16 +100,16 @@ export class Projenrc extends ProjenrcFile {
     // const openBlock = (line: string = '') => { emit(line + ' {'); indent++; };
     // const closeBlock = () => { indent--; emit('}'); };
 
-    const optionFqns: Record<string, string> = {};
+    const optionTypes: Record<string, JsiiPropertyType> = {};
     for (const option of bootstrap.type.options) {
-      if (option.fqn) {
-        optionFqns[option.name] = option.fqn;
-      }
+      optionTypes[option.name] = option.fqn ? { fqn: option.fqn } : option.type;
     }
 
     const { renderedOptions, imports } = renderPythonOptions(
       indent,
-      optionFqns,
+      optionTypes,
+      // structs can come from the modules that the project type depends on
+      resolveJsiiTypes(jsiiFqn),
       bootstrap.args,
     );
 
@@ -137,7 +144,8 @@ export function resolvePythonImportName(jsiiFqn: string, jsiiManifest: any) {
 
 function renderPythonOptions(
   indent: number,
-  optionFqns: Record<string, string>,
+  optionTypes: Record<string, JsiiPropertyType>,
+  jsii: JsiiTypes,
   initOptions?: Record<string, any>,
 ) {
   const imports = new Set<string>();
@@ -149,8 +157,16 @@ function renderPythonOptions(
   const lines = [""];
 
   for (const [name, value] of Object.entries(initOptions)) {
-    const { pythonValue, importName } = toPythonValue(value, name, optionFqns);
-    if (importName) imports.add(importName);
+    const type = optionTypes[name];
+    let pythonValue: string;
+    if (typeof value === "string" && type?.fqn) {
+      imports.add(type.fqn);
+      const base = type.fqn.split(".").pop();
+      const choice = value.toUpperCase().replace(/-/g, "_");
+      pythonValue = `${base}.${choice}`;
+    } else {
+      pythonValue = toPythonValue(value, jsii, type);
+    }
     lines.push(`${toPythonProperty(name)}=${pythonValue},`);
   }
 
@@ -164,28 +180,40 @@ function toPythonProperty(prop: string) {
   return snake(prop);
 }
 
+/**
+ * @param snakeKeys jsii only converts a dict to a struct when the member is
+ * typed as that struct. A dict inside a list or map reaches JavaScript as it
+ * is, so its struct keys have to keep their JavaScript names.
+ */
 function toPythonValue(
   value: any,
-  name: string,
-  optionFqns: Record<string, string>,
-) {
-  if (typeof value === "boolean") {
-    return { pythonValue: value ? "True" : "False" };
-  } else if (typeof value === "number") {
-    return { pythonValue: JSON.stringify(value) };
-  } else if (typeof value === "string") {
-    if (optionFqns[name] !== undefined) {
-      const parts = optionFqns[name].split(".");
-      const base = parts[parts.length - 1];
-      const choice = String(value).toUpperCase().replace(/-/g, "_");
-      return { pythonValue: `${base}.${choice}`, importName: optionFqns[name] };
-    } else {
-      return { pythonValue: JSON.stringify(value) };
-    }
-  } else if (value === undefined || value === null) {
-    return { pythonValue: "None" };
+  jsii: JsiiTypes,
+  type?: JsiiPropertyType,
+  snakeKeys = true,
+): string {
+  if (value === undefined || value === null) {
+    return "None";
+  } else if (typeof value === "boolean") {
+    return value ? "True" : "False";
+  } else if (Array.isArray(value)) {
+    const items = value.map((item) =>
+      toPythonValue(item, jsii, type?.collection?.elementtype, false),
+    );
+    return `[${items.join(",")}]`;
+  } else if (isObject(value)) {
+    const struct =
+      type?.fqn && isStructType(jsii[type.fqn]) ? jsii[type.fqn] : undefined;
+    const members = struct && structMembers(jsii, struct);
+    const entries = Object.entries(value).map(([key, item]) => {
+      const itemType = members
+        ? members.get(key)?.type
+        : type?.collection?.elementtype;
+      const pythonKey = struct && snakeKeys ? snake(key) : key;
+      return `${JSON.stringify(pythonKey)}:${toPythonValue(item, jsii, itemType, snakeKeys && !!struct)}`;
+    });
+    return `{${entries.join(",")}}`;
   } else {
-    return { pythonValue: JSON.stringify(value) };
+    return JSON.stringify(value);
   }
 }
 

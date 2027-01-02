@@ -233,7 +233,7 @@ function isPrimitiveArrayOption(
  * Given a value from "@default", processes macros and returns a stringified
  * (quoted) result.
  *
- * @returns a javascript primitive (could be a string, number or boolean)
+ * @returns the parsed JSON value (a primitive, a primitive array or a struct object)
  */
 function renderDefault(cwd: string, value: string) {
   return tryProcessMacro(cwd, value) ?? JSON.parse(value);

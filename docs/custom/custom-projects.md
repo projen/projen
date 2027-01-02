@@ -279,12 +279,23 @@ of your API, **and** it is used as the initial value in the generated projenrc f
 **mandatory** (non-optional) options.
 
 ```ts
+export interface JavaPackageInfo {
+  readonly groupId: string;
+  readonly artifactId: string;
+}
+
 export interface MyProjectOptions extends GitHubProjectOptions {
   /**
    * The name of the team that owns this project.
    * @default "platform"
    */
-  owningTeam: string; // mandatory — "platform" will appear in the generated projenrc
+  readonly owningTeam: string; // mandatory — "platform" will appear in the generated projenrc
+
+  /**
+   * Maven package coordinates for this project.
+   * @default {"groupId":"com.example","artifactId":"demo"}
+   */
+  readonly javaPackage: JavaPackageInfo; // mandatory struct — rendered into a JS/TS/JSON or Python projenrc
 }
 ```
 
@@ -292,10 +303,22 @@ For **optional** options (`?:`), the `@default` tag is documentation only and wi
 cause a value to be rendered in the generated projenrc. Use `@pjnew` for that.
 
 :::note
-The value must be valid JSON and match the property's primitive type (`string`, `number`,
-`boolean`, or a primitive array). Strings must be quoted: `@default "my-value"`, not
-`@default my-value`. Values starting with `$` are treated as pass-through macros (e.g.
-`@default $GIT_REMOTE`).
+The value must be valid JSON and match the property's type: a primitive (`string`,
+`number`, `boolean`), a primitive array, or a struct (data interface). Strings must be
+quoted: `@default "my-value"`, not `@default my-value`. For a mandatory struct, give
+`@default` a JSON object that sets every required property, including nested ones,
+and no property the struct does not declare, or omit `@default`.
+On a mandatory option, a descriptive default such as `@default - default options` is
+invalid JSON and causes `projen new` to fail. Enum members, class instances and
+behavioral interfaces cannot be supplied in struct defaults or `@pjnew` values,
+including inside nested structs, arrays, and maps.
+
+Struct initial values render as objects in JavaScript, TypeScript and JSON projenrc
+files. Python projenrc files use dicts with snake_case keys for structs and the structs
+nested directly in them. Structs inside arrays and maps keep their camelCase keys,
+because jsii does not convert those dicts. Keys of map-typed properties are written as
+they are. For Java projenrc files, `projen new` fails with an error naming the option.
+Values starting with `$` are treated as pass-through macros (e.g. `@default $GIT_REMOTE`).
 :::
 
 ### `@pjnew`
