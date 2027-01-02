@@ -3677,6 +3677,25 @@ exports[`inventory 1`] = `
         },
       },
       {
+        "default": "- integ-runner's own defaults",
+        "docs": "Options for the integ-runner.",
+        "featured": false,
+        "fqn": "projen.awscdk.IntegRunnerOptions",
+        "jsonLike": true,
+        "kind": "interface",
+        "name": "integRunnerOptions",
+        "optional": true,
+        "parent": "AwsCdkTypeScriptAppOptions",
+        "path": [
+          "integRunnerOptions",
+        ],
+        "simpleType": "IntegRunnerOptions",
+        "switch": "integ-runner-options",
+        "type": {
+          "fqn": "projen.awscdk.IntegRunnerOptions",
+        },
+      },
+      {
         "default": "true",
         "docs": "Setup jest unit tests.",
         "featured": false,
@@ -6938,6 +6957,25 @@ exports[`inventory 1`] = `
         "switch": "integration-test-auto-discover",
         "type": {
           "primitive": "boolean",
+        },
+      },
+      {
+        "default": "- integ-runner's own defaults",
+        "docs": "Options for the integ-runner.",
+        "featured": false,
+        "fqn": "projen.awscdk.IntegRunnerOptions",
+        "jsonLike": true,
+        "kind": "interface",
+        "name": "integRunnerOptions",
+        "optional": true,
+        "parent": "AwsCdkConstructLibraryOptions",
+        "path": [
+          "integRunnerOptions",
+        ],
+        "simpleType": "IntegRunnerOptions",
+        "switch": "integ-runner-options",
+        "type": {
+          "fqn": "projen.awscdk.IntegRunnerOptions",
         },
       },
       {
